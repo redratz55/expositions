@@ -1,0 +1,33 @@
+# Report merged agent PRs to the desk. Runs on main after the merge, so it only ever sees content
+# the gate already accepted; it reads that content as data and executes nothing from it.
+name: on-merge
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: on-merge
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.actor != 'exposition-bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter checks build
+      - name: Report merge
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DESK_URL: ${{ vars.DESK_URL }}
+          DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
+        run: node checks/dist/merged-cli.js
