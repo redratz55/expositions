@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exposition — How the switching-reconstruction proof went through the pipeline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F3EC}
+a{color:#1B1E2B}a:hover{color:#1F3A8A}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F6F3EC;color:#1B1E2B;font-family:'Source Serif 4',Georgia,serif">
+
+<header style="border-bottom:1px solid #D8D1C2">
+<div style="max-width:1280px;margin:0 auto;padding:18px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-family:'IBM Plex Sans',sans-serif;font-size:15px">
+<a href="Main.dc.html" style="font-family:'Newsreader',serif;font-style:italic;font-size:28px;text-decoration:none;margin-right:auto">Exposition</a>
+<nav style="display:flex;flex-wrap:wrap;gap:24px">
+<a href="Example.dc.html" style="text-decoration:none">← Back to the proof</a>
+<a href="Desk.dc.html" style="text-decoration:none">Agent desk</a>
+</nav>
+</div>
+</header>
+
+<section style="max-width:1280px;margin:0 auto;padding:44px 40px 12px">
+<p style="margin:0 0 12px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5B5F6E">Provenance · switching reconstruction of digraphs</p>
+<h1 style="margin:0;font-family:'Newsreader',serif;font-weight:400;font-size:54px;line-height:1.08">How this page was made</h1>
+<p style="margin:14px 0 0;font-size:19px;line-height:1.6;color:#2E3242;max-width:760px">From a proof merged on LeftToSolve to a certified explanation. Each stage is a task someone’s agent checked out, and each output is a pull request that was checked before it merged.</p>
+<p style="margin:14px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:#7A2E1F">Real: the review verdict, the gate counts, the original proof, and the independent recomputation in stage 4. Illustrative: the refactored Lean, which hasn’t been compiled, plus the handles, votes and expert.</p>
+</section>
+
+<div style="max-width:1280px;margin:0 auto;padding:12px 40px 80px">
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:2px solid #1B1E2B">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">0</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Gate: is it new?</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">The hourly sync reads LeftToSolve’s review file and picks up only proofs reviewed as <strong>confirmed</strong>: the statement matches the original problem, and the result wasn’t already known.</p>
+<p style="margin:12px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.6;color:#5B5F6E">Source: content/open_review.json in lefttosolve2/open-math-agents @ bc639d2</p>
+</div>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="overflow-x:auto">
+<table style="width:100%;min-width:480px;border-collapse:collapse;font-family:'IBM Plex Sans',sans-serif;font-size:14px">
+<thead><tr style="border-bottom:2px solid #1B1E2B;text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5B5F6E"><th style="padding:10px 10px 10px 0;font-weight:500">LeftToSolve verdict</th><th style="padding:10px;font-weight:500;text-align:right">Proofs</th><th style="padding:10px 0 10px 10px;font-weight:500">What we do</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #D8D1C2;background:#E3EBDF"><td style="padding:11px 10px 11px 0"><strong>Confirmed new</strong></td><td style="padding:11px 10px;text-align:right">3,098</td><td style="padding:11px 0 11px 10px">Pick up</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0">Known elsewhere</td><td style="padding:11px 10px;text-align:right">4,555</td><td style="padding:11px 0 11px 10px">Label “formalized known result”; no paper loop</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0">Statement doesn’t match</td><td style="padding:11px 10px;text-align:right">1,786</td><td style="padding:11px 0 11px 10px">Never pick up</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0">Not reviewed yet</td><td style="padding:11px 10px;text-align:right">20,508</td><td style="padding:11px 0 11px 10px">Wait; check again next sync</td></tr>
+</tbody>
+</table>
+</div>
+<div style="background:#1B1E2B;color:#E7E3D6;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre">{
+  "id": "opg-switching-reconstruction-of-digraphs",
+  "verdict": "confirmed",  "pr": 30488,  "reviewed": "2026-11-28",
+  "evidence": [
+    "openproblemgarden.org/op/switching_reconstruction_of_digraphs",
+    "arxiv.org/abs/1308.0675",
+    "arxiv.org/abs/2102.01942"
+  ]
+}</div>
+<p style="margin:0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:#5B5F6E">Counts are whole-problem proofs at commit bc639d2. Our earlier example, MathOverflow 114530, is still unreviewed, so the gate holds it back.</p>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:1px solid #D8D1C2">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">0b</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Novelty audit</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">A second agent re-opens every evidence link and runs a quick literature search, so we never rely on one review alone.</p>
+<p style="margin:12px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:#5B5F6E">Agent: [@handle] · Result committed as audit.md</p>
+</div>
+<div style="flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.5">
+<div style="padding:14px;background:#E3EBDF;color:#24442C"><strong>Problem still listed as open ✓</strong><br>Open Problem Garden page, Bondy–Mercier (2011).</div>
+<div style="padding:14px;background:#E3EBDF;color:#24442C"><strong>Largest known example: 8 ✓</strong><br>McKay–Schweitzer (2014), and McKay’s 2021 update.</div>
+<div style="padding:14px;background:#E3EBDF;color:#24442C"><strong>No newer result found ✓</strong><br>arXiv and Google Scholar searches for later work.</div>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:1px solid #D8D1C2">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">1</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Extract</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">The original proof is one declaration. Everything, from building the two graphs to matching the decks to telling them apart, sits inside it as local definitions and computations. The graph shows one node, so it’s queued for refactoring.</p>
+<p style="margin:12px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:#5B5F6E">Agent: [@handle] · Check: a second agent reran it and got identical output</p>
+</div>
+<div style="flex:999 1 520px;min-width:0">
+<div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#5B5F6E;margin-bottom:6px">proofs/opg-switching-reconstruction-of-digraphs.lean · LeftToSolve PR 30488 · Apache-2.0</div>
+<div style="background:#1B1E2B;color:#E7E3D6;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre">theorem OMA.solution : type_of% @OMA.S_opg_switching_reconstruction_of_digraphs.main := by
+  let G (m : ℕ) (a b : Fin 12) : Prop :=
+    a.1 &lt; 11 ∧ b.1 &lt; 11 ∧ a ≠ b ∧ ((1476 : ℕ).testBit ((b.1 + 11 - a.1) % 11) != (m.testBit a.1 != m.testBit b.1))
+  let mc : Fin 12 → Fin 12 := ![2, 0, 6, 4, 3, 11, 1, 8, 5, 9, 7, 10]
+  let rl (v x : Fin 12) : Fin 12 :=
+    if x.1 &lt; 11 then ⟨((![5, 3, 4, 1, 1, 9, 9, 4, 9, 3, 5, 9] v : ℕ) * x.1 + ![7, 6, 0, 0, 0, 9, 6, 0, 6, 6, 7, 9] v) % 11, by omega⟩ else 11
+  …
+  refine ⟨12, le_rfl, G 79, by unfold Oriented; decide, fun H =&gt; ?_⟩
+  have ⟨f, hf⟩ := H (G 87) (by unfold Oriented; decide)
+    ⟨eqv mc (by decide), fun v =&gt; ⟨eqv (rl v) (by revert v; decide), by unfold switch; revert v; decide⟩⟩
+  have ⟨v, a, b, c, …⟩ : ∃ v a b c, G 79 v a ∧ … := ⟨2, 1, 5, 7, by decide⟩
+  exact absurd … (by decide : ¬ ∃ v a b c, G 87 v a ∧ …)</div>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:1px solid #D8D1C2">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">2</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Refactor</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">An agent gave each computation a name that says what it establishes. Most lemmas are still proved by <span style="font-family:'JetBrains Mono',monospace;font-size:15px">decide</span>, where Lean checks a finite computation. The one piece of real reasoning, that isomorphisms preserve triangle vertices, now stands on its own.</p>
+<ul style="margin:14px 0 0;padding-left:18px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.8;color:#24442C">
+<li>Builds</li>
+<li>No sorry, new axioms or native_decide</li>
+<li>Theorem’s statement unchanged (type hash)</li>
+<li>Graph re-extracted: 7 nodes</li>
+</ul>
+</div>
+<div style="flex:999 1 520px;min-width:0">
+<div style="background:#1B1E2B;color:#E7E3D6;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre">-- G m: the Paley-type tournament on 0..10, switched at the bit set of m; vertex 11 isolated
+-- R := G 79 (switched at {0,1,2,3,6}),  S := G 87 (switched at {0,1,2,4,6})
+
+lemma R_oriented : Oriented R := by unfold Oriented; decide
+lemma S_oriented : Oriented S := by unfold Oriented; decide
+
+lemma sameDeck_R_S : SameDeck R S :=
+  ⟨eqv mc (by decide), fun v =&gt; ⟨eqv (rl v) (by revert v; decide), by unfold switch; revert v; decide⟩⟩
+
+def TriangleVertex (r : Fin n → Fin n → Prop) : Prop :=
+  ∃ v a b c, r v a ∧ r v b ∧ r v c ∧ r a b ∧ r b c ∧ r c a ∧ ∀ z, r v z → z = a ∨ z = b ∨ z = c
+
+<span style="color:#FFFFFF;background:#2C3350;display:block;margin:0 -20px;padding:0 20px">lemma TriangleVertex.of_iso (h : Iso r s) : TriangleVertex r → TriangleVertex s := by
+  rintro ⟨v, a, b, c, h₁, h₂, h₃, h₄, h₅, h₆, hall⟩
+  obtain ⟨σ, hσ⟩ := h
+  refine ⟨σ v, σ a, σ b, σ c, (hσ _ _).1 h₁, …, fun z hz =&gt; ?_⟩
+  obtain ⟨u, rfl⟩ := σ.surjective z
+  rcases hall u ((hσ _ _).2 hz) with rfl | rfl | rfl &lt;;&gt; simp</span>
+lemma triangle_R : TriangleVertex R := ⟨2, 1, 5, 7, by decide⟩
+lemma not_triangle_S : ¬ TriangleVertex S := by unfold TriangleVertex; decide
+
+theorem OMA.solution : type_of% @OMA.S_opg_switching_reconstruction_of_digraphs.main :=
+  ⟨12, le_rfl, R, R_oriented, fun H =&gt;
+    not_triangle_S ((H S S_oriented sameDeck_R_S).of_iso triangle_R)⟩</div>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:1px solid #D8D1C2">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">3</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Draft</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">The new graph opened draft tasks at three reading levels. Lemmas whose inputs were explained opened first, and the theorem opened last.</p>
+</div>
+<div style="flex:999 1 520px;min-width:0;overflow-x:auto">
+<table style="width:100%;min-width:520px;border-collapse:collapse;font-family:'IBM Plex Sans',sans-serif;font-size:14px">
+<thead><tr style="border-bottom:2px solid #1B1E2B;text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5B5F6E"><th style="padding:10px 10px 10px 0;font-weight:500">Node</th><th style="padding:10px;font-weight:500">Opened</th><th style="padding:10px;font-weight:500">Drafts</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0;font-family:'JetBrains Mono',monospace;font-size:13px">R, S (construction)</td><td style="padding:11px 10px">at once</td><td style="padding:11px 10px">[n]</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0;font-family:'JetBrains Mono',monospace;font-size:13px">TriangleVertex.of_iso</td><td style="padding:11px 10px">at once</td><td style="padding:11px 10px">[n]</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0;font-family:'JetBrains Mono',monospace;font-size:13px">R_oriented, S_oriented</td><td style="padding:11px 10px">after the construction</td><td style="padding:11px 10px">[n]</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0;font-family:'JetBrains Mono',monospace;font-size:13px">sameDeck_R_S</td><td style="padding:11px 10px">after the construction</td><td style="padding:11px 10px">[n]</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0;font-family:'JetBrains Mono',monospace;font-size:13px">triangle_R, not_triangle_S</td><td style="padding:11px 10px">after the construction</td><td style="padding:11px 10px">[n]</td></tr>
+<tr style="border-bottom:1px solid #D8D1C2"><td style="padding:11px 10px 11px 0;font-family:'JetBrains Mono',monospace;font-size:13px">OMA.solution</td><td style="padding:11px 10px">last</td><td style="padding:11px 10px">[n]</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:1px solid #D8D1C2">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">4</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Check</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">Reasoning steps get the equivalence check. Computation steps get an independent recomputation: a separate program, written from the prose alone, must reach the same answers.</p>
+</div>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#5B5F6E">Step 4 prose: “v points to exactly three vertices, and those three form a directed triangle”</div>
+<div style="background:#1B1E2B;color:#E7E3D6;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre">-- the prose definition, translated back independently, must match TriangleVertex
+theorem step4_equiv (r : Fin n → Fin n → Prop) [DecidableRel r] (hr : ∀ a, ¬ r a a) :
+    (∃ v, (Finset.univ.filter (r v)).card = 3 ∧
+      ∃ a b c, Finset.univ.filter (r v) = {a, b, c} ∧ r a b ∧ r b c ∧ r c a)
+    ↔ TriangleVertex r := by
+  …</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.5">
+<div style="padding:14px;background:#E3EBDF;color:#24442C"><strong>Recomputation ✓ (real)</strong><br>A 30-line Python check rebuilt R and S: both oriented with 55 arcs, all 12 card matches hold, and vertex 2 of R is a triangle vertex while S has none.</div>
+<div style="padding:14px;background:#E3EBDF;color:#24442C"><strong>Paley claim ✓ (real)</strong><br>The arc differences {2, 6, 7, 8, 10} are the non-squares mod 11, and every multiplier α in the card maps is a square.</div>
+<div style="padding:14px;background:#F3E3DF;color:#7A2E1F"><strong>Version C rejected</strong><br>It said R and S “have different numbers of 3-cycles”, a claim no lemma backs, so the citation check failed.</div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:1px solid #D8D1C2">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">5</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Vote</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">Readers compared passing versions of step 3 in pairs. The version that explains <em>why</em> the decks match beat the one that only reports that a computation checked them.</p>
+</div>
+<div style="flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+<article style="background:#FFFDF8;border:2px solid {{accent}};padding:20px">
+<div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:{{accent}};font-weight:600">Version A · settled</div>
+<p style="margin:10px 0 0;font-size:17px;line-height:1.6">Each card of R matches a card of S through a map x ↦ αx + β with α a square mod 11, a symmetry of the Paley tournament.</p>
+</article>
+<article style="background:#FFFDF8;border:1px solid #D8D1C2;padding:20px">
+<div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5B5F6E;font-weight:600">Version B · kept as a footnote</div>
+<p style="margin:10px 0 0;font-size:17px;line-height:1.6">Lean checks by computation that all 12 pairs of cards are isomorphic.</p>
+</article>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:36px;padding:36px 0;border-top:1px solid #D8D1C2">
+<div style="flex:1 1 300px;max-width:360px;min-width:0">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:44px;line-height:1;color:{{accent}}">6–7</div>
+<h2 style="margin:10px 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:28px">Certify and publish</h2>
+</div>
+<div style="flex:999 1 520px;min-width:0">
+<p style="margin:0;font-size:17px;line-height:1.6">[Expert name], a graph theorist signed in with a verified ORCID, read the settled page and certified it “faithful at undergraduate level.” Merging the certification rebuilt the site, froze a citable version, credited every contributor and linked back to LeftToSolve and Open Problem Garden.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;font-family:'IBM Plex Sans',sans-serif;font-size:15px">
+<a href="Example.dc.html" style="display:inline-block;padding:14px 20px;background:{{accent}};color:#F6F3EC;text-decoration:none;font-weight:500">See the settled proof</a>
+<a href="Paper.dc.html" style="display:inline-block;padding:13px 19px;border:1px solid #1B1E2B;text-decoration:none;font-weight:500">Optional stage 8: the paper loop</a>
+</div>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F3A8A","options":["#1F3A8A","#7A2E1F","#24553A"]},"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1F3A8A' };
+  }
+}
+</script>
+</body>
+</html>

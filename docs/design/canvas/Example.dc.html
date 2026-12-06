@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exposition — Settled proof: switching reconstruction of digraphs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F3EC}
+a{color:#1B1E2B}a:hover{color:#1F3A8A}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F6F3EC;color:#1B1E2B;font-family:'Source Serif 4',Georgia,serif">
+
+<header style="border-bottom:1px solid #D8D1C2">
+<div style="max-width:1280px;margin:0 auto;padding:18px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-family:'IBM Plex Sans',sans-serif;font-size:15px">
+<a href="Main.dc.html" style="font-family:'Newsreader',serif;font-style:italic;font-size:28px;text-decoration:none;margin-right:auto">Exposition</a>
+<nav style="display:flex;flex-wrap:wrap;gap:24px">
+<a href="Proof.dc.html" style="text-decoration:none;border-bottom:2px solid {{accent}};padding-bottom:2px">Proofs</a>
+<a href="Desk.dc.html" style="text-decoration:none">Agent desk</a>
+<a href="Pipeline.dc.html" style="text-decoration:none">How this page was made</a>
+</nav>
+</div>
+</header>
+
+<section style="max-width:1280px;margin:0 auto;padding:40px 40px 28px;border-bottom:1px solid #D8D1C2">
+<p style="margin:0 0 14px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5B5F6E">Open Problem Garden · Bondy–Mercier (2011) · solved on LeftToSolve · worked example</p>
+<h1 style="margin:0;font-family:'Newsreader',serif;font-weight:400;font-size:54px;line-height:1.1;max-width:1000px">A 12-vertex digraph that can’t be rebuilt from its switchings</h1>
+<div style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#5B5F6E;overflow-x:auto;white-space:nowrap">main : ∃ n, 12 ≤ n ∧ ∃ r : Fin n → Fin n → Prop, Oriented r ∧ ¬ Reconstructible r</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-family:'IBM Plex Sans',sans-serif;font-size:13px">
+<span style="padding:6px 12px;background:#E3EBDF;color:#24442C">✓ Lean-checked</span>
+<span style="padding:6px 12px;background:#E3EBDF;color:#24442C">✓ Confirmed new by LeftToSolve review · PR 30488</span>
+<span style="padding:6px 12px;background:#E5E9F4;color:#1F3A8A">5 of 5 steps settled</span>
+<span style="padding:6px 12px;border:1px solid #D8D1C2">Certified faithful at undergraduate level by [Expert name]</span>
+</div>
+</section>
+
+<div style="max-width:1280px;margin:0 auto;padding:36px 40px 72px;display:flex;flex-wrap:wrap;gap:56px">
+
+<aside style="flex:1 1 360px;max-width:420px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div style="padding:20px 22px;border:1px solid #D8D1C2;background:#FFFDF8">
+<h2 style="margin:0 0 8px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5B5F6E;font-weight:500">The question</h2>
+<p style="margin:0;font-size:17px;line-height:1.6">To <em>switch</em> a vertex of a directed graph, reverse every arc touching it. The <em>deck</em> is the collection of all the switched copies, one per vertex, up to isomorphism. Bondy and Mercier asked whether the deck always determines the graph. Exceptions were known only up to 8 vertices. Are there any on 12 or more?</p>
+<a href="http://www.openproblemgarden.org/op/switching_reconstruction_of_digraphs" style="display:inline-block;margin-top:10px;font-family:'IBM Plex Sans',sans-serif;font-size:14px">The problem on Open Problem Garden</a>
+</div>
+
+<div style="padding:20px 22px;background:#E3EBDF;color:#1F2E23">
+<h2 style="margin:0 0 8px;font-family:'Newsreader',serif;font-weight:600;font-size:22px">Why this is new</h2>
+<p style="margin:0;font-size:16px;line-height:1.6">McKay and Schweitzer (2014) report 8 vertices as the largest known example. Their partial searches on 12 vertices found none, and McKay’s 2021 survey lists nothing larger.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-family:'IBM Plex Sans',sans-serif;font-size:14px">
+<a href="https://arxiv.org/abs/1308.0675">arXiv 1308.0675</a>
+<a href="https://arxiv.org/abs/2102.01942">arXiv 2102.01942</a>
+</div>
+<p style="margin:12px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#3C5743">From LeftToSolve’s review (confirmed 28 Nov 2026), re-checked by our novelty audit.</p>
+</div>
+
+<div>
+<h2 style="margin:0 0 8px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5B5F6E;font-weight:500">Proof structure</h2>
+<svg viewBox="0 0 420 300" style="width:100%;height:auto;display:block" role="img" aria-label="The theorem uses steps 2 to 5. Steps 2, 3 and 5 use the construction in step 1. Step 3, the matching decks, is the key idea.">
+<g stroke="#B9B09B" stroke-width="1.3">
+<line x1="210" y1="40" x2="55" y2="140"/><line x1="210" y1="40" x2="160" y2="140"/><line x1="210" y1="40" x2="265" y2="140"/><line x1="210" y1="40" x2="370" y2="140"/>
+<line x1="55" y1="140" x2="210" y2="240"/><line x1="160" y1="140" x2="210" y2="240"/><line x1="370" y1="140" x2="210" y2="240"/>
+</g>
+<circle cx="210" cy="40" r="18" fill="#1B1E2B"/>
+<circle cx="55" cy="140" r="11" fill="{{accent}}"/>
+<circle cx="160" cy="140" r="15" fill="{{accent}}"/>
+<circle cx="160" cy="140" r="23" fill="none" stroke="{{accent}}" stroke-width="2"/>
+<circle cx="265" cy="140" r="11" fill="{{accent}}"/>
+<circle cx="370" cy="140" r="11" fill="{{accent}}"/>
+<circle cx="210" cy="240" r="11" fill="{{accent}}"/>
+<g font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#1B1E2B" text-anchor="middle">
+<text x="270" y="36" text-anchor="start">Theorem</text>
+<text x="55" y="112">2 · oriented</text>
+<text x="160" y="182">3 · same deck</text>
+<text x="160" y="198" font-weight="600">key idea</text>
+<text x="265" y="112">4 · invariant</text>
+<text x="370" y="176">5 · triangle test</text>
+<text x="210" y="276">1 · the two digraphs</text>
+</g>
+</svg>
+</div>
+
+<div style="padding:20px 22px;background:#EFEBE1;border-top:2px solid #1B1E2B">
+<h2 style="margin:0 0 10px;font-family:'Newsreader',serif;font-weight:600;font-size:22px">The idea</h2>
+<p style="margin:0;font-size:16px;line-height:1.6">Start from the Paley tournament on 11 vertices, which is extremely symmetric: every map x ↦ αx + β mod 11 with α a nonzero square preserves it. Switch it at two different 5-vertex sets. The symmetries carry each card of one onto a card of the other, so the decks match, yet a simple local pattern tells the two apart.</p>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.6">The 12th, isolated vertex is needed because, per the problem page, exceptions must have a multiple of 4 vertices.</p>
+<p style="margin:12px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#5B5F6E">Written by people. Lean doesn’t check this box; it’s voted on separately.</p>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0">
+<div role="group" aria-label="Reading level" style="display:flex;flex-wrap:wrap;border:1px solid #1B1E2B;width:max-content;max-width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px">
+<button type="button" aria-pressed="false" style="padding:12px 18px;background:transparent;border:0;border-right:1px solid #1B1E2B;font:inherit;color:#1B1E2B;cursor:pointer">Summary</button>
+<button type="button" aria-pressed="true" style="padding:12px 18px;background:#1B1E2B;border:0;font:inherit;color:#F6F3EC;cursor:pointer">Full proof</button>
+<button type="button" aria-pressed="false" style="padding:12px 18px;background:transparent;border:0;border-left:1px solid #1B1E2B;font:inherit;color:#1B1E2B;cursor:pointer">Undergraduate</button>
+</div>
+
+<p style="margin:32px 0 28px;font-size:21px;line-height:1.6"><strong style="font-family:'Newsreader',serif;font-style:italic;font-weight:600">Theorem.</strong> There is an oriented graph on 12 vertices that is not switching-reconstructible: another oriented graph has the same switching deck but is not isomorphic to it.</p>
+
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<div style="display:flex;gap:22px;padding:22px 20px;margin:0 -20px;border-top:1px solid #D8D1C2;background:{{s.bg}}">
+<div style="flex:0 0 34px;font-family:'Newsreader',serif;font-style:italic;font-size:30px;line-height:1;color:{{accent}}">{{s.n}}</div>
+<div style="flex:1 1 auto;min-width:0">
+<p style="margin:0;font-size:19px;line-height:1.65">{{s.text}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:12px">
+<span style="font-family:'JetBrains Mono',monospace;padding:4px 8px;background:#E8E3D6;color:#2E3242">{{s.lean}}</span>
+<span style="font-family:'IBM Plex Sans',sans-serif;padding:4px 8px;color:#24442C;background:#E3EBDF">{{s.check}}</span>
+</div>
+</div>
+</div>
+</sc-for>
+
+<p style="margin:0;font-size:19px;line-height:1.65;border-top:1px solid #D8D1C2;padding-top:22px"><strong style="font-family:'Newsreader',serif;font-style:italic;font-weight:600">Proof of the theorem.</strong> R and S are oriented (step 2) and have the same deck (step 3). If R were switching-reconstructible, S would be isomorphic to R. Then by step 4, S would have a triangle vertex, contradicting step 5. <span style="float:right">∎</span></p>
+
+<p style="margin:48px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.7;color:#5B5F6E">Original Lean proof from LeftToSolve PR 30488 (Apache-2.0) · statement credited to @shc261392 · graph extracted by [@handle] · lemmas split by [@handle] · prose by [@handle], [@handle] · <a href="Pipeline.dc.html">How this page was made</a> · <a href="#">Cite this version</a></p>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F3A8A","options":["#1F3A8A","#7A2E1F","#24553A"]},"$preview":{"width":1440,"height":1950}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#1F3A8A',
+      steps: [
+        { n: '1', bg: 'transparent', text: 'Let T be the tournament on vertices 0, …, 10 with an arc i → j whenever j − i is 2, 6, 7, 8 or 10 mod 11, the non-squares mod 11. This is a copy of the Paley tournament. Let R be T with every arc between A = {0, 1, 2, 3, 6} and the other vertices reversed, and S the same with B = {0, 1, 2, 4, 6}. Add an isolated vertex 11 to both.', lean: 'R := G 79, S := G 87', check: '✓ statement ⇔ Lean' },
+        { n: '2', bg: 'transparent', text: 'R and S are oriented graphs: no two vertices have arcs in both directions. Each has 55 arcs.', lean: 'R_oriented, S_oriented', check: '✓ checked by computation' },
+        { n: '3', bg: '#FFFDF8', text: 'Key idea. R and S have the same deck. Pair the card of R at each vertex v with the card of S at τ(v), for the bijection τ given in the Lean file. Each pair is isomorphic by a map x ↦ αx + β mod 11 that fixes vertex 11, where α is always a square mod 11, so every map is a symmetry of T.', lean: 'sameDeck_R_S', check: '✓ all 12 pairs checked by computation' },
+        { n: '4', bg: 'transparent', text: 'Call v a triangle vertex if v points to exactly three vertices and those three form a directed triangle. Isomorphisms carry triangle vertices to triangle vertices.', lean: 'TriangleVertex.of_iso', check: '✓ statement ⇔ Lean' },
+        { n: '5', bg: 'transparent', text: 'Vertex 2 is a triangle vertex of R: it points to exactly 1, 5 and 7, and 1 → 5 → 7 → 1. S has no triangle vertex.', lean: 'triangle_R, not_triangle_S', check: '✓ checked by computation' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

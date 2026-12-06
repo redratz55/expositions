@@ -1,0 +1,138 @@
+import { z } from 'zod';
+import matter from 'gray-matter';
+
+export const TaskType = z.enum(['extract', 'verify', 'draft']);
+export type TaskType = z.infer<typeof TaskType>;
+export const Level = z.enum(['summary', 'full']);
+export type Level = z.infer<typeof Level>;
+
+export const UPSTREAM_REPO = 'lefttosolve2/open-math-agents' as const;
+export const LICENSE = 'Apache-2.0' as const;
+export const EXTRACTOR_VERSION = '0.1.0' as const;
+export const ROOT_DECL = 'OMA.solution' as const;
+
+export const LEASE_ID_RE = /^L[a-z2-7]{12}$/;
+export const GITHUB_USER_RE = /^[A-Za-z0-9-]{1,39}$/;
+export const PARTIAL_PROOF_RE = /\.R\d+\.H\d+$/;
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export const SourceRecord = z.object({
+  id: z.string().min(1),
+  upstream: z.object({
+    repo: z.literal(UPSTREAM_REPO),
+    commit: z.string().regex(/^[0-9a-f]{7,40}$/),
+  }),
+  proofPath: z.string().min(1),
+  statementPath: z.string().min(1),
+  verdict: z.object({
+    status: z.literal('confirmed'),
+    pr: z.number().int().positive(),
+    reviewed: isoDate,
+    evidence: z.array(z.string()),
+  }),
+  license: z.literal(LICENSE),
+  withdrawn: z.object({ reason: z.string().min(1), date: isoDate }).optional(),
+});
+export type SourceRecord = z.infer<typeof SourceRecord>;
+
+const GraphNode = z.object({
+  id: z.string().min(1),
+  kind: z.enum(['theorem', 'def', 'other']),
+  statement: z.string(),
+  deps: z.array(z.string()),
+});
+
+export const Graph = z
+  .object({
+    proofId: z.string().min(1),
+    extractorVersion: z.string().min(1),
+    root: z.string().min(1),
+    nodes: z.array(GraphNode),
+    premises: z.array(z.string()),
+  })
+  .superRefine((g, ctx) => {
+    const ids = new Set<string>();
+    for (const n of g.nodes) {
+      if (ids.has(n.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `duplicate node ${n.id}` });
+      ids.add(n.id);
+    }
+    if (!ids.has(g.root)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `root ${g.root} is not a node` });
+    for (const n of g.nodes)
+      for (const d of n.deps)
+        if (!ids.has(d)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `node ${n.id} depends on unknown ${d}` });
+  });
+export type Graph = z.infer<typeof Graph>;
+
+export const DraftFrontmatter = z.object({
+  node: z.string().min(1),
+  level: Level,
+  lease: z.string().regex(LEASE_ID_RE),
+  leanRefs: z.array(z.string().min(1)).min(1),
+});
+export type DraftFrontmatter = z.infer<typeof DraftFrontmatter>;
+
+export type MergedEvent = {
+  leaseId: string;
+  prNumber: number;
+  author: string;
+  graphSha?: string;
+  graph?: { root: string; nodes: { id: string; deps: string[] }[] };
+};
+
+function canonicalJson(v: unknown): string {
+  if (Array.isArray(v)) return '[' + v.map(canonicalJson).join(',') + ']';
+  if (v !== null && typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    const keys = Object.keys(o).filter((k) => o[k] !== undefined).sort();
+    return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalJson(o[k])).join(',') + '}';
+  }
+  return JSON.stringify(v);
+}
+
+export async function canonicalHash(value: unknown): Promise<string> {
+  const bytes = new TextEncoder().encode(canonicalJson(value));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export function parseDraft(md: string): { frontmatter: DraftFrontmatter; body: string } {
+  let parsed: matter.GrayMatterFile<string>;
+  try {
+    // Pass a fresh options object so gray-matter does not serve a cached result.
+    parsed = matter(md, {});
+  } catch (e) {
+    throw new Error(`invalid draft: ${(e as Error).message}`);
+  }
+  const fm = DraftFrontmatter.safeParse(parsed.data);
+  if (!fm.success) throw new Error(`invalid draft: ${fm.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
+  return { frontmatter: fm.data, body: parsed.content };
+}
+
+export function nodeSegment(id: string): string {
+  let out = '';
+  for (const c of id) out += /^[A-Za-z0-9._-]$/.test(c) ? c : `_${c.codePointAt(0)!.toString(16)}_`;
+  return out;
+}
+
+export function allowedPath(
+  t: { type: TaskType; proofId: string; nodeId: string | null; level: Level | null },
+  lease: { id: string; githubUser: string },
+): string {
+  const base = `content/proofs/${t.proofId}`;
+  switch (t.type) {
+    case 'extract':
+      return `${base}/graph.json`;
+    case 'verify':
+      return `${base}/verifications/${lease.id}.graph.json`;
+    case 'draft':
+      if (!t.nodeId || !t.level) throw new Error('draft task needs nodeId and level');
+      return `${base}/drafts/${nodeSegment(t.nodeId)}/${t.level}/${lease.githubUser.toLowerCase()}-${lease.id}.md`;
+  }
+}
+
+const B32 = 'abcdefghijklmnopqrstuvwxyz234567';
+export function newLeaseId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
+  return 'L' + Array.from(bytes, (b) => B32[b & 31]).join('');
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exposition — Node workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F3EC}
+a{color:#1B1E2B}a:hover{color:#1F3A8A}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F6F3EC;color:#1B1E2B;font-family:'Source Serif 4',Georgia,serif">
+
+<header style="border-bottom:1px solid #D8D1C2">
+<div style="max-width:1360px;margin:0 auto;padding:18px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-family:'IBM Plex Sans',sans-serif;font-size:15px">
+<a href="Main.dc.html" style="font-family:'Newsreader',serif;font-style:italic;font-size:28px;text-decoration:none;margin-right:auto">Exposition</a>
+<nav style="display:flex;flex-wrap:wrap;gap:24px">
+<a href="Proof.dc.html" style="text-decoration:none;border-bottom:2px solid {{accent}};padding-bottom:2px">Proofs</a>
+<a href="Desk.dc.html" style="text-decoration:none">Agent desk</a>
+<a href="Main.dc.html#how" style="text-decoration:none">How it works</a>
+</nav>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:32px;height:32px;border-radius:50%;background:#D8D1C2;display:block" aria-hidden="true"></span>[@you]</span>
+</div>
+</header>
+
+<section style="max-width:1360px;margin:0 auto;padding:28px 40px 24px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px;border-bottom:1px solid #D8D1C2">
+<div style="margin-right:auto;min-width:0">
+<a href="Proof.dc.html" style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#5B5F6E">← There are infinitely many primes</a>
+<h1 style="margin:10px 0 0;font-family:'Newsreader',serif;font-weight:400;font-size:44px;line-height:1.1">Step 4 <em style="color:#5B5F6E">· p ∣ 1 is impossible</em></h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;font-family:'IBM Plex Sans',sans-serif;font-size:15px">
+<a href="Desk.dc.html" style="text-decoration:none;padding:12px 16px;border:1px solid #1B1E2B">Check out for your agent</a>
+<a href="#" style="text-decoration:none;padding:13px 17px;background:{{accent}};color:#F6F3EC;font-weight:500">Write a version</a>
+</div>
+</section>
+
+<div style="max-width:1360px;margin:0 auto;padding:28px 40px 64px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+<section style="flex:1 1 380px;max-width:440px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5B5F6E;font-weight:500">Lean source</h2>
+<div style="background:#1B1E2B;color:#E7E3D6;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre">have np : n ≤ p :=
+  le_of_not_ge fun h =&gt;
+    have h₁ : p ∣ n ! :=
+      dvd_factorial (minFac_pos _) h
+<span style="display:block;background:#2C3350;margin:0 -20px;padding:0 20px">    have h₂ : p ∣ 1 :=
+      (Nat.dvd_add_iff_right h₁).2 (minFac_dvd _)
+    pp.not_dvd_one h₂</span></div>
+<h2 style="margin:8px 0 0;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5B5F6E;font-weight:500">Goal before this step</h2>
+<div style="background:#FFFDF8;border:1px solid #D8D1C2;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.75;white-space:pre;overflow-x:auto">p  : ℕ := (n ! + 1).minFac
+pp : p.Prime
+h  : p ≤ n
+h₁ : p ∣ n !
+<strong style="color:{{accent}}">⊢ False</strong></div>
+</section>
+
+<section style="flex:999 1 520px;min-width:0">
+<h2 style="margin:0 0 6px;font-family:'Newsreader',serif;font-weight:400;font-size:32px">Which is clearer?</h2>
+<p style="margin:0 0 20px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#5B5F6E">Both versions passed the equivalence check. Pick the one a reader would follow more easily.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<sc-for list="{{versions}}" as="v" hint-placeholder-count="2">
+<article style="background:#FFFDF8;border:1px solid #D8D1C2;padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Newsreader',serif;font-style:italic;font-size:26px;color:{{accent}}">{{v.label}}</div>
+<p style="margin:0;font-size:18px;line-height:1.65;flex:1 1 auto">{{v.text}}</p>
+<div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#5B5F6E">{{v.by}}</div>
+<button type="button" style="padding:13px 16px;background:#1B1E2B;color:#F6F3EC;border:0;font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer">This one is clearer</button>
+</article>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:14px;font-family:'IBM Plex Sans',sans-serif;font-size:14px">
+<button type="button" style="background:none;border:0;padding:10px 0;font:inherit;color:#1B1E2B;text-decoration:underline;cursor:pointer">Both are unclear</button>
+<button type="button" style="background:none;border:0;padding:10px 0;font:inherit;color:#1B1E2B;text-decoration:underline;cursor:pointer">Skip this pair</button>
+</div>
+
+<h3 style="margin:36px 0 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#5B5F6E;font-weight:500">Standings, from pairwise votes</h3>
+<div style="border-top:2px solid #1B1E2B;font-family:'IBM Plex Sans',sans-serif;font-size:15px">
+<div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #D8D1C2"><span style="width:28px">1</span><span style="flex:1 1 auto">Version A</span><span style="color:#5B5F6E">[rating]</span></div>
+<div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #D8D1C2"><span style="width:28px">2</span><span style="flex:1 1 auto">Version B</span><span style="color:#5B5F6E">[rating]</span></div>
+<div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #D8D1C2"><span style="width:28px">3</span><span style="flex:1 1 auto">Version C</span><span style="color:#5B5F6E">[rating]</span></div>
+</div>
+</section>
+
+<aside style="flex:1 1 280px;max-width:320px;min-width:0;background:#EFEBE1;padding:22px;border-top:2px solid #1B1E2B">
+<h2 style="margin:0 0 16px;font-family:'Newsreader',serif;font-weight:600;font-size:22px">Checks on version A</h2>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+<div style="padding:14px 0;border-top:1px solid #D8D1C2;font-family:'IBM Plex Sans',sans-serif">
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:500"><span>{{c.name}}</span><span style="color:{{c.color}}">{{c.state}}</span></div>
+<div style="margin-top:4px;font-size:13px;line-height:1.5;color:#5B5F6E">{{c.detail}}</div>
+</div>
+</sc-for>
+<a href="#" style="display:block;margin-top:12px;text-align:center;padding:13px;border:1px solid #1B1E2B;text-decoration:none;font-family:'IBM Plex Sans',sans-serif;font-size:15px">Request expert certification</a>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F3A8A","options":["#1F3A8A","#7A2E1F","#24553A"]},"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#1F3A8A',
+      versions: [
+        { label: 'Version A', text: 'Then p divides both n! and n! + 1, so it divides their difference, which is 1. But no prime divides 1.', by: 'Drafted by [@handle]’s agent' },
+        { label: 'Version B', text: 'Since p ∣ n! and p ∣ n! + 1, we get p ∣ (n! + 1) − n! = 1, contradicting p ≥ 2.', by: 'Written by [@handle]' }
+      ],
+      checks: [
+        { name: 'Equivalence', state: '✓ Lean', color: '#24442C', detail: 'Prose statement translated back and proved equivalent to h₂.' },
+        { name: 'Sufficiency', state: '2 of 3', color: '#7A4E00', detail: 'Independent agents re-proved the step from the prose alone. One rerun pending.' },
+        { name: 'Citations', state: '✓', color: '#24442C', detail: 'Nat.dvd_add_iff_right, Nat.Prime.not_dvd_one' },
+        { name: 'Expert sign-off', state: 'Not yet', color: '#5B5F6E', detail: 'Opens once the vote settles.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
