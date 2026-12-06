@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Fixture test for the extractor: core Lean only, no Mathlib.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+FIX="$HERE/fixture"
+[ -f "$HERE/Dump.lean" ] || { echo "extractor fixture: FAIL (Dump.lean missing)" >&2; exit 1; }
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+cat "$FIX/Fixture.lean" "$HERE/Dump.lean" > "$TMP/Sub.lean"
+cp "$FIX/lean-toolchain" "$TMP/lean-toolchain"
+MSGS="$(cd "$TMP" && lean --json Sub.lean)" || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (lean)" >&2; exit 1; }
+GRAPH="$(printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITION_GRAPH ")) | .data | ltrimstr("EXPOSITION_GRAPH ")')"
+[ "$(printf '%s\n' "$GRAPH" | grep -c .)" = 1 ] || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (expected one graph message)" >&2; exit 1; }
+got="$(printf '%s' "$GRAPH" | jq -cS '[.nodes[]|{id,kind,deps}]')"
+want="$(jq -cS . "$FIX/expected-nodes.json")"
+[ "$got" = "$want" ] || { echo "got:  $got" >&2; echo "want: $want" >&2; echo "extractor fixture: FAIL (nodes)" >&2; exit 1; }
+printf '%s' "$GRAPH" | jq -e '.root == "OMA.solution"' >/dev/null || { echo "extractor fixture: FAIL (root)" >&2; exit 1; }
+printf '%s' "$GRAPH" | jq -e '(.premises | length > 0) and (.premises == (.premises | sort))' >/dev/null \
+  || { echo "extractor fixture: FAIL (premises)" >&2; exit 1; }
+echo "extractor fixture: ok"
