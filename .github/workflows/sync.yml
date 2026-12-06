@@ -1,0 +1,34 @@
+name: sync
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Ingest only this proof id'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter sync build
+      - name: Sync from LeftToSolve
+        env:
+          DESK_URL: ${{ vars.DESK_URL }}
+          DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then node sync/dist/run.js --only "$ONLY"; else node sync/dist/run.js; fi

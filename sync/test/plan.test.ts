@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import type { SourceRecord } from '@exposition/schema';
+import { planSync, type OpenReview } from '../src/plan';
+import review from './fixtures/open_review.json';
+
+const all = new Set(['opg-switching-reconstruction-of-digraphs', 'oeis-a000001', 'Erdos1.erdos_1.R1.H1']);
+const rec = (id: string, withdrawn?: SourceRecord['withdrawn']): SourceRecord => ({
+  id,
+  upstream: { repo: 'lefttosolve2/open-math-agents', commit: 'abcdef0' },
+  proofPath: `proofs/${id}.lean`,
+  statementPath: `statements/${id}.lean`,
+  verdict: { status: 'confirmed', pr: 1, reviewed: '2026-11-01', evidence: [] },
+  license: 'Apache-2.0',
+  ...(withdrawn ? { withdrawn } : {}),
+});
+const base = { review: review as OpenReview, ingested: {}, available: all, commit: 'bc639d2', today: '2026-12-06', max: 25 };
+
+describe('planSync', () => {
+  it('ingests confirmed whole-problem proofs, non-OEIS first', () => {
+    const r = planSync(base);
+    expect(r.ingest.map((s) => s.id)).toEqual(['opg-switching-reconstruction-of-digraphs', 'oeis-a000001']);
+    expect(r.ingest[0].verdict).toMatchObject({ status: 'confirmed', pr: 30488 });
+    expect(r.ingest[0].license).toBe('Apache-2.0');
+    expect(r.ingest[0]).toMatchObject({
+      upstream: { repo: 'lefttosolve2/open-math-agents', commit: 'bc639d2' },
+      proofPath: 'proofs/opg-switching-reconstruction-of-digraphs.lean',
+      statementPath: 'statements/opg-switching-reconstruction-of-digraphs.lean',
+    });
+    expect(r.ingest[0].verdict.reviewed).toBe('2026-11-28');
+    expect(r.withdraw).toEqual([]);
+  });
+  it('skips proofs whose file is missing upstream', () => {
+    expect(planSync({ ...base, available: new Set() }).ingest).toEqual([]);
+  });
+  it('respects max and only', () => {
+    expect(planSync({ ...base, max: 1 }).ingest.map((s) => s.id)).toEqual(['opg-switching-reconstruction-of-digraphs']);
+    expect(planSync({ ...base, only: 'oeis-a000001' }).ingest.map((s) => s.id)).toEqual(['oeis-a000001']);
+    expect(planSync({ ...base, ingested: { 'oeis-a000001': rec('oeis-a000001') }, only: 'oeis-a000001' }).ingest).toEqual([]);
+  });
+  it('withdraws when verdict moves to known', () => {
+    const r = planSync({ ...base, ingested: { 'mo-114530': rec('mo-114530') }, available: new Set() });
+    expect(r.withdraw).toEqual([{ id: 'mo-114530', reason: 'verdict changed to known' }]);
+    const f = planSync({ ...base, ingested: { x: rec('x'), gone: rec('gone') }, available: new Set() });
+    expect(f.withdraw).toEqual([
+      { id: 'gone', reason: 'no longer confirmed' },
+      { id: 'x', reason: 'verdict changed to flagged' },
+    ]);
+  });
+  it('does not withdraw twice', () => {
+    const r = planSync({ ...base, ingested: { 'mo-114530': rec('mo-114530', { reason: 'verdict changed to known', date: '2026-12-01' }) } });
+    expect(r.withdraw).toEqual([]);
+  });
+});

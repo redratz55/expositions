@@ -1,0 +1,134 @@
+/**
+ * Sync confirmed LeftToSolve proofs into content/proofs and tell the desk.
+ *
+ *   node sync/dist/run.js [--only <id>] [--max <n>] [--dry-run] [--no-push] [--repo <path>] [--upstream <url>]
+ *
+ * Env: DESK_URL, DESK_ADMIN_TOKEN (desk calls are skipped when either is missing).
+ * Order matters: content is committed and pushed before the desk hears about it, so the desk
+ * never points agents at a proof that is not on main.
+ */
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { SourceRecord } from '@exposition/schema';
+import { planSync, type OpenReview } from './plan';
+
+const UPSTREAM_URL = 'https://github.com/lefttosolve2/open-math-agents.git';
+const BOT = { name: 'exposition-bot', email: 'exposition-bot@users.noreply.github.com' };
+
+const git = (cwd: string, ...args: string[]) =>
+  execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'inherit'] });
+
+function readIngested(contentDir: string): Record<string, SourceRecord> {
+  const dir = path.join(contentDir, 'proofs');
+  const out: Record<string, SourceRecord> = {};
+  if (!existsSync(dir)) return out;
+  for (const id of readdirSync(dir)) {
+    const f = path.join(dir, id, 'source.json');
+    if (existsSync(f)) out[id] = SourceRecord.parse(JSON.parse(readFileSync(f, 'utf8')));
+  }
+  return out;
+}
+
+async function desk(route: string, body: unknown): Promise<void> {
+  const url = process.env.DESK_URL;
+  const token = process.env.DESK_ADMIN_TOKEN;
+  if (!url || !token) {
+    console.warn(`desk: DESK_URL/DESK_ADMIN_TOKEN not set, skipping ${route}`);
+    return;
+  }
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(url.replace(/\/$/, '') + route, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+        body: JSON.stringify(body),
+      });
+      if (r.ok) return;
+      throw new Error(`${route} → ${r.status} ${await r.text()}`);
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      console.warn(`desk: attempt ${attempt} failed (${(e as Error).message}); retrying`);
+      await new Promise((res) => setTimeout(res, 2000));
+    }
+  }
+}
+
+async function main() {
+  const { values } = parseArgs({
+    options: {
+      only: { type: 'string' },
+      max: { type: 'string', default: '25' },
+      'dry-run': { type: 'boolean', default: false },
+      'no-push': { type: 'boolean', default: false },
+      repo: { type: 'string', default: process.cwd() },
+      upstream: { type: 'string', default: UPSTREAM_URL },
+    },
+  });
+  const repo = path.resolve(values.repo!);
+  const contentDir = path.join(repo, 'content');
+  const max = Number(values.max);
+  if (!Number.isInteger(max) || max < 0) throw new Error('--max must be a non-negative integer');
+
+  const up = mkdtempSync(path.join(tmpdir(), 'exposition-sync-'));
+  try {
+    // Shallow, blob-less clone: trees come down, file contents only when we ask for them.
+    git(up, 'clone', '--quiet', '--depth', '1', '--filter=blob:none', '--no-checkout', values.upstream!, 'oma');
+    const oma = path.join(up, 'oma');
+    const commit = git(oma, 'rev-parse', 'HEAD').trim();
+    const review = JSON.parse(git(oma, 'show', 'HEAD:content/open_review.json')) as OpenReview;
+    const listed = (dir: string) =>
+      new Set(
+        git(oma, 'ls-tree', '--name-only', 'HEAD', `${dir}/`)
+          .split('\n')
+          .filter((f) => f.endsWith('.lean'))
+          .map((f) => f.slice(dir.length + 1, -'.lean'.length)),
+      );
+    const statements = listed('statements');
+    const available = new Set([...listed('proofs')].filter((id) => statements.has(id)));
+
+    const today = new Date().toISOString().slice(0, 10);
+    const plan = planSync({ review, ingested: readIngested(contentDir), available, commit, today, max, only: values.only });
+
+    if (values['dry-run']) {
+      console.log(JSON.stringify(plan, null, 2));
+      return;
+    }
+    if (!plan.ingest.length && !plan.withdraw.length) {
+      console.log('sync: nothing to do');
+      return;
+    }
+
+    for (const rec of plan.ingest) {
+      const dir = path.join(contentDir, 'proofs', rec.id);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(path.join(dir, 'original.lean'), git(oma, 'show', `HEAD:${rec.proofPath}`));
+      writeFileSync(path.join(dir, 'statement.lean'), git(oma, 'show', `HEAD:${rec.statementPath}`));
+      writeFileSync(path.join(dir, 'source.json'), JSON.stringify(SourceRecord.parse(rec), null, 2) + '\n');
+    }
+    for (const w of plan.withdraw) {
+      const f = path.join(contentDir, 'proofs', w.id, 'source.json');
+      const rec = SourceRecord.parse(JSON.parse(readFileSync(f, 'utf8')));
+      rec.withdrawn = { reason: w.reason, date: today };
+      writeFileSync(f, JSON.stringify(rec, null, 2) + '\n');
+    }
+
+    git(repo, 'add', '--', 'content/proofs');
+    const msg = `sync: ingest ${plan.ingest.length}, withdraw ${plan.withdraw.length} (upstream ${commit.slice(0, 7)})`;
+    git(repo, '-c', `user.name=${BOT.name}`, '-c', `user.email=${BOT.email}`, 'commit', '--quiet', '-m', msg);
+    if (!values['no-push']) git(repo, 'push', '--quiet', 'origin', 'HEAD');
+    console.log(msg);
+
+    for (const rec of plan.ingest) await desk('/api/admin/proofs', { proof_id: rec.id });
+    for (const w of plan.withdraw) await desk(`/api/admin/proofs/${encodeURIComponent(w.id)}/withdraw`, { reason: w.reason });
+  } finally {
+    rmSync(up, { recursive: true, force: true });
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
