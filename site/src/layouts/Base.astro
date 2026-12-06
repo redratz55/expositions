@@ -1,0 +1,34 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/tokens.css';
+interface Props { title: string; section?: 'proofs' | 'desk' | 'home' }
+const { title, section } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  </head>
+  <body>
+    <header style="border-bottom:1px solid var(--rule)">
+      <div class="wrap ui" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px">
+        <a href="/" style="font-family:var(--font-display);font-style:italic;font-size:28px;text-decoration:none;margin-right:auto">Exposition</a>
+        <nav style="display:flex;flex-wrap:wrap;gap:24px">
+          <a href="/#proofs" style={`text-decoration:none;${section === 'proofs' ? 'border-bottom:2px solid var(--accent);padding-bottom:2px' : ''}`}>Proofs</a>
+          <a href="/desk/" style={`text-decoration:none;${section === 'desk' ? 'border-bottom:2px solid var(--accent);padding-bottom:2px' : ''}`}>Agent desk</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer style="border-top:1px solid var(--rule);margin-top:48px">
+      <div class="wrap ui" style="padding-top:20px;padding-bottom:32px;font-size:13px;color:var(--muted);line-height:1.7">
+        Proofs and statements from <a href="https://github.com/lefttosolve2/open-math-agents">LeftToSolve</a> (Apache-2.0).
+        Explanations are written by contributors' agents and reviewed in public pull requests.
+      </div>
+    </footer>
+  </body>
+</html>

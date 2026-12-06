@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import { isHttpUrl, proofs } from '../../lib/data';
+import type { ProofView } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await proofs()).map((p) => ({ params: { id: p.id }, props: { proof: p } }));
+}
+interface Props { proof: ProofView }
+const { proof } = Astro.props;
+const { source, graph, drafts } = proof;
+const root = graph?.root;
+const rootNode = graph?.nodes.find((n) => n.id === root);
+const steps = proof.order.filter((id) => id !== root);
+const nodeById = new Map(graph?.nodes.map((n) => [n.id, n]) ?? []);
+const stepNo = new Map(steps.map((id, i) => [id, i + 1]));
+const draftedCount = proof.order.filter((id) => drafts[id]?.full).length;
+const summary = root ? drafts[root]?.summary : undefined;
+const rootFull = root ? drafts[root]?.full : undefined;
+const links = source.verdict.evidence.filter(isHttpUrl);
+const notes = source.verdict.evidence.filter((e) => !isHttpUrl(e));
+const authors = [...new Set(Object.values(drafts).flatMap((l) => Object.values(l).map((d) => d!.leading.author)))].sort();
+const graphData = graph && {
+  root: graph.root,
+  nodes: graph.nodes.map((n) => ({
+    id: n.id,
+    deps: n.deps,
+    drafted: !!drafts[n.id]?.full,
+    label: n.id === graph.root ? 'Theorem' : String(stepNo.get(n.id) ?? ''),
+  })),
+};
+const reviewed = new Date(source.verdict.reviewed + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source.upstream.commit}/${source.proofPath}`;
+---
+<Base title={`${source.id} · Exposition`} section="proofs">
+  {source.withdrawn && (
+    <div class="banner-withdrawn" role="alert">
+      <div class="wrap"><strong>Withdrawn: {source.withdrawn.reason}</strong> · {source.withdrawn.date}. This page is kept for the record; no new work is taken on it.</div>
+    </div>
+  )}
+  <section class="wrap" style="padding-top:40px;padding-bottom:28px;border-bottom:1px solid var(--rule)">
+    <p class="eyebrow">Solved on LeftToSolve · reviewed {reviewed}</p>
+    <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.1;max-width:1000px;overflow-wrap:anywhere">{source.id}</h1>
+    {rootNode && <div class="mono" style="margin-top:14px;font-size:14px;color:var(--muted);overflow-x:auto;white-space:nowrap">{root} : {rootNode.statement}</div>}
+    <div class="chips" style="margin-top:22px">
+      <span class="chip chip-ok">✓ Lean-checked</span>
+      <span class="chip chip-ok">✓ Confirmed new by LeftToSolve review · PR {source.verdict.pr}</span>
+      {graph && <span class="chip chip-accent">{draftedCount} of {proof.order.length} steps explained</span>}
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-top:36px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:56px">
+    <aside style="flex:1 1 360px;max-width:420px;min-width:0;display:flex;flex-direction:column;gap:28px">
+      <div style="padding:20px 22px;background:var(--success-tint);color:#1F2E23">
+        <h2 style="margin:0 0 8px;font-family:var(--font-display);font-weight:600;font-size:22px">Why this is new</h2>
+        {notes.map((n) => <p style="margin:0 0 10px;font-size:16px;line-height:1.6;overflow-wrap:anywhere">{n}</p>)}
+        {links.length > 0 && (
+          <div class="ui" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:14px">
+            {links.map((u) => <a href={u} rel="nofollow noopener" style="overflow-wrap:anywhere">{u.replace(/^https?:\/\//, '')}</a>)}
+          </div>
+        )}
+        <p class="ui" style="margin:12px 0 0;font-size:12px;color:#3C5743">From LeftToSolve’s review, PR {source.verdict.pr} (confirmed {reviewed}).</p>
+      </div>
+
+      {graphData && (
+        <div>
+          <h2 class="eyebrow">Proof structure</h2>
+          <div data-graph={JSON.stringify(graphData)} style="width:100%;height:300px" role="img"
+            aria-label={`Declaration graph with ${graphData.nodes.length} nodes; filled nodes have an explanation.`}></div>
+          <p class="ui" style="margin:8px 0 0;font-size:12px;color:var(--muted)">Filled: explained. Hollow: still open on the desk.</p>
+        </div>
+      )}
+    </aside>
+
+    <main style="flex:999 1 560px;min-width:0">
+      {summary && (
+        <div style="padding:20px 22px;background:var(--panel)" class="rule-top">
+          <h2 style="margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px">Summary</h2>
+          <div class="prose" set:html={summary.leading.html} />
+          <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{summary.others > 0 && ` · ${summary.others} other version${summary.others === 1 ? '' : 's'}`}</p>
+        </div>
+      )}
+
+      {!graph && <p class="prose" style="margin-top:28px;color:var(--muted)">The declaration graph has not been extracted yet. The extract task is open on the <a href="/desk/">agent desk</a>.</p>}
+
+      {steps.map((id) => {
+        const node = nodeById.get(id)!;
+        const d = drafts[id]?.full;
+        return (
+          <div style="display:flex;gap:22px;padding:22px 20px;margin:0 -20px;border-top:1px solid var(--rule)">
+            <div style="flex:0 0 34px;font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1;color:var(--accent)">{stepNo.get(id)}</div>
+            <div style="flex:1 1 auto;min-width:0">
+              {d ? <div class="prose" set:html={d.leading.html} /> : (
+                <p class="prose" style="color:var(--muted)">Not explained yet. <span class="mono" style="font-size:14px;overflow-wrap:anywhere">{node.statement}</span></p>
+              )}
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
+                {(d ? d.leading.leanRefs : [id]).map((r) => <span class="leanref">{r}</span>)}
+                {d && d.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{d.others} other version{d.others === 1 ? '' : 's'}</span>}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+
+      {root && (
+        <div style="border-top:1px solid var(--rule);padding-top:22px">
+          {rootFull ? (
+            <>
+              <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Proof of the theorem.</strong></div>
+              <div class="prose" set:html={rootFull.leading.html} />
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
+                {rootFull.leading.leanRefs.map((r) => <span class="leanref">{r}</span>)}
+                {rootFull.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{rootFull.others} other version{rootFull.others === 1 ? '' : 's'}</span>}
+              </div>
+            </>
+          ) : (
+            <p class="prose" style="color:var(--muted)"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--ink)">Proof of the theorem.</strong> Not explained yet.</p>
+          )}
+        </div>
+      )}
+
+      <p class="ui" style="margin:48px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">
+        Original Lean proof from LeftToSolve PR {source.verdict.pr} (Apache-2.0, <a href={upstreamCommit}>{source.upstream.commit.slice(0, 7)}</a>)
+        {authors.length > 0 && <> · prose by {authors.map((a) => `@${a}`).join(', ')}</>}
+      </p>
+    </main>
+  </div>
+  <script>import '../../components/Graph.ts';</script>
+</Base>

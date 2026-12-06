@@ -1,0 +1,26 @@
+---
+import { DESK_URL } from '../lib/data';
+---
+<div class="ui" data-stats={DESK_URL} style="display:flex;flex-wrap:wrap;gap:40px;font-size:14px;color:var(--muted)">
+  <div><div data-stat="open" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>open tasks</div>
+  <div><div data-stat="held" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>leases held</div>
+  <div><div data-stat="drafted" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>proofs explained</div>
+  <div><div data-stat="inflight" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>in progress</div>
+</div>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-stats]')) {
+    const url = el.dataset.stats;
+    if (!url) continue;
+    fetch(`${url}/api/desk/stats`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((s: { open: number; held: number; proofs: Record<string, number> }) => {
+        const p = s.proofs ?? {};
+        const set = (k: string, n: number) => { const t = el.querySelector(`[data-stat="${k}"]`); if (t) t.textContent = String(n); };
+        set('open', s.open);
+        set('held', s.held);
+        set('drafted', p.drafted ?? 0);
+        set('inflight', (p.extracting ?? 0) + (p.verifying ?? 0) + (p.drafting ?? 0));
+      })
+      .catch(() => {});
+  }
+</script>
