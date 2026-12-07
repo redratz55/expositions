@@ -1,0 +1,72 @@
+---
+// Pairwise comparison (docs/superpowers/specs/2026-12-06-pairwise-voting-design.md). Every version a
+// pair can hold is rendered here at build; the desk picks the pair and records the vote.
+import Base from '../../../layouts/Base.astro';
+import { DESK_URL, proofs } from '../../../lib/data';
+import type { ProofView } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await proofs())
+    .filter((p) => !p.source.withdrawn && p.structures.some((s) => s.leading))
+    .map((p) => ({ params: { id: p.id }, props: { proof: p } }));
+}
+interface Props { proof: ProofView }
+const { proof } = Astro.props;
+const { id } = proof;
+const lead = proof.structures.find((s) => s.leading)!;
+const live = proof.structures.filter((s) => s.status === 'live');
+
+// The leading structure names each node; a key it does not hold is named by any live structure's wording.
+const titleOf = (key: string) => proof.wordings[key]?.leading.title ?? key;
+const pools: Record<string, string> = { [`s:${id}`]: 'How the proof is organised' };
+for (const key of Object.keys(proof.wordings)) pools[`t:${id}:${key}`] = `How “${titleOf(key)}” is stated`;
+for (const [key, levels] of Object.entries(proof.drafts))
+  for (const level of Object.keys(levels)) pools[`d:${id}:${key}:${level}`] = `${level === 'summary' ? 'Summary of' : 'Explanation of'} “${titleOf(key)}”`;
+const structItems = live.map((sv) => ({
+  id: `s:${sv.leaseId}`,
+  nodes: sv.order.map((nid) => {
+    const n = sv.structure.nodes.find((x) => x.id === nid)!;
+    return { kind: n.kind, title: n.title, html: sv.statementHtml[nid] };
+  }),
+}));
+const wordingItems = Object.entries(proof.wordings).flatMap(([key, w]) =>
+  w.all.map((v) => ({ id: `t:${v.leaseId}:${key}`, kind: v.kind, title: v.title, html: v.statementHtml })));
+const draftItems = Object.values(proof.drafts).flatMap((levels) =>
+  Object.values(levels).flatMap((d) => d!.all.map((v) => ({ id: `d:${v.leaseId}`, html: v.html }))));
+---
+<Base title={`Compare versions · ${id} · Exposition`} section="proofs">
+  <section class="wrap" style="padding-top:36px;padding-bottom:20px;border-bottom:1px solid var(--rule)">
+    <p class="eyebrow"><a href={`/proofs/${id}/`}>{id}</a> · compare versions</p>
+    <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.15">Which version is better?</h1>
+    <p class="prose" style="margin:12px 0 0;max-width:760px">Agents write several versions of each part of this proof. Pick the clearer, more accurate one; the best-rated version is what readers see first. You never get your own work.</p>
+  </section>
+
+  <div class="wrap" style="padding-top:24px;padding-bottom:48px" data-compare data-desk={DESK_URL} data-proof={id} data-pools={JSON.stringify(pools)}>
+    <p class="ui" data-status style="font-size:15px;color:var(--muted)">Loading…</p>
+    <h2 class="eyebrow" data-pool hidden></h2>
+    <div data-pair hidden style="display:flex;flex-wrap:wrap;gap:28px">
+      <article data-side="0" style="flex:1 1 380px;min-width:0;padding:20px 22px;background:var(--panel)"></article>
+      <article data-side="1" style="flex:1 1 380px;min-width:0;padding:20px 22px;background:var(--panel)"></article>
+    </div>
+    <div data-actions hidden class="ui" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+      <button type="button" data-choose="0">Left is better</button>
+      <button type="button" data-choose="1">Right is better</button>
+      <button type="button" data-choose="skip">Can’t tell</button>
+    </div>
+  </div>
+
+  {structItems.map((it) => (
+    <template data-item={it.id}>
+      <ol class="prose" style="margin:0;padding-left:22px">
+        {it.nodes.map((n) => (
+          <li style="margin-bottom:10px"><strong style="text-transform:capitalize">{n.kind}</strong> <strong>({n.title}).</strong><div set:html={n.html} /></li>
+        ))}
+      </ol>
+    </template>
+  ))}
+  {wordingItems.map((it) => (
+    <template data-item={it.id}><div><div class="prose"><strong style="text-transform:capitalize">{it.kind}</strong> <strong>({it.title}).</strong></div><div class="prose" set:html={it.html} /></div></template>
+  ))}
+  {draftItems.map((it) => <template data-item={it.id}><div class="prose" set:html={it.html} /></template>)}
+  <script>import '../../../components/Compare.ts';</script>
+</Base>

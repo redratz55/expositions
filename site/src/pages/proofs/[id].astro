@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 }
 interface Props { proof: ProofView }
 const { proof } = Astro.props;
-const { source, declarations, drafts, structures } = proof;
+const { source, declarations, drafts, structures, wordings } = proof;
 const lead = structures.find((s) => s.leading);
 const others = structures.filter((s) => !s.leading);
 const nodeById = new Map(lead?.structure.nodes.map((n) => [n.id, n]) ?? []);
@@ -17,6 +17,9 @@ const rootNode = rootId ? nodeById.get(rootId) : undefined;
 const steps = lead ? lead.order.filter((id) => id !== rootId) : [];
 const stepNo = new Map(steps.map((id, i) => [id, i + 1]));
 const draftsFor = (id: string) => (lead ? drafts[lead.keys[id]] : undefined);
+/** The node's wording: the rated version if there is one, else the leading structure's own. */
+const wordingFor = (id: string) => (lead ? wordings[lead.keys[id]]?.leading : undefined);
+const compareUrl = `/proofs/${source.id}/compare/`;
 const draftedCount = lead ? lead.order.filter((id) => draftsFor(id)?.full).length : 0;
 const summary = rootId ? draftsFor(rootId)?.summary : undefined;
 const rootFull = rootId ? draftsFor(rootId)?.full : undefined;
@@ -48,12 +51,13 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
   )}
   <section class="wrap" style="padding-top:40px;padding-bottom:28px;border-bottom:1px solid var(--rule)">
     <p class="eyebrow">Solved on LeftToSolve · reviewed {reviewed}</p>
-    <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.1;max-width:1000px;overflow-wrap:anywhere">{rootNode ? rootNode.title : source.id}</h1>
+    <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.1;max-width:1000px;overflow-wrap:anywhere">{rootId && wordingFor(rootId) ? wordingFor(rootId)!.title : source.id}</h1>
     {rootDecl && <div class="mono" style="margin-top:14px;font-size:14px;color:var(--muted);overflow-x:auto;white-space:nowrap">{rootDecl.id} : {rootDecl.statement}</div>}
     <div class="chips" style="margin-top:22px">
       <span class="chip chip-ok">✓ Lean-checked</span>
       <span class="chip chip-ok">✓ Confirmed new by LeftToSolve review · PR {source.verdict.pr}</span>
       {lead && <span class="chip chip-accent">{draftedCount} of {lead.order.length} steps explained</span>}
+      {lead && <a class="chip chip-line ui" href={compareUrl}>Compare versions</a>}
     </div>
   </section>
 
@@ -115,8 +119,8 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
           <div style="display:flex;gap:22px;padding:22px 20px;margin:0 -20px;border-top:1px solid var(--rule)">
             <div style="flex:0 0 34px;font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1;color:var(--accent)">{stepNo.get(id)}</div>
             <div style="flex:1 1 auto;min-width:0">
-              <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600;text-transform:capitalize">{node.kind}</strong> <strong>({node.title}).</strong></div>
-              <div class="prose" set:html={lead!.statementHtml[id]} />
+              <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600;text-transform:capitalize">{node.kind}</strong> <strong>({wordingFor(id)!.title}).</strong></div>
+              <div class="prose" set:html={wordingFor(id)!.statementHtml} />
               {d ? <div class="prose" set:html={d.leading.html} /> : <p class="prose" style="color:var(--muted)">Not explained yet.</p>}
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
                 {node.decls.map((r) => <span class="leanref">{r}</span>)}
@@ -130,7 +134,7 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
       {rootNode && (
         <div style="border-top:1px solid var(--rule);padding-top:22px">
           <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Theorem.</strong></div>
-          <div class="prose" set:html={lead!.statementHtml[rootId!]} />
+          <div class="prose" set:html={wordingFor(rootId!)!.statementHtml} />
           <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Proof.</strong>{!rootFull && <span style="color:var(--muted)"> Not explained yet.</span>}</div>
           {rootFull && <div class="prose" set:html={rootFull.leading.html} />}
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">

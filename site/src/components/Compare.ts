@@ -1,0 +1,91 @@
+// Client island for /proofs/<id>/compare/: signs the reader in, asks the desk for a pair, shows the two
+// versions (pre-rendered in <template data-item> elements) in random order, and records the choice.
+const root = document.querySelector<HTMLElement>('[data-compare]');
+if (root) void run(root);
+
+async function run(root: HTMLElement) {
+  const desk = root.dataset.desk ?? '';
+  const proof = root.dataset.proof ?? '';
+  const pools = JSON.parse(root.dataset.pools ?? '{}') as Record<string, string>;
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+  const poolEl = root.querySelector<HTMLElement>('[data-pool]')!;
+  const pairEl = root.querySelector<HTMLElement>('[data-pair]')!;
+  const actions = root.querySelector<HTMLElement>('[data-actions]')!;
+  const sides = [0, 1].map((i) => root.querySelector<HTMLElement>(`[data-side="${i}"]`)!);
+  const skip = new Set<string>();
+  let current: { pool: string; shown: [string, string] } | null = null;
+
+  const say = (text: string, link?: { href: string; label: string }) => {
+    status.textContent = text;
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link.href;
+      a.textContent = link.label;
+      status.append(' ', a);
+    }
+    status.hidden = false;
+  };
+  const show = (on: boolean) => {
+    poolEl.hidden = pairEl.hidden = actions.hidden = !on;
+  };
+
+  if (!desk) return say('Voting is not available on this copy of the site.');
+  if (new URLSearchParams(location.search).get('signin') === 'too_new')
+    return say('Sorry: GitHub accounts younger than 30 days cannot vote yet.');
+
+  const me = await fetch(`${desk}/api/auth/me`, { credentials: 'include' }).catch(() => null);
+  if (!me || me.status === 401) {
+    const back = encodeURIComponent(location.pathname);
+    return say('Sign in to compare versions.', { href: `${desk}/api/auth/login?return=${back}`, label: 'Sign in with GitHub' });
+  }
+  if (!me.ok) return say('The desk is not answering. Try again later.');
+
+  const template = (id: string) => document.querySelector<HTMLTemplateElement>(`template[data-item="${CSS.escape(id)}"]`);
+
+  async function nextPair(tries = 0): Promise<void> {
+    show(false);
+    say('Loading…');
+    const q = new URLSearchParams({ proof });
+    if (skip.size) q.set('skip', [...skip].slice(-50).join(';'));
+    const r = await fetch(`${desk}/api/votes/next?${q}`, { credentials: 'include' }).catch(() => null);
+    if (!r || !r.ok) return say('The desk is not answering. Try again later.');
+    if (r.status === 204) return say('You have compared everything here. Thank you!', { href: `/proofs/${proof}/`, label: 'Back to the proof' });
+    const { pool, a, b } = (await r.json()) as { pool: string; a: string; b: string };
+    const ta = template(a);
+    const tb = template(b);
+    if (!ta || !tb) {
+      // This page was built before one of the versions merged; skip the pair.
+      skip.add(`${a},${b}`);
+      return tries < 5 ? nextPair(tries + 1) : say('This page is out of date; reload it in a few minutes.');
+    }
+    const shown: [string, string] = Math.random() < 0.5 ? [a, b] : [b, a];
+    shown.forEach((id, i) => sides[i].replaceChildren((id === a ? ta : tb).content.cloneNode(true)));
+    current = { pool, shown };
+    poolEl.textContent = pools[pool] ?? 'Compare';
+    status.hidden = true;
+    show(true);
+  }
+
+  actions.addEventListener('click', async (e) => {
+    const choice = (e.target as HTMLElement).closest<HTMLElement>('[data-choose]')?.dataset.choose;
+    if (!choice || !current) return;
+    const [x, y] = current.shown;
+    const [a, b] = [x, y].sort();
+    if (choice === 'skip') {
+      skip.add(`${a},${b}`);
+      return nextPair();
+    }
+    const winner = current.shown[Number(choice)];
+    const r = await fetch(`${desk}/api/votes`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ pool: current.pool, a, b, winner }),
+    }).catch(() => null);
+    if (r?.status === 429) return say('That is the most votes for today. Thank you!');
+    if (!r || !r.ok) skip.add(`${a},${b}`);
+    return nextPair();
+  });
+
+  await nextPair();
+}

@@ -75,6 +75,30 @@ describe('structures', () => {
   });
 });
 
+describe('votes', () => {
+  const withLeaders = async (leaders: Record<string, string>) => (await loadProofs(FIXTURE, mergedAt, leaders))[0];
+  it('the rated leader leads the structures', async () => {
+    const demo = await withLeaders({ 's:demo': 's:Lbbbbbbbbbbbb' });
+    expect(demo.structures.filter((s) => s.leading).map((s) => s.author)).toEqual(['bob']);
+  });
+  it('a leader that is no longer live is ignored', async () => {
+    const demo = await withLeaders({ 's:demo': 's:Lcccccccccccc' });
+    expect(demo.structures.filter((s) => s.leading).map((s) => s.author)).toEqual(['alice']);
+  });
+  it('the rated draft leads its node', async () => {
+    const demo = await withLeaders({ [`d:demo:${KA}:full`]: 'd:Lhhhhhhhhhhhh' });
+    expect(demo.drafts[KA].full!.leading.author).toBe('alice');
+    expect(demo.drafts[KA].full!.others).toBe(1);
+    expect(demo.drafts[KA].full!.all.map((d) => d.author)).toEqual(['bob', 'alice']);
+  });
+  it("a node's wording comes from the rated version, else the leading structure", async () => {
+    expect((await load()).wordings[KR].leading.title).toBe('The main theorem');
+    const demo = await withLeaders({ [`t:demo:${KR}`]: `t:Lbbbbbbbbbbbb:${KR}` });
+    expect(demo.wordings[KR].leading).toMatchObject({ author: 'bob', title: 'Main' });
+    expect(demo.wordings[KR].all.map((w) => w.author)).toEqual(['alice', 'bob']);
+  });
+});
+
 describe('orderNodes', () => {
   it('puts deps first, ties by id, root last', () => {
     const s: Structure = {
@@ -111,6 +135,14 @@ describe('build', () => {
     expect(html).toContain('superseded');
     expect(html).not.toContain('<script>alert');
     expect(existsSync(path.join(SITE, 'dist', 'proofs', 'demo', 'blueprint.tex'))).toBe(true);
+    expect(html).toContain('href="/proofs/demo/compare/"');
+    const compare = readFileSync(path.join(SITE, 'dist', 'proofs', 'demo', 'compare', 'index.html'), 'utf8');
+    expect(compare).toContain('data-compare');
+    expect(compare).toContain('s:Lbbbbbbbbbbbb');
+    expect(compare).toContain(`t:Laaaaaaaaaaaa:${KR}`);
+    expect(compare).toContain('d:Liiiiiiiiiiii');
+    expect(compare).not.toContain('s:Lcccccccccccc');
+    expect(compare).not.toContain('<script>alert');
   }, 180_000);
 });
 

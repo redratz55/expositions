@@ -28,15 +28,21 @@ export type StructureView = {
   order: string[];
   rootId: string;
 };
+/** One structure's version of a node's title and statement (the claim as worded). */
+export type Wording = { leaseId: string; author: string; kind: Structure['nodes'][number]['kind']; title: string; statementHtml: string };
 export type ProofView = {
   id: string;
   source: SourceRecord;
   declarations: Declarations | null;
   /** Valid structures in merge order. */
   structures: StructureView[];
-  /** node key → level → leading draft and how many others. */
-  drafts: Record<string, Partial<Record<Level, { leading: DraftView; others: number }>>>;
+  /** node key → level → leading draft, how many others, and every version in merge order. */
+  drafts: Record<string, Partial<Record<Level, { leading: DraftView; others: number; all: DraftView[] }>>>;
+  /** node key → the wording shown (rated leader, else the leading structure's) and every live version. */
+  wordings: Record<string, { leading: Wording; all: Wording[] }>;
 };
+/** Pool key → leading item id, from the desk's /api/votes/leaders (see @exposition/schema votes). */
+export type Leaders = Record<string, string>;
 
 /** Topological order: dependencies before dependents, ties by id, root last. */
 export function orderNodes(s: Structure, deps: Map<string, string[]>, rootId: string): string[] {
@@ -129,6 +135,7 @@ async function loadStructures(
   d: Declarations,
   rel: (abs: string) => string,
   mergedAt: (relPath: string) => Promise<number>,
+  leaders: Leaders,
 ): Promise<StructureView[]> {
   const sha = await canonicalHash(d);
   const raw: (Omit<StructureView, 'status' | 'leading'> & { grouping: string })[] = [];
@@ -160,7 +167,9 @@ async function loadStructures(
   }
   raw.sort((a, b) => a.mergedAt - b.mergedAt || byCodePoint(a.leaseId, b.leaseId));
   const statuses = structureStatuses(raw);
-  const leadIdx = statuses.indexOf('live');
+  // The rated leader leads if it is live; otherwise the earliest live structure (the rule before voting).
+  const rated = raw.findIndex((r, i) => statuses[i] === 'live' && `s:${r.leaseId}` === leaders[`s:${d.proofId}`]);
+  const leadIdx = rated >= 0 ? rated : statuses.indexOf('live');
   return raw.map(({ grouping: _g, ...v }, i) => ({ ...v, status: statuses[i], leading: i === leadIdx }));
 }
 
@@ -168,7 +177,7 @@ async function loadStructures(
  * Load every proof under `<dir>/proofs`. `mergedAt` receives paths relative to `dir`'s parent
  * (i.e. `content/proofs/...` when `dir` is the repo's content directory).
  */
-export async function loadProofs(dir: string, mergedAt: (relPath: string) => Promise<number>): Promise<ProofView[]> {
+export async function loadProofs(dir: string, mergedAt: (relPath: string) => Promise<number>, leaders: Leaders = {}): Promise<ProofView[]> {
   const proofsDir = path.join(dir, 'proofs');
   const rel = (abs: string) => path.relative(path.dirname(dir), abs).split(path.sep).join('/');
   const out: ProofView[] = [];
@@ -180,7 +189,7 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
     const declFile = path.join(pdir, 'declarations.json');
     const parsed = existsSync(declFile) ? Declarations.safeParse(await readJson(declFile)) : null;
     const declarations = parsed?.success && parsed.data.proofId === id ? parsed.data : null;
-    const structures = declarations ? await loadStructures(pdir, declarations, rel, mergedAt) : [];
+    const structures = declarations ? await loadStructures(pdir, declarations, rel, mergedAt, leaders) : [];
 
     const drafts: ProofView['drafts'] = {};
     const candidates: Record<string, Partial<Record<Level, DraftView[]>>> = {};
@@ -215,10 +224,24 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
     for (const [key, levels] of Object.entries(candidates))
       for (const [level, list] of Object.entries(levels) as [Level, DraftView[]][]) {
         list.sort((a, b) => a.mergedAt - b.mergedAt || byCodePoint(a.leaseId, b.leaseId));
-        (drafts[key] ??= {})[level] = { leading: list[0], others: list.length - 1 };
+        const rated = list.find((v) => `d:${v.leaseId}` === leaders[`d:${id}:${key}:${level}`]);
+        (drafts[key] ??= {})[level] = { leading: rated ?? list[0], others: list.length - 1, all: list };
       }
 
-    out.push({ id, source, declarations, structures, drafts });
+    const wordings: ProofView['wordings'] = {};
+    const lead = structures.find((s) => s.leading);
+    for (const sv of structures.filter((x) => x.status === 'live'))
+      for (const n of sv.structure.nodes) {
+        const key = sv.keys[n.id];
+        const w: Wording = { leaseId: sv.leaseId, author: sv.author, kind: n.kind, title: n.title, statementHtml: sv.statementHtml[n.id] };
+        (wordings[key] ??= { leading: w, all: [] }).all.push(w);
+      }
+    for (const [key, w] of Object.entries(wordings)) {
+      const fromLead = w.all.find((x) => x.leaseId === lead?.leaseId);
+      w.leading = w.all.find((x) => `t:${x.leaseId}:${key}` === leaders[`t:${id}:${key}`]) ?? fromLead ?? w.all[0];
+    }
+
+    out.push({ id, source, declarations, structures, drafts, wordings });
   }
   return out;
 }
