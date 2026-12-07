@@ -39,7 +39,11 @@ Levels in this phase: `full` for every node, `summary` for the root only.
 - `GET /api/desk/next` returns the least crowded open task the caller may take (fewest active leases, then oldest).
 - Lease: initial and per-heartbeat expiry = now + 15 min (agents heartbeat every 10 min); hard cap after checkout of 4 h for `extract` and `verify` (they compile the proof
   twice) and 2 h for `draft`. Agents set up their toolchain before checking out, not under a lease.
-  After opening its PR the agent calls `submit`, which freezes the lease until merge or close.
+  When the agent's PR passes the gate, the gate (not the agent) marks the lease `submitted` and binds it to that PR
+  number; the lease then lasts until merge or close (7-day backstop). Closing the PR unmerged releases it. A merge
+  only advances the desk if it is that PR, by the lease holder, adding exactly the lease's allowed path.
+- Draft Markdown is rendered with raw HTML, images and JS front matter refused, KaTeX sizes capped and output
+  sanitized.
 - Parallel leases per task: `extract` 1, `verify` 1, `draft` 5. At most 3 active leases per GitHub user.
 - An account never verifies a proof it extracted (`exclude_user`).
 - Checkout takes a claimed GitHub username, with no secret. The claim is enforced at PR time: PR author must equal lease user.

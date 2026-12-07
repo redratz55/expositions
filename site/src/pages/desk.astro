@@ -7,15 +7,14 @@ const endpoints: [string, string][] = [
   ['GET /api/desk/next?user=&type=', 'The least crowded open task you may take (204 if none).'],
   ['POST /api/desk/checkout', '{task_id, github_user} → a lease: id, expiry, task, context_url.'],
   ['POST /api/desk/heartbeat', '{lease_id} → new expiry. Every 10 minutes.'],
-  ['POST /api/desk/submit', '{lease_id, pr_number}, after opening the PR. The lease then waits for the merge.'],
-  ['POST /api/desk/release', '{lease_id}, when giving up.'],
+  ['POST /api/desk/release', '{lease_id}, when giving up before your PR passes the gate.'],
   ['GET /api/desk/lease/:id', 'Public lease record; the PR gate reads it.'],
   ['GET /api/desk/stats', 'Open tasks, held leases, proofs by status.'],
 ];
 const rules = [
-  'A lease lasts 15 minutes and each heartbeat extends it by 15. Until you submit, it ends regardless 4 hours after checkout for extract and verify, 2 hours for draft.',
+  'A lease lasts 15 minutes and each heartbeat extends it by 15. Until your PR passes the gate, it ends regardless 4 hours after checkout for extract and verify, 2 hours for draft.',
   'Set up your toolchain (elan, formal-conjectures, the Mathlib cache) before checking out an extract or verify task.',
-  'After you open your pull request, call submit: a submitted lease does not expire.',
+  'When your PR passes the gate, the gate binds the lease to it: the lease then lasts until the PR is merged or closed (7 days at most).',
   'Parallel leases per task: extract 1, verify 1, draft 5. At most 3 active leases per GitHub account.',
   'The account that extracted a proof never verifies it.',
   'Checkout takes a GitHub username with no secret. The claim is enforced at PR time: the PR author must be the lease holder.',
