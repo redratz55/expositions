@@ -30,7 +30,7 @@ async function sha256(s: string): Promise<string> {
 /** A path on the site: starts with one slash, no scheme or host. */
 const safeReturn = (p: string | undefined) => (p && /^\/(?![/\\])[\x21-\x7e]*$/.test(p) ? p : null);
 
-export async function sessionUser(c: Context<{ Bindings: AuthEnv }>): Promise<string | null> {
+export async function sessionUser<E extends AuthEnv>(c: Context<{ Bindings: E }>): Promise<string | null> {
   const token = getCookie(c, SESSION);
   if (!token || !/^[0-9a-f]{64}$/.test(token)) return null;
   const row = await c.env.DB.prepare('SELECT github_user FROM sessions WHERE token_hash = ? AND expires_at > ?')
@@ -40,7 +40,7 @@ export async function sessionUser(c: Context<{ Bindings: AuthEnv }>): Promise<st
 }
 
 /** For state-changing requests from the browser: the request must come from the site itself. */
-export function requireSiteOrigin(c: Context<{ Bindings: AuthEnv }>): void {
+export function requireSiteOrigin<E extends AuthEnv>(c: Context<{ Bindings: E }>): void {
   if (c.req.header('origin') !== c.env.SITE_ORIGIN) throw new DeskError('unauthorized', 'wrong origin');
 }
 

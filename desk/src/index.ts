@@ -5,7 +5,8 @@ import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, TaskType } from '@exposition/
 import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
 import { notesSince, postNote, team } from './team';
-import { auth, type AuthEnv } from './auth';
+import { auth, requireSiteOrigin, sessionUser, type AuthEnv } from './auth';
+import { allLeaders, castVote, nextPair, proofRatings } from './votes';
 import { DeskError, type DeskErrorCode, type Task } from './types';
 
 export interface Env extends AuthEnv {
@@ -28,6 +29,8 @@ const STATUS: Record<DeskErrorCode, number> = {
   too_many_leases: 429,
   rate_limited: 429,
   too_many_notes: 429,
+  own_work: 403,
+  too_many_votes: 429,
 };
 
 const GithubUser = z.string().regex(GITHUB_USER_RE);
@@ -87,6 +90,40 @@ const siteCors = (c: Context<{ Bindings: Env }>, next: () => Promise<void>) =>
   cors({ origin: c.env.SITE_ORIGIN, credentials: true, allowMethods: ['GET', 'POST'], allowHeaders: ['content-type'] })(c, next);
 app.use('/api/auth/*', siteCors);
 app.route('/api/auth', auth);
+app.use('/api/votes', siteCors);
+app.use('/api/votes/*', siteCors);
+
+async function voter(c: Context<{ Bindings: Env }>): Promise<string> {
+  const user = await sessionUser(c);
+  if (!user) throw new DeskError('unauthorized');
+  return user;
+}
+
+app.get('/api/votes/next', async (c) => {
+  const user = await voter(c);
+  const proof = ProofId.safeParse(c.req.query('proof'));
+  if (!proof.success) throw new DeskError('bad_request');
+  const skip = new Set((c.req.query('skip') ?? '').split(';').filter(Boolean).slice(0, 50));
+  const pair = await nextPair(c.env.DB, proof.data, user, skip);
+  return pair ? c.json(pair) : c.body(null, 204);
+});
+
+const ItemId = z.string().min(3).max(64);
+app.post('/api/votes', async (c) => {
+  requireSiteOrigin(c);
+  const user = await voter(c);
+  const b = await body(c, z.object({ pool: z.string().min(3).max(260), a: ItemId, b: ItemId, winner: ItemId }));
+  await castVote(c.env.DB, user, b, Date.now());
+  return c.body(null, 201);
+});
+
+app.get('/api/votes/ratings', async (c) => {
+  const proof = ProofId.safeParse(c.req.query('proof'));
+  if (!proof.success) throw new DeskError('bad_request');
+  return c.json({ ratings: await proofRatings(c.env.DB, proof.data) });
+});
+
+app.get('/api/votes/leaders', async (c) => c.json({ leaders: await allLeaders(c.env.DB) }));
 
 app.get('/api/desk/next', async (c) => {
   const q = z.object({ user: GithubUser, type: TaskType.optional() }).safeParse(c.req.query());

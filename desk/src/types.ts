@@ -36,7 +36,9 @@ export type DeskErrorCode =
   | 'too_many_notes'
   | 'not_found'
   | 'bad_request'
-  | 'unauthorized';
+  | 'unauthorized'
+  | 'own_work'
+  | 'too_many_votes';
 
 export class DeskError extends Error {
   constructor(public code: DeskErrorCode, message?: string) {

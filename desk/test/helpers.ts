@@ -33,3 +33,15 @@ export async function seedStructure(s: {
 export async function leaseStatus(id: string): Promise<string | undefined> {
   return (await env.DB.prepare('SELECT status FROM leases WHERE id = ?').bind(id).first<{ status: string }>())?.status;
 }
+
+/** A merged draft: a completed lease on the proof's draft task for (nodeKey, level). */
+export async function seedDraft(d: { leaseId: string; proofId: string; user: string; nodeKey: string; level?: 'full' | 'summary' }) {
+  const level = d.level ?? 'full';
+  const taskId = `t-${d.proofId}-${d.nodeKey}-${level}`;
+  await env.DB.batch([
+    env.DB.prepare(`INSERT OR IGNORE INTO tasks (id, proof_id, type, node_key, level, status, created_at) VALUES (?, ?, 'draft', ?, ?, 'done', 0)`)
+      .bind(taskId, d.proofId, d.nodeKey, level),
+    env.DB.prepare(`INSERT INTO leases (id, task_id, github_user, created_at, expires_at, status, pr_number) VALUES (?, ?, ?, 0, 0, 'completed', 1)`)
+      .bind(d.leaseId, taskId, d.user),
+  ]);
+}

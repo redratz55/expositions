@@ -1,0 +1,131 @@
+import { env } from 'cloudflare:test';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { call, signIn } from './session';
+import { seedDraft, seedProof, seedStructure } from './helpers';
+import { resetDb } from './reset';
+
+const K = (c: string) => c.repeat(16);
+const L = (c: string) => 'L' + c.repeat(12);
+const SITE = { origin: 'https://site.test', 'content-type': 'application/json' };
+
+beforeEach(async () => {
+  await resetDb();
+  await seedProof('p');
+  // Two live structures by alice and bob sharing node K(a); one superseded structure by carol.
+  await seedStructure({ leaseId: L('a'), proofId: 'p', user: 'alice', rootKey: K('a'), nodes: [{ key: K('a'), deps: [] }] });
+  await seedStructure({ leaseId: L('b'), proofId: 'p', user: 'bob', rootKey: K('a'), nodes: [{ key: K('a'), deps: [] }, { key: K('b'), deps: [] }] });
+  await seedStructure({ leaseId: L('c'), proofId: 'p', user: 'carol', status: 'superseded', rootKey: K('a'), nodes: [{ key: K('a'), deps: [] }] });
+  // Three merged drafts of node K(a).
+  await seedDraft({ leaseId: L('d'), proofId: 'p', user: 'dave', nodeKey: K('a') });
+  await seedDraft({ leaseId: L('e'), proofId: 'p', user: 'erin', nodeKey: K('a') });
+  await seedDraft({ leaseId: L('f'), proofId: 'p', user: 'alice', nodeKey: K('a') });
+});
+
+const vote = (cookie: string, body: unknown, headers: Record<string, string> = SITE) =>
+  call('/api/votes', { method: 'POST', headers: { ...headers, cookie }, body: JSON.stringify(body) });
+const next = async (cookie: string, q = '') => call(`/api/votes/next?proof=p${q}`, { headers: { cookie } });
+
+describe('next pair', () => {
+  it('needs a session', async () => {
+    expect((await call('/api/votes/next?proof=p')).status).toBe(401);
+  });
+  it('pairs only current versions within one pool', async () => {
+    const cookie = await signIn('zoe');
+    const seen = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      const r = await next(cookie);
+      const { pool, a, b } = (await r.json()) as { pool: string; a: string; b: string };
+      seen.add(`${pool} ${a} ${b}`);
+    }
+    expect([...seen].sort()).toEqual([
+      `d:p:${K('a')}:full d:${L('d')} d:${L('e')}`,
+      `d:p:${K('a')}:full d:${L('d')} d:${L('f')}`,
+      `d:p:${K('a')}:full d:${L('e')} d:${L('f')}`,
+      `s:p s:${L('a')} s:${L('b')}`,
+      `t:p:${K('a')} t:${L('a')}:${K('a')} t:${L('b')}:${K('a')}`,
+    ]);
+  });
+  it('never offers your own work', async () => {
+    const cookie = await signIn('alice');
+    for (let i = 0; i < 20; i++) {
+      const r = await next(cookie);
+      const { a, b } = (await r.json()) as { a: string; b: string };
+      expect([a, b]).toEqual([`d:${L('d')}`, `d:${L('e')}`]);
+    }
+  });
+  it('skips pairs you voted on, then pairs you asked to skip, then answers 204', async () => {
+    const cookie = await signIn('alice');
+    expect((await vote(cookie, { pool: `d:p:${K('a')}:full`, a: `d:${L('d')}`, b: `d:${L('e')}`, winner: `d:${L('d')}` })).status).toBe(201);
+    expect((await next(cookie)).status).toBe(204);
+    const zoe = await signIn('zoe');
+    const skip = `&skip=${encodeURIComponent(`s:${L('a')},s:${L('b')};t:${L('a')}:${K('a')},t:${L('b')}:${K('a')}`)}`;
+    for (let i = 0; i < 10; i++) expect(((await (await next(zoe, skip)).json()) as { pool: string }).pool).toBe(`d:p:${K('a')}:full`);
+  });
+  it('prefers the least-voted pair', async () => {
+    const zoe = await signIn('zoe');
+    const others = ['yan', 'xia'];
+    for (const u of others) {
+      const c = await signIn(u);
+      await vote(c, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('a')}` });
+      await vote(c, { pool: `t:p:${K('a')}`, a: `t:${L('a')}:${K('a')}`, b: `t:${L('b')}:${K('a')}`, winner: `t:${L('b')}:${K('a')}` });
+      await vote(c, { pool: `d:p:${K('a')}:full`, a: `d:${L('d')}`, b: `d:${L('e')}`, winner: `d:${L('d')}` });
+      await vote(c, { pool: `d:p:${K('a')}:full`, a: `d:${L('d')}`, b: `d:${L('f')}`, winner: `d:${L('d')}` });
+    }
+    for (let i = 0; i < 10; i++) expect(((await (await next(zoe)).json()) as { a: string; b: string }).b).toBe(`d:${L('f')}`);
+  });
+});
+
+describe('vote', () => {
+  it('needs a session and the site origin', async () => {
+    const body = { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('a')}` };
+    expect((await call('/api/votes', { method: 'POST', headers: SITE, body: JSON.stringify(body) })).status).toBe(401);
+    const cookie = await signIn('zoe');
+    expect((await vote(cookie, body, { origin: 'https://evil.test', 'content-type': 'application/json' })).status).toBe(401);
+    expect((await vote(cookie, body)).status).toBe(201);
+  });
+  it('refuses items outside the pool, stale versions and a winner that is neither', async () => {
+    const cookie = await signIn('zoe');
+    expect((await vote(cookie, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('c')}`, winner: `s:${L('a')}` })).status).toBe(400);
+    expect((await vote(cookie, { pool: 's:p', a: `s:${L('a')}`, b: `d:${L('d')}`, winner: `s:${L('a')}` })).status).toBe(400);
+    expect((await vote(cookie, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('c')}` })).status).toBe(400);
+    expect((await vote(cookie, { pool: 's:q', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('a')}` })).status).toBe(400);
+  });
+  it('refuses a pair containing your own work', async () => {
+    const cookie = await signIn('alice');
+    const r = await vote(cookie, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('a')}` });
+    expect(r.status).toBe(403);
+    expect(await r.json()).toEqual({ error: 'own_work' });
+  });
+  it('voting again on a pair replaces the choice', async () => {
+    const cookie = await signIn('zoe');
+    await vote(cookie, { pool: 's:p', a: `s:${L('b')}`, b: `s:${L('a')}`, winner: `s:${L('a')}` });
+    await vote(cookie, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('b')}` });
+    const rows = (await env.DB.prepare('SELECT a, b, winner FROM votes').all()).results;
+    expect(rows).toEqual([{ a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('b')}` }]);
+  });
+  it('caps votes per person per day', async () => {
+    const cookie = await signIn('zoe');
+    const now = Date.now();
+    await env.DB.batch(
+      Array.from({ length: 300 }, (_, i) =>
+        env.DB.prepare(`INSERT INTO votes (proof_id, pool, a, b, winner, github_user, created_at) VALUES ('x', 's:x', ?, ?, ?, 'zoe', ?)`)
+          .bind(`s:a${i}`, `s:b${i}`, `s:a${i}`, now),
+      ),
+    );
+    const r = await vote(cookie, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('a')}` });
+    expect(r.status).toBe(429);
+  });
+});
+
+describe('ratings and leaders', () => {
+  it('rates from all votes and names a leader after 5 votes', async () => {
+    for (const u of ['u1', 'u2', 'u3', 'u4', 'u5']) {
+      const c = await signIn(u);
+      await vote(c, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('b')}` });
+    }
+    const r = (await (await call('/api/votes/ratings?proof=p')).json()) as { ratings: Record<string, Record<string, { rating: number; votes: number }>> };
+    expect(r.ratings['s:p'][`s:${L('b')}`].votes).toBe(5);
+    expect(r.ratings['s:p'][`s:${L('b')}`].rating).toBeGreaterThan(1500);
+    expect(await (await call('/api/votes/leaders')).json()).toEqual({ leaders: { 's:p': `s:${L('b')}` } });
+  });
+});
