@@ -12,8 +12,11 @@ run_cmd do
     num "eq_" || num "proof_" || num "match_" || num "_proof_" ||
       ["eq_def", "eq_unfold", "induct", "sizeOf_spec", "inj", "injEq", "brecOn", "below", "ibelow",
        "binductionOn", "recOn", "casesOn", "noConfusion", "noConfusionType", "rec", "ctorIdx"].contains s
+  -- `private` declarations live under an internal `_private.<module>.<n>` prefix: judge and print
+  -- them by their user-facing name, or every private lemma would be hidden as a helper.
+  let userName (n : Name) : Name := (privateToUserName? n).getD n
   let isAux (n : Name) : Bool :=
-    n.isInternal || isAuxRecursor env n || isNoConfusion env n || Lean.Meta.isMatcherCore env n ||
+    (userName n).isInternal || isAuxRecursor env n || isNoConfusion env n || Lean.Meta.isMatcherCore env n ||
       (match n with | .str _ s => auxSuffix s | _ => false)
   let uses (n : Name) : Array Name :=
     match env.find? n with
@@ -35,8 +38,8 @@ run_cmd do
       else
         prem := prem.insert m
     return (deps, prem)
-  let sortNames (s : NameSet) : Array String := (s.toArray.map toString).qsort (· < ·)
-  let nodeNames := (locals.toArray.filter (fun n => !isAux n)).qsort (fun a b => toString a < toString b)
+  let sortNames (s : NameSet) : Array String := (s.toArray.map (toString ∘ userName)).qsort (· < ·)
+  let nodeNames := (locals.toArray.filter (fun n => !isAux n)).qsort (fun a b => toString (userName a) < toString (userName b))
   let mut nodes : Array Json := #[]
   let mut premises : NameSet := {}
   for n in nodeNames do
@@ -49,7 +52,7 @@ run_cmd do
       | _ => "other"
     let stmt ← liftTermElabM do return (← ppExpr ci.type).pretty
     nodes := nodes.push <| Json.mkObj [
-      ("id", toJson (toString n)), ("kind", toJson kind), ("statement", toJson stmt),
+      ("id", toJson (toString (userName n))), ("kind", toJson kind), ("statement", toJson stmt),
       ("deps", toJson (sortNames deps))]
   let out := Json.mkObj [
     ("root", toJson "OMA.solution"), ("nodes", Json.arr nodes), ("premises", toJson (sortNames premises))]
