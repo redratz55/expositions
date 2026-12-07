@@ -1,4 +1,5 @@
 -- tools/extract/fixture/Fixture.lean (core Lean only, no Mathlib)
+import Lean  -- real proofs get Lean through Mathlib; the core-only fixture imports it for Dump.lean
 namespace Fix
 def double (n : Nat) : Nat := n + n
 theorem double_eq (n : Nat) : double n = 2 * n := by unfold double; omega
