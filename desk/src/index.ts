@@ -5,9 +5,10 @@ import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, TaskType } from '@exposition/
 import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
 import { notesSince, postNote, team } from './team';
+import { auth, type AuthEnv } from './auth';
 import { DeskError, type DeskErrorCode, type Task } from './types';
 
-export interface Env {
+export interface Env extends AuthEnv {
   DB: D1Database;
   ADMIN_TOKEN: string;
   CONTENT_BASE_URL: string;
@@ -80,6 +81,12 @@ app.use('/api/desk/*', async (c, next) => {
   if (c.req.method === 'GET' || c.req.method === 'OPTIONS') return cors({ origin: '*', allowMethods: ['GET'] })(c, next);
   await next();
 });
+
+// The site reads the signed-in state and votes with credentials; only the site's own origin may.
+const siteCors = (c: Context<{ Bindings: Env }>, next: () => Promise<void>) =>
+  cors({ origin: c.env.SITE_ORIGIN, credentials: true, allowMethods: ['GET', 'POST'], allowHeaders: ['content-type'] })(c, next);
+app.use('/api/auth/*', siteCors);
+app.route('/api/auth', auth);
 
 app.get('/api/desk/next', async (c) => {
   const q = z.object({ user: GithubUser, type: TaskType.optional() }).safeParse(c.req.query());

@@ -9,7 +9,7 @@ export default defineConfig(async () => {
       cloudflareTest({
         main: './src/index.ts',
         wrangler: { configPath: './wrangler.toml' },
-        miniflare: { bindings: { TEST_MIGRATIONS: migrations, ADMIN_TOKEN: 'test-admin', CONTENT_BASE_URL: 'https://content.test/proofs' } },
+        miniflare: { bindings: { TEST_MIGRATIONS: migrations, ADMIN_TOKEN: 'test-admin', CONTENT_BASE_URL: 'https://content.test/proofs', GITHUB_CLIENT_ID: 'test-client', GITHUB_CLIENT_SECRET: 'test-secret', SITE_ORIGIN: 'https://site.test' } },
       }),
     ],
     test: { setupFiles: ['./test/apply-migrations.ts'] },
