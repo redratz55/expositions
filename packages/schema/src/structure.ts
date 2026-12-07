@@ -49,9 +49,9 @@ export async function groupingHash(s: Structure): Promise<string> {
   return canonicalHash(groups);
 }
 
-export function rootNodeId(s: Structure): string {
-  const n = s.nodes.find((x) => x.decls.includes(ROOT_DECL));
-  if (!n) throw new Error(`no node holds ${ROOT_DECL}`);
+export function rootNodeId(s: Structure, rootDecl: string = ROOT_DECL): string {
+  const n = s.nodes.find((x) => x.decls.includes(rootDecl));
+  if (!n) throw new Error(`no node holds ${rootDecl}`);
   return n.id;
 }
 
@@ -142,7 +142,7 @@ export async function keyStructure(d: Declarations, s: Structure): Promise<Keyed
   for (const n of s.nodes) keyOf.set(n.id, await nodeKey(n.decls));
   return {
     groupingHash: await groupingHash(s),
-    rootKey: keyOf.get(rootNodeId(s))!,
+    rootKey: keyOf.get(rootNodeId(s, d.root))!,
     nodes: s.nodes.map((n) => ({
       key: keyOf.get(n.id)!,
       decls: sorted(n.decls),

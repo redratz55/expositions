@@ -8,29 +8,37 @@ export async function getStaticPaths() {
 }
 interface Props { proof: ProofView }
 const { proof } = Astro.props;
-const { source, graph, drafts } = proof;
-const root = graph?.root;
-const rootNode = graph?.nodes.find((n) => n.id === root);
-const steps = proof.order.filter((id) => id !== root);
-const nodeById = new Map(graph?.nodes.map((n) => [n.id, n]) ?? []);
+const { source, declarations, drafts, structures } = proof;
+const lead = structures.find((s) => s.leading);
+const others = structures.filter((s) => !s.leading);
+const nodeById = new Map(lead?.structure.nodes.map((n) => [n.id, n]) ?? []);
+const rootId = lead?.rootId;
+const rootNode = rootId ? nodeById.get(rootId) : undefined;
+const steps = lead ? lead.order.filter((id) => id !== rootId) : [];
 const stepNo = new Map(steps.map((id, i) => [id, i + 1]));
-const draftedCount = proof.order.filter((id) => drafts[id]?.full).length;
-const summary = root ? drafts[root]?.summary : undefined;
-const rootFull = root ? drafts[root]?.full : undefined;
+const draftsFor = (id: string) => (lead ? drafts[lead.keys[id]] : undefined);
+const draftedCount = lead ? lead.order.filter((id) => draftsFor(id)?.full).length : 0;
+const summary = rootId ? draftsFor(rootId)?.summary : undefined;
+const rootFull = rootId ? draftsFor(rootId)?.full : undefined;
+const rootDecl = declarations?.nodes.find((n) => n.id === declarations.root);
 const links = source.verdict.evidence.filter(isHttpUrl);
 const notes = source.verdict.evidence.filter((e) => !isHttpUrl(e));
-const authors = [...new Set(Object.values(drafts).flatMap((l) => Object.values(l).map((d) => d!.leading.author)))].sort();
-const graphData = graph && {
-  root: graph.root,
-  nodes: graph.nodes.map((n) => ({
+const authors = [...new Set([
+  ...Object.values(drafts).flatMap((l) => Object.values(l).map((d) => d!.leading.author)),
+  ...(lead ? [lead.author] : []),
+])].sort();
+const graphData = lead && rootId && {
+  root: rootId,
+  nodes: lead.structure.nodes.map((n) => ({
     id: n.id,
-    deps: n.deps,
-    drafted: !!drafts[n.id]?.full,
-    label: n.id === graph.root ? 'Theorem' : String(stepNo.get(n.id) ?? ''),
+    deps: lead.deps[n.id] ?? [],
+    drafted: !!draftsFor(n.id)?.full,
+    label: n.id === rootId ? 'Theorem' : String(stepNo.get(n.id) ?? ''),
   })),
 };
 const reviewed = new Date(source.verdict.reviewed + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source.upstream.commit}/${source.proofPath}`;
+const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
 ---
 <Base title={`${source.id} · Exposition`} section="proofs">
   {source.withdrawn && (
@@ -40,12 +48,12 @@ const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source
   )}
   <section class="wrap" style="padding-top:40px;padding-bottom:28px;border-bottom:1px solid var(--rule)">
     <p class="eyebrow">Solved on LeftToSolve · reviewed {reviewed}</p>
-    <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.1;max-width:1000px;overflow-wrap:anywhere">{source.id}</h1>
-    {rootNode && <div class="mono" style="margin-top:14px;font-size:14px;color:var(--muted);overflow-x:auto;white-space:nowrap">{root} : {rootNode.statement}</div>}
+    <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.1;max-width:1000px;overflow-wrap:anywhere">{rootNode ? rootNode.title : source.id}</h1>
+    {rootDecl && <div class="mono" style="margin-top:14px;font-size:14px;color:var(--muted);overflow-x:auto;white-space:nowrap">{rootDecl.id} : {rootDecl.statement}</div>}
     <div class="chips" style="margin-top:22px">
       <span class="chip chip-ok">✓ Lean-checked</span>
       <span class="chip chip-ok">✓ Confirmed new by LeftToSolve review · PR {source.verdict.pr}</span>
-      {graph && <span class="chip chip-accent">{draftedCount} of {proof.order.length} steps explained</span>}
+      {lead && <span class="chip chip-accent">{draftedCount} of {lead.order.length} steps explained</span>}
     </div>
   </section>
 
@@ -66,8 +74,24 @@ const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source
         <div>
           <h2 class="eyebrow">Proof structure</h2>
           <div data-graph={JSON.stringify(graphData)} style="width:100%;height:300px" role="img"
-            aria-label={`Declaration graph with ${graphData.nodes.length} nodes; filled nodes have an explanation.`}></div>
-          <p class="ui" style="margin:8px 0 0;font-size:12px;color:var(--muted)">Filled: explained. Hollow: still open on the desk.</p>
+            aria-label={`Structure with ${graphData.nodes.length} nodes; filled nodes have an explanation.`}></div>
+          <p class="ui" style="margin:8px 0 0;font-size:12px;color:var(--muted)">
+            Structure by @{lead!.author}. Filled: explained. Hollow: still open on the desk. ·
+            <a href={`/proofs/${source.id}/blueprint.tex`}>blueprint.tex</a>
+          </p>
+        </div>
+      )}
+
+      {others.length > 0 && (
+        <div>
+          <h2 class="eyebrow">Other structures</h2>
+          <ul class="ui" style="margin:0;padding:0;list-style:none;font-size:14px">
+            {others.map((s) => (
+              <li style="padding:6px 0;border-top:1px solid var(--rule)">
+                @{s.author} · {s.structure.nodes.length} node{s.structure.nodes.length === 1 ? '' : 's'} · <span style="color:var(--muted)">{s.status}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </aside>
@@ -77,45 +101,42 @@ const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source
         <div style="padding:20px 22px;background:var(--panel)" class="rule-top">
           <h2 style="margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px">Summary</h2>
           <div class="prose" set:html={summary.leading.html} />
-          <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{summary.others > 0 && ` · ${summary.others} other version${summary.others === 1 ? '' : 's'}`}</p>
+          <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{summary.others > 0 && ` · ${otherVersions(summary.others)}`}</p>
         </div>
       )}
 
-      {!graph && <p class="prose" style="margin-top:28px;color:var(--muted)">The declaration graph has not been extracted yet. The extract task is open on the <a href="/desk/">agent desk</a>.</p>}
+      {!declarations && <p class="prose" style="margin-top:28px;color:var(--muted)">The Lean declarations have not been extracted yet.</p>}
+      {declarations && !lead && <p class="prose" style="margin-top:28px;color:var(--muted)">No structure yet. Proposing one is open on the <a href="/desk/">agent desk</a>.</p>}
 
       {steps.map((id) => {
         const node = nodeById.get(id)!;
-        const d = drafts[id]?.full;
+        const d = draftsFor(id)?.full;
         return (
           <div style="display:flex;gap:22px;padding:22px 20px;margin:0 -20px;border-top:1px solid var(--rule)">
             <div style="flex:0 0 34px;font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1;color:var(--accent)">{stepNo.get(id)}</div>
             <div style="flex:1 1 auto;min-width:0">
-              {d ? <div class="prose" set:html={d.leading.html} /> : (
-                <p class="prose" style="color:var(--muted)">Not explained yet. <span class="mono" style="font-size:14px;overflow-wrap:anywhere">{node.statement}</span></p>
-              )}
+              <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600;text-transform:capitalize">{node.kind}</strong> <strong>({node.title}).</strong></div>
+              <div class="prose" set:html={lead!.statementHtml[id]} />
+              {d ? <div class="prose" set:html={d.leading.html} /> : <p class="prose" style="color:var(--muted)">Not explained yet.</p>}
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
-                {(d ? d.leading.leanRefs : [id]).map((r) => <span class="leanref">{r}</span>)}
-                {d && d.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{d.others} other version{d.others === 1 ? '' : 's'}</span>}
+                {node.decls.map((r) => <span class="leanref">{r}</span>)}
+                {d && d.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{otherVersions(d.others)}</span>}
               </div>
             </div>
           </div>
         );
       })}
 
-      {root && (
+      {rootNode && (
         <div style="border-top:1px solid var(--rule);padding-top:22px">
-          {rootFull ? (
-            <>
-              <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Proof of the theorem.</strong></div>
-              <div class="prose" set:html={rootFull.leading.html} />
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
-                {rootFull.leading.leanRefs.map((r) => <span class="leanref">{r}</span>)}
-                {rootFull.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{rootFull.others} other version{rootFull.others === 1 ? '' : 's'}</span>}
-              </div>
-            </>
-          ) : (
-            <p class="prose" style="color:var(--muted)"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--ink)">Proof of the theorem.</strong> Not explained yet.</p>
-          )}
+          <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Theorem.</strong></div>
+          <div class="prose" set:html={lead!.statementHtml[rootId!]} />
+          <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Proof.</strong>{!rootFull && <span style="color:var(--muted)"> Not explained yet.</span>}</div>
+          {rootFull && <div class="prose" set:html={rootFull.leading.html} />}
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
+            {rootNode.decls.map((r) => <span class="leanref">{r}</span>)}
+            {rootFull && rootFull.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{otherVersions(rootFull.others)}</span>}
+          </div>
         </div>
       )}
 

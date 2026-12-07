@@ -2,40 +2,91 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Graph } from '@exposition/schema';
+import type { Structure } from '@exposition/schema';
 import { loadProofs, orderNodes } from '../src/lib/content';
 import { renderMarkdown } from '../src/lib/markdown';
 
 const SITE = path.resolve(__dirname, '..');
 const FIXTURE = path.join(__dirname, 'fixtures', 'content');
+const KR = 'd7fa99dc6e1d0c9a';
+const KA = 'd2a4b37cac0a57e4';
 
-describe('content', () => {
-  it('leading draft is the earliest merged', async () => {
-    const times: Record<string, number> = { alice: 200, bob: 100 };
-    const mergedAt = async (rel: string) => times[path.basename(rel).split('-')[0]] ?? 50;
-    const [demo] = await loadProofs(FIXTURE, mergedAt);
+// Merge times by lease id (the part of the file name after the author).
+const TIMES: Record<string, number> = {
+  Laaaaaaaaaaaa: 100, Lbbbbbbbbbbbb: 200, Lcccccccccccc: 300, Ldddddddddddd: 50, Lffffffffffff: 400, Lgggggggggggg: 10,
+  Lhhhhhhhhhhhh: 200, Liiiiiiiiiiii: 100, Ljjjjjjjjjjjj: 100, Lkkkkkkkkkkkk: 100, Lmmmmmmmmmmmm: 1,
+};
+const mergedAt = async (rel: string) => TIMES[/-(L[a-z2-7]{12})\./.exec(rel)?.[1] ?? ''] ?? 999;
+const load = async () => (await loadProofs(FIXTURE, mergedAt))[0];
+
+describe('structures', () => {
+  it('loads declarations and the valid structures', async () => {
+    const demo = await load();
     expect(demo.id).toBe('demo');
-    expect(demo.drafts.A.full!.leading.author).toBe('bob');
-    expect(demo.drafts.A.full!.leading.leaseId).toBe('Lbbbbbbbbbbbb');
-    expect(demo.drafts.A.full!.others).toBe(1);
-    expect(demo.drafts.R.full!.others).toBe(0);
-    expect(demo.drafts.R.summary!.leading.html).toContain('<strong>true</strong>');
-    expect(demo.drafts.R.full!.leading.html).not.toContain('<script');
+    expect(demo.declarations?.root).toBe('R');
+    expect(demo.structures.map((s) => `${s.author}-${s.leaseId}`)).toEqual([
+      'dave-Ldddddddddddd', 'alice-Laaaaaaaaaaaa', 'bob-Lbbbbbbbbbbbb', 'carol-Lcccccccccccc', 'dave-Lffffffffffff',
+    ]);
   });
-  it('orderNodes puts deps first and root last', () => {
-    const g: Graph = {
-      proofId: 'x', extractorVersion: '0.1.0', root: 'R', premises: [],
-      nodes: [
-        { id: 'R', kind: 'theorem', statement: '', deps: ['C', 'A'] },
-        { id: 'Z', kind: 'theorem', statement: '', deps: [] },
-        { id: 'C', kind: 'theorem', statement: '', deps: ['B'] },
-        { id: 'B', kind: 'theorem', statement: '', deps: [] },
-        { id: 'A', kind: 'theorem', statement: '', deps: [] },
-      ],
+  it('skips an invalid structure', async () => {
+    expect((await load()).structures.some((s) => s.author === 'erin')).toBe(false);
+  });
+  it('marks a same-handle older structure superseded', async () => {
+    const byLease = Object.fromEntries((await load()).structures.map((s) => [s.leaseId, s.status]));
+    expect(byLease.Ldddddddddddd).toBe('superseded');
+    expect(byLease.Lffffffffffff).toBe('live');
+  });
+  it("marks another handle's identical grouping duplicate", async () => {
+    const byLease = Object.fromEntries((await load()).structures.map((s) => [s.leaseId, s.status]));
+    expect(byLease.Lcccccccccccc).toBe('duplicate');
+    expect(byLease.Lbbbbbbbbbbbb).toBe('live');
+  });
+  it('leads with the earliest live structure', async () => {
+    const demo = await load();
+    const leading = demo.structures.filter((s) => s.leading);
+    expect(leading.map((s) => s.leaseId)).toEqual(['Laaaaaaaaaaaa']);
+    expect(leading[0].deps).toEqual({ main: ['double', 'zero'], zero: [], double: ['zero'] });
+    expect(leading[0].keys.main).toBe(KR);
+  });
+  it('orders dependencies first and the root node last', async () => {
+    const leading = (await load()).structures.find((s) => s.leading)!;
+    expect(leading.order).toEqual(['zero', 'double', 'main']);
+  });
+  it('drafts attach by node key across structures', async () => {
+    const demo = await load();
+    expect(demo.drafts[KA].full!.leading.author).toBe('bob');
+    expect(demo.drafts[KA].full!.others).toBe(1);
+    expect(demo.drafts[KR].summary!.leading.html).toContain('<strong>true</strong>');
+    // bob's structure shares the root node's key, so the same drafts explain it.
+    const bob = demo.structures.find((s) => s.author === 'bob')!;
+    expect(bob.keys.main).toBe(KR);
+  });
+  it('drops a draft whose front matter disagrees with its directory', async () => {
+    const demo = await load();
+    expect(demo.drafts[KR].full!.leading.author).toBe('carol');
+    expect(demo.drafts[KR].full!.others).toBe(0);
+    expect(demo.drafts[KR].full!.leading.html).not.toContain('<script');
+  });
+  it('renders structure statements safely', async () => {
+    const leading = (await load()).structures.find((s) => s.leading)!;
+    expect(leading.statementHtml.double).toContain('katex');
+    expect(leading.statementHtml.double).not.toContain('<b>');
+  });
+});
+
+describe('orderNodes', () => {
+  it('puts deps first, ties by id, root last', () => {
+    const s: Structure = {
+      proofId: 'x', declarationsSha: '',
+      nodes: ['r', 'z', 'c', 'b', 'a'].map((id) => ({ id, kind: 'lemma' as const, title: id, statement: '', decls: [id] })),
     };
-    expect(orderNodes(g)).toEqual(['A', 'B', 'C', 'Z', 'R']);
+    const deps = new Map([['r', ['c', 'a']], ['z', []], ['c', ['b']], ['b', []], ['a', []]]);
+    expect(orderNodes(s, deps, 'r')).toEqual(['a', 'b', 'c', 'z', 'r']);
   });
-  it('sanitizes untrusted draft html', async () => {
+});
+
+describe('markdown', () => {
+  it('sanitizes untrusted html', async () => {
     const html = await renderMarkdown('<script>x</script><img src=x onerror=alert(1)> $a^2$');
     expect(html).toContain('katex');
     expect(html).not.toContain('<script');
@@ -44,7 +95,7 @@ describe('content', () => {
 });
 
 describe('build', () => {
-  it('withdrawn proof renders banner', () => {
+  it('builds the proof page from the leading structure', () => {
     execFileSync(process.execPath, [path.join(SITE, 'node_modules', 'astro', 'astro.js'), 'build'], {
       cwd: SITE,
       env: { ...process.env, CONTENT_DIR: 'test/fixtures/content' },
@@ -55,6 +106,9 @@ describe('build', () => {
     const html = readFileSync(page, 'utf8');
     expect(html).toContain('Withdrawn: verdict changed to known');
     expect(html).toContain('PR 30488');
+    expect(html).toContain('Adding zero');
+    expect(html).toContain('superseded');
     expect(html).not.toContain('<script>alert');
+    expect(existsSync(path.join(SITE, 'dist', 'proofs', 'demo', 'blueprint.tex'))).toBe(true);
   }, 180_000);
 });

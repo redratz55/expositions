@@ -5,7 +5,7 @@ import { proofs } from '../lib/data';
 const all = await proofs();
 const live = all.filter((p) => !p.source.withdrawn);
 const withdrawn = all.filter((p) => p.source.withdrawn);
-const progress = (p: (typeof all)[number]) => p.graph ? `${p.order.filter((id) => p.drafts[id]?.full).length} of ${p.order.length} steps explained` : 'waiting for extraction';
+const progress = (p: (typeof all)[number]) => { const l = p.structures.find((s) => s.leading); if (!p.declarations) return 'waiting for extraction'; if (!l) return 'waiting for a structure'; return String(l.order.filter((id) => p.drafts[l.keys[id]]?.full).length) + ' of ' + String(l.order.length) + ' steps explained'; };
 ---
 <Base title="Exposition · readable explanations of new Lean proofs" section="home">
   <section class="wrap" style="padding-top:56px;padding-bottom:40px;border-bottom:1px solid var(--rule)">

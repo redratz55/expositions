@@ -3,43 +3,79 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { Graph, nodeSegment, parseDraft, SourceRecord, type Level } from '@exposition/schema';
+import {
+  byCodePoint, canonicalHash, Declarations, groupingHash, nodeKey, parseDraft, rootNodeId, SourceRecord, Structure,
+  structureDeps, validateStructure, type Level,
+} from '@exposition/schema';
 import { renderMarkdown } from './markdown';
 
 export type DraftView = { author: string; leaseId: string; html: string; leanRefs: string[]; mergedAt: number };
+export type StructureStatus = 'live' | 'superseded' | 'duplicate';
+export type StructureView = {
+  author: string;
+  leaseId: string;
+  mergedAt: number;
+  status: StructureStatus;
+  leading: boolean;
+  structure: Structure;
+  /** node id → ids of the nodes it depends on (computed from declarations). */
+  deps: Record<string, string[]>;
+  /** node id → node key (shared by every structure grouping the same declarations). */
+  keys: Record<string, string>;
+  /** node id → rendered statement. */
+  statementHtml: Record<string, string>;
+  /** Dependencies first, root node last. */
+  order: string[];
+  rootId: string;
+};
 export type ProofView = {
   id: string;
   source: SourceRecord;
-  graph: Graph | null;
-  order: string[];
+  declarations: Declarations | null;
+  /** Valid structures in merge order. */
+  structures: StructureView[];
+  /** node key → level → leading draft and how many others. */
   drafts: Record<string, Partial<Record<Level, { leading: DraftView; others: number }>>>;
 };
 
 /** Topological order: dependencies before dependents, ties by id, root last. */
-export function orderNodes(g: Graph): string[] {
-  const byId = new Map(g.nodes.map((n) => [n.id, n]));
-  const indeg = new Map(g.nodes.map((n) => [n.id, 0]));
-  const users = new Map<string, string[]>(g.nodes.map((n) => [n.id, []]));
-  for (const n of g.nodes)
-    for (const d of new Set(n.deps)) {
-      indeg.set(n.id, indeg.get(n.id)! + 1);
-      users.get(d)!.push(n.id);
+export function orderNodes(s: Structure, deps: Map<string, string[]>, rootId: string): string[] {
+  const ids = s.nodes.map((n) => n.id);
+  const indeg = new Map(ids.map((id) => [id, 0]));
+  const users = new Map<string, string[]>(ids.map((id) => [id, []]));
+  for (const id of ids)
+    for (const d of new Set(deps.get(id) ?? [])) {
+      indeg.set(id, indeg.get(id)! + 1);
+      users.get(d)?.push(id);
     }
-  const ready = g.nodes.filter((n) => indeg.get(n.id) === 0 && n.id !== g.root).map((n) => n.id);
+  const ready = ids.filter((id) => indeg.get(id) === 0 && id !== rootId);
   const out: string[] = [];
   while (ready.length) {
-    ready.sort();
+    ready.sort(byCodePoint);
     const id = ready.shift()!;
     out.push(id);
     for (const u of users.get(id)!) {
       indeg.set(u, indeg.get(u)! - 1);
-      if (indeg.get(u) === 0 && u !== g.root) ready.push(u);
+      if (indeg.get(u) === 0 && u !== rootId) ready.push(u);
     }
   }
-  // Anything left is in a cycle (the schema does not forbid one); keep it visible, sorted.
   const placed = new Set(out);
-  const rest = [...byId.keys()].filter((id) => !placed.has(id) && id !== g.root).sort();
-  return byId.has(g.root) ? [...out, ...rest, g.root] : [...out, ...rest];
+  const rest = ids.filter((id) => !placed.has(id) && id !== rootId).sort(byCodePoint);
+  return ids.includes(rootId) ? [...out, ...rest, rootId] : [...out, ...rest];
+}
+
+/**
+ * Statuses from the whole set, as the desk computes them (desk/src/advance.ts): superseded when the
+ * same handle has a later structure; duplicate when an earlier, not superseded structure of another
+ * handle has the same grouping; live otherwise. `list` is in merge order.
+ */
+export function structureStatuses(list: { author: string; grouping: string }[]): StructureStatus[] {
+  const superseded = list.map((s, i) => list.some((o, j) => j > i && o.author === s.author));
+  return list.map((s, i) => {
+    if (superseded[i]) return 'superseded';
+    const dup = list.some((o, j) => j < i && !superseded[j] && o.author !== s.author && o.grouping === s.grouping);
+    return dup ? 'duplicate' : 'live';
+  });
 }
 
 /**
@@ -61,6 +97,8 @@ export function mergedAtFromGit(repoRoot: string): (relPath: string) => Promise<
 }
 
 const DRAFT_FILE = /^([a-z0-9-]{1,39})-(L[a-z2-7]{12})\.md$/;
+const STRUCTURE_FILE = /^([a-z0-9-]{1,39})-(L[a-z2-7]{12})\.json$/;
+const KEY_DIR = /^[0-9a-f]{16}$/;
 
 async function readJson(file: string): Promise<unknown> {
   return JSON.parse(await readFile(file, 'utf8'));
@@ -69,6 +107,51 @@ async function readJson(file: string): Promise<unknown> {
 async function subdirs(dir: string): Promise<string[]> {
   if (!existsSync(dir)) return [];
   return (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+}
+
+async function files(dir: string): Promise<string[]> {
+  if (!existsSync(dir)) return [];
+  return (await readdir(dir, { withFileTypes: true })).filter((d) => d.isFile()).map((d) => d.name).sort();
+}
+
+async function loadStructures(
+  pdir: string,
+  d: Declarations,
+  rel: (abs: string) => string,
+  mergedAt: (relPath: string) => Promise<number>,
+): Promise<StructureView[]> {
+  const sha = await canonicalHash(d);
+  const raw: (Omit<StructureView, 'status' | 'leading'> & { grouping: string })[] = [];
+  for (const f of await files(path.join(pdir, 'structures'))) {
+    const m = STRUCTURE_FILE.exec(f);
+    if (!m) continue;
+    let json: unknown;
+    try {
+      json = await readJson(path.join(pdir, 'structures', f));
+    } catch {
+      continue;
+    }
+    // The gate enforces this; be strict anyway, and never show a structure that fails it.
+    if (validateStructure(d, sha, json, d.proofId).length) continue;
+    const s = Structure.parse(json);
+    const deps = structureDeps(d, s);
+    const rootId = rootNodeId(s, d.root);
+    const keys: Record<string, string> = {};
+    const statementHtml: Record<string, string> = {};
+    for (const n of s.nodes) {
+      keys[n.id] = await nodeKey(n.decls);
+      statementHtml[n.id] = await renderMarkdown(n.statement);
+    }
+    raw.push({
+      author: m[1], leaseId: m[2], mergedAt: await mergedAt(rel(path.join(pdir, 'structures', f))), structure: s,
+      deps: Object.fromEntries(deps), keys, statementHtml, order: orderNodes(s, deps, rootId), rootId,
+      grouping: await groupingHash(s),
+    });
+  }
+  raw.sort((a, b) => a.mergedAt - b.mergedAt || byCodePoint(a.leaseId, b.leaseId));
+  const statuses = structureStatuses(raw);
+  const leadIdx = statuses.indexOf('live');
+  return raw.map(({ grouping: _g, ...v }, i) => ({ ...v, status: statuses[i], leading: i === leadIdx }));
 }
 
 /**
@@ -84,17 +167,19 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
     const sourceFile = path.join(pdir, 'source.json');
     if (!existsSync(sourceFile)) continue;
     const source = SourceRecord.parse(await readJson(sourceFile));
-    const graphFile = path.join(pdir, 'graph.json');
-    const parsed = existsSync(graphFile) ? Graph.safeParse(await readJson(graphFile)) : null;
-    const graph = parsed?.success ? parsed.data : null;
+    const declFile = path.join(pdir, 'declarations.json');
+    const parsed = existsSync(declFile) ? Declarations.safeParse(await readJson(declFile)) : null;
+    const declarations = parsed?.success && parsed.data.proofId === id ? parsed.data : null;
+    const structures = declarations ? await loadStructures(pdir, declarations, rel, mergedAt) : [];
 
     const drafts: ProofView['drafts'] = {};
     const candidates: Record<string, Partial<Record<Level, DraftView[]>>> = {};
-    for (const seg of await subdirs(path.join(pdir, 'drafts'))) {
-      for (const level of await subdirs(path.join(pdir, 'drafts', seg))) {
+    for (const key of await subdirs(path.join(pdir, 'drafts'))) {
+      if (!KEY_DIR.test(key)) continue;
+      for (const level of await subdirs(path.join(pdir, 'drafts', key))) {
         if (level !== 'full' && level !== 'summary') continue;
-        const ldir = path.join(pdir, 'drafts', seg, level);
-        for (const f of (await readdir(ldir)).sort()) {
+        const ldir = path.join(pdir, 'drafts', key, level);
+        for (const f of await files(ldir)) {
           const m = DRAFT_FILE.exec(f);
           if (!m) continue;
           let d;
@@ -105,8 +190,7 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
           }
           // The path must agree with the front matter (the gate enforces this; be strict anyway).
           const fm = d.frontmatter;
-          if (nodeSegment(fm.node) !== seg || fm.level !== level || fm.lease !== m[2]) continue;
-          if (graph && !graph.nodes.some((n) => n.id === fm.node)) continue;
+          if (fm.node !== key || fm.level !== level || fm.lease !== m[2]) continue;
           const view: DraftView = {
             author: m[1],
             leaseId: m[2],
@@ -114,17 +198,17 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
             leanRefs: fm.leanRefs,
             mergedAt: await mergedAt(rel(path.join(ldir, f))),
           };
-          ((candidates[fm.node] ??= {})[level] ??= []).push(view);
+          ((candidates[key] ??= {})[level] ??= []).push(view);
         }
       }
     }
-    for (const [node, levels] of Object.entries(candidates))
+    for (const [key, levels] of Object.entries(candidates))
       for (const [level, list] of Object.entries(levels) as [Level, DraftView[]][]) {
-        list.sort((a, b) => a.mergedAt - b.mergedAt || a.leaseId.localeCompare(b.leaseId));
-        (drafts[node] ??= {})[level] = { leading: list[0], others: list.length - 1 };
+        list.sort((a, b) => a.mergedAt - b.mergedAt || byCodePoint(a.leaseId, b.leaseId));
+        (drafts[key] ??= {})[level] = { leading: list[0], others: list.length - 1 };
       }
 
-    out.push({ id, source, graph, order: graph ? orderNodes(graph) : [], drafts });
+    out.push({ id, source, declarations, structures, drafts });
   }
   return out;
 }

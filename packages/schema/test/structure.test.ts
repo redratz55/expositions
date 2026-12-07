@@ -188,3 +188,20 @@ describe('keyStructure', () => {
     expect(k.nodes.find((n) => n.key === ka)).toEqual({ key: ka, decls: ['Fix.double_even', 'Fix.two_mul_mod'], deps: [kb] });
   });
 });
+
+describe('keyStructure root', () => {
+  it("uses the declarations' own root declaration", async () => {
+    const d: Declarations = { ...D, root: 'Fix.double_even' };
+    const s: Structure = {
+      proofId: 'p', declarationsSha: await canonicalHash(d),
+      nodes: [
+        { id: 'top', kind: 'theorem', title: 't', statement: 's', decls: ['Fix.double_even', 'Fix.two_mul_mod', 'OMA.solution'] },
+        { id: 'base', kind: 'definition', title: 't', statement: 's', decls: ['Fix.double', 'Fix.double_eq'] },
+      ],
+    };
+    expect(validateStructure(d, await canonicalHash(d), s, 'p')).toEqual([]);
+    expect((await keyStructure(d, s)).rootKey).toBe(await nodeKey(['Fix.double_even', 'Fix.two_mul_mod', 'OMA.solution']));
+    const d2: Declarations = { ...D, root: 'Fix.double' };
+    expect(rootNodeId(s, d2.root)).toBe('base');
+  });
+});
