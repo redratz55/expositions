@@ -1,42 +1,40 @@
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { z } from 'zod';
-import { GITHUB_USER_RE, LEASE_ID_RE, TaskType } from '@exposition/schema';
-import { ingestProof, onMerged, withdrawProof } from './advance';
+import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, TaskType } from '@exposition/schema';
+import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
+import { notesSince, postNote, team } from './team';
 import { DeskError, type DeskErrorCode, type Task } from './types';
 
 export interface Env {
   DB: D1Database;
   ADMIN_TOKEN: string;
   CONTENT_BASE_URL: string;
+  /** Salt for hashing client IPs (rate limit). Set with `wrangler secret put IP_SALT`. */
+  IP_SALT?: string;
 }
 
 const STATUS: Record<DeskErrorCode, number> = {
   bad_request: 400,
+  note_too_short: 400,
+  note_too_long: 400,
   unauthorized: 401,
-  excluded: 403,
   not_found: 404,
-  task_full: 409,
   task_not_open: 409,
   already_held: 409,
   lease_not_active: 410,
   too_many_leases: 429,
+  rate_limited: 429,
+  too_many_notes: 429,
 };
 
 const GithubUser = z.string().regex(GITHUB_USER_RE);
 const LeaseId = z.string().regex(LEASE_ID_RE);
 const ProofId = z.string().min(1).max(200).regex(/^[A-Za-z0-9._-]+$/);
+const NodeKey = z.string().regex(NODE_KEY_RE);
 
-const taskJson = (t: Task) => ({
-  id: t.id,
-  proof_id: t.proofId,
-  type: t.type,
-  node_id: t.nodeId,
-  level: t.level,
-  status: t.status,
-  deps: t.deps,
-});
+const taskJson = (t: Task) => ({ id: t.id, proof_id: t.proofId, type: t.type, node_key: t.nodeKey, level: t.level, status: t.status });
 
 async function body<T extends z.ZodTypeAny>(c: Context, schema: T): Promise<z.infer<T>> {
   let raw: unknown;
@@ -55,6 +53,13 @@ function timingSafeEqual(a: string, b: string): boolean {
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
+}
+
+/** Only a salted hash of the client address is stored, never the address. */
+async function ipHash(c: Context<{ Bindings: Env }>): Promise<string> {
+  const raw = (c.env.IP_SALT ?? '') + (c.req.header('cf-connecting-ip') ?? 'none');
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 const app = new Hono<{ Bindings: Env }>();
@@ -85,24 +90,33 @@ app.get('/api/desk/next', async (c) => {
 
 app.post('/api/desk/checkout', async (c) => {
   const b = await body(c, z.object({ task_id: z.string().min(1).max(64), github_user: GithubUser }));
-  const lease = await checkout(c.env.DB, b.task_id, b.github_user, Date.now());
-  const full = await getLease(c.env.DB, lease.id);
+  const { lease, reused } = await checkout(c.env.DB, b.task_id, b.github_user, Date.now(), await ipHash(c));
+  const full = (await getLease(c.env.DB, lease.id))!;
+  const notes = await notesSince(c.env.DB, full.task.proofId, 0);
   return c.json(
     {
       lease_id: lease.id,
       expires_at: lease.expiresAt,
-      hard_expires_at: lease.hardExpiresAt,
-      task: taskJson(full!.task),
-      context_url: `${c.env.CONTENT_BASE_URL}/${full!.task.proofId}`,
+      task: taskJson(full.task),
+      context_url: `${c.env.CONTENT_BASE_URL}/${full.task.proofId}`,
+      team: await team(c.env.DB, full.task.proofId, lease.id),
+      ...notes,
     },
-    201,
+    reused ? 200 : 201,
   );
 });
 
 app.post('/api/desk/heartbeat', async (c) => {
-  const b = await body(c, z.object({ lease_id: LeaseId }));
-  const l = await heartbeat(c.env.DB, b.lease_id, Date.now());
-  return c.json({ expires_at: l.expiresAt });
+  const b = await body(c, z.object({ lease_id: LeaseId, since: z.number().int().nonnegative().optional() }));
+  const beat = await heartbeat(c.env.DB, b.lease_id, Date.now());
+  if ('stop' in beat) return c.json(beat);
+  const task = (await getLease(c.env.DB, b.lease_id))!.task;
+  return c.json({
+    ok: true,
+    expires_at: beat.lease.expiresAt,
+    team: await team(c.env.DB, task.proofId, b.lease_id),
+    ...(await notesSince(c.env.DB, task.proofId, b.since ?? 0)),
+  });
 });
 
 app.post('/api/desk/release', async (c) => {
@@ -111,22 +125,45 @@ app.post('/api/desk/release', async (c) => {
   return c.body(null, 204);
 });
 
+app.post('/api/desk/note', async (c) => {
+  const b = await body(c, z.object({ lease_id: LeaseId, note: z.string() }));
+  return c.json(await postNote(c.env.DB, b.lease_id, b.note, Date.now()), 201);
+});
+
 app.get('/api/desk/lease/:id', async (c) => {
   const id = c.req.param('id');
   if (!LEASE_ID_RE.test(id)) throw new DeskError('not_found');
   const l = await getLease(c.env.DB, id);
   if (!l) throw new DeskError('not_found');
+  const proof = await c.env.DB.prepare('SELECT status FROM proofs WHERE id = ?').bind(l.task.proofId).first<{ status: string }>();
+  // A draft's node declarations: the same in every structure holding the key (the key is their hash).
+  const node = l.task.nodeKey
+    ? await c.env.DB.prepare(
+        `SELECT sn.decls FROM structure_nodes sn JOIN structures s ON s.lease_id = sn.lease_id
+          WHERE s.proof_id = ? AND sn.node_key = ? LIMIT 1`,
+      )
+        .bind(l.task.proofId, l.task.nodeKey)
+        .first<{ decls: string }>()
+    : null;
   return c.json({
     id: l.id,
     task_id: l.taskId,
     task_type: l.task.type,
     proof_id: l.task.proofId,
-    node_id: l.task.nodeId,
+    node_key: l.task.nodeKey,
     level: l.task.level,
     github_user: l.githubUser,
     status: l.status,
     task_status: l.task.status,
+    proof_status: proof?.status ?? null,
+    decls: node ? (JSON.parse(node.decls) as string[]) : null,
   });
+});
+
+app.get('/api/desk/proofs/:id/structures', async (c) => {
+  const id = ProofId.safeParse(c.req.param('id'));
+  if (!id.success) throw new DeskError('not_found');
+  return c.json({ live: await liveGroupings(c.env.DB, id.data) });
 });
 
 app.get('/api/desk/stats', async (c) => {
@@ -149,29 +186,66 @@ app.use('/api/admin/*', async (c, next) => {
   await next();
 });
 
+const proofParam = (c: Context) => {
+  const id = ProofId.safeParse(c.req.param('id'));
+  if (!id.success) throw new DeskError('bad_request');
+  return id.data;
+};
+
 app.post('/api/admin/proofs', async (c) => {
   const b = await body(c, z.object({ proof_id: ProofId }));
-  await ingestProof(c.env.DB, b.proof_id, Date.now());
+  await ingestProof(c.env.DB, b.proof_id);
   return c.json({ ok: true }, 201);
+});
+
+// Called by extract.yml once declarations.json is committed.
+app.post('/api/admin/proofs/:id/declarations', async (c) => {
+  const b = await body(c, z.object({ sha: z.string().regex(/^[0-9a-f]{64}$/) }));
+  await setDeclarations(c.env.DB, proofParam(c), b.sha, Date.now());
+  return c.json({ ok: true });
+});
+
+app.post('/api/admin/proofs/:id/freeze', async (c) => {
+  const b = await body(c, z.object({ reason: z.string().min(1).max(500) }));
+  await freezeProof(c.env.DB, proofParam(c), b.reason);
+  return c.json({ ok: true });
+});
+
+app.post('/api/admin/proofs/:id/unfreeze', async (c) => {
+  await unfreezeProof(c.env.DB, proofParam(c));
+  return c.json({ ok: true });
+});
+
+app.post('/api/admin/proofs/:id/withdraw', async (c) => {
+  const b = await body(c, z.object({ reason: z.string().min(1).max(500) }));
+  await withdrawProof(c.env.DB, proofParam(c), b.reason, Date.now());
+  return c.json({ ok: true });
 });
 
 const MergedEventBody = z.object({
   leaseId: LeaseId,
   prNumber: z.number().int().positive(),
   author: GithubUser,
-  graphSha: z.string().regex(/^[0-9a-f]{64}$|^[A-Za-z0-9]{1,64}$/).optional(),
-  graph: z
-    .object({ root: z.string(), nodes: z.array(z.object({ id: z.string(), deps: z.array(z.string()) })) })
+  mergedAt: z.number().int().nonnegative(),
+  structure: z
+    .object({
+      groupingHash: z.string().regex(/^[0-9a-f]{64}$|^[A-Za-z0-9]{1,64}$/),
+      rootKey: NodeKey,
+      nodes: z
+        .array(z.object({ key: NodeKey, decls: z.array(z.string().min(1).max(500)).min(1).max(2000), deps: z.array(NodeKey).max(2000) }))
+        .min(1)
+        .max(2000),
+    })
     .optional(),
 });
 
 app.post('/api/admin/events/merged', async (c) => {
   const ev = await body(c, MergedEventBody);
-  await onMerged(c.env.DB, ev, Date.now());
-  return c.json({ ok: true });
+  const r = await onMerged(c.env.DB, ev, Date.now());
+  return c.json({ ok: true, ...r });
 });
 
-// Called by gate.yml once a PR passes: binds the lease to the PR and stops its hard cap.
+// Called by gate.yml once a PR passes: binds the lease to the PR (reviving a lapsed one).
 app.post('/api/admin/leases/:id/submit', async (c) => {
   const id = LeaseId.safeParse(c.req.param('id'));
   if (!id.success) throw new DeskError('not_found');
@@ -187,14 +261,6 @@ app.post('/api/admin/leases/:id/release', async (c) => {
   const b = await body(c, z.object({ pr_number: z.number().int().positive(), author: GithubUser }));
   await releaseSubmitted(c.env.DB, id.data, { prNumber: b.pr_number, author: b.author });
   return c.json({ status: 'released' });
-});
-
-app.post('/api/admin/proofs/:id/withdraw', async (c) => {
-  const id = ProofId.safeParse(c.req.param('id'));
-  if (!id.success) throw new DeskError('bad_request');
-  const b = await body(c, z.object({ reason: z.string().min(1).max(500) }));
-  await withdrawProof(c.env.DB, id.data, b.reason, Date.now());
-  return c.json({ ok: true });
 });
 
 export default {

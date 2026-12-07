@@ -1,109 +1,204 @@
 import { createExecutionContext, createScheduledController, env, SELF, waitOnExecutionContext } from 'cloudflare:test';
 import { beforeEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
-import { ingestProof } from '../src/advance';
-import { checkout, createTask, expireLeases } from '../src/leases';
+import { ingestProof, setDeclarations } from '../src/advance';
+import { checkout, createTask, expireLeases, findTask } from '../src/leases';
+import { seedProof, seedStructure } from './helpers';
 import { resetDb } from './reset';
 
 const BASE = 'https://desk.test';
 const post = (path: string, body: unknown, headers: Record<string, string> = {}) =>
   SELF.fetch(BASE + path, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
 const admin = { authorization: 'Bearer test-admin' };
+const ip = (n: string) => ({ 'cf-connecting-ip': n });
+const NOTE = 'PLAN: group the parity lemmas into one node.';
+const K = (c: string) => c.repeat(16);
+const SHA = 'a'.repeat(64);
 
 beforeEach(resetDb);
 
+async function openProof(id = 'p1') {
+  await ingestProof(env.DB, id);
+  await setDeclarations(env.DB, id, SHA, Date.now());
+  return (await findTask(env.DB, { proofId: id, type: 'structure' }))!;
+}
+
+type Checkout = { lease_id: string; expires_at: number; task: { id: string }; context_url: string; team: unknown[]; notes: unknown[]; last_note: number | null };
+
 describe('public desk API', () => {
   it('next returns 204 when nothing is open', async () => {
-    const r = await SELF.fetch(`${BASE}/api/desk/next?user=alice`);
-    expect(r.status).toBe(204);
+    expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice`)).status).toBe(204);
   });
   it('next requires a user', async () => {
     expect((await SELF.fetch(`${BASE}/api/desk/next`)).status).toBe(400);
   });
   it('rejects a malformed github_user', async () => {
-    const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, Date.now());
+    const t = await openProof();
     const r = await post('/api/desk/checkout', { task_id: t.id, github_user: 'bad name!' });
     expect(r.status).toBe(400);
     expect(await r.json()).toEqual({ error: 'bad_request' });
   });
-  it('walks next → checkout → heartbeat → submit', async () => {
-    await ingestProof(env.DB, 'p1', Date.now());
-    const n = await SELF.fetch(`${BASE}/api/desk/next?user=Alice&type=extract`);
+
+  it('checkout returns 201 then 200 with the same lease and a team', async () => {
+    const t = await openProof();
+    const n = await SELF.fetch(`${BASE}/api/desk/next?user=Alice&type=structure`);
     expect(n.status).toBe(200);
     expect(n.headers.get('access-control-allow-origin')).toBe('*');
-    const { task } = await n.json<{ task: { id: string; proof_id: string; type: string } }>();
-    expect(task).toMatchObject({ proof_id: 'p1', type: 'extract' });
+    expect(await n.json()).toEqual({ task: { id: t.id, proof_id: 'p1', type: 'structure', node_key: null, level: null, status: 'open' } });
 
-    const c = await post('/api/desk/checkout', { task_id: task.id, github_user: 'Alice' });
-    expect(c.status).toBe(201);
-    const co = await c.json<{ lease_id: string; expires_at: number; hard_expires_at: number; context_url: string }>();
-    expect(co.lease_id).toMatch(/^L[a-z2-7]{12}$/);
-    expect(co.hard_expires_at - co.expires_at).toBe(225 * 60_000);
-    expect(co.context_url).toBe('https://content.test/proofs/p1');
-    expect((await post('/api/desk/checkout', { task_id: task.id, github_user: 'bob' })).status).toBe(409);
+    const b = await post('/api/desk/checkout', { task_id: t.id, github_user: 'bob' }, ip('2.2.2.2'));
+    expect(b.status).toBe(201);
+    const first = await post('/api/desk/checkout', { task_id: t.id, github_user: 'Alice' }, ip('1.1.1.1'));
+    expect(first.status).toBe(201);
+    const a = await first.json<Checkout>();
+    expect(a.lease_id).toMatch(/^L[a-z2-7]{12}$/);
+    expect(a.context_url).toBe('https://content.test/proofs/p1');
+    expect(a.team).toMatchObject([{ github_user: 'bob', task_type: 'structure' }]);
+    expect(a).toMatchObject({ notes: [], last_note: null });
 
-    const h = await post('/api/desk/heartbeat', { lease_id: co.lease_id });
-    expect(h.status).toBe(200);
-    expect((await h.json<{ expires_at: number }>()).expires_at).toBeGreaterThanOrEqual(co.expires_at);
-
-    // Agents cannot mark their own lease submitted: the gate does, with the admin token.
-    expect((await post('/api/desk/submit', { lease_id: co.lease_id, pr_number: 12 })).status).toBe(404);
-    expect((await post(`/api/admin/leases/${co.lease_id}/submit`, { pr_number: 12 })).status).toBe(401);
-    const s = await post(`/api/admin/leases/${co.lease_id}/submit`, { pr_number: 12 }, admin);
-    expect(s.status).toBe(200);
-    expect(await s.json()).toEqual({ status: 'submitted' });
-    expect((await post('/api/desk/release', { lease_id: co.lease_id })).status).toBe(410);
-
-    const l = await SELF.fetch(`${BASE}/api/desk/lease/${co.lease_id}`);
-    expect(l.status).toBe(200);
-    const body = await l.json<Record<string, unknown>>();
-    expect(Object.keys(body).sort()).toEqual(['github_user', 'id', 'level', 'node_id', 'proof_id', 'status', 'task_id', 'task_status', 'task_type'].sort());
-    expect(body).toMatchObject({ github_user: 'alice', status: 'submitted', task_type: 'extract', proof_id: 'p1', node_id: null, level: null, task_status: 'open' });
-
-    const st = await (await SELF.fetch(`${BASE}/api/desk/stats`)).json();
-    expect(st).toEqual({ open: 1, held: 1, proofs: { extracting: 1 } });
+    const again = await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1.1.1.1'));
+    expect(again.status).toBe(200);
+    expect((await again.json<Checkout>()).lease_id).toBe(a.lease_id);
   });
-  it('heartbeat on an expired lease is 410', async () => {
-    const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 0);
-    const l = await checkout(env.DB, t.id, 'alice', 0);
-    await expireLeases(env.DB, 16 * 60_000);
-    expect((await post('/api/desk/heartbeat', { lease_id: l.id })).status).toBe(410);
+
+  it('heartbeat with since returns only newer notes', async () => {
+    const t = await openProof();
+    const a = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1'))).json<Checkout>();
+    const b = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'bob' }, ip('2'))).json<Checkout>();
+    const n1 = await post('/api/desk/note', { lease_id: b.lease_id, note: NOTE + ' one' });
+    expect(n1.status).toBe(201);
+    const { id: first } = await n1.json<{ id: number }>();
+    await post('/api/desk/note', { lease_id: b.lease_id, note: NOTE + ' two' });
+
+    const hb = await post('/api/desk/heartbeat', { lease_id: a.lease_id, since: first });
+    expect(hb.status).toBe(200);
+    const body = await hb.json<{ ok: boolean; expires_at: number; team: { github_user: string }[]; notes: { note: string; github_user: string }[]; last_note: number }>();
+    expect(body.ok).toBe(true);
+    expect(body.team.map((m) => m.github_user)).toEqual(['bob']);
+    expect(body.notes).toMatchObject([{ note: NOTE + ' two', github_user: 'bob' }]);
+    expect(body.last_note).toBeGreaterThan(first);
   });
-  it('release returns 204 and unknown leases 404', async () => {
-    const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, Date.now());
-    const l = await checkout(env.DB, t.id, 'alice', Date.now());
-    expect((await post('/api/desk/release', { lease_id: l.id })).status).toBe(204);
-    expect((await SELF.fetch(`${BASE}/api/desk/lease/Laaaaaaaaaaaa`)).status).toBe(404);
+
+  it('rejects a short note with 400', async () => {
+    const t = await openProof();
+    const a = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1'))).json<Checkout>();
+    const r = await post('/api/desk/note', { lease_id: a.lease_id, note: 'too short' });
+    expect(r.status).toBe(400);
+    expect(await r.json()).toEqual({ error: 'note_too_short' });
+  });
+
+  it('heartbeat on a settled lease answers stop with 200', async () => {
+    const t = await openProof();
+    const a = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1'))).json<Checkout>();
+    await post('/api/admin/proofs/p1/freeze', { reason: 'x' }, admin);
+    const hb = await post('/api/desk/heartbeat', { lease_id: a.lease_id });
+    expect(hb.status).toBe(200);
+    expect(await hb.json()).toEqual({ stop: true, status: 'settled' });
+  });
+
+  it('the 31st checkout from one IP in a minute is 429', async () => {
+    const t = await openProof();
+    for (let i = 0; i < 30; i++) expect((await post('/api/desk/checkout', { task_id: t.id, github_user: `u${i}` }, ip('9.9.9.9'))).status).toBe(201);
+    const r = await post('/api/desk/checkout', { task_id: t.id, github_user: 'u30' }, ip('9.9.9.9'));
+    expect(r.status).toBe(429);
+    expect(await r.json()).toEqual({ error: 'rate_limited' });
+  });
+
+  it('release frees an active lease', async () => {
+    const t = await openProof();
+    const a = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1'))).json<Checkout>();
+    expect((await post('/api/desk/release', { lease_id: a.lease_id })).status).toBe(204);
+  });
+
+  it('lease lookup gives a draft its declarations', async () => {
+    await seedProof('p1');
+    await seedStructure({ leaseId: 'Laaaaaaaaaaaa', proofId: 'p1', user: 'alice', rootKey: K('e'), nodes: [{ key: K('e'), deps: [] }] });
+    await env.DB.prepare(`UPDATE structure_nodes SET decls = '["OMA.solution","X.y"]' WHERE node_key = ?`).bind(K('e')).run();
+    const t = await createTask(env.DB, { proofId: 'p1', type: 'draft', nodeKey: K('e'), level: 'full' }, 0);
+    const { lease } = await checkout(env.DB, t.id, 'bob', Date.now(), 'h');
+    const r = await SELF.fetch(`${BASE}/api/desk/lease/${lease.id}`);
+    expect(await r.json()).toEqual({
+      id: lease.id, task_id: t.id, task_type: 'draft', proof_id: 'p1', node_key: K('e'), level: 'full', github_user: 'bob',
+      status: 'active', task_status: 'open', proof_status: 'open', decls: ['OMA.solution', 'X.y'],
+    });
+    expect((await SELF.fetch(`${BASE}/api/desk/lease/Lzzzzzzzzzzzz`)).status).toBe(404);
+  });
+
+  it('structures route lists live groupings', async () => {
+    await seedProof('p1');
+    await seedStructure({ leaseId: 'Laaaaaaaaaaaa', proofId: 'p1', user: 'alice', rootKey: K('e'), nodes: [] });
+    await seedStructure({ leaseId: 'Lbbbbbbbbbbbb', proofId: 'p1', user: 'bob', rootKey: K('e'), nodes: [], status: 'superseded' });
+    const r = await SELF.fetch(`${BASE}/api/desk/proofs/p1/structures`);
+    expect(await r.json()).toEqual({ live: [{ github_user: 'alice', grouping_hash: 'g-Laaaaaaaaaaaa' }] });
+  });
+
+  it('stats count open tasks, held leases and proofs by status', async () => {
+    await openProof();
+    expect(await (await SELF.fetch(`${BASE}/api/desk/stats`)).json()).toEqual({ open: 1, held: 0, proofs: { open: 1 } });
   });
 });
 
-describe('admin API', () => {
-  it('rejects requests without the bearer token', async () => {
-    expect((await post('/api/admin/proofs', { proof_id: 'p' })).status).toBe(401);
-    expect((await post('/api/admin/proofs', { proof_id: 'p' }, { authorization: 'Bearer nope' })).status).toBe(401);
-    expect((await post('/api/admin/events/merged', { leaseId: 'L', prNumber: 1, author: 'a' })).status).toBe(401);
-    expect((await post('/api/admin/leases/Laaaaaaaaaaaa/release', { pr_number: 1, author: 'a' })).status).toBe(401);
-    expect((await post('/api/admin/proofs/p/withdraw', { reason: 'x' })).status).toBe(401);
+describe('admin desk API', () => {
+  it('admin routes need the token', async () => {
+    expect((await post('/api/admin/proofs', { proof_id: 'p1' })).status).toBe(401);
+    expect((await post('/api/admin/proofs', { proof_id: 'p1' }, { authorization: 'Bearer nope' })).status).toBe(401);
+    expect((await post('/api/admin/proofs', { proof_id: 'p1' }, admin)).status).toBe(201);
   });
-  it('ingests, merges and withdraws', async () => {
-    expect((await post('/api/admin/proofs', { proof_id: 'p2' }, admin)).status).toBe(201);
-    const { task } = await (await SELF.fetch(`${BASE}/api/desk/next?user=alice`)).json<{ task: { id: string } }>();
-    const { lease_id } = await (await post('/api/desk/checkout', { task_id: task.id, github_user: 'alice' })).json<{ lease_id: string }>();
-    expect((await post(`/api/admin/leases/${lease_id}/submit`, { pr_number: 3 }, admin)).status).toBe(200);
-    const m = await post('/api/admin/events/merged', { leaseId: lease_id, prNumber: 3, author: 'alice', graphSha: 'h' }, admin);
-    expect(m.status).toBe(200);
-    expect(await (await SELF.fetch(`${BASE}/api/desk/stats`)).json()).toMatchObject({ proofs: { verifying: 1 } });
-    expect((await post('/api/admin/proofs/p2/withdraw', { reason: 'verdict changed to known' }, admin)).status).toBe(200);
-    expect(await (await SELF.fetch(`${BASE}/api/desk/stats`)).json()).toEqual({ open: 0, held: 0, proofs: { withdrawn: 1 } });
+
+  it('ingest, declarations, freeze, unfreeze and withdraw', async () => {
+    await post('/api/admin/proofs', { proof_id: 'p1' }, admin);
+    expect((await post('/api/admin/proofs/p1/declarations', { sha: SHA }, admin)).status).toBe(200);
+    expect((await env.DB.prepare(`SELECT status FROM proofs`).first<{ status: string }>())?.status).toBe('open');
+    expect((await post('/api/admin/proofs/p1/declarations', { sha: 'nope' }, admin)).status).toBe(400);
+    expect((await post('/api/admin/proofs/p1/freeze', { reason: 'extractor failed 3 times' }, admin)).status).toBe(200);
+    expect((await post('/api/admin/proofs/p1/unfreeze', {}, admin)).status).toBe(200);
+    expect((await env.DB.prepare(`SELECT status FROM proofs`).first<{ status: string }>())?.status).toBe('open');
+    expect((await post('/api/admin/proofs/p1/withdraw', { reason: 'gone' }, admin)).status).toBe(200);
+    expect((await env.DB.prepare(`SELECT status FROM proofs`).first<{ status: string }>())?.status).toBe('withdrawn');
+  });
+
+  it('submit binds a lease to its PR; a merged event for a settled lease answers ok with ignored', async () => {
+    const t = await openProof();
+    const a = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1'))).json<Checkout>();
+    expect((await post(`/api/admin/leases/${a.lease_id}/submit`, { pr_number: 7 }, admin)).status).toBe(200);
+    await post('/api/admin/proofs/p1/freeze', { reason: 'x' }, admin);
+    const r = await post('/api/admin/events/merged', { leaseId: a.lease_id, prNumber: 7, author: 'alice', mergedAt: 1 }, admin);
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({ ok: true, ignored: 'settled' });
+  });
+
+  it('a merged structure event opens draft tasks', async () => {
+    const t = await openProof();
+    const a = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1'))).json<Checkout>();
+    await post(`/api/admin/leases/${a.lease_id}/submit`, { pr_number: 7 }, admin);
+    const structure = { groupingHash: 'G', rootKey: K('e'), nodes: [{ key: K('e'), decls: ['OMA.solution'], deps: [] }] };
+    const r = await post('/api/admin/events/merged', { leaseId: a.lease_id, prNumber: 7, author: 'alice', mergedAt: 1, structure }, admin);
+    expect(await r.json()).toEqual({ ok: true });
+    const n = await SELF.fetch(`${BASE}/api/desk/next?user=bob&type=draft`);
+    expect(await n.json()).toMatchObject({ task: { node_key: K('e'), level: 'full' } });
+  });
+
+  it('rejects a malformed merged event', async () => {
+    const r = await post('/api/admin/events/merged', { leaseId: 'nope', prNumber: 7, author: 'alice', mergedAt: 1 }, admin);
+    expect(r.status).toBe(400);
+  });
+
+  it('a closed PR releases its lease', async () => {
+    const t = await openProof();
+    const a = await (await post('/api/desk/checkout', { task_id: t.id, github_user: 'alice' }, ip('1'))).json<Checkout>();
+    await post(`/api/admin/leases/${a.lease_id}/submit`, { pr_number: 7 }, admin);
+    expect((await post(`/api/admin/leases/${a.lease_id}/release`, { pr_number: 7, author: 'alice' }, admin)).status).toBe(200);
   });
 });
 
-it('scheduled handler expires a stale lease', async () => {
-  const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 0);
-  const l = await checkout(env.DB, t.id, 'alice', 0);
-  const ctx = createExecutionContext();
-  await worker.scheduled(createScheduledController({ scheduledTime: Date.now(), cron: '*/5 * * * *' }), env, ctx);
-  await waitOnExecutionContext(ctx);
-  const row = await env.DB.prepare('SELECT status FROM leases WHERE id = ?').bind(l.id).first<{ status: string }>();
-  expect(row?.status).toBe('expired');
+describe('scheduled', () => {
+  it('expires lapsed leases', async () => {
+    const t = await openProof();
+    const { lease } = await checkout(env.DB, t.id, 'alice', 0, 'h');
+    const ctx = createExecutionContext();
+    await worker.scheduled(createScheduledController(), env, ctx);
+    await waitOnExecutionContext(ctx);
+    expect((await env.DB.prepare('SELECT status FROM leases WHERE id = ?').bind(lease.id).first<{ status: string }>())?.status).toBe('expired');
+    await expireLeases(env.DB, 0);
+  });
 });
