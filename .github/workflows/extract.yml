@@ -1,0 +1,118 @@
+# Extract each ingested proof's declaration graph once, on a GitHub-hosted runner.
+#
+# The `extract` job compiles the upstream Lean file, and Lean can run arbitrary code while it
+# elaborates. So that job holds no secrets, only a read-only token, and uses no GitHub cache
+# (no actions/cache, no setup-node cache): GitHub's cache is shared across the repository, and an
+# entry written here could be restored by a trusted workflow. The `commit` job holds the secrets,
+# reads the artifacts as data, and never runs Lean.
+name: extract
+on:
+  workflow_run:
+    workflows: [sync]
+    types: [completed]
+  schedule:
+    - cron: '29 * * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Extract only this proof id (ignores its failure record)'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: extract
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter checks build
+      - id: plan
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then node checks/dist/extract-plan-cli.js --only "$ONLY"; else node checks/dist/extract-plan-cli.js; fi
+
+  extract:
+    needs: plan
+    if: needs.plan.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Set up upstream and formal-conjectures at the pinned commit (as upstream VERIFY.md)
+        run: |
+          git clone --quiet --filter=blob:none https://github.com/lefttosolve2/open-math-agents up
+          PIN="$(jq -r '.meta.upstreamCommit' up/data/catalog.json)"
+          [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || { echo "bad pinned commit: $PIN"; exit 1; }
+          git clone --quiet https://github.com/google-deepmind/formal-conjectures fc
+          git -C fc checkout --quiet "$PIN"
+          (cd fc && lake exe cache get)
+      - name: Extract
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad proof id"; exit 1; }
+          mkdir -p out
+          set +e
+          OMA_FC="$PWD/fc" bash tools/extract/extract.sh up "$ID" > "out/$ID.json" 2> log.txt
+          CODE=$?
+          set -e
+          if [ "$CODE" -ne 0 ]; then
+            rm -f "out/$ID.json"
+            jq -n --argjson exit "$CODE" --arg log "$(tail -c 4000 log.txt)" --arg upstream "$(git -C up rev-parse HEAD)" \
+              '{exit: $exit, log: $log, upstreamCommit: $upstream}' > "out/$ID.failed.json"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extract-${{ matrix.id }}
+          path: out/
+          retention-days: 3
+
+  commit:
+    needs: [plan, extract]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter checks build
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: extract-*
+          merge-multiple: true
+          path: artifacts
+      - name: Commit declarations and failure records, then tell the desk
+        env:
+          DESK_URL: ${{ vars.DESK_URL }}
+          DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
+        run: node checks/dist/extract-commit-cli.js artifacts

@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 await build({
-  entryPoints: ['src/gate-cli.ts', 'src/merged-cli.ts'],
+  entryPoints: ['src/gate-cli.ts', 'src/merged-cli.ts', 'src/extract-plan-cli.ts', 'src/extract-commit-cli.ts'],
   bundle: true,
   platform: 'node',
   format: 'esm',
