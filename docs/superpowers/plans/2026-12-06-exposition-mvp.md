@@ -554,8 +554,8 @@ The review found issues the tests above did not cover. What changed, by componen
 - Set the Worker secret `IP_SALT` (salts the per-IP checkout rate limit); `wrangler secret put IP_SALT`.
 - Voting (docs/superpowers/specs/2026-12-06-pairwise-voting-design.md): create a GitHub OAuth App (no scopes) with callback
   `https://<desk host>/api/auth/callback`; set Worker secrets `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and the var
-  `SITE_ORIGIN` (the site's exact origin). Serve the site and the desk on one registrable domain (e.g. `exposition.dev`
-  and `desk.exposition.dev`) so the session cookie is first-party. Build the site with `PUBLIC_DESK_URL` set and
+  `SITE_ORIGIN` (the site's exact origin). Serve the site and the desk on one registrable domain (e.g. `expositions.dev`
+  and `desk.expositions.dev`) so the session cookie is first-party. Build the site with `PUBLIC_DESK_URL` set and
   rebuild it on a schedule (e.g. hourly) so rated leaders reach the proof pages.
 
 ## Later plans (not in this one)

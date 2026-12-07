@@ -12,7 +12,7 @@ export interface AuthEnv {
   DB: D1Database;
   GITHUB_CLIENT_ID: string;
   GITHUB_CLIENT_SECRET: string;
-  /** The site's origin, e.g. https://exposition.dev. Votes and sign-out are accepted only from it. */
+  /** The site's origin, e.g. https://expositions.dev. Votes and sign-out are accepted only from it. */
   SITE_ORIGIN: string;
 }
 

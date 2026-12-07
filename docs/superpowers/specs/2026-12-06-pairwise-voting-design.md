@@ -52,8 +52,8 @@ The desk already knows every member: `structures` (status `live`), `structure_no
 - At most **300 votes per person per day**. *(My call.)*
 - Session: random token in an `HttpOnly; Secure; SameSite=Lax` cookie on the desk's host, stored only as its SHA-256,
   30-day expiry; sign-out deletes it. Votes are accepted only from the site's origin (`Origin` check, CORS with
-  credentials for that one origin). The site and desk must be on the same registrable domain (e.g. `exposition.dev`
-  and `desk.exposition.dev`) so the cookie is first-party. *(My call; Task 10 must deploy it that way.)*
+  credentials for that one origin). The site and desk must be on the same registrable domain (e.g. `expositions.dev`
+  and `desk.expositions.dev`) so the cookie is first-party. *(My call; Task 10 must deploy it that way.)*
 
 ## Desk API
 

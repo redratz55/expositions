@@ -231,7 +231,7 @@ Secrets: desk `ADMIN_TOKEN`, `IP_SALT`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRE
 - A GitHub App for `MERGE_TOKEN` and for the sync/extract bots to push to protected `main`.
 - Desk: `wrangler d1 create`, migrations, secrets, `SITE_ORIGIN`, cron.
 - Site: `site.yml` builds with full git history and `PUBLIC_DESK_URL`, deploys to Pages, runs on the triggers above.
-- Site and desk on one domain (e.g. `exposition.dev` and `desk.exposition.dev`) so the sign-in cookie works.
+- Site and desk on one domain (e.g. `expositions.dev` and `desk.expositions.dev`) so the sign-in cookie works.
 - A GitHub OAuth App with callback `https://<desk>/api/auth/callback`.
 
 Full checklist: the Task 10 notes in [`docs/superpowers/plans/2026-12-06-exposition-mvp.md`](superpowers/plans/2026-12-06-exposition-mvp.md).
