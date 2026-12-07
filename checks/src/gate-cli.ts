@@ -6,7 +6,8 @@
  */
 import { appendFileSync } from 'node:fs';
 import { Octokit } from '@octokit/rest';
-import { evaluatePr, fetchLeaseFromDesk, parseLeaseId, type PrFile } from './gate';
+import { canonicalHash, Declarations } from '@exposition/schema';
+import { evaluatePr, fetchLeaseFromDesk, fetchLiveGroupingsFromDesk, parseLeaseId, type GateDeps, type PrFile } from './gate';
 
 const MARKER = '<!-- exposition-gate -->';
 const MAX_BYTES = 1_000_000;
@@ -44,7 +45,24 @@ async function main() {
     files.push({ path: f.filename, status, content });
   }
 
-  const result = await evaluatePr({ prBody: pr.body ?? '', author: pr.user?.login ?? '', files }, fetchLeaseFromDesk(env('DESK_URL')));
+  // declarations.json is read from the base commit (main), never from the PR.
+  const fetchDeclarations: GateDeps['fetchDeclarations'] = async (proofId) => {
+    try {
+      const r = await gh.repos.getContent({ owner, repo, path: `content/proofs/${proofId}/declarations.json`, ref: pr.base.sha });
+      const d = r.data as { type?: string; content?: string; encoding?: string };
+      if (d.type !== 'file' || !d.content || d.encoding !== 'base64') return null;
+      const parsed = Declarations.parse(JSON.parse(Buffer.from(d.content, 'base64').toString('utf8')));
+      return { d: parsed, sha: await canonicalHash(parsed) };
+    } catch (e) {
+      if ((e as { status?: number }).status === 404) return null;
+      throw e;
+    }
+  };
+  const desk = env('DESK_URL');
+  const result = await evaluatePr(
+    { prBody: pr.body ?? '', author: pr.user?.login ?? '', files },
+    { fetchLease: fetchLeaseFromDesk(desk), fetchDeclarations, fetchLiveGroupings: fetchLiveGroupingsFromDesk(desk) },
+  );
   console.log(JSON.stringify(result, null, 2));
 
   await gh.repos.createCommitStatus({

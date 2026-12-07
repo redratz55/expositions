@@ -11,7 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { Octokit } from '@octokit/rest';
-import { Graph } from '@exposition/schema';
+import { Declarations } from '@exposition/schema';
 import { fetchLeaseFromDesk, parseLeaseId } from './gate';
 import { buildMergedEvent } from './merged';
 
@@ -47,7 +47,7 @@ async function post(url: string, token: string, body: unknown) {
 
 type Ctx = { gh: Octokit; owner: string; repo: string; root: string; desk: string; token: string };
 
-async function report(ctx: Ctx, pr: { number: number; body?: string | null; user?: { login: string } | null }) {
+async function report(ctx: Ctx, pr: { number: number; body?: string | null; user?: { login: string } | null; merged_at?: string | null }) {
   const { gh, owner, repo, root } = ctx;
   const leaseId = parseLeaseId(pr.body ?? '');
   if (!leaseId) {
@@ -59,10 +59,11 @@ async function report(ctx: Ctx, pr: { number: number; body?: string | null; user
   const files = listed
     .filter((f) => f.status === 'added' && existsSync(path.join(root, f.filename)))
     .map((f) => ({ path: f.filename, content: readFileSync(path.join(root, f.filename), 'utf8') }));
-  const graphFile = lease ? path.join(root, 'content', 'proofs', lease.proofId, 'graph.json') : null;
-  const mainGraph = graphFile && existsSync(graphFile) ? Graph.parse(JSON.parse(readFileSync(graphFile, 'utf8'))) : null;
+  const declFile = lease ? path.join(root, 'content', 'proofs', lease.proofId, 'declarations.json') : null;
+  const declarations = declFile && existsSync(declFile) ? Declarations.parse(JSON.parse(readFileSync(declFile, 'utf8'))) : null;
+  const mergedAt = pr.merged_at ? Math.floor(Date.parse(pr.merged_at) / 1000) : Math.floor(Date.now() / 1000);
 
-  const ev = await buildMergedEvent({ prNumber: pr.number, author: pr.user?.login ?? '', prBody: pr.body ?? '', files, lease, mainGraph });
+  const ev = await buildMergedEvent({ prNumber: pr.number, author: pr.user?.login ?? '', prBody: pr.body ?? '', mergedAt, files, lease, declarations });
   if (!ev) {
     console.log(`PR #${pr.number}: merged content does not match lease ${leaseId}; not reported`);
     return;

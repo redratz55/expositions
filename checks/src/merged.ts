@@ -1,4 +1,4 @@
-import { allowedPath, canonicalHash, type Graph, type MergedEvent } from '@exposition/schema';
+import { allowedPath, keyStructure, Structure, type Declarations, type MergedEvent } from '@exposition/schema';
 import { parseLeaseId, type LeaseInfo } from './gate';
 
 /**
@@ -11,26 +11,36 @@ export async function buildMergedEvent(i: {
   prNumber: number;
   author: string;
   prBody: string;
+  mergedAt: number;
   files: { path: string; content: string }[];
   lease: LeaseInfo | null;
-  mainGraph: Graph | null;
+  declarations: Declarations | null;
 }): Promise<MergedEvent | null> {
   const leaseId = parseLeaseId(i.prBody);
   if (!leaseId || !i.lease || i.lease.id !== leaseId || i.files.length !== 1) return null;
   const lease = i.lease;
-  const expected = allowedPath(
-    { type: lease.taskType, proofId: lease.proofId, nodeId: lease.nodeId, level: lease.level },
-    { id: lease.id, githubUser: lease.githubUser },
-  );
+  let expected: string;
+  try {
+    expected = allowedPath(
+      { type: lease.taskType, proofId: lease.proofId, nodeKey: lease.nodeKey, level: lease.level },
+      { id: lease.id, githubUser: lease.githubUser },
+    );
+  } catch {
+    return null;
+  }
   const file = i.files[0];
   if (file.path !== expected) return null;
-  const ev: MergedEvent = { leaseId, prNumber: i.prNumber, author: i.author };
-  if (lease.taskType === 'extract') {
-    ev.graphSha = await canonicalHash(JSON.parse(file.content));
-  } else if (lease.taskType === 'verify') {
-    ev.graphSha = await canonicalHash(JSON.parse(file.content));
-    if (i.mainGraph && i.mainGraph.proofId === lease.proofId)
-      ev.graph = { root: i.mainGraph.root, nodes: i.mainGraph.nodes.map((n) => ({ id: n.id, deps: n.deps })) };
+  const ev: MergedEvent = { leaseId, prNumber: i.prNumber, author: i.author, mergedAt: i.mergedAt };
+  if (lease.taskType === 'structure') {
+    if (!i.declarations) return null;
+    let parsed;
+    try {
+      parsed = Structure.safeParse(JSON.parse(file.content));
+    } catch {
+      return null;
+    }
+    if (!parsed.success) return null;
+    ev.structure = await keyStructure(i.declarations, parsed.data);
   }
   return ev;
 }

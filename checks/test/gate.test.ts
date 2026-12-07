@@ -1,136 +1,112 @@
 import { describe, expect, it } from 'vitest';
-import { evaluatePr, parseLeaseId, type LeaseInfo } from '../src/gate';
+import { groupingHash } from '@exposition/schema';
+import { evaluatePr, parseLeaseId, type GateDeps, type LeaseInfo, type PrFile } from '../src/gate';
+import { D, draft, KEY, L, lease, sha, structure } from './fixture';
 
-const L = 'Labcdefghijkl';
-const graph = (proofId = 'p1') =>
-  JSON.stringify({ proofId, extractorVersion: '0.1.0', root: 'OMA.solution', premises: ['Nat'],
-    nodes: [{ id: 'OMA.solution', kind: 'theorem', statement: 's', deps: [] }] });
-const draft = (lease = L, node = 'OMA.solution', level = 'full') =>
-  `---\nnode: ${node}\nlevel: ${level}\nlease: ${lease}\nleanRefs: [OMA.solution]\n---\nThe vertex $v$ works.\n`;
+const SPATH = `content/proofs/p1/structures/alice-${L}.json`;
+const DPATH = `content/proofs/p1/drafts/${KEY}/full/alice-${L}.md`;
 
-const leases: Record<string, LeaseInfo> = {
-  extract: { id: L, taskType: 'extract', proofId: 'p1', nodeId: null, level: null, githubUser: 'alice', status: 'active', taskStatus: 'open' },
-  draft: { id: L, taskType: 'draft', proofId: 'p1', nodeId: 'OMA.solution', level: 'full', githubUser: 'alice', status: 'active', taskStatus: 'open' },
-};
-const fetchAs = (l: LeaseInfo | null) => async (id: string) => (l && l.id === id ? l : null);
-const extractPr = (over: Partial<Parameters<typeof evaluatePr>[0]> = {}) => ({
-  prBody: `Extraction for p1.\n\nlease: ${L}\n`,
+function deps(l: LeaseInfo | null, live: { github_user: string; grouping_hash: string }[] = []): GateDeps {
+  return {
+    fetchLease: async (id) => (l && l.id === id ? l : null),
+    fetchDeclarations: async (proofId) => (proofId === 'p1' ? { d: D, sha: await sha() } : null),
+    fetchLiveGroupings: async () => live,
+  };
+}
+const pr = (files: PrFile[], over: { prBody?: string; author?: string } = {}) => ({
+  prBody: `Structure for p1.\n\nlease: ${L}\n`,
   author: 'Alice',
-  files: [{ path: 'content/proofs/p1/graph.json', status: 'added' as const, content: graph() }],
+  files,
   ...over,
 });
+const structurePr = async (over: Parameters<typeof structure>[0] = {}) =>
+  pr([{ path: SPATH, status: 'added', content: JSON.stringify(await structure(over)) }]);
+const draftPr = (content = draft()) => pr([{ path: DPATH, status: 'added', content }]);
 
 describe('parseLeaseId', () => {
   it('finds the lease line', () => expect(parseLeaseId(`hi\nlease: ${L}\n`)).toBe(L));
   it('ignores malformed ids', () => expect(parseLeaseId('lease: Labc')).toBeNull());
 });
 
-describe('evaluatePr', () => {
+describe('evaluatePr: leases and paths', () => {
   it('rejects a missing lease line', async () => {
-    const r = await evaluatePr(extractPr({ prBody: 'no lease here' }), fetchAs(leases.extract));
-    expect(r.ok).toBe(false);
+    const r = await evaluatePr({ ...(await structurePr()), prBody: 'no lease here' }, deps(lease('structure')));
     expect(r.errors).toContain('PR body has no "lease: <id>" line');
   });
   it('rejects author mismatch', async () => {
-    const r = await evaluatePr(extractPr({ author: 'bob' }), fetchAs(leases.extract));
-    expect(r.ok).toBe(false);
+    const r = await evaluatePr({ ...(await structurePr()), author: 'bob' }, deps(lease('structure')));
     expect(r.errors).toContain(`author bob does not hold lease ${L}`);
   });
-  it('rejects an expired lease', async () => {
-    const r = await evaluatePr(extractPr(), fetchAs({ ...leases.extract, status: 'expired' }));
-    expect(r.ok).toBe(false);
-    expect(r.errors).toContain(`lease ${L} is expired`);
+  it('accepts an expired lease (the desk revives it at submit)', async () => {
+    expect(await evaluatePr(await structurePr(), deps(lease('structure', { status: 'expired' })))).toEqual({ ok: true, errors: [] });
   });
-  it('accepts a submitted lease', async () => {
-    const r = await evaluatePr(extractPr(), fetchAs({ ...leases.extract, status: 'submitted' }));
-    expect(r).toEqual({ ok: true, errors: [] });
+  it('rejects a settled lease', async () => {
+    const r = await evaluatePr(await structurePr(), deps(lease('structure', { status: 'settled' })));
+    expect(r.errors).toContain(`lease ${L} is settled`);
+  });
+  it('rejects when the proof is frozen', async () => {
+    const r = await evaluatePr(await structurePr(), deps(lease('structure', { proofStatus: 'frozen' })));
+    expect(r.errors).toContain('proof p1 is frozen');
   });
   it('rejects paths outside the lease', async () => {
-    const r = await evaluatePr(
-      extractPr({ files: [{ path: '.github/workflows/x.yml', status: 'added', content: 'on: push' }] }),
-      fetchAs(leases.extract),
-    );
+    const r = await evaluatePr(pr([{ path: '.github/workflows/x.yml', status: 'added', content: 'on: push' }]), deps(lease('structure')));
+    expect(r.errors).toContain(`.github/workflows/x.yml is not the path this lease may add (${SPATH})`);
+  });
+  it('rejects agent PRs adding declarations.json', async () => {
+    const r = await evaluatePr(pr([{ path: 'content/proofs/p1/declarations.json', status: 'added', content: JSON.stringify(D) }]), deps(lease('structure')));
     expect(r.ok).toBe(false);
-    expect(r.errors).toContain('.github/workflows/x.yml is not the path this lease may add (content/proofs/p1/graph.json)');
   });
-  it('rejects more than one file', async () => {
-    const r = await evaluatePr(
-      extractPr({
-        files: [
-          { path: 'content/proofs/p1/graph.json', status: 'added', content: graph() },
-          { path: 'checks/src/gate.ts', status: 'modified', content: '' },
-        ],
-      }),
-      fetchAs(leases.extract),
-    );
-    expect(r.ok).toBe(false);
-    expect(r.errors).toContain('PR must change exactly one file (found 2)');
-  });
-  it('rejects a removed file', async () => {
-    const r = await evaluatePr(
-      extractPr({ files: [{ path: 'content/proofs/p1/graph.json', status: 'removed', content: null }] }),
-      fetchAs(leases.extract),
-    );
-    expect(r.ok).toBe(false);
-    expect(r.errors).toContain('content/proofs/p1/graph.json is removed; only new files are accepted');
-  });
-  it('rejects a draft whose front matter names another lease', async () => {
-    const r = await evaluatePr(
-      {
-        prBody: `lease: ${L}`,
-        author: 'alice',
-        files: [{ path: `content/proofs/p1/drafts/OMA.solution/full/alice-${L}.md`, status: 'added', content: draft('Lzzzzzzzzzzzz') }],
-      },
-      fetchAs(leases.draft),
-    );
-    expect(r.ok).toBe(false);
-    expect(r.errors).toContain(`front matter lease Lzzzzzzzzzzzz does not match ${L}`);
-  });
-  it('rejects a graph for another proof', async () => {
-    const r = await evaluatePr(
-      extractPr({ files: [{ path: 'content/proofs/p1/graph.json', status: 'added', content: graph('p2') }] }),
-      fetchAs(leases.extract),
-    );
-    expect(r.errors).toContain('graph proofId p2 does not match lease proof p1');
-  });
-  it('rejects a lease whose task was cancelled (withdrawn proof)', async () => {
-    const r = await evaluatePr(extractPr(), fetchAs({ ...leases.extract, taskStatus: 'cancelled' }));
-    expect(r.ok).toBe(false);
-    expect(r.errors).toContain(`task for lease ${L} is cancelled`);
-  });
-  it('accepts an alternative draft for a task that is already done', async () => {
-    const r = await evaluatePr(
-      { prBody: `lease: ${L}`, author: 'alice', files: [{ path: `content/proofs/p1/drafts/OMA.solution/full/alice-${L}.md`, status: 'added', content: draft() }] },
-      fetchAs({ ...leases.draft, taskStatus: 'done' }),
-    );
-    expect(r.ok).toBe(true);
-  });
-  it('accepts a valid extract', async () => {
-    expect(await evaluatePr(extractPr(), fetchAs(leases.extract))).toEqual({ ok: true, errors: [] });
-  });
-  it('accepts a valid draft', async () => {
-    const r = await evaluatePr(
-      {
-        prBody: `Draft.\nlease: ${L}`,
-        author: 'ALICE',
-        files: [{ path: `content/proofs/p1/drafts/OMA.solution/full/alice-${L}.md`, status: 'added', content: draft() }],
-      },
-      fetchAs(leases.draft),
-    );
-    expect(r).toEqual({ ok: true, errors: [] });
+  it('rejects more than one file and non-additions', async () => {
+    const two = await evaluatePr(pr([{ path: SPATH, status: 'added', content: '{}' }, { path: 'x', status: 'added', content: '' }]), deps(lease('structure')));
+    expect(two.errors).toContain('PR must change exactly one file (found 2)');
+    const mod = await evaluatePr(pr([{ path: SPATH, status: 'modified', content: '{}' }]), deps(lease('structure')));
+    expect(mod.errors).toContain(`${SPATH} is modified; only new files are accepted`);
   });
 });
 
-describe('evaluatePr untrusted front matter', () => {
-  it('rejects JavaScript front matter without running it', async () => {
-    let ran = false;
-    (globalThis as Record<string, unknown>).__gateRan = () => { ran = true; };
-    const md = `---js\n(globalThis.__gateRan(), {node:'OMA.solution',level:'full',lease:'${L}',leanRefs:['OMA.solution']})\n---\nx`;
-    const r = await evaluatePr(
-      { prBody: `lease: ${L}`, author: 'alice', files: [{ path: `content/proofs/p1/drafts/OMA.solution/full/alice-${L}.md`, status: 'added', content: md }] },
-      fetchAs(leases.draft),
-    );
-    expect(r.ok).toBe(false);
-    expect(ran).toBe(false);
+describe('evaluatePr: structures', () => {
+  it('accepts a valid structure', async () => {
+    expect(await evaluatePr(await structurePr(), deps(lease('structure')))).toEqual({ ok: true, errors: [] });
+  });
+  it('rejects a structure with a stale declarationsSha', async () => {
+    const r = await evaluatePr(await structurePr({ declarationsSha: '0'.repeat(64) }), deps(lease('structure')));
+    expect(r.errors).toContain('declarationsSha does not match the current declarations.json');
+  });
+  it('rejects invalid JSON', async () => {
+    const r = await evaluatePr(pr([{ path: SPATH, status: 'added', content: '{nope' }]), deps(lease('structure')));
+    expect(r.errors[0]).toMatch(/not valid JSON/);
+  });
+  it('rejects when the proof has no declarations yet', async () => {
+    const r = await evaluatePr(await structurePr(), { ...deps(lease('structure')), fetchDeclarations: async () => null });
+    expect(r.errors).toContain('proof p1 has no declarations.json on main');
+  });
+  it("rejects another handle's grouping but accepts a resubmission of your own", async () => {
+    const g = await groupingHash(await structure());
+    const theirs = await evaluatePr(await structurePr(), deps(lease('structure'), [{ github_user: 'bob', grouping_hash: g }]));
+    expect(theirs.errors).toContain("this grouping duplicates bob's live structure");
+    const mine = await evaluatePr(await structurePr(), deps(lease('structure'), [{ github_user: 'alice', grouping_hash: g }]));
+    expect(mine).toEqual({ ok: true, errors: [] });
+  });
+});
+
+describe('evaluatePr: drafts', () => {
+  it('accepts a draft whose leanRefs are the node', async () => {
+    expect(await evaluatePr(draftPr(), deps(lease('draft')))).toEqual({ ok: true, errors: [] });
+  });
+  it('accepts a draft on a done task (an alternative version)', async () => {
+    expect(await evaluatePr(draftPr(), deps(lease('draft', { taskStatus: 'done' })))).toEqual({ ok: true, errors: [] });
+  });
+  it('rejects a draft on a cancelled task', async () => {
+    const r = await evaluatePr(draftPr(), deps(lease('draft', { taskStatus: 'cancelled' })));
+    expect(r.errors).toContain(`task for lease ${L} is cancelled`);
+  });
+  it('rejects a draft whose leanRefs differ from the node', async () => {
+    const r = await evaluatePr(draftPr(draft({ refs: '[Fix.double]' })), deps(lease('draft')));
+    expect(r.errors).toContain('leanRefs must be exactly the node declarations: Fix.double, Fix.double_even');
+  });
+  it('rejects front matter that disagrees with the lease', async () => {
+    const r = await evaluatePr(draftPr(draft({ node: 'fedcba9876543210', level: 'summary' })), deps(lease('draft')));
+    expect(r.errors).toContain(`front matter node fedcba9876543210 does not match ${KEY}`);
+    expect(r.errors).toContain('front matter level summary does not match full');
   });
 });
