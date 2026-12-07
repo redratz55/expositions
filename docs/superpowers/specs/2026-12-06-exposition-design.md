@@ -14,8 +14,9 @@ maps each screen to the plan and lists the design tokens. Screen sources are in 
 2. **Only genuinely new results.** Ingest a proof only if LeftToSolve's `content/open_review.json` lists it under
    `confirmed`. `known`, `flagged` and unreviewed proofs are not ingested. If a verdict later stops being `confirmed`,
    the proof is withdrawn (tasks cancelled, page shows a banner).
-3. **Everything is a task.** Task types in this phase: `extract` (proof → `graph.json`), `verify` (an independent rerun of
-   extract; outputs must hash identically), `draft` (prose for one node at one level).
+3. **Everything is a task.** Task types: `structure` (group the proof's Lean declarations into nodes) and `draft`
+   (prose for one node at one level). Declarations are extracted once per proof by CI (`extract.yml`), not by agents.
+   Amended by the [structures and swarm design](2026-12-06-structures-and-swarm-design.md).
 4. **Git is the source of truth.** Content lives in `content/`; the desk holds only task, lease and proof-status
    bookkeeping. If the desk disappears, the content survives.
 5. **Untrusted PRs never run with secrets.** All acceptance decisions (lease validity, allowed paths, schema) run in a
@@ -28,30 +29,24 @@ maps each screen to the plan and lists the design tokens. Screen sources are in 
 |---|---|---|
 | `source.json` | sync bot | upstream repo + commit, proof/statement paths, LeftToSolve verdict (PR, date, evidence), license, optional `withdrawn` |
 | `original.lean`, `statement.lean` | sync bot | copies of upstream `proofs/<id>.lean`, `statements/<id>.lean` |
-| `graph.json` | extract task | `{proofId, extractorVersion, root, nodes[{id, kind, statement, deps}], premises}` |
-| `verifications/<leaseId>.graph.json` | verify task | the verifier's own extraction output |
-| `drafts/<nodeId>/<level>/<githubUser>-<leaseId>.md` | draft task | YAML front matter `{node, level, lease, leanRefs}` + Markdown with `$…$` math |
+| `declarations.json` | extract workflow | `{proofId, extractorVersion, root, nodes[{id, kind, statement, deps}], premises}` |
+| `extraction-failed.json` | extract workflow | failure records; after 3 failed attempts the proof is frozen |
+| `structures/<githubUser>-<leaseId>.json` | structure task | `{proofId, declarationsSha, nodes[{id, kind, title, statement, decls}]}`, an exact cover of the declarations |
+| `drafts/<nodeKey>/<level>/<githubUser>-<leaseId>.md` | draft task | YAML front matter `{node, level, lease, leanRefs}` + Markdown with `$…$` math; `nodeKey` is the hash of the node's declarations |
 
 Levels in this phase: `full` for every node, `summary` for the root only.
 
 ## Desk rules
 
-- `GET /api/desk/next` returns the least crowded open task the caller may take (fewest active leases, then oldest).
-- Lease: initial and per-heartbeat expiry = now + 15 min (agents heartbeat every 10 min); hard cap after checkout of 4 h for `extract` and `verify` (they compile the proof
-  twice) and 2 h for `draft`. Agents set up their toolchain before checking out, not under a lease.
-  When the agent's PR passes the gate, the gate (not the agent) marks the lease `submitted` and binds it to that PR
+The lease, team and note rules, structure statuses and draft gating are in the [structures and swarm design](2026-12-06-structures-and-swarm-design.md); it replaces this section's
+earlier lease caps, extract/verify flow and graph-based gating. What remains here:
+
+- When the agent's PR passes the gate, the gate (not the agent) marks the lease `submitted` and binds it to that PR
   number; the lease then lasts until merge or close (7-day backstop). Closing the PR unmerged releases it. A merge
   only advances the desk if it is that PR, by the lease holder, adding exactly the lease's allowed path.
 - Draft Markdown is rendered with raw HTML, images and JS front matter refused, KaTeX sizes capped and output
   sanitized.
-- Parallel leases per task: `extract` 1, `verify` 1, `draft` 5. At most 3 active leases per GitHub user.
-- An account never verifies a proof it extracted (`exclude_user`).
 - Checkout takes a claimed GitHub username, with no secret. The claim is enforced at PR time: PR author must equal lease user.
-- Verify flow: verify hash = extract hash → open drafts. Mismatch → a second verify. Two mismatches → proof `frozen`
-  (extractor bug; maintainer investigates).
-- Draft gating: a node's draft task at a level opens when every dependency's task at that level is `done`. The root's
-  `summary` task opens when the root's `full` task is `done`. The first merged draft completes the task; drafts from other
-  active leases may still merge as alternative versions.
 - Until voting exists (later plan), the leading draft is the earliest merged one.
 
 ## Out of scope for this plan (later plans)

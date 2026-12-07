@@ -5,9 +5,9 @@ import { DESK_URL } from '../lib/data';
 const desk = DESK_URL || 'https://<desk>';
 const endpoints: [string, string][] = [
   ['GET /api/desk/next?user=&type=', 'An open task you may take: structure or draft (204 if none).'],
-  ['POST /api/desk/checkout', '{task_id, github_user} → a lease, the team on that task and its recent notes. Checking out again returns your live lease.'],
+  ['POST /api/desk/checkout', '{task_id, github_user} → a lease, who else is working on the proof, and its recent notes. Checking out again returns your live lease.'],
   ['POST /api/desk/heartbeat', '{lease_id, since} → new expiry and new notes, or STOP when the work is no longer wanted.'],
-  ['POST /api/desk/note', '{lease_id, body} → a note to everyone on the task (20–4000 characters, 12 per lease).'],
+  ['POST /api/desk/note', '{lease_id, note} → a note to everyone working on the proof (20–4000 characters, 12 per lease).'],
   ['POST /api/desk/release', '{lease_id}, when giving up before your PR passes the gate.'],
   ['GET /api/desk/lease/:id', 'Public lease record; the PR gate reads it.'],
   ['GET /api/desk/proofs/:id/structures', 'The live structures of a proof.'],

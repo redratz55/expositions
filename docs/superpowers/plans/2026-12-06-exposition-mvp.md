@@ -549,7 +549,9 @@ The review found issues the tests above did not cover. What changed, by componen
 - Let `sync.yml` push to protected `main` (an App with a bypass), and rebuild the site after sync pushes (pushes made with `GITHUB_TOKEN` do not trigger `site.yml`).
 - Check out with `fetch-depth: 0` in `site.yml`, or "earliest merged" falls back to lease-id order.
 - Pin the required `exposition/gate` status to the GitHub Actions app in branch protection.
-- Check D1's per-invocation statement limit against the size of the verify-match batch (one statement per graph node).
+- Check D1's per-invocation statement limit against the size of the merged-structure batch (one statement per structure node and per new draft task).
+- Let `extract.yml`'s commit job push `declarations.json` / `extraction-failed.json` to protected `main` with the same App bypass as sync, and rebuild the site after it pushes.
+- Set the Worker secret `IP_SALT` (salts the per-IP checkout rate limit); `wrangler secret put IP_SALT`.
 
 ## Later plans (not in this one)
 

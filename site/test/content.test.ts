@@ -112,3 +112,11 @@ describe('build', () => {
     expect(existsSync(path.join(SITE, 'dist', 'proofs', 'demo', 'blueprint.tex'))).toBe(true);
   }, 180_000);
 });
+
+describe('join.txt', () => {
+  it('join.txt names every route and path', () => {
+    const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
+    for (const s of ['/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions'])
+      expect(txt).toContain(s);
+  });
+});
