@@ -52,6 +52,8 @@ export const LEASE_MS = 15 * 60_000;
 export const HARD_CAP_MS: Record<TaskType, number> = { extract: 240 * 60_000, verify: 240 * 60_000, draft: 120 * 60_000 };
 export const MAX_LEASES: Record<TaskType, number> = { extract: 1, verify: 1, draft: 5 };
 export const MAX_USER_LEASES = 3;
+/** Backstop for submitted leases whose PR is never merged or closed-and-reported. */
+export const SUBMITTED_MS = 7 * 24 * 3600_000;
 
 export type TaskRow = {
   id: string; proof_id: string; type: TaskType; node_id: string | null; level: Level | null; status: TaskStatus;

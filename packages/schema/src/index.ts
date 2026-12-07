@@ -97,10 +97,16 @@ export async function canonicalHash(value: unknown): Promise<string> {
 }
 
 export function parseDraft(md: string): { frontmatter: DraftFrontmatter; body: string } {
+  // Drafts are untrusted. gray-matter would eval `---js` front matter, so only a plain YAML fence is
+  // accepted, and the JS engines are replaced with ones that refuse.
+  if (!/^---\r?\n/.test(md)) throw new Error('invalid draft: must start with a "---" YAML front matter fence');
+  const refuse = () => {
+    throw new Error('only YAML front matter is allowed');
+  };
   let parsed: matter.GrayMatterFile<string>;
   try {
-    // Pass a fresh options object so gray-matter does not serve a cached result.
-    parsed = matter(md, {});
+    // A fresh options object also keeps gray-matter from serving a cached result.
+    parsed = matter(md, { language: 'yaml', engines: { js: refuse, javascript: refuse, coffee: refuse, coffeescript: refuse, cson: refuse } } as Parameters<typeof matter>[1]);
   } catch (e) {
     throw new Error(`invalid draft: ${(e as Error).message}`);
   }

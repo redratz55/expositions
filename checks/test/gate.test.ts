@@ -108,3 +108,17 @@ describe('evaluatePr', () => {
     expect(r).toEqual({ ok: true, errors: [] });
   });
 });
+
+describe('evaluatePr untrusted front matter', () => {
+  it('rejects JavaScript front matter without running it', async () => {
+    let ran = false;
+    (globalThis as Record<string, unknown>).__gateRan = () => { ran = true; };
+    const md = `---js\n(globalThis.__gateRan(), {node:'OMA.solution',level:'full',lease:'${L}',leanRefs:['OMA.solution']})\n---\nx`;
+    const r = await evaluatePr(
+      { prBody: `lease: ${L}`, author: 'alice', files: [{ path: `content/proofs/p1/drafts/OMA.solution/full/alice-${L}.md`, status: 'added', content: md }] },
+      fetchAs(leases.draft),
+    );
+    expect(r.ok).toBe(false);
+    expect(ran).toBe(false);
+  });
+});

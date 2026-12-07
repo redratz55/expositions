@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:test';
 import { beforeEach, expect, it } from 'vitest';
-import { checkout, createTask, expireLeases, heartbeat, nextTask, submit } from '../src/leases';
+import { checkout, createTask, expireLeases, heartbeat, nextTask, release, releaseSubmitted, submit } from '../src/leases';
 import { resetDb } from './reset';
 
 beforeEach(async () => {
@@ -47,7 +47,7 @@ it('expired lease rejects heartbeat and frees the slot', async () => {
 it('submitted leases never expire', async () => {
   const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 0);
   const l = await checkout(env.DB, t.id, 'alice', 0);
-  await submit(env.DB, l.id, 7);
+  await submit(env.DB, l.id, 7, 0);
   expect(await expireLeases(env.DB, 999 * 60_000)).toBe(0);
 });
 it('caps active leases per user at 3', async () => {
@@ -60,4 +60,20 @@ it('next returns the least crowded task first', async () => {
   const b = await createTask(env.DB, { proofId: 'p', type: 'draft', nodeId: 'B', level: 'full', status: 'open' }, 1);
   await checkout(env.DB, a.id, 'u1', 2);
   expect((await nextTask(env.DB, { githubUser: 'u2', now: 3 }))?.id).toBe(b.id);
+});
+
+it('submitted leases end after a 7-day backstop', async () => {
+  const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 0);
+  const l = await checkout(env.DB, t.id, 'alice', 0);
+  await submit(env.DB, l.id, 7, 60_000);
+  expect(await expireLeases(env.DB, 60_000 + 7 * 24 * 3600_000 - 1)).toBe(0);
+  expect(await expireLeases(env.DB, 60_000 + 7 * 24 * 3600_000)).toBe(1);
+});
+it('public release only frees active leases', async () => {
+  const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 0);
+  const l = await checkout(env.DB, t.id, 'alice', 0);
+  await submit(env.DB, l.id, 7, 0);
+  await expect(release(env.DB, l.id, 1)).rejects.toMatchObject({ code: 'lease_not_active' });
+  await releaseSubmitted(env.DB, l.id);
+  expect((await env.DB.prepare('SELECT status FROM leases WHERE id = ?').bind(l.id).first<{ status: string }>())?.status).toBe('released');
 });

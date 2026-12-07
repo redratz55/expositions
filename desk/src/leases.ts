@@ -1,6 +1,6 @@
 import { newLeaseId, type Level, type TaskType } from '@exposition/schema';
 import {
-  DeskError, HARD_CAP_MS, LEASE_MS, MAX_LEASES, MAX_USER_LEASES, toLease, toTask,
+  DeskError, HARD_CAP_MS, LEASE_MS, SUBMITTED_MS, MAX_LEASES, MAX_USER_LEASES, toLease, toTask,
   type Lease, type LeaseRow, type Task, type TaskRow,
 } from './types';
 
@@ -129,20 +129,40 @@ export async function heartbeat(db: D1Database, leaseId: string, now: number): P
   return { ...lease, expiresAt };
 }
 
+/** Public: an agent gives up an active lease. Lease ids are public, so submitted leases are not releasable here. */
 export async function release(db: D1Database, leaseId: string, _now: number): Promise<void> {
   const lease = await getLeaseRow(db, leaseId);
   if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
-  if (lease.status !== 'active' && lease.status !== 'submitted') throw new DeskError('lease_not_active');
-  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ?`).bind(leaseId).run();
+  if (lease.status !== 'active') throw new DeskError('lease_not_active');
+  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status = 'active'`).bind(leaseId).run();
 }
 
-export async function submit(db: D1Database, leaseId: string, prNumber: number): Promise<Lease> {
-  const lease = await requireActive(db, leaseId);
-  await db.prepare(`UPDATE leases SET status = 'submitted', pr_number = ? WHERE id = ? AND status = 'active'`).bind(prNumber, leaseId).run();
-  return { ...lease, status: 'submitted', prNumber };
+/** Admin: release a lease whose PR was closed without merging (also works on active leases). */
+export async function releaseSubmitted(db: D1Database, leaseId: string): Promise<void> {
+  const lease = await getLeaseRow(db, leaseId);
+  if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
+  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status IN ('active','submitted')`).bind(leaseId).run();
+}
+
+/**
+ * Admin (called by the gate once a PR passes): binds the lease to its PR and stops the hard cap.
+ * A submitted lease lasts until its PR is merged or closed, with a 7-day backstop.
+ * Re-submitting the same PR (the gate runs again on every push) is a no-op.
+ */
+export async function submit(db: D1Database, leaseId: string, prNumber: number, now: number): Promise<Lease> {
+  const lease = await getLeaseRow(db, leaseId);
+  if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
+  if (lease.status === 'submitted' && lease.prNumber === prNumber) return lease;
+  if (lease.status !== 'active') throw new DeskError('lease_not_active');
+  const expiresAt = now + SUBMITTED_MS;
+  await db
+    .prepare(`UPDATE leases SET status = 'submitted', pr_number = ?, expires_at = ? WHERE id = ? AND status = 'active'`)
+    .bind(prNumber, expiresAt, leaseId)
+    .run();
+  return { ...lease, status: 'submitted', prNumber, expiresAt };
 }
 
 export async function expireLeases(db: D1Database, now: number): Promise<number> {
-  const res = await db.prepare(`UPDATE leases SET status = 'expired' WHERE status = 'active' AND expires_at <= ?`).bind(now).run();
+  const res = await db.prepare(`UPDATE leases SET status = 'expired' WHERE status IN ('active','submitted') AND expires_at <= ?`).bind(now).run();
   return res.meta.changes;
 }

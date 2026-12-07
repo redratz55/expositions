@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:test';
 import { beforeEach, expect, it } from 'vitest';
 import { ingestProof, onMerged, withdrawProof } from '../src/advance';
-import { checkout, expireLeases, nextTask } from '../src/leases';
+import { checkout, createTask, expireLeases, nextTask, submit } from '../src/leases';
 import { resetDb } from './reset';
 
 const graph = { root: 'R', nodes: [{ id: 'A', deps: [] }, { id: 'B', deps: ['A'] }, { id: 'R', deps: ['A', 'B'] }] };
@@ -23,7 +23,8 @@ async function work(user: string, type: 'extract' | 'verify' | 'draft', extra: {
   const t = await nextTask(env.DB, { githubUser: user, type, now });
   expect(t, `${user} should get a ${type} task`).not.toBeNull();
   const l = await checkout(env.DB, t!.id, user, now);
-  await onMerged(env.DB, { leaseId: l.id, prNumber: ++pr, author: user, ...extra }, now);
+  await submit(env.DB, l.id, ++pr, now);
+  await onMerged(env.DB, { leaseId: l.id, prNumber: pr, author: user, ...extra }, now);
   return { task: t!, lease: l };
 }
 
@@ -31,6 +32,7 @@ it('verify task excludes extract author', async () => {
   await ingestProof(env.DB, 'p', 0);
   const ex = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
   const l = await checkout(env.DB, ex!.id, 'alice', 0);
+  await submit(env.DB, l.id, 1, 0);
   await onMerged(env.DB, { leaseId: l.id, prNumber: 1, author: 'alice', graphSha: 'h1' }, 1);
   expect(await nextTask(env.DB, { githubUser: 'alice', type: 'verify', now: 2 })).toBeNull();
   expect(await nextTask(env.DB, { githubUser: 'bob', type: 'verify', now: 2 })).not.toBeNull();
@@ -95,10 +97,67 @@ it('onMerged is idempotent', async () => {
   await ingestProof(env.DB, 'p', 0);
   const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
   const l = await checkout(env.DB, t!.id, 'alice', 0);
+  await submit(env.DB, l.id, 1, 0);
   const ev = { leaseId: l.id, prNumber: 1, author: 'alice', graphSha: 'h1' };
   await onMerged(env.DB, ev, 1);
   await onMerged(env.DB, ev, 2);
   expect(await rows(`SELECT id FROM tasks WHERE type = 'verify'`)).toHaveLength(1);
   await ingestProof(env.DB, 'p', 3);
   expect(await rows(`SELECT id FROM tasks WHERE type = 'extract'`)).toHaveLength(1);
+});
+
+it('withdrawProof also releases submitted leases', async () => {
+  await ingestProof(env.DB, 'p', 0);
+  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
+  const l = await checkout(env.DB, t!.id, 'alice', 0);
+  await submit(env.DB, l.id, 3, 0);
+  await withdrawProof(env.DB, 'p', 'verdict changed to known', 1);
+  expect((await rows('SELECT status FROM leases WHERE id = ?', l.id))[0].status).toBe('released');
+});
+
+it('rejects a merge event from someone other than the lease holder', async () => {
+  await ingestProof(env.DB, 'p', 0);
+  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
+  const l = await checkout(env.DB, t!.id, 'alice', 0);
+  await submit(env.DB, l.id, 4, 0);
+  await expect(onMerged(env.DB, { leaseId: l.id, prNumber: 4, author: 'mallory', graphSha: 'h' }, 1)).rejects.toMatchObject({ code: 'bad_request' });
+  expect(await proofStatus()).toBe('extracting');
+  expect((await rows('SELECT status FROM leases WHERE id = ?', l.id))[0].status).toBe('submitted');
+});
+
+it('rejects a merge event for another PR or an unsubmitted lease', async () => {
+  await ingestProof(env.DB, 'p', 0);
+  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
+  const l = await checkout(env.DB, t!.id, 'alice', 0);
+  await expect(onMerged(env.DB, { leaseId: l.id, prNumber: 4, author: 'alice', graphSha: 'h' }, 1)).rejects.toMatchObject({ code: 'lease_not_active' });
+  await submit(env.DB, l.id, 4, 0);
+  await expect(onMerged(env.DB, { leaseId: l.id, prNumber: 5, author: 'alice', graphSha: 'h' }, 1)).rejects.toMatchObject({ code: 'bad_request' });
+  expect(await proofStatus()).toBe('extracting');
+});
+
+it('a verify merge on a proof that is no longer verifying does not advance it again', async () => {
+  await ingestProof(env.DB, 'p', 0);
+  await work('alice', 'extract', { graphSha: 'h1' });
+  await work('bob', 'verify', { graphSha: 'h1', graph });
+  const drafts = (await rows(`SELECT COUNT(*) AS n FROM tasks WHERE type = 'draft'`))[0].n;
+  // A stray second verify task (e.g. left over from a race) is checked out and merged.
+  const extra = await createTask(env.DB, { proofId: 'p', type: 'verify', status: 'open' }, 2);
+  const l = await checkout(env.DB, extra.id, 'carol', 2);
+  await submit(env.DB, l.id, 99, 2);
+  await onMerged(env.DB, { leaseId: l.id, prNumber: 99, author: 'carol', graphSha: 'h9', graph }, 3);
+  expect(await proofStatus()).toBe('drafting');
+  expect((await rows(`SELECT COUNT(*) AS n FROM tasks WHERE type = 'draft'`))[0].n).toBe(drafts);
+  expect((await rows('SELECT mismatches FROM proofs WHERE id = ?', 'p'))[0].mismatches).toBe(0);
+  expect((await rows('SELECT status FROM leases WHERE id = ?', l.id))[0].status).toBe('completed');
+});
+
+it('an extract merge on a proof past extraction does not overwrite its hash', async () => {
+  await ingestProof(env.DB, 'p', 0);
+  await work('alice', 'extract', { graphSha: 'h1' });
+  const extra = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 2);
+  const l = await checkout(env.DB, extra.id, 'carol', 2);
+  await submit(env.DB, l.id, 98, 2);
+  await onMerged(env.DB, { leaseId: l.id, prNumber: 98, author: 'carol', graphSha: 'h2' }, 3);
+  expect((await rows('SELECT graph_sha, extract_user FROM proofs WHERE id = ?', 'p'))[0]).toEqual({ graph_sha: 'h1', extract_user: 'alice' });
+  expect(await rows(`SELECT id FROM tasks WHERE type = 'verify'`)).toHaveLength(1);
 });

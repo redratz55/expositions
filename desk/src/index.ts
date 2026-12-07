@@ -3,7 +3,7 @@ import { cors } from 'hono/cors';
 import { z } from 'zod';
 import { GITHUB_USER_RE, LEASE_ID_RE, TaskType } from '@exposition/schema';
 import { ingestProof, onMerged, withdrawProof } from './advance';
-import { checkout, expireLeases, getLease, heartbeat, nextTask, release, submit } from './leases';
+import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
 import { DeskError, type DeskErrorCode, type Task } from './types';
 
 export interface Env {
@@ -111,12 +111,6 @@ app.post('/api/desk/release', async (c) => {
   return c.body(null, 204);
 });
 
-app.post('/api/desk/submit', async (c) => {
-  const b = await body(c, z.object({ lease_id: LeaseId, pr_number: z.number().int().positive() }));
-  await submit(c.env.DB, b.lease_id, b.pr_number);
-  return c.json({ status: 'submitted' });
-});
-
 app.get('/api/desk/lease/:id', async (c) => {
   const id = c.req.param('id');
   if (!LEASE_ID_RE.test(id)) throw new DeskError('not_found');
@@ -131,6 +125,7 @@ app.get('/api/desk/lease/:id', async (c) => {
     level: l.task.level,
     github_user: l.githubUser,
     status: l.status,
+    task_status: l.task.status,
   });
 });
 
@@ -174,6 +169,23 @@ app.post('/api/admin/events/merged', async (c) => {
   const ev = await body(c, MergedEventBody);
   await onMerged(c.env.DB, ev, Date.now());
   return c.json({ ok: true });
+});
+
+// Called by gate.yml once a PR passes: binds the lease to the PR and stops its hard cap.
+app.post('/api/admin/leases/:id/submit', async (c) => {
+  const id = LeaseId.safeParse(c.req.param('id'));
+  if (!id.success) throw new DeskError('not_found');
+  const b = await body(c, z.object({ pr_number: z.number().int().positive() }));
+  await submit(c.env.DB, id.data, b.pr_number, Date.now());
+  return c.json({ status: 'submitted' });
+});
+
+// Called by pr-closed.yml when an agent PR is closed without merging.
+app.post('/api/admin/leases/:id/release', async (c) => {
+  const id = LeaseId.safeParse(c.req.param('id'));
+  if (!id.success) throw new DeskError('not_found');
+  await releaseSubmitted(c.env.DB, id.data);
+  return c.json({ status: 'released' });
 });
 
 app.post('/api/admin/proofs/:id/withdraw', async (c) => {

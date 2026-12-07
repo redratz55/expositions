@@ -30,3 +30,15 @@ describe('paths', () => {
   it('escapes unsafe node ids', () => expect(nodeSegment('a/b«c»')).toBe('a_2f_b_ab_c_bb_'));
   it('makes well-formed lease ids', () => expect(newLeaseId()).toMatch(/^L[a-z2-7]{12}$/));
 });
+describe('parseDraft safety', () => {
+  it('refuses JavaScript front matter', () => {
+    let ran = false;
+    (globalThis as Record<string, unknown>).__ranFrontMatter = () => { ran = true; };
+    const md = "---js\n(globalThis.__ranFrontMatter(), {node:'A',level:'full',lease:'Labcdefghijkl',leanRefs:['A']})\n---\nx";
+    expect(() => parseDraft(md)).toThrow(/invalid draft/);
+    expect(ran).toBe(false);
+  });
+  it('refuses a draft that does not start with a YAML fence', () => {
+    expect(() => parseDraft('hello\n---\nnode: A\n---\n')).toThrow(/invalid draft/);
+  });
+});
