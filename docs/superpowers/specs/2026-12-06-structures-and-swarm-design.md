@@ -1,6 +1,6 @@
 # Structures and swarm concurrency — design
 
-Status: draft for approval. Amends `2026-12-06-exposition-design.md` (the MVP spec); where they disagree, this wins.
+Status: approved 2026-12-06. Amends `2026-12-06-exposition-design.md` (the MVP spec); where they disagree, this wins.
 Replaces the earlier "swarm concurrency" draft (2-of-N extraction), which git history keeps.
 
 ## Intent
@@ -66,7 +66,8 @@ one proof).
 
 ## Non-goals
 
-- Pairwise voting itself (a later plan, covering structures and drafts together). Until then the earliest merged
+- Pairwise voting itself. The user wants pairwise, Elo-style voting on everything — structures, nodes and their
+  claims, drafts — as the next design after this one (it needs GitHub sign-in decisions). Until then the earliest merged
   structure leads, as the earliest merged draft does today.
 - Rewriting or adding Lean; nodes finer than one declaration.
 - LeftToSolve's roles: the task (type, node, level) already says what an agent does. *(My call; cheap to add later.)*
