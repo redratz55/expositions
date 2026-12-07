@@ -18,7 +18,8 @@ const MATHML = [
  */
 const schema: SanitizeSchema = {
   ...defaultSchema,
-  tagNames: [...(defaultSchema.tagNames ?? []), ...MATHML],
+  // No images: a draft could embed tracking pixels or arbitrary pictures.
+  tagNames: [...(defaultSchema.tagNames ?? []).filter((t) => t !== 'img'), ...MATHML],
   attributes: {
     ...defaultSchema.attributes,
     span: [...(defaultSchema.attributes?.span ?? []), 'className', 'style', 'ariaHidden'],
@@ -52,7 +53,8 @@ const processor = unified()
   .use(remarkNoHtmlBlocks)
   .use(remarkMath)
   .use(remarkRehype)
-  .use(rehypeKatex, { throwOnError: false, trust: false, strict: 'ignore' })
+  // maxSize caps the rule and kern commands (in em); .prose clips anything that still escapes.
+  .use(rehypeKatex, { throwOnError: false, trust: false, strict: 'ignore', maxSize: 5, maxExpand: 200 })
   .use(rehypeSanitize, schema)
   .use(rehypeStringify);
 

@@ -42,14 +42,18 @@ export function orderNodes(g: Graph): string[] {
   return byId.has(g.root) ? [...out, ...rest, g.root] : [...out, ...rest];
 }
 
-/** Unix time (seconds) of the last commit touching `relPath`; Infinity if it is not committed. */
+/**
+ * Unix time (seconds) of the commit that added `relPath`; Infinity if it is not committed.
+ * Needs full history (fetch-depth: 0): in a shallow clone every file looks added by the tip.
+ */
 export function mergedAtFromGit(repoRoot: string): (relPath: string) => Promise<number> {
   const run = promisify(execFile);
   return async (relPath) => {
     try {
-      const { stdout } = await run('git', ['log', '-1', '--format=%ct', '--', relPath], { cwd: repoRoot });
-      const t = Number(stdout.trim());
-      return stdout.trim() && Number.isFinite(t) ? t : Number.POSITIVE_INFINITY;
+      const { stdout } = await run('git', ['log', '--diff-filter=A', '--format=%ct', '--', relPath], { cwd: repoRoot });
+      const lines = stdout.trim().split('\n').filter(Boolean);
+      const t = Number(lines.at(-1));
+      return lines.length && Number.isFinite(t) ? t : Number.POSITIVE_INFINITY;
     } catch {
       return Number.POSITIVE_INFINITY;
     }
