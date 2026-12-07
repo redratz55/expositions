@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { SourceRecord } from '@exposition/schema';
-import { planSync, type OpenReview } from './plan';
+import { deskCalls, planSync, type OpenReview } from './plan';
 
 const UPSTREAM_URL = 'https://github.com/lefttosolve2/open-math-agents.git';
 const BOT = { name: 'exposition-bot', email: 'exposition-bot@users.noreply.github.com' };
@@ -92,15 +92,15 @@ async function main() {
     const today = new Date().toISOString().slice(0, 10);
     const plan = planSync({ review, ingested: readIngested(contentDir), available, commit, today, max, only: values.only });
 
+    for (const k of plan.skipped) console.warn(`sync: skipping ${k.id}: ${k.error}`);
     if (values['dry-run']) {
       console.log(JSON.stringify(plan, null, 2));
       return;
     }
-    if (!plan.ingest.length && !plan.withdraw.length) {
-      console.log('sync: nothing to do');
-      return;
-    }
+    if (!plan.ingest.length && !plan.withdraw.length) console.log('sync: no content changes');
+    else await writeAndPush();
 
+    async function writeAndPush() {
     for (const rec of plan.ingest) {
       const dir = path.join(contentDir, 'proofs', rec.id);
       mkdirSync(dir, { recursive: true });
@@ -120,9 +120,22 @@ async function main() {
     git(repo, '-c', `user.name=${BOT.name}`, '-c', `user.email=${BOT.email}`, 'commit', '--quiet', '-m', msg);
     if (!values['no-push']) git(repo, 'push', '--quiet', 'origin', 'HEAD');
     console.log(msg);
+    }
 
-    for (const rec of plan.ingest) await desk('/api/admin/proofs', { proof_id: rec.id });
-    for (const w of plan.withdraw) await desk(`/api/admin/proofs/${encodeURIComponent(w.id)}/withdraw`, { reason: w.reason });
+    // Only after the content is on main: the desk's whole view, every run, so lost calls are retried.
+    // In --only runs, only that proof.
+    const state = readIngested(contentDir);
+    const scoped = values.only ? Object.fromEntries(Object.entries(state).filter(([id]) => id === values.only)) : state;
+    let failed = 0;
+    for (const call of deskCalls(scoped)) {
+      try {
+        await desk(call.route, call.body);
+      } catch (e) {
+        failed++;
+        console.error(`desk: ${call.route} failed: ${(e as Error).message}`);
+      }
+    }
+    if (failed) process.exitCode = 1;
   } finally {
     rmSync(up, { recursive: true, force: true });
   }

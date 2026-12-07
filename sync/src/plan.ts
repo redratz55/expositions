@@ -1,4 +1,4 @@
-import { LICENSE, PARTIAL_PROOF_RE, UPSTREAM_REPO, type SourceRecord } from '@exposition/schema';
+import { LICENSE, PARTIAL_PROOF_RE, SourceRecord, UPSTREAM_REPO } from '@exposition/schema';
 
 export type OpenReview = {
   confirmed: Record<string, { pr: number; date: string; evidence: string[] }>;
@@ -6,7 +6,12 @@ export type OpenReview = {
   flagged: Record<string, unknown>;
 };
 
-export type SyncPlan = { ingest: SourceRecord[]; withdraw: { id: string; reason: string }[] };
+export type SyncPlan = {
+  ingest: SourceRecord[];
+  withdraw: { id: string; reason: string }[];
+  /** Upstream records that do not fit the schema; logged and retried on later runs. */
+  skipped: { id: string; error: string }[];
+};
 
 const isOeis = (id: string) => id.startsWith('oeis-') || id.startsWith('Oeis');
 
@@ -22,28 +27,37 @@ export function planSync(i: {
   const confirmed = i.review.confirmed ?? {};
   const inScope = (id: string) => i.only === undefined || id === i.only;
 
+  const skipped: SyncPlan['skipped'] = [];
+  const build = (id: string): SourceRecord | null => {
+    const v = confirmed[id];
+    const r = SourceRecord.safeParse({
+      id,
+      upstream: { repo: UPSTREAM_REPO, commit: i.commit },
+      proofPath: `proofs/${id}.lean`,
+      statementPath: `statements/${id}.lean`,
+      verdict: { status: 'confirmed', pr: v?.pr, reviewed: v?.date, evidence: Array.isArray(v?.evidence) ? [...new Set(v.evidence)] : v?.evidence },
+      license: LICENSE,
+    });
+    if (r.success) return r.data;
+    skipped.push({ id, error: r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ') });
+    return null;
+  };
+
   const candidates = Object.keys(confirmed)
     .filter((id) => inScope(id) && !(id in i.ingested) && i.available.has(id) && !PARTIAL_PROOF_RE.test(id))
-    .sort((a, b) => {
+    .map((id) => build(id))
+    .filter((r): r is SourceRecord => r !== null)
+    .sort((ra, rb) => {
+      const [a, b] = [ra.id, rb.id];
       const o = Number(isOeis(a)) - Number(isOeis(b));
       if (o) return o;
-      const d = confirmed[a].date.localeCompare(confirmed[b].date);
+      const d = ra.verdict.reviewed.localeCompare(rb.verdict.reviewed);
       if (d) return d;
       return a < b ? -1 : a > b ? 1 : 0;
     })
     .slice(0, Math.max(0, i.max));
 
-  const ingest: SourceRecord[] = candidates.map((id) => {
-    const v = confirmed[id];
-    return {
-      id,
-      upstream: { repo: UPSTREAM_REPO, commit: i.commit },
-      proofPath: `proofs/${id}.lean`,
-      statementPath: `statements/${id}.lean`,
-      verdict: { status: 'confirmed', pr: v.pr, reviewed: v.date, evidence: [...new Set(v.evidence ?? [])] },
-      license: LICENSE,
-    };
-  });
+  const ingest = candidates;
 
   const withdraw = Object.keys(i.ingested)
     .filter((id) => inScope(id) && !i.ingested[id].withdrawn && !(id in confirmed))
@@ -57,5 +71,19 @@ export function planSync(i: {
           : 'no longer confirmed',
     }));
 
-  return { ingest, withdraw };
+  return { ingest, withdraw, skipped };
+}
+
+/**
+ * Every desk call for the content's current state. Both endpoints are idempotent, so sending them all
+ * on each run retries any call a previous run lost.
+ */
+export function deskCalls(ingested: Record<string, SourceRecord>): { route: string; body: unknown }[] {
+  const ids = Object.keys(ingested).sort();
+  return [
+    ...ids
+      .filter((id) => ingested[id].withdrawn)
+      .map((id) => ({ route: `/api/admin/proofs/${encodeURIComponent(id)}/withdraw`, body: { reason: ingested[id].withdrawn!.reason } })),
+    ...ids.filter((id) => !ingested[id].withdrawn).map((id) => ({ route: '/api/admin/proofs', body: { proof_id: id } })),
+  ];
 }

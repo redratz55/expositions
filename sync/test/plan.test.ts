@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SourceRecord } from '@exposition/schema';
-import { planSync, type OpenReview } from '../src/plan';
+import { deskCalls, planSync, type OpenReview } from '../src/plan';
 import review from './fixtures/open_review.json';
 
 const all = new Set(['opg-switching-reconstruction-of-digraphs', 'oeis-a000001', 'Erdos1.erdos_1.R1.H1']);
@@ -49,5 +49,35 @@ describe('planSync', () => {
   it('does not withdraw twice', () => {
     const r = planSync({ ...base, ingested: { 'mo-114530': rec('mo-114530', { reason: 'verdict changed to known', date: '2026-12-01' }) } });
     expect(r.withdraw).toEqual([]);
+  });
+});
+
+describe('robustness', () => {
+  it('skips malformed upstream records instead of failing the run', () => {
+    const bad = {
+      ...(review as OpenReview),
+      confirmed: {
+        ...(review as OpenReview).confirmed,
+        'opg-bad-date': { pr: 1, date: '2026-11-28T10:00:00Z', evidence: [] },
+        'opg-bad-evidence': { pr: 2, date: '2026-11-21', evidence: 'x' as unknown as string[] },
+      },
+    };
+    const r = planSync({ ...base, review: bad, available: new Set([...all, 'opg-bad-date', 'opg-bad-evidence']) });
+    expect(r.ingest.map((s) => s.id)).toEqual(['opg-switching-reconstruction-of-digraphs', 'oeis-a000001']);
+    expect(r.skipped.map((s) => s.id).sort()).toEqual(['opg-bad-date', 'opg-bad-evidence']);
+  });
+});
+
+describe('deskCalls', () => {
+  it('re-sends every proof state so a lost call is retried next run', () => {
+    const ingested = {
+      live: rec('live'),
+      gone: rec('gone', { reason: 'verdict changed to known', date: '2026-12-01' }),
+    };
+    const calls = deskCalls(ingested);
+    expect(calls).toEqual([
+      { route: '/api/admin/proofs/gone/withdraw', body: { reason: 'verdict changed to known' } },
+      { route: '/api/admin/proofs', body: { proof_id: 'live' } },
+    ]);
   });
 });
