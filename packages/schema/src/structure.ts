@@ -1,0 +1,152 @@
+/**
+ * Structures: a blueprint of one proof. Each node groups whole declarations from the proof's
+ * declarations.json; node dependencies are computed from the declarations, never authored.
+ * The gate, the desk and the site all use these functions, so they agree on every rule.
+ */
+import { z } from 'zod';
+import { canonicalHash, ROOT_DECL, type Declarations } from './index';
+
+export const NODE_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+export const NODE_KEY_RE = /^[0-9a-f]{16}$/;
+export const MAX_TITLE = 120;
+export const MAX_STATEMENT = 4000;
+
+export const StructureNode = z.object({
+  id: z.string(),
+  kind: z.enum(['definition', 'lemma', 'theorem']),
+  title: z.string(),
+  statement: z.string(),
+  decls: z.array(z.string()),
+});
+export type StructureNode = z.infer<typeof StructureNode>;
+
+export const Structure = z.object({
+  proofId: z.string(),
+  declarationsSha: z.string(),
+  nodes: z.array(StructureNode),
+});
+export type Structure = z.infer<typeof Structure>;
+
+export type KeyedStructure = {
+  groupingHash: string;
+  rootKey: string;
+  nodes: { key: string; decls: string[]; deps: string[] }[];
+};
+
+/** Declaration names are opaque strings: compare by code point, never by locale. */
+export function byCodePoint(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+const sorted = (xs: Iterable<string>) => [...xs].sort(byCodePoint);
+
+export async function nodeKey(decls: string[]): Promise<string> {
+  return (await canonicalHash(sorted(decls))).slice(0, 16);
+}
+
+export async function groupingHash(s: Structure): Promise<string> {
+  const groups = s.nodes.map((n) => sorted(n.decls)).sort((a, b) => byCodePoint(JSON.stringify(a), JSON.stringify(b)));
+  return canonicalHash(groups);
+}
+
+export function rootNodeId(s: Structure): string {
+  const n = s.nodes.find((x) => x.decls.includes(ROOT_DECL));
+  if (!n) throw new Error(`no node holds ${ROOT_DECL}`);
+  return n.id;
+}
+
+/** Node id → ids of the nodes it depends on (sorted, no self-edges). Assumes each declaration is in one node. */
+export function structureDeps(d: Declarations, s: Structure): Map<string, string[]> {
+  const owner = new Map<string, string>();
+  for (const n of s.nodes) for (const decl of n.decls) owner.set(decl, n.id);
+  const declDeps = new Map(d.nodes.map((n) => [n.id, n.deps]));
+  const out = new Map<string, string[]>();
+  for (const n of s.nodes) {
+    const deps = new Set<string>();
+    for (const decl of n.decls)
+      for (const dep of declDeps.get(decl) ?? []) {
+        const o = owner.get(dep);
+        if (o !== undefined && o !== n.id) deps.add(o);
+      }
+    out.set(n.id, sorted(deps));
+  }
+  return out;
+}
+
+function hasCycle(deps: Map<string, string[]>): boolean {
+  const indeg = new Map([...deps.keys()].map((k) => [k, 0]));
+  for (const ds of deps.values()) for (const t of ds) indeg.set(t, (indeg.get(t) ?? 0) + 1);
+  const ready = [...indeg].filter(([, v]) => v === 0).map(([k]) => k);
+  let seen = 0;
+  while (ready.length) {
+    const k = ready.pop()!;
+    seen++;
+    for (const t of deps.get(k) ?? []) {
+      indeg.set(t, indeg.get(t)! - 1);
+      if (indeg.get(t) === 0) ready.push(t);
+    }
+  }
+  return seen !== deps.size;
+}
+
+/** Every reason `raw` is not a valid structure of proof `proofId` over `d`; empty when valid. Duplicates are not checked here. */
+export function validateStructure(d: Declarations, declarationsSha: string, raw: unknown, proofId: string): string[] {
+  const parsed = Structure.safeParse(raw);
+  if (!parsed.success) return parsed.error.issues.map((i) => `${i.path.join('.') || 'structure'}: ${i.message}`);
+  const s = parsed.data;
+  const errors: string[] = [];
+  if (s.proofId !== proofId) errors.push(`proofId ${s.proofId} does not match ${proofId}`);
+  if (s.declarationsSha !== declarationsSha) errors.push('declarationsSha does not match the current declarations.json');
+
+  const ids = new Set<string>();
+  for (const n of s.nodes) {
+    if (!NODE_ID_RE.test(n.id)) errors.push(`node id ${JSON.stringify(n.id)} must match ${NODE_ID_RE}`);
+    if (ids.has(n.id)) errors.push(`duplicate node id ${n.id}`);
+    ids.add(n.id);
+    if (n.title.length > MAX_TITLE) errors.push(`node ${n.id}: title is longer than ${MAX_TITLE} characters`);
+    if (n.statement.length > MAX_STATEMENT) errors.push(`node ${n.id}: statement is longer than ${MAX_STATEMENT} characters`);
+    if (n.decls.length === 0) errors.push(`node ${n.id} has no declarations`);
+  }
+
+  const known = new Set(d.nodes.map((n) => n.id));
+  const placed = new Map<string, string>();
+  let coverOk = true;
+  for (const n of s.nodes)
+    for (const decl of n.decls) {
+      if (!known.has(decl)) {
+        errors.push(`node ${n.id}: unknown declaration ${decl}`);
+        coverOk = false;
+      } else if (placed.has(decl)) {
+        errors.push(`declaration ${decl} is in both ${placed.get(decl)} and ${n.id}`);
+        coverOk = false;
+      } else placed.set(decl, n.id);
+    }
+  for (const decl of sorted(known))
+    if (!placed.has(decl)) {
+      errors.push(`declaration ${decl} is in no node`);
+      coverOk = false;
+    }
+
+  if (coverOk && ids.size === s.nodes.length) {
+    if (hasCycle(structureDeps(d, s))) errors.push('the node dependencies have a cycle');
+    const root = s.nodes.find((n) => n.decls.includes(d.root));
+    if (root && root.kind !== 'theorem') errors.push(`node ${root.id} holds ${d.root} and must have kind theorem`);
+  }
+  return errors;
+}
+
+/** The structure as the desk stores it: nodes by key, dependencies as keys. */
+export async function keyStructure(d: Declarations, s: Structure): Promise<KeyedStructure> {
+  const deps = structureDeps(d, s);
+  const keyOf = new Map<string, string>();
+  for (const n of s.nodes) keyOf.set(n.id, await nodeKey(n.decls));
+  return {
+    groupingHash: await groupingHash(s),
+    rootKey: keyOf.get(rootNodeId(s))!,
+    nodes: s.nodes.map((n) => ({
+      key: keyOf.get(n.id)!,
+      decls: sorted(n.decls),
+      deps: sorted((deps.get(n.id) ?? []).map((id) => keyOf.get(id)!)),
+    })),
+  };
+}

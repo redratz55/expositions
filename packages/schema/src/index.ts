@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import matter from 'gray-matter';
+import type { KeyedStructure } from './structure';
 
-export const TaskType = z.enum(['extract', 'verify', 'draft']);
+export const TaskType = z.enum(['structure', 'draft']);
 export type TaskType = z.infer<typeof TaskType>;
 export const Level = z.enum(['summary', 'full']);
 export type Level = z.infer<typeof Level>;
@@ -36,19 +37,19 @@ export const SourceRecord = z.object({
 });
 export type SourceRecord = z.infer<typeof SourceRecord>;
 
-const GraphNode = z.object({
+const DeclarationNode = z.object({
   id: z.string().min(1),
   kind: z.enum(['theorem', 'def', 'other']),
   statement: z.string(),
   deps: z.array(z.string()),
 });
 
-export const Graph = z
+export const Declarations = z
   .object({
     proofId: z.string().min(1),
     extractorVersion: z.string().min(1),
     root: z.string().min(1),
-    nodes: z.array(GraphNode),
+    nodes: z.array(DeclarationNode),
     premises: z.array(z.string()),
   })
   .superRefine((g, ctx) => {
@@ -62,10 +63,11 @@ export const Graph = z
       for (const d of n.deps)
         if (!ids.has(d)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `node ${n.id} depends on unknown ${d}` });
   });
-export type Graph = z.infer<typeof Graph>;
+export type Declarations = z.infer<typeof Declarations>;
+export type ProofStatus = 'extracting' | 'open' | 'frozen' | 'withdrawn';
 
 export const DraftFrontmatter = z.object({
-  node: z.string().min(1),
+  node: z.string().regex(/^[0-9a-f]{16}$/),
   level: Level,
   lease: z.string().regex(LEASE_ID_RE),
   leanRefs: z.array(z.string().min(1)).min(1),
@@ -76,8 +78,9 @@ export type MergedEvent = {
   leaseId: string;
   prNumber: number;
   author: string;
-  graphSha?: string;
-  graph?: { root: string; nodes: { id: string; deps: string[] }[] };
+  /** Unix seconds of the merge. */
+  mergedAt: number;
+  structure?: KeyedStructure;
 };
 
 function canonicalJson(v: unknown): string {
@@ -115,25 +118,18 @@ export function parseDraft(md: string): { frontmatter: DraftFrontmatter; body: s
   return { frontmatter: fm.data, body: parsed.content };
 }
 
-export function nodeSegment(id: string): string {
-  let out = '';
-  for (const c of id) out += /^[A-Za-z0-9._-]$/.test(c) ? c : `_${c.codePointAt(0)!.toString(16)}_`;
-  return out;
-}
-
 export function allowedPath(
-  t: { type: TaskType; proofId: string; nodeId: string | null; level: Level | null },
+  t: { type: TaskType; proofId: string; nodeKey: string | null; level: Level | null },
   lease: { id: string; githubUser: string },
 ): string {
   const base = `content/proofs/${t.proofId}`;
+  const user = lease.githubUser.toLowerCase();
   switch (t.type) {
-    case 'extract':
-      return `${base}/graph.json`;
-    case 'verify':
-      return `${base}/verifications/${lease.id}.graph.json`;
+    case 'structure':
+      return `${base}/structures/${user}-${lease.id}.json`;
     case 'draft':
-      if (!t.nodeId || !t.level) throw new Error('draft task needs nodeId and level');
-      return `${base}/drafts/${nodeSegment(t.nodeId)}/${t.level}/${lease.githubUser.toLowerCase()}-${lease.id}.md`;
+      if (!t.nodeKey || !/^[0-9a-f]{16}$/.test(t.nodeKey) || !t.level) throw new Error('draft task needs a node key and level');
+      return `${base}/drafts/${t.nodeKey}/${t.level}/${user}-${lease.id}.md`;
   }
 }
 
@@ -142,3 +138,5 @@ export function newLeaseId(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(12));
   return 'L' + Array.from(bytes, (b) => B32[b & 31]).join('');
 }
+
+export * from './structure';
