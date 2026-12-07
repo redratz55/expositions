@@ -5,6 +5,7 @@
  */
 import { z } from 'zod';
 import { canonicalHash, ROOT_DECL, type Declarations } from './index';
+import type { GateCode, GateIssue } from './gate-codes';
 
 export const NODE_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 export const NODE_KEY_RE = /^[0-9a-f]{16}$/;
@@ -91,21 +92,28 @@ function hasCycle(deps: Map<string, string[]>): boolean {
 
 /** Every reason `raw` is not a valid structure of proof `proofId` over `d`; empty when valid. Duplicates are not checked here. */
 export function validateStructure(d: Declarations, declarationsSha: string, raw: unknown, proofId: string): string[] {
+  return validateStructureIssues(d, declarationsSha, raw, proofId).map((i) => i.message);
+}
+
+/** validateStructure's reasons, each with its gate code. */
+export function validateStructureIssues(d: Declarations, declarationsSha: string, raw: unknown, proofId: string): GateIssue[] {
   const parsed = Structure.safeParse(raw);
-  if (!parsed.success) return parsed.error.issues.map((i) => `${i.path.join('.') || 'structure'}: ${i.message}`);
+  if (!parsed.success)
+    return parsed.error.issues.map((i) => ({ code: 'schema' as const, message: `${i.path.join('.') || 'structure'}: ${i.message}` }));
   const s = parsed.data;
-  const errors: string[] = [];
-  if (s.proofId !== proofId) errors.push(`proofId ${s.proofId} does not match ${proofId}`);
-  if (s.declarationsSha !== declarationsSha) errors.push('declarationsSha does not match the current declarations.json');
+  const errors: GateIssue[] = [];
+  const add = (code: GateCode, message: string) => void errors.push({ code, message });
+  if (s.proofId !== proofId) add('proof_mismatch', `proofId ${s.proofId} does not match ${proofId}`);
+  if (s.declarationsSha !== declarationsSha) add('stale_declarations', 'declarationsSha does not match the current declarations.json');
 
   const ids = new Set<string>();
   for (const n of s.nodes) {
-    if (!NODE_ID_RE.test(n.id)) errors.push(`node id ${JSON.stringify(n.id)} must match ${NODE_ID_RE}`);
-    if (ids.has(n.id)) errors.push(`duplicate node id ${n.id}`);
+    if (!NODE_ID_RE.test(n.id)) add('bad_node_id', `node id ${JSON.stringify(n.id)} must match ${NODE_ID_RE}`);
+    if (ids.has(n.id)) add('duplicate_node_id', `duplicate node id ${n.id}`);
     ids.add(n.id);
-    if (n.title.length > MAX_TITLE) errors.push(`node ${n.id}: title is longer than ${MAX_TITLE} characters`);
-    if (n.statement.length > MAX_STATEMENT) errors.push(`node ${n.id}: statement is longer than ${MAX_STATEMENT} characters`);
-    if (n.decls.length === 0) errors.push(`node ${n.id} has no declarations`);
+    if (n.title.length > MAX_TITLE) add('title_too_long', `node ${n.id}: title is longer than ${MAX_TITLE} characters`);
+    if (n.statement.length > MAX_STATEMENT) add('statement_too_long', `node ${n.id}: statement is longer than ${MAX_STATEMENT} characters`);
+    if (n.decls.length === 0) add('empty_node', `node ${n.id} has no declarations`);
   }
 
   const known = new Set(d.nodes.map((n) => n.id));
@@ -114,23 +122,23 @@ export function validateStructure(d: Declarations, declarationsSha: string, raw:
   for (const n of s.nodes)
     for (const decl of n.decls) {
       if (!known.has(decl)) {
-        errors.push(`node ${n.id}: unknown declaration ${decl}`);
+        add('unknown_declaration', `node ${n.id}: unknown declaration ${decl}`);
         coverOk = false;
       } else if (placed.has(decl)) {
-        errors.push(`declaration ${decl} is in both ${placed.get(decl)} and ${n.id}`);
+        add('declaration_twice', `declaration ${decl} is in both ${placed.get(decl)} and ${n.id}`);
         coverOk = false;
       } else placed.set(decl, n.id);
     }
   for (const decl of sorted(known))
     if (!placed.has(decl)) {
-      errors.push(`declaration ${decl} is in no node`);
+      add('declaration_missing', `declaration ${decl} is in no node`);
       coverOk = false;
     }
 
   if (coverOk && ids.size === s.nodes.length) {
-    if (hasCycle(structureDeps(d, s))) errors.push('the node dependencies have a cycle');
+    if (hasCycle(structureDeps(d, s))) add('cycle', 'the node dependencies have a cycle');
     const root = s.nodes.find((n) => n.decls.includes(d.root));
-    if (root && root.kind !== 'theorem') errors.push(`node ${root.id} holds ${d.root} and must have kind theorem`);
+    if (root && root.kind !== 'theorem') add('root_not_theorem', `node ${root.id} holds ${d.root} and must have kind theorem`);
   }
   return errors;
 }
