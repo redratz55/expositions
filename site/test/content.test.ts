@@ -135,8 +135,11 @@ describe('build', () => {
     expect(html).toContain('superseded');
     expect(html).not.toContain('<script>alert');
     expect(existsSync(path.join(SITE, 'dist', 'proofs', 'demo', 'blueprint.tex'))).toBe(true);
-    expect(html).toContain('href="/proofs/demo/compare/"');
-    const compare = readFileSync(path.join(SITE, 'dist', 'proofs', 'demo', 'compare', 'index.html'), 'utf8');
+    // A withdrawn proof takes no votes; an open one links to its compare page.
+    expect(html).not.toContain('/compare/');
+    expect(existsSync(path.join(SITE, 'dist', 'proofs', 'demo', 'compare'))).toBe(false);
+    expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8')).toContain('href="/proofs/open/compare/"');
+    const compare = readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'compare', 'index.html'), 'utf8');
     expect(compare).toContain('data-compare');
     expect(compare).toContain('s:Lbbbbbbbbbbbb');
     expect(compare).toContain(`t:Laaaaaaaaaaaa:${KR}`);

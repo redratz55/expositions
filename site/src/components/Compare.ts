@@ -1,5 +1,5 @@
 // Client island for /proofs/<id>/compare/: signs the reader in, asks the desk for a pair, shows the two
-// versions (pre-rendered in <template data-item> elements) in random order, and records the choice.
+// versions (pre-rendered in hidden [data-item] elements) in random order, and records the choice.
 const root = document.querySelector<HTMLElement>('[data-compare]');
 if (root) void run(root);
 
@@ -40,7 +40,7 @@ async function run(root: HTMLElement) {
   }
   if (!me.ok) return say('The desk is not answering. Try again later.');
 
-  const template = (id: string) => document.querySelector<HTMLTemplateElement>(`template[data-item="${CSS.escape(id)}"]`);
+  const template = (id: string) => document.querySelector<HTMLElement>(`[data-item="${CSS.escape(id)}"]`);
 
   async function nextPair(tries = 0): Promise<void> {
     show(false);
@@ -59,7 +59,7 @@ async function run(root: HTMLElement) {
       return tries < 5 ? nextPair(tries + 1) : say('This page is out of date; reload it in a few minutes.');
     }
     const shown: [string, string] = Math.random() < 0.5 ? [a, b] : [b, a];
-    shown.forEach((id, i) => sides[i].replaceChildren((id === a ? ta : tb).content.cloneNode(true)));
+    shown.forEach((id, i) => sides[i].replaceChildren(...[...(id === a ? ta : tb).childNodes].map((n) => n.cloneNode(true))));
     current = { pool, shown };
     poolEl.textContent = pools[pool] ?? 'Compare';
     status.hidden = true;
