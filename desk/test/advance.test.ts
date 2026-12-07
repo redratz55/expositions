@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:test';
-import { beforeEach, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { STATUS_VECTORS } from '@exposition/schema/status-vectors';
 import type { KeyedStructure } from '@exposition/schema';
 import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from '../src/advance';
 import { checkout, createTask, findTask, submit } from '../src/leases';
@@ -181,4 +182,15 @@ it('ingest is idempotent and does not reopen a withdrawn proof', async () => {
   await ingestProof(env.DB, 'p');
   expect(await proofStatus('p')).toBe('withdrawn');
   expect(await createTask(env.DB, { proofId: 'x', type: 'structure' }, 0)).toBeTruthy();
+});
+
+describe('shared status vectors', () => {
+  for (const v of STATUS_VECTORS)
+    it(v.name, async () => {
+      await openProof();
+      const leases: string[] = [];
+      for (const [i, m] of v.merged.entries())
+        leases.push((await mergeStructure(m.author, keyed(m.grouping), i + 1)).lease.id);
+      expect(await Promise.all(leases.map(statusOf))).toEqual(v.expected);
+    });
 });

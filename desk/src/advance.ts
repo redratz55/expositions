@@ -70,27 +70,31 @@ export async function liveGroupings(db: D1Database, proofId: string): Promise<{ 
 
 /**
  * Every structure's status, from the whole set (so the order events arrive in does not matter):
- * superseded when the same handle has a later structure; duplicate when an earlier, not superseded
- * structure of another handle has the same grouping; live otherwise. site/src/lib/content.ts applies
- * the same rule to git.
+ * superseded when the same handle has a later structure; otherwise duplicate when another handle's
+ * latest structure has the same grouping and an earlier claim to it; live otherwise. A handle's claim
+ * starts at the first of its unbroken run of submissions with that grouping, so resubmitting your own
+ * grouping keeps your claim. Positions compare as (merged_at, lease_id). site/src/lib/content.ts
+ * applies the same rule to git; packages/schema/src/status-vectors.ts holds the shared cases.
  */
-const LATER_BY_SAME_HANDLE = (o: string, s: string) =>
-  `EXISTS (SELECT 1 FROM structures ${o}x WHERE ${o}x.proof_id = ${s}.proof_id AND ${o}x.github_user = ${s}.github_user
-            AND (${o}x.merged_at > ${s}.merged_at OR (${o}x.merged_at = ${s}.merged_at AND ${o}x.lease_id > ${s}.lease_id)))`;
+const CLAIM = (col: string) =>
+  `(SELECT c.${col} FROM s c WHERE c.github_user = latest.github_user AND c.grouping_hash = latest.grouping_hash
+       AND NOT EXISTS (SELECT 1 FROM s x WHERE x.github_user = latest.github_user AND x.grouping_hash <> latest.grouping_hash
+                         AND (x.merged_at, x.lease_id) > (c.merged_at, c.lease_id))
+     ORDER BY c.merged_at, c.lease_id LIMIT 1)`;
 
 function recomputeStatuses(db: D1Database, proofId: string): D1PreparedStatement {
   return db
     .prepare(
-      `UPDATE structures SET status = CASE
-         WHEN ${LATER_BY_SAME_HANDLE('a', 'structures')} THEN 'superseded'
-         WHEN EXISTS (
-           SELECT 1 FROM structures o
-            WHERE o.proof_id = structures.proof_id AND o.github_user <> structures.github_user
-              AND o.grouping_hash = structures.grouping_hash
-              AND (o.merged_at < structures.merged_at OR (o.merged_at = structures.merged_at AND o.lease_id < structures.lease_id))
-              AND NOT ${LATER_BY_SAME_HANDLE('b', 'o')}) THEN 'duplicate'
+      `WITH s AS (SELECT lease_id, github_user, grouping_hash, merged_at FROM structures WHERE proof_id = ?1),
+       latest AS (SELECT * FROM s WHERE NOT EXISTS (
+         SELECT 1 FROM s y WHERE y.github_user = s.github_user AND (y.merged_at, y.lease_id) > (s.merged_at, s.lease_id))),
+       claim AS (SELECT latest.lease_id, latest.github_user, latest.grouping_hash, ${CLAIM('merged_at')} AS cm, ${CLAIM('lease_id')} AS cl FROM latest)
+       UPDATE structures SET status = CASE
+         WHEN lease_id NOT IN (SELECT lease_id FROM latest) THEN 'superseded'
+         WHEN EXISTS (SELECT 1 FROM claim me JOIN claim o ON o.grouping_hash = me.grouping_hash AND o.github_user <> me.github_user
+                       WHERE me.lease_id = structures.lease_id AND (o.cm, o.cl) < (me.cm, me.cl)) THEN 'duplicate'
          ELSE 'live' END
-        WHERE proof_id = ?`,
+        WHERE proof_id = ?1`,
     )
     .bind(proofId);
 }

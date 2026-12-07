@@ -66,14 +66,24 @@ export function orderNodes(s: Structure, deps: Map<string, string[]>, rootId: st
 
 /**
  * Statuses from the whole set, as the desk computes them (desk/src/advance.ts): superseded when the
- * same handle has a later structure; duplicate when an earlier, not superseded structure of another
- * handle has the same grouping; live otherwise. `list` is in merge order.
+ * same handle has a later structure; otherwise duplicate when another handle's latest structure has the
+ * same grouping and an earlier claim to it (a claim starts at the first of a handle's unbroken run of
+ * submissions with that grouping); live otherwise. `list` is in merge order.
  */
 export function structureStatuses(list: { author: string; grouping: string }[]): StructureStatus[] {
-  const superseded = list.map((s, i) => list.some((o, j) => j > i && o.author === s.author));
+  const latest = list.map((s, i) => !list.some((o, j) => j > i && o.author === s.author));
+  const claim = list.map((s, i) => {
+    let c = i;
+    for (let j = i - 1; j >= 0; j--) {
+      if (list[j].author !== s.author) continue;
+      if (list[j].grouping !== s.grouping) break;
+      c = j;
+    }
+    return c;
+  });
   return list.map((s, i) => {
-    if (superseded[i]) return 'superseded';
-    const dup = list.some((o, j) => j < i && !superseded[j] && o.author !== s.author && o.grouping === s.grouping);
+    if (!latest[i]) return 'superseded';
+    const dup = list.some((o, j) => latest[j] && o.author !== s.author && o.grouping === s.grouping && claim[j] < claim[i]);
     return dup ? 'duplicate' : 'live';
   });
 }

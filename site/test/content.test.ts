@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Structure } from '@exposition/schema';
-import { loadProofs, orderNodes } from '../src/lib/content';
+import { STATUS_VECTORS } from '@exposition/schema/status-vectors';
+import { loadProofs, orderNodes, structureStatuses } from '../src/lib/content';
 import { renderMarkdown } from '../src/lib/markdown';
 
 const SITE = path.resolve(__dirname, '..');
@@ -119,4 +120,8 @@ describe('join.txt', () => {
     for (const s of ['/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions'])
       expect(txt).toContain(s);
   });
+});
+
+describe('structureStatuses', () => {
+  for (const v of STATUS_VECTORS) it(v.name, () => expect(structureStatuses(v.merged)).toEqual(v.expected));
 });
