@@ -1,163 +1,184 @@
 import { env } from 'cloudflare:test';
 import { beforeEach, expect, it } from 'vitest';
-import { ingestProof, onMerged, withdrawProof } from '../src/advance';
-import { checkout, createTask, expireLeases, nextTask, submit } from '../src/leases';
+import type { KeyedStructure } from '@exposition/schema';
+import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from '../src/advance';
+import { checkout, createTask, findTask, submit } from '../src/leases';
+import { leaseStatus } from './helpers';
 import { resetDb } from './reset';
 
-const graph = { root: 'R', nodes: [{ id: 'A', deps: [] }, { id: 'B', deps: ['A'] }, { id: 'R', deps: ['A', 'B'] }] };
+const SHA = 'a'.repeat(64);
+const K = (c: string) => c.repeat(16);
 
-beforeEach(async () => {
-  await resetDb();
-  await expireLeases(env.DB, 0);
-});
+beforeEach(resetDb);
 
 type Row = Record<string, unknown>;
 const rows = async (sql: string, ...args: unknown[]) => (await env.DB.prepare(sql).bind(...args).all<Row>()).results;
 const proofStatus = async (id = 'p') => (await rows('SELECT status FROM proofs WHERE id = ?', id))[0]?.status;
-const openDrafts = async () =>
-  (await rows(`SELECT node_id || '/' || level AS k FROM tasks WHERE type = 'draft' AND status = 'open' ORDER BY k`)).map((r) => r.k);
+const draftTasks = async () =>
+  (await rows(`SELECT node_key || '/' || level AS k FROM tasks WHERE type = 'draft' ORDER BY k`)).map((r) => r.k);
+const statusOf = async (leaseId: string) => (await rows('SELECT status FROM structures WHERE lease_id = ?', leaseId))[0]?.status;
 
-let pr = 0;
-/** Check out the next task of `type` as `user` and merge it. */
-async function work(user: string, type: 'extract' | 'verify' | 'draft', extra: { graphSha?: string; graph?: typeof graph } = {}, now = 1) {
-  const t = await nextTask(env.DB, { githubUser: user, type, now });
-  expect(t, `${user} should get a ${type} task`).not.toBeNull();
-  const l = await checkout(env.DB, t!.id, user, now);
-  await submit(env.DB, l.id, ++pr, now);
-  await onMerged(env.DB, { leaseId: l.id, prNumber: pr, author: user, ...extra }, now);
-  return { task: t!, lease: l };
+async function openProof(id = 'p') {
+  await ingestProof(env.DB, id);
+  await setDeclarations(env.DB, id, SHA, 0);
 }
 
-it('verify task excludes extract author', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  const ex = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
-  const l = await checkout(env.DB, ex!.id, 'alice', 0);
-  await submit(env.DB, l.id, 1, 0);
-  await onMerged(env.DB, { leaseId: l.id, prNumber: 1, author: 'alice', graphSha: 'h1' }, 1);
-  expect(await nextTask(env.DB, { githubUser: 'alice', type: 'verify', now: 2 })).toBeNull();
-  expect(await nextTask(env.DB, { githubUser: 'bob', type: 'verify', now: 2 })).not.toBeNull();
+/** R depends on A and B; B depends on A. */
+const keyed = (hash = 'G1', nodes = [K('a'), K('b')]): KeyedStructure => ({
+  groupingHash: hash,
+  rootKey: K('r'),
+  nodes: [
+    { key: K('r'), decls: ['OMA.solution'], deps: nodes },
+    ...nodes.map((k, i) => ({ key: k, decls: [`D.${k}`], deps: i ? [nodes[0]] : [] })),
+  ],
 });
 
-it('matching verify opens leaf drafts only', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  await work('alice', 'extract', { graphSha: 'h1' });
-  expect(await proofStatus()).toBe('verifying');
-  await work('bob', 'verify', { graphSha: 'h1', graph });
-  expect(await proofStatus()).toBe('drafting');
-  expect(await openDrafts()).toEqual(['A/full']);
-  const blocked = (await rows(`SELECT node_id || '/' || level AS k FROM tasks WHERE status = 'blocked' ORDER BY k`)).map((r) => r.k);
-  expect(blocked).toEqual(['B/full', 'R/full', 'R/summary']);
-});
+let pr = 0;
+async function submitted(user: string, taskId: string) {
+  const { lease } = await checkout(env.DB, taskId, user, 0, 'ip-' + user);
+  const n = ++pr;
+  await submit(env.DB, lease.id, n, 0);
+  return { lease, pr: n };
+}
+async function mergeStructure(user: string, s: KeyedStructure, mergedAt: number, proofId = 'p') {
+  const task = (await findTask(env.DB, { proofId, type: 'structure' }))!;
+  const { lease, pr: n } = await submitted(user, task.id);
+  const res = await onMerged(env.DB, { leaseId: lease.id, prNumber: n, author: user, mergedAt, structure: s }, 0);
+  return { lease, res };
+}
 
-it('two mismatches freeze the proof', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  await work('alice', 'extract', { graphSha: 'h1' });
-  await work('bob', 'verify', { graphSha: 'h2', graph });
-  expect(await proofStatus()).toBe('verifying');
-  expect((await rows('SELECT mismatches FROM proofs WHERE id = ?', 'p'))[0].mismatches).toBe(1);
-  // The second verifier may be neither the extractor nor the first verifier.
-  expect(await nextTask(env.DB, { githubUser: 'alice', type: 'verify', now: 2 })).toBeNull();
-  expect(await nextTask(env.DB, { githubUser: 'bob', type: 'verify', now: 2 })).toBeNull();
-  await work('carol', 'verify', { graphSha: 'h3', graph });
-  expect(await proofStatus()).toBe('frozen');
-  expect(await rows(`SELECT id FROM tasks WHERE status IN ('open','blocked')`)).toEqual([]);
-  expect(await rows(`SELECT id FROM tasks WHERE type = 'draft'`)).toEqual([]);
-});
-
-it('drafts unblock bottom-up and finish the proof', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  await work('alice', 'extract', { graphSha: 'h1' });
-  await work('bob', 'verify', { graphSha: 'h1', graph });
-  await work('dave', 'draft');
-  expect(await openDrafts()).toEqual(['B/full']);
-  await work('dave', 'draft');
-  expect(await openDrafts()).toEqual(['R/full']);
-  await work('dave', 'draft');
-  expect(await openDrafts()).toEqual(['R/summary']);
-  expect(await proofStatus()).toBe('drafting');
-  await work('dave', 'draft');
-  expect(await openDrafts()).toEqual([]);
-  expect(await proofStatus()).toBe('drafted');
-  const statuses = (await rows(`SELECT DISTINCT status FROM leases`)).map((r) => r.status);
-  expect(statuses).toEqual(['completed']);
-});
-
-it('withdrawProof cancels tasks and releases leases', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
-  const l = await checkout(env.DB, t!.id, 'alice', 0);
-  await withdrawProof(env.DB, 'p', 'verdict changed to known', 1);
-  expect((await rows('SELECT status FROM leases WHERE id = ?', l.id))[0].status).toBe('released');
-  expect((await rows('SELECT status FROM tasks WHERE id = ?', t!.id))[0].status).toBe('cancelled');
-  expect(await proofStatus()).toBe('withdrawn');
-  expect(await nextTask(env.DB, { githubUser: 'bob', now: 2 })).toBeNull();
-});
-
-it('onMerged is idempotent', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
-  const l = await checkout(env.DB, t!.id, 'alice', 0);
-  await submit(env.DB, l.id, 1, 0);
-  const ev = { leaseId: l.id, prNumber: 1, author: 'alice', graphSha: 'h1' };
-  await onMerged(env.DB, ev, 1);
-  await onMerged(env.DB, ev, 2);
-  expect(await rows(`SELECT id FROM tasks WHERE type = 'verify'`)).toHaveLength(1);
-  await ingestProof(env.DB, 'p', 3);
-  expect(await rows(`SELECT id FROM tasks WHERE type = 'extract'`)).toHaveLength(1);
-});
-
-it('withdrawProof also releases submitted leases', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
-  const l = await checkout(env.DB, t!.id, 'alice', 0);
-  await submit(env.DB, l.id, 3, 0);
-  await withdrawProof(env.DB, 'p', 'verdict changed to known', 1);
-  expect((await rows('SELECT status FROM leases WHERE id = ?', l.id))[0].status).toBe('released');
-});
-
-it('rejects a merge event from someone other than the lease holder', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
-  const l = await checkout(env.DB, t!.id, 'alice', 0);
-  await submit(env.DB, l.id, 4, 0);
-  await expect(onMerged(env.DB, { leaseId: l.id, prNumber: 4, author: 'mallory', graphSha: 'h' }, 1)).rejects.toMatchObject({ code: 'bad_request' });
+it('declarations open the proof and its structure task', async () => {
+  await ingestProof(env.DB, 'p');
   expect(await proofStatus()).toBe('extracting');
-  expect((await rows('SELECT status FROM leases WHERE id = ?', l.id))[0].status).toBe('submitted');
+  await setDeclarations(env.DB, 'p', SHA, 0);
+  expect(await proofStatus()).toBe('open');
+  expect(await findTask(env.DB, { proofId: 'p', type: 'structure' })).toMatchObject({ status: 'open' });
 });
 
-it('rejects a merge event for another PR or an unsubmitted lease', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  const t = await nextTask(env.DB, { githubUser: 'alice', type: 'extract', now: 0 });
-  const l = await checkout(env.DB, t!.id, 'alice', 0);
-  await expect(onMerged(env.DB, { leaseId: l.id, prNumber: 4, author: 'alice', graphSha: 'h' }, 1)).rejects.toMatchObject({ code: 'lease_not_active' });
-  await submit(env.DB, l.id, 4, 0);
-  await expect(onMerged(env.DB, { leaseId: l.id, prNumber: 5, author: 'alice', graphSha: 'h' }, 1)).rejects.toMatchObject({ code: 'bad_request' });
-  expect(await proofStatus()).toBe('extracting');
+it('a second declarations call with the same sha is a no-op; a different sha is refused', async () => {
+  await openProof();
+  await setDeclarations(env.DB, 'p', SHA, 1);
+  expect(await rows(`SELECT id FROM tasks`)).toHaveLength(1);
+  await expect(setDeclarations(env.DB, 'p', 'b'.repeat(64), 1)).rejects.toMatchObject({ code: 'bad_request' });
 });
 
-it('a verify merge on a proof that is no longer verifying does not advance it again', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  await work('alice', 'extract', { graphSha: 'h1' });
-  await work('bob', 'verify', { graphSha: 'h1', graph });
-  const drafts = (await rows(`SELECT COUNT(*) AS n FROM tasks WHERE type = 'draft'`))[0].n;
-  // A stray second verify task (e.g. left over from a race) is checked out and merged.
-  const extra = await createTask(env.DB, { proofId: 'p', type: 'verify', status: 'open' }, 2);
-  const l = await checkout(env.DB, extra.id, 'carol', 2);
-  await submit(env.DB, l.id, 99, 2);
-  await onMerged(env.DB, { leaseId: l.id, prNumber: 99, author: 'carol', graphSha: 'h9', graph }, 3);
-  expect(await proofStatus()).toBe('drafting');
-  expect((await rows(`SELECT COUNT(*) AS n FROM tasks WHERE type = 'draft'`))[0].n).toBe(drafts);
-  expect((await rows('SELECT mismatches FROM proofs WHERE id = ?', 'p'))[0].mismatches).toBe(0);
-  expect((await rows('SELECT status FROM leases WHERE id = ?', l.id))[0].status).toBe('completed');
+it('a merged structure creates one draft task per node key plus a summary for the root', async () => {
+  await openProof();
+  await mergeStructure('alice', keyed(), 1);
+  expect(await draftTasks()).toEqual([`${K('a')}/full`, `${K('b')}/full`, `${K('r')}/full`, `${K('r')}/summary`]);
 });
 
-it('an extract merge on a proof past extraction does not overwrite its hash', async () => {
-  await ingestProof(env.DB, 'p', 0);
-  await work('alice', 'extract', { graphSha: 'h1' });
-  const extra = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 2);
-  const l = await checkout(env.DB, extra.id, 'carol', 2);
-  await submit(env.DB, l.id, 98, 2);
-  await onMerged(env.DB, { leaseId: l.id, prNumber: 98, author: 'carol', graphSha: 'h2' }, 3);
-  expect((await rows('SELECT graph_sha, extract_user FROM proofs WHERE id = ?', 'p'))[0]).toEqual({ graph_sha: 'h1', extract_user: 'alice' });
-  expect(await rows(`SELECT id FROM tasks WHERE type = 'verify'`)).toHaveLength(1);
+it('structures sharing a node key share its draft task', async () => {
+  await openProof();
+  await mergeStructure('alice', keyed('G1', [K('a'), K('b')]), 1);
+  await mergeStructure('bob', keyed('G2', [K('a'), K('c')]), 2);
+  expect(await draftTasks()).toEqual([`${K('a')}/full`, `${K('b')}/full`, `${K('c')}/full`, `${K('r')}/full`, `${K('r')}/summary`]);
+});
+
+it('a newer structure by the same handle supersedes the older', async () => {
+  await openProof();
+  const first = await mergeStructure('alice', keyed('G1'), 1);
+  const second = await mergeStructure('alice', keyed('G2', [K('a'), K('c')]), 2);
+  expect(await statusOf(first.lease.id)).toBe('superseded');
+  expect(await statusOf(second.lease.id)).toBe('live');
+  expect(await liveGroupings(env.DB, 'p')).toEqual([{ github_user: 'alice', grouping_hash: 'G2' }]);
+});
+
+it('the same grouping by another handle is a duplicate', async () => {
+  await openProof();
+  const a = await mergeStructure('alice', keyed('G1'), 1);
+  const b = await mergeStructure('bob', keyed('G1'), 2);
+  expect(await statusOf(a.lease.id)).toBe('live');
+  expect(await statusOf(b.lease.id)).toBe('duplicate');
+});
+
+it('events applied out of merge order reach the merge-order verdicts', async () => {
+  await openProof();
+  const task = (await findTask(env.DB, { proofId: 'p', type: 'structure' }))!;
+  const a1 = await submitted('alice', task.id);
+  const b2 = await submitted('bob', task.id);
+  // bob merged second with the same grouping, but his event reaches the desk first.
+  await onMerged(env.DB, { leaseId: b2.lease.id, prNumber: b2.pr, author: 'bob', mergedAt: 2, structure: keyed('G1') }, 0);
+  expect(await statusOf(b2.lease.id)).toBe('live');
+  await onMerged(env.DB, { leaseId: a1.lease.id, prNumber: a1.pr, author: 'alice', mergedAt: 1, structure: keyed('G1') }, 0);
+  expect(await statusOf(a1.lease.id)).toBe('live');
+  expect(await statusOf(b2.lease.id)).toBe('duplicate');
+  // alice later replaces her grouping: bob's identical one is no longer a duplicate of anything live.
+  const a3 = await submitted('alice', task.id);
+  await onMerged(env.DB, { leaseId: a3.lease.id, prNumber: a3.pr, author: 'alice', mergedAt: 3, structure: keyed('G2', [K('a'), K('c')]) }, 0);
+  expect(await statusOf(a1.lease.id)).toBe('superseded');
+  expect(await statusOf(b2.lease.id)).toBe('live');
+  expect(await statusOf(a3.lease.id)).toBe('live');
+});
+
+it('a merged draft completes its task; a second draft on it is accepted', async () => {
+  await openProof();
+  await mergeStructure('alice', keyed(), 1);
+  const t = (await findTask(env.DB, { proofId: 'p', type: 'draft', nodeKey: K('a'), level: 'full' }))!;
+  const one = await submitted('u1', t.id);
+  const two = await submitted('u2', t.id);
+  await onMerged(env.DB, { leaseId: one.lease.id, prNumber: one.pr, author: 'u1', mergedAt: 5 }, 0);
+  expect((await findTask(env.DB, { proofId: 'p', type: 'draft', nodeKey: K('a'), level: 'full' }))).toMatchObject({ status: 'done', doneBy: one.lease.id });
+  await onMerged(env.DB, { leaseId: two.lease.id, prNumber: two.pr, author: 'u2', mergedAt: 6 }, 0);
+  expect(await leaseStatus(two.lease.id)).toBe('completed');
+  expect((await findTask(env.DB, { proofId: 'p', type: 'draft', nodeKey: K('a'), level: 'full' }))?.doneBy).toBe(one.lease.id);
+});
+
+it('a settled lease merge is ignored, not an error; a repeat is seen', async () => {
+  await openProof();
+  const task = (await findTask(env.DB, { proofId: 'p', type: 'structure' }))!;
+  const s = await submitted('alice', task.id);
+  await env.DB.prepare(`UPDATE leases SET status = 'settled' WHERE id = ?`).bind(s.lease.id).run();
+  const ev = { leaseId: s.lease.id, prNumber: s.pr, author: 'alice', mergedAt: 1, structure: keyed() };
+  expect(await onMerged(env.DB, ev, 0)).toEqual({ ignored: 'settled' });
+  expect(await rows('SELECT * FROM structures')).toHaveLength(0);
+  expect(await onMerged(env.DB, ev, 0)).toEqual({ ignored: 'seen' });
+});
+
+it('a merge must be the lease holder, on the bound PR, with a structure', async () => {
+  await openProof();
+  const task = (await findTask(env.DB, { proofId: 'p', type: 'structure' }))!;
+  const s = await submitted('alice', task.id);
+  await expect(onMerged(env.DB, { leaseId: s.lease.id, prNumber: s.pr, author: 'mallory', mergedAt: 1, structure: keyed() }, 0))
+    .rejects.toMatchObject({ code: 'bad_request' });
+  await expect(onMerged(env.DB, { leaseId: s.lease.id, prNumber: s.pr + 100, author: 'alice', mergedAt: 1, structure: keyed() }, 0))
+    .rejects.toMatchObject({ code: 'bad_request' });
+  await expect(onMerged(env.DB, { leaseId: s.lease.id, prNumber: s.pr, author: 'alice', mergedAt: 1 }, 0))
+    .rejects.toMatchObject({ code: 'bad_request' });
+});
+
+it('freeze and withdraw settle every live lease and close the proof', async () => {
+  await openProof('p');
+  await openProof('q');
+  const tp = (await findTask(env.DB, { proofId: 'p', type: 'structure' }))!;
+  const tq = (await findTask(env.DB, { proofId: 'q', type: 'structure' }))!;
+  const a = await checkout(env.DB, tp.id, 'alice', 0, 'ip1');
+  const b = await submitted('bob', tp.id);
+  const c = await checkout(env.DB, tq.id, 'carol', 0, 'ip3');
+  await freezeProof(env.DB, 'p', 'extractor failed 3 times');
+  expect(await proofStatus('p')).toBe('frozen');
+  expect(await leaseStatus(a.lease.id)).toBe('settled');
+  expect(await leaseStatus(b.lease.id)).toBe('settled');
+  await withdrawProof(env.DB, 'q', 'no longer confirmed', 0);
+  expect(await proofStatus('q')).toBe('withdrawn');
+  expect(await leaseStatus(c.lease.id)).toBe('settled');
+  expect(await findTask(env.DB, { proofId: 'q', type: 'structure' })).toMatchObject({ status: 'cancelled' });
+});
+
+it('unfreeze reopens a proof with declarations, or returns it to extraction', async () => {
+  await openProof('p');
+  await freezeProof(env.DB, 'p', 'x');
+  await unfreezeProof(env.DB, 'p');
+  expect(await proofStatus('p')).toBe('open');
+  await ingestProof(env.DB, 'q');
+  await freezeProof(env.DB, 'q', 'x');
+  await unfreezeProof(env.DB, 'q');
+  expect(await proofStatus('q')).toBe('extracting');
+});
+
+it('ingest is idempotent and does not reopen a withdrawn proof', async () => {
+  await withdrawProof(env.DB, 'p', 'gone', 0);
+  await ingestProof(env.DB, 'p');
+  expect(await proofStatus('p')).toBe('withdrawn');
+  expect(await createTask(env.DB, { proofId: 'x', type: 'structure' }, 0)).toBeTruthy();
 });
