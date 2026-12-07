@@ -82,7 +82,7 @@ describe('admin API', () => {
     expect((await post('/api/admin/proofs', { proof_id: 'p' })).status).toBe(401);
     expect((await post('/api/admin/proofs', { proof_id: 'p' }, { authorization: 'Bearer nope' })).status).toBe(401);
     expect((await post('/api/admin/events/merged', { leaseId: 'L', prNumber: 1, author: 'a' })).status).toBe(401);
-    expect((await post('/api/admin/leases/Laaaaaaaaaaaa/release', {})).status).toBe(401);
+    expect((await post('/api/admin/leases/Laaaaaaaaaaaa/release', { pr_number: 1, author: 'a' })).status).toBe(401);
     expect((await post('/api/admin/proofs/p/withdraw', { reason: 'x' })).status).toBe(401);
   });
   it('ingests, merges and withdraws', async () => {

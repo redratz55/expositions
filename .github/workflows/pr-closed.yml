@@ -1,0 +1,27 @@
+# Release the lease of an agent PR closed without merging, so its task reopens.
+# The desk only releases a lease bound to this PR number and held by its author.
+name: pr-closed
+on:
+  pull_request_target:
+    branches: [main]
+    types: [closed]
+permissions: {}
+jobs:
+  release:
+    if: github.event.pull_request.merged == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release lease
+        env:
+          DESK_URL: ${{ vars.DESK_URL }}
+          DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
+          BODY: ${{ github.event.pull_request.body }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          LEASE_ID="$(printf '%s\n' "$BODY" | sed -nE 's/^lease:[[:space:]]*(L[a-z2-7]{12})[[:space:]]*$/\1/p' | head -1)"
+          [ -n "$LEASE_ID" ] || { echo "no lease line; nothing to release"; exit 0; }
+          [[ "$AUTHOR" =~ ^[A-Za-z0-9-]{1,39}$ ]] || { echo "bad author"; exit 1; }
+          curl -fsS --retry 3 -X POST "${DESK_URL%/}/api/admin/leases/$LEASE_ID/release" \
+            -H "authorization: Bearer $DESK_ADMIN_TOKEN" -H 'content-type: application/json' \
+            -d "{\"pr_number\": $PR_NUMBER, \"author\": \"$AUTHOR\"}"

@@ -1,16 +1,22 @@
 /**
- * Report a merge on main to the desk. Runs in on-merge.yml on push to main, reading files from the
- * checked-out main (already merged, so already accepted by the gate).
+ * Report merged agent PRs to the desk. Runs in on-merge.yml, reading files from the checked-out main
+ * (already merged, so already accepted by the gate).
  *
- * Env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_SHA, DESK_URL, DESK_ADMIN_TOKEN.
+ *   node checks/dist/merged-cli.js          report the PR merged by GITHUB_SHA (push to main)
+ *   node checks/dist/merged-cli.js --scan   re-report PRs merged in the last 3 days (lost events);
+ *                                           the desk ignores ones it has seen
+ *
+ * Env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_SHA (push mode), DESK_URL, DESK_ADMIN_TOKEN.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { Octokit } from '@octokit/rest';
 import { Graph } from '@exposition/schema';
+import { fetchLeaseFromDesk, parseLeaseId } from './gate';
 import { buildMergedEvent } from './merged';
 
 const BOT = 'exposition-bot';
+const SCAN_DAYS = 3;
 
 function env(name: string): string {
   const v = process.env[name];
@@ -27,20 +33,69 @@ async function post(url: string, token: string, body: unknown) {
         body: JSON.stringify(body),
       });
       if (r.ok) return;
-      throw new Error(`${r.status} ${await r.text()}`);
+      const text = await r.text();
+      // 4xx is a verdict, not an outage: retrying will not change it.
+      if (r.status < 500) throw Object.assign(new Error(`${r.status} ${text}`), { final: true });
+      throw new Error(`${r.status} ${text}`);
     } catch (e) {
-      if (attempt >= 3) throw e;
+      if ((e as { final?: boolean }).final || attempt >= 3) throw e;
       console.warn(`desk: attempt ${attempt} failed (${(e as Error).message}); retrying`);
       await new Promise((res) => setTimeout(res, 2000));
     }
   }
 }
 
+type Ctx = { gh: Octokit; owner: string; repo: string; root: string; desk: string; token: string };
+
+async function report(ctx: Ctx, pr: { number: number; body?: string | null; user?: { login: string } | null }) {
+  const { gh, owner, repo, root } = ctx;
+  const leaseId = parseLeaseId(pr.body ?? '');
+  if (!leaseId) {
+    console.log(`PR #${pr.number} declares no lease; nothing to report`);
+    return;
+  }
+  const lease = await fetchLeaseFromDesk(ctx.desk)(leaseId);
+  const listed = await gh.paginate(gh.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+  const files = listed
+    .filter((f) => f.status === 'added' && existsSync(path.join(root, f.filename)))
+    .map((f) => ({ path: f.filename, content: readFileSync(path.join(root, f.filename), 'utf8') }));
+  const graphFile = lease ? path.join(root, 'content', 'proofs', lease.proofId, 'graph.json') : null;
+  const mainGraph = graphFile && existsSync(graphFile) ? Graph.parse(JSON.parse(readFileSync(graphFile, 'utf8'))) : null;
+
+  const ev = await buildMergedEvent({ prNumber: pr.number, author: pr.user?.login ?? '', prBody: pr.body ?? '', files, lease, mainGraph });
+  if (!ev) {
+    console.log(`PR #${pr.number}: merged content does not match lease ${leaseId}; not reported`);
+    return;
+  }
+  console.log(JSON.stringify(ev));
+  await post(`${ctx.desk}/api/admin/events/merged`, ctx.token, ev);
+}
+
 async function main() {
   const [owner, repo] = env('GITHUB_REPOSITORY').split('/');
-  const sha = env('GITHUB_SHA');
   const gh = new Octokit({ auth: env('GITHUB_TOKEN') });
+  const ctx: Ctx = { gh, owner, repo, root: process.cwd(), desk: env('DESK_URL').replace(/\/$/, ''), token: env('DESK_ADMIN_TOKEN') };
 
+  if (process.argv.includes('--scan')) {
+    const since = Date.now() - SCAN_DAYS * 24 * 3600_000;
+    const prs = await gh.paginate(gh.pulls.list, { owner, repo, state: 'closed', base: 'main', sort: 'updated', direction: 'desc', per_page: 100 }, (r, done) => {
+      if (r.data.some((p) => Date.parse(p.updated_at) < since)) done();
+      return r.data;
+    });
+    let failed = 0;
+    for (const pr of prs.filter((p) => p.merged_at && Date.parse(p.merged_at) >= since)) {
+      try {
+        await report(ctx, pr);
+      } catch (e) {
+        failed++;
+        console.error(`PR #${pr.number}: ${(e as Error).message}`);
+      }
+    }
+    if (failed) process.exitCode = 1;
+    return;
+  }
+
+  const sha = env('GITHUB_SHA');
   const { data: commit } = await gh.repos.getCommit({ owner, repo, ref: sha });
   if (commit.commit.author?.name === BOT || commit.author?.login === BOT) {
     console.log('commit by exposition-bot; nothing to report');
@@ -52,24 +107,7 @@ async function main() {
     console.log('no merged PR for this commit; nothing to report');
     return;
   }
-
-  const listed = await gh.paginate(gh.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
-  const root = process.cwd();
-  const files = listed
-    .filter((f) => f.status === 'added' && existsSync(path.join(root, f.filename)))
-    .map((f) => ({ path: f.filename, content: readFileSync(path.join(root, f.filename), 'utf8') }));
-
-  const proofId = files[0]?.path.match(/^content\/proofs\/([^/]+)\//)?.[1];
-  const graphFile = proofId ? path.join(root, 'content', 'proofs', proofId, 'graph.json') : null;
-  const mainGraph = graphFile && existsSync(graphFile) ? Graph.parse(JSON.parse(readFileSync(graphFile, 'utf8'))) : null;
-
-  const ev = await buildMergedEvent({ prNumber: pr.number, author: pr.user?.login ?? '', prBody: pr.body ?? '', files, mainGraph });
-  if (!ev) {
-    console.log(`PR #${pr.number} declares no lease; nothing to report`);
-    return;
-  }
-  console.log(JSON.stringify(ev));
-  await post(`${env('DESK_URL').replace(/\/$/, '')}/api/admin/events/merged`, env('DESK_ADMIN_TOKEN'), ev);
+  await report(ctx, pr);
 }
 
 main().catch((e) => {

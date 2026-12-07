@@ -137,10 +137,17 @@ export async function release(db: D1Database, leaseId: string, _now: number): Pr
   await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status = 'active'`).bind(leaseId).run();
 }
 
-/** Admin: release a lease whose PR was closed without merging (also works on active leases). */
-export async function releaseSubmitted(db: D1Database, leaseId: string): Promise<void> {
+/**
+ * Admin: release the lease of a PR closed without merging. PR bodies are editable, so the lease must
+ * be bound to that PR (submitted) or, if the gate never passed it, be held by the PR's author.
+ */
+export async function releaseSubmitted(db: D1Database, leaseId: string, pr: { prNumber: number; author: string }): Promise<void> {
   const lease = await getLeaseRow(db, leaseId);
   if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
+  const ours =
+    lease.githubUser === pr.author.toLowerCase() &&
+    ((lease.status === 'submitted' && lease.prNumber === pr.prNumber) || lease.status === 'active');
+  if (!ours) throw new DeskError('bad_request', `lease ${leaseId} is not bound to PR ${pr.prNumber}`);
   await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status IN ('active','submitted')`).bind(leaseId).run();
 }
 

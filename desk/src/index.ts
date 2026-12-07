@@ -184,7 +184,8 @@ app.post('/api/admin/leases/:id/submit', async (c) => {
 app.post('/api/admin/leases/:id/release', async (c) => {
   const id = LeaseId.safeParse(c.req.param('id'));
   if (!id.success) throw new DeskError('not_found');
-  await releaseSubmitted(c.env.DB, id.data);
+  const b = await body(c, z.object({ pr_number: z.number().int().positive(), author: GithubUser }));
+  await releaseSubmitted(c.env.DB, id.data, { prNumber: b.pr_number, author: b.author });
   return c.json({ status: 'released' });
 });
 

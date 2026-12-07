@@ -8,6 +8,7 @@ export type LeaseInfo = {
   level: Level | null;
   githubUser: string;
   status: 'active' | 'released' | 'expired' | 'submitted' | 'completed';
+  taskStatus: 'blocked' | 'open' | 'done' | 'frozen' | 'cancelled';
 };
 
 export type PrFile = { path: string; status: 'added' | 'modified' | 'removed' | 'renamed'; content: string | null };
@@ -34,6 +35,7 @@ export function fetchLeaseFromDesk(deskUrl: string): (id: string) => Promise<Lea
       level: (j.level as Level | null) ?? null,
       githubUser: j.github_user as string,
       status: j.status as LeaseInfo['status'],
+      taskStatus: j.task_status as LeaseInfo['taskStatus'],
     };
   };
 }
@@ -88,6 +90,8 @@ export async function evaluatePr(
     if (i.author.toLowerCase() !== lease.githubUser.toLowerCase()) errors.push(`author ${i.author} does not hold lease ${lease.id}`);
     // 3. Lease is live.
     if (lease.status !== 'active' && lease.status !== 'submitted') errors.push(`lease ${lease.id} is ${lease.status}`);
+    // A done task still takes alternative drafts; a cancelled or frozen one takes nothing.
+    if (lease.taskStatus === 'cancelled' || lease.taskStatus === 'frozen') errors.push(`task for lease ${lease.id} is ${lease.taskStatus}`);
   }
 
   // 4. Exactly one file.

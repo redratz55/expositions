@@ -9,8 +9,8 @@ const draft = (lease = L, node = 'OMA.solution', level = 'full') =>
   `---\nnode: ${node}\nlevel: ${level}\nlease: ${lease}\nleanRefs: [OMA.solution]\n---\nThe vertex $v$ works.\n`;
 
 const leases: Record<string, LeaseInfo> = {
-  extract: { id: L, taskType: 'extract', proofId: 'p1', nodeId: null, level: null, githubUser: 'alice', status: 'active' },
-  draft: { id: L, taskType: 'draft', proofId: 'p1', nodeId: 'OMA.solution', level: 'full', githubUser: 'alice', status: 'active' },
+  extract: { id: L, taskType: 'extract', proofId: 'p1', nodeId: null, level: null, githubUser: 'alice', status: 'active', taskStatus: 'open' },
+  draft: { id: L, taskType: 'draft', proofId: 'p1', nodeId: 'OMA.solution', level: 'full', githubUser: 'alice', status: 'active', taskStatus: 'open' },
 };
 const fetchAs = (l: LeaseInfo | null) => async (id: string) => (l && l.id === id ? l : null);
 const extractPr = (over: Partial<Parameters<typeof evaluatePr>[0]> = {}) => ({
@@ -92,6 +92,18 @@ describe('evaluatePr', () => {
       fetchAs(leases.extract),
     );
     expect(r.errors).toContain('graph proofId p2 does not match lease proof p1');
+  });
+  it('rejects a lease whose task was cancelled (withdrawn proof)', async () => {
+    const r = await evaluatePr(extractPr(), fetchAs({ ...leases.extract, taskStatus: 'cancelled' }));
+    expect(r.ok).toBe(false);
+    expect(r.errors).toContain(`task for lease ${L} is cancelled`);
+  });
+  it('accepts an alternative draft for a task that is already done', async () => {
+    const r = await evaluatePr(
+      { prBody: `lease: ${L}`, author: 'alice', files: [{ path: `content/proofs/p1/drafts/OMA.solution/full/alice-${L}.md`, status: 'added', content: draft() }] },
+      fetchAs({ ...leases.draft, taskStatus: 'done' }),
+    );
+    expect(r.ok).toBe(true);
   });
   it('accepts a valid extract', async () => {
     expect(await evaluatePr(extractPr(), fetchAs(leases.extract))).toEqual({ ok: true, errors: [] });

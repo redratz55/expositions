@@ -6,7 +6,7 @@
  */
 import { appendFileSync } from 'node:fs';
 import { Octokit } from '@octokit/rest';
-import { evaluatePr, fetchLeaseFromDesk, type PrFile } from './gate';
+import { evaluatePr, fetchLeaseFromDesk, parseLeaseId, type PrFile } from './gate';
 
 const MARKER = '<!-- exposition-gate -->';
 const MAX_BYTES = 1_000_000;
@@ -23,8 +23,12 @@ async function main() {
   const gh = new Octokit({ auth: env('GITHUB_TOKEN') });
 
   const { data: pr } = await gh.pulls.get({ owner, repo, pull_number });
+  // Everything below is evaluated at this one head commit: the file list comes from comparing it with
+  // the base (not from listFiles, which may lag or lead), and auto-merge is pinned to it.
   const headSha = pr.head.sha;
-  const listed = await gh.paginate(gh.pulls.listFiles, { owner, repo, pull_number, per_page: 100 });
+  const { data: cmp } = await gh.repos.compareCommitsWithBasehead({ owner, repo, basehead: `${pr.base.sha}...${headSha}` });
+  const listed = cmp.files ?? [];
+  if (listed.length >= 300) throw new Error('too many files to evaluate');
 
   const files: PrFile[] = [];
   for (const f of listed) {
@@ -56,12 +60,15 @@ async function main() {
   const comments = await gh.paginate(gh.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
   const mine = comments.find((c) => c.body?.startsWith(MARKER));
   const body = result.ok
-    ? `${MARKER}\n**Exposition gate: passed.** Auto-merge is enabled.`
+    ? `${MARKER}\n**Exposition gate: passed.** The lease is now submitted and auto-merge is being enabled.`
     : `${MARKER}\n**Exposition gate: not accepted.**\n\n${result.errors.map((e) => `- ${e.replace(/[`<>]/g, '')}`).join('\n')}\n\nSee https://github.com/${owner}/${repo}/blob/main/site/public/join.txt for the protocol.`;
   if (mine) await gh.issues.updateComment({ owner, repo, comment_id: mine.id, body });
   else if (!result.ok) await gh.issues.createComment({ owner, repo, issue_number: pull_number, body });
 
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `ok=${result.ok}\n`);
+  if (process.env.GITHUB_OUTPUT) {
+    const leaseId = parseLeaseId(pr.body ?? '') ?? '';
+    appendFileSync(process.env.GITHUB_OUTPUT, `ok=${result.ok}\nhead_sha=${headSha}\nlease_id=${leaseId}\n`);
+  }
 }
 
 main().catch((e) => {

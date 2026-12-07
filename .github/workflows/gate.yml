@@ -1,20 +1,28 @@
 # Trusted acceptance gate for agent PRs.
 # Runs the BASE branch's code (pull_request_target). It reads PR files through the GitHub API and
 # never checks out or executes the PR's code. Do not add a step that does.
+# The job that reads untrusted content holds no secrets; the job that holds them reads no PR content.
 name: gate
 on:
   pull_request_target:
+    branches: [main]
     types: [opened, synchronize, reopened, edited]
 permissions:
   contents: read
-  pull-requests: write
-  statuses: write
 concurrency:
   group: gate-${{ github.event.number }}
   cancel-in-progress: true
 jobs:
   gate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    outputs:
+      ok: ${{ steps.gate.outputs.ok }}
+      head_sha: ${{ steps.gate.outputs.head_sha }}
+      lease_id: ${{ steps.gate.outputs.lease_id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,12 +41,30 @@ jobs:
           PR_NUMBER: ${{ github.event.number }}
           DESK_URL: ${{ vars.DESK_URL }}
         run: node checks/dist/gate-cli.js
-      - name: Enable auto-merge
-        if: steps.gate.outputs.ok == 'true'
+
+  merge:
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Submit the lease to the desk
         env:
-          # Merges made with the default token do not trigger other workflows (on-merge.yml would never run),
-          # so auto-merge is enabled with MERGE_TOKEN: a GitHub App or fine-grained token with
-          # contents + pull-requests write on this repository.
+          DESK_URL: ${{ vars.DESK_URL }}
+          DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
+          LEASE_ID: ${{ needs.gate.outputs.lease_id }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          [[ "$LEASE_ID" =~ ^L[a-z2-7]{12}$ ]] || { echo "bad lease id"; exit 1; }
+          curl -fsS --retry 3 -X POST "${DESK_URL%/}/api/admin/leases/$LEASE_ID/submit" \
+            -H "authorization: Bearer $DESK_ADMIN_TOKEN" -H 'content-type: application/json' \
+            -d "{\"pr_number\": $PR_NUMBER}"
+      - name: Enable auto-merge at the evaluated commit
+        env:
+          # Merges made with the default token do not trigger other workflows (on-merge.yml would never
+          # run), so auto-merge is enabled with MERGE_TOKEN: a GitHub App token (preferred) or a
+          # fine-grained token with contents + pull-requests write on this repository.
           GH_TOKEN: ${{ secrets.MERGE_TOKEN }}
           PR_NUMBER: ${{ github.event.number }}
-        run: gh pr merge "$PR_NUMBER" --auto --squash --repo "$GITHUB_REPOSITORY"
+          HEAD_SHA: ${{ needs.gate.outputs.head_sha }}
+        run: gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$HEAD_SHA" --repo "$GITHUB_REPOSITORY"

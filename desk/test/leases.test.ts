@@ -74,6 +74,9 @@ it('public release only frees active leases', async () => {
   const l = await checkout(env.DB, t.id, 'alice', 0);
   await submit(env.DB, l.id, 7, 0);
   await expect(release(env.DB, l.id, 1)).rejects.toMatchObject({ code: 'lease_not_active' });
-  await releaseSubmitted(env.DB, l.id);
+  // A closed PR may only release the lease bound to it (PR bodies are editable).
+  await expect(releaseSubmitted(env.DB, l.id, { prNumber: 8, author: 'alice' })).rejects.toMatchObject({ code: 'bad_request' });
+  await expect(releaseSubmitted(env.DB, l.id, { prNumber: 7, author: 'mallory' })).rejects.toMatchObject({ code: 'bad_request' });
+  await releaseSubmitted(env.DB, l.id, { prNumber: 7, author: 'Alice' });
   expect((await env.DB.prepare('SELECT status FROM leases WHERE id = ?').bind(l.id).first<{ status: string }>())?.status).toBe('released');
 });
