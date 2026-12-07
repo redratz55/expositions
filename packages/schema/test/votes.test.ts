@@ -54,3 +54,14 @@ describe('ids', () => {
     expect(parseItem('t:Labcdefghijkl')).toBeNull();
   });
 });
+
+describe('leaders among current versions', () => {
+  it('skips a top item that is no longer a member and takes the best current one', () => {
+    const votes = [
+      ...Array.from({ length: 6 }, () => v('d:OLD', 'd:B', 'd:OLD')),
+      ...Array.from({ length: 5 }, () => v('d:B', 'd:C', 'd:B')),
+    ];
+    expect(leaders(votes)).toEqual({ 'd:p:k:full': 'd:OLD' });
+    expect(leaders(votes, (pool, item) => item !== 'd:OLD')).toEqual({ 'd:p:k:full': 'd:B' });
+  });
+});

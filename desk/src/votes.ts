@@ -4,6 +4,7 @@
  * Ratings are recomputed from the votes whenever they are read.
  */
 import { leaders, MAX_VOTES_PER_DAY, ratings, type Vote } from '@exposition/schema';
+import type { Voter } from './auth';
 import { DeskError } from './types';
 
 type Member = { id: string; author: string };
@@ -46,20 +47,20 @@ const pairKey = (pool: string, a: string, b: string) => `${pool} ${a < b ? a : b
 export async function nextPair(
   db: D1Database,
   proofId: string,
-  user: string,
+  voter: Voter,
   skip: Set<string>,
 ): Promise<{ pool: string; a: string; b: string } | null> {
   const pools = await proofPools(db, proofId);
   const [counts, mine] = await db.batch<{ pool: string; a: string; b: string; n: number }>([
     db.prepare('SELECT pool, a, b, COUNT(*) AS n FROM votes WHERE proof_id = ? GROUP BY pool, a, b').bind(proofId),
-    db.prepare('SELECT pool, a, b, 1 AS n FROM votes WHERE proof_id = ? AND github_user = ?').bind(proofId, user),
+    db.prepare('SELECT pool, a, b, 1 AS n FROM votes WHERE proof_id = ? AND voter_id = ?').bind(proofId, voter.id),
   ]);
   const count = new Map(counts.results.map((r) => [pairKey(r.pool, r.a, r.b), r.n]));
   const voted = new Set(mine.results.map((r) => pairKey(r.pool, r.a, r.b)));
   let best: { pool: string; a: string; b: string }[] = [];
   let bestN = Infinity;
   for (const [pool, members] of pools) {
-    const ok = members.filter((m) => m.author !== user);
+    const ok = members.filter((m) => !voter.logins.has(m.author));
     for (let i = 0; i < ok.length; i++)
       for (let j = i + 1; j < ok.length; j++) {
         const [a, b] = [ok[i].id, ok[j].id].sort();
@@ -73,26 +74,26 @@ export async function nextPair(
   return best.length ? best[Math.floor(Math.random() * best.length)] : null;
 }
 
-export async function castVote(db: D1Database, user: string, v: Vote, now: number): Promise<void> {
+export async function castVote(db: D1Database, voter: Voter, v: Vote, now: number): Promise<void> {
   const proofId = poolProof(v.pool);
   if (!proofId || v.a === v.b || (v.winner !== v.a && v.winner !== v.b)) throw new DeskError('bad_request', 'bad vote');
   const members = (await proofPools(db, proofId)).get(v.pool) ?? [];
   const a = members.find((m) => m.id === v.a);
   const b = members.find((m) => m.id === v.b);
   if (!a || !b) throw new DeskError('bad_request', 'both versions must be current members of the pool');
-  if (a.author === user || b.author === user) throw new DeskError('own_work');
+  if (voter.logins.has(a.author) || voter.logins.has(b.author)) throw new DeskError('own_work');
   const today = await db
-    .prepare('SELECT COUNT(*) AS n FROM votes WHERE github_user = ? AND created_at > ?')
-    .bind(user, now - DAY_MS)
+    .prepare('SELECT COUNT(*) AS n FROM votes WHERE voter_id = ? AND created_at > ?')
+    .bind(voter.id, now - DAY_MS)
     .first<{ n: number }>();
   if ((today?.n ?? 0) >= MAX_VOTES_PER_DAY) throw new DeskError('too_many_votes');
   const [lo, hi] = [v.a, v.b].sort();
   await db
     .prepare(
-      `INSERT INTO votes (proof_id, pool, a, b, winner, github_user, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT (github_user, pool, a, b) DO UPDATE SET winner = excluded.winner, created_at = excluded.created_at`,
+      `INSERT INTO votes (proof_id, pool, a, b, winner, voter_id, github_user, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (voter_id, pool, a, b) DO UPDATE SET winner = excluded.winner, github_user = excluded.github_user, created_at = excluded.created_at`,
     )
-    .bind(proofId, v.pool, lo, hi, v.winner, user, now)
+    .bind(proofId, v.pool, lo, hi, v.winner, voter.id, voter.login, now)
     .run();
 }
 
@@ -104,6 +105,36 @@ export async function proofRatings(db: D1Database, proofId: string) {
   return ratings(await votesWhere(db, 'WHERE proof_id = ?', proofId));
 }
 
-export async function allLeaders(db: D1Database): Promise<Record<string, string>> {
-  return leaders(await votesWhere(db, ''));
+/** Every current pool member on the desk, as "<pool> <item>". */
+async function allMembers(db: D1Database): Promise<Set<string>> {
+  const rows = await db
+    .prepare(
+      `SELECT 's:' || proof_id AS pool, 's:' || lease_id AS item FROM structures WHERE status = 'live'
+       UNION ALL
+       SELECT 't:' || s.proof_id || ':' || sn.node_key, 't:' || sn.lease_id || ':' || sn.node_key
+         FROM structure_nodes sn JOIN structures s ON s.lease_id = sn.lease_id WHERE s.status = 'live'
+       UNION ALL
+       SELECT 'd:' || t.proof_id || ':' || t.node_key || ':' || t.level, 'd:' || l.id
+         FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type = 'draft' AND l.status = 'completed'`,
+    )
+    .all<{ pool: string; item: string }>();
+  return new Set(rows.results.map((r) => `${r.pool} ${r.item}`));
+}
+
+export const LEADERS_TTL_MS = 5 * 60_000;
+
+/**
+ * The leader of every pool among its current versions. Reading every vote is the expensive part, so the
+ * result is kept for 5 minutes in `cached`: a public endpoint called in a loop costs one read.
+ */
+export async function allLeaders(db: D1Database, now: number): Promise<Record<string, string>> {
+  const hit = await db.prepare(`SELECT value, at FROM cached WHERE key = 'leaders'`).first<{ value: string; at: number }>();
+  if (hit && hit.at > now - LEADERS_TTL_MS) return JSON.parse(hit.value) as Record<string, string>;
+  const members = await allMembers(db);
+  const value = leaders(await votesWhere(db, ''), (pool, item) => members.has(`${pool} ${item}`));
+  await db
+    .prepare(`INSERT INTO cached (key, value, at) VALUES ('leaders', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, at = excluded.at`)
+    .bind(JSON.stringify(value), now)
+    .run();
+  return value;
 }

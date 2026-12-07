@@ -103,12 +103,22 @@ describe('vote', () => {
     const rows = (await env.DB.prepare('SELECT a, b, winner FROM votes').all()).results;
     expect(rows).toEqual([{ a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('b')}` }]);
   });
+  it('a renamed account keeps its votes and its authorship', async () => {
+    const zoe = await signIn('zoe', undefined, 5);
+    await vote(zoe, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('a')}` });
+    const zoey = await signIn('zoey', undefined, 5);
+    await vote(zoey, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('b')}` });
+    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM votes').first<{ n: number }>())!.n).toBe(1);
+    await signIn('alice', undefined, 9);
+    const alicia = await signIn('alicia', undefined, 9);
+    expect((await vote(alicia, { pool: 's:p', a: `s:${L('a')}`, b: `s:${L('b')}`, winner: `s:${L('a')}` })).status).toBe(403);
+  });
   it('caps votes per person per day', async () => {
-    const cookie = await signIn('zoe');
+    const cookie = await signIn('zoe', undefined, 5);
     const now = Date.now();
     await env.DB.batch(
       Array.from({ length: 300 }, (_, i) =>
-        env.DB.prepare(`INSERT INTO votes (proof_id, pool, a, b, winner, github_user, created_at) VALUES ('x', 's:x', ?, ?, ?, 'zoe', ?)`)
+        env.DB.prepare(`INSERT INTO votes (proof_id, pool, a, b, winner, voter_id, github_user, created_at) VALUES ('x', 's:x', ?, ?, ?, 5, 'zoe', ?)`)
           .bind(`s:a${i}`, `s:b${i}`, `s:a${i}`, now),
       ),
     );
@@ -117,7 +127,28 @@ describe('vote', () => {
   });
 });
 
+const insertVotes = (pool: string, a: string, b: string, winner: string, n: number, voter0: number) =>
+  env.DB.batch(
+    Array.from({ length: n }, (_, i) =>
+      env.DB.prepare(`INSERT INTO votes (proof_id, pool, a, b, winner, voter_id, github_user, created_at) VALUES ('p', ?, ?, ?, ?, ?, 'v', 0)`)
+        .bind(pool, a < b ? a : b, a < b ? b : a, winner, voter0 + i),
+    ),
+  );
+
 describe('ratings and leaders', () => {
+  it('a version that is no longer current cannot lead', async () => {
+    // carol's superseded structure beats alice's; alice's beats bob's.
+    await insertVotes('s:p', `s:${L('a')}`, `s:${L('c')}`, `s:${L('c')}`, 6, 100);
+    await insertVotes('s:p', `s:${L('a')}`, `s:${L('b')}`, `s:${L('a')}`, 5, 200);
+    expect(await (await call('/api/votes/leaders')).json()).toEqual({ leaders: { 's:p': `s:${L('a')}` } });
+  });
+  it('leaders are recomputed at most every 5 minutes', async () => {
+    expect(await (await call('/api/votes/leaders')).json()).toEqual({ leaders: {} });
+    await insertVotes('s:p', `s:${L('a')}`, `s:${L('b')}`, `s:${L('b')}`, 5, 300);
+    expect(await (await call('/api/votes/leaders')).json()).toEqual({ leaders: {} });
+    await env.DB.prepare('UPDATE cached SET at = 0').run();
+    expect(await (await call('/api/votes/leaders')).json()).toEqual({ leaders: { 's:p': `s:${L('b')}` } });
+  });
   it('rates from all votes and names a leader after 5 votes', async () => {
     for (const u of ['u1', 'u2', 'u3', 'u4', 'u5']) {
       const c = await signIn(u);

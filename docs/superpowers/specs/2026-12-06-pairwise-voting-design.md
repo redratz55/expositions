@@ -34,7 +34,8 @@ The desk already knows every member: `structures` (status `live`), `structure_no
 - Elo, start 1500, K = 32, applied in vote order (vote id). Ratings are a pure function of the votes, recomputed when
   read, so concurrent votes cannot corrupt them and a changed vote is just a changed row. *(My call: exact and simple
   at this scale.)*
-- An item **leads** its pool when it has the top rating and at least **5** votes involving it; otherwise the existing
+- An item **leads** its pool when, among the pool's current versions, it has the top rating and at least **5** votes
+  involving it (votes on former versions still shape everyone's ratings, but a former version cannot lead); otherwise the existing
   rule (earliest) stands. Ties break by the existing order. *(My call.)*
 - One vote per person per pair: voting again on the same pair replaces the earlier choice. *(My call.)*
 - A vote may also be "can't tell": no row is written. *(My call.)*
@@ -43,6 +44,8 @@ The desk already knows every member: `structures` (status `live`), `structure_no
 
 - Sign in with GitHub (an OAuth App, no scopes: only the public login is read; the GitHub token is discarded
   immediately). *(My call: contributors already use GitHub; no passwords to hold.)*
+- A voter is a GitHub account by its immutable id, not its login: renaming does not reset votes or the daily cap,
+  and work authored under any login seen for that account counts as its own. *(Tightened after review.)*
 - The GitHub account must be at least **30 days old**. *(My call: cheap brake on throwaway accounts.)*
 - Nobody votes on a pair that contains their own item (the author of a structure, of a node's wording — the
   structure's author — or of a draft). *(My call.)*
@@ -61,8 +64,9 @@ The desk already knows every member: `structures` (status `live`), `structure_no
 - `POST /api/votes` (signed in) `{pool, a, b, winner}` → 201; validates that the pool and both items exist and are
   current, the person is not an author of either, and the daily cap.
 - `GET /api/votes/ratings?proof=<id>` (public) → every pool's items with rating and vote count.
-- `GET /api/votes/leaders` (public) → `{<poolKey>: <itemId>}` for every pool that has a leader. The site reads it at
-  build time.
+- `GET /api/votes/leaders` (public) → `{<poolKey>: <itemId>}` for every pool that has a leader, recomputed at most every
+  5 minutes. The site reads it at build time.
+- Any sign-in failure (cancelled, expired state, GitHub down) redirects back to the site with `?signin=failed`.
 
 Secrets/vars: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SITE_ORIGIN`.
 

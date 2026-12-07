@@ -22,9 +22,32 @@ describe('sign in with GitHub', () => {
   it('refuses a return path that leaves the site', async () => {
     for (const ret of ['https://evil.test/', '//evil.test/', 'x']) expect((await call(`/api/auth/login?return=${encodeURIComponent(ret)}`)).status).toBe(400);
   });
-  it('refuses a callback whose state does not match', async () => {
-    const r = await call('/api/auth/callback?code=c&state=' + 'a'.repeat(32), { headers: { cookie: 'exp_oauth=' + 'b'.repeat(32) + '|/' } });
-    expect(r.status).toBe(400);
+  it('sends a callback whose state does not match back to the site', async () => {
+    const r = await call('/api/auth/callback?code=c&state=' + 'a'.repeat(32), { headers: { cookie: 'exp_oauth=' + 'b'.repeat(32) + '|/x/' } });
+    expect(r.status).toBe(302);
+    expect(r.headers.get('location')).toBe('https://site.test/?signin=failed');
+    expect(cookieOf(r, 'exp_session')).toBeUndefined();
+  });
+  it('sends a cancelled sign-in back to the page it started from', async () => {
+    const start = await call('/api/auth/login?return=/proofs/p/compare/');
+    const state = new URL(start.headers.get('location')!).searchParams.get('state')!;
+    const r = await call(`/api/auth/callback?error=access_denied&state=${state}`, { headers: { cookie: cookieOf(start, 'exp_oauth')!.split(';')[0] } });
+    expect(r.status).toBe(302);
+    expect(r.headers.get('location')).toBe('https://site.test/proofs/p/compare/?signin=failed');
+  });
+  it('sends the reader back to the site when GitHub fails', async () => {
+    const start = await call('/api/auth/login?return=/proofs/p/compare/');
+    const state = new URL(start.headers.get('location')!).searchParams.get('state')!;
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('Bad gateway', { status: 502 }));
+    const r = await call(`/api/auth/callback?code=c&state=${state}`, { headers: { cookie: cookieOf(start, 'exp_oauth')!.split(';')[0] } });
+    expect(r.status).toBe(302);
+    expect(r.headers.get('location')).toBe('https://site.test/proofs/p/compare/?signin=failed');
+  });
+  it('a renamed GitHub account is the same person', async () => {
+    await signIn('alice', undefined, 42);
+    const cookie = await signIn('alicia', undefined, 42);
+    expect(await (await call('/api/auth/me', { headers: { cookie } })).json()).toEqual({ user: 'alicia' });
+    expect((await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first<{ n: number }>())!.n).toBe(1);
   });
   it('signs in, stores only a hash of the session, and redirects back to the site', async () => {
     const start = await call('/api/auth/login?return=/proofs/p/compare/');
@@ -38,7 +61,7 @@ describe('sign in with GitHub', () => {
     expect(c).toMatch(/Secure/);
     expect(c).toMatch(/SameSite=Lax/);
     const token = c.split(';')[0].split('=')[1];
-    const rows = (await env.DB.prepare('SELECT token_hash, github_user FROM sessions').all()).results;
+    const rows = (await env.DB.prepare('SELECT s.token_hash, u.login AS github_user FROM sessions s JOIN users u ON u.github_id = s.github_id').all()).results;
     expect(rows).toHaveLength(1);
     expect(rows[0].github_user).toBe('alice');
     expect(rows[0].token_hash).not.toBe(token);

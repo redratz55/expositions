@@ -30,14 +30,13 @@ async function run(root: HTMLElement) {
   };
 
   if (!desk) return say('Voting is not available on this copy of the site.');
-  if (new URLSearchParams(location.search).get('signin') === 'too_new')
-    return say('Sorry: GitHub accounts younger than 30 days cannot vote yet.');
+  const signin = new URLSearchParams(location.search).get('signin');
+  if (signin === 'too_new') return say('Sorry: GitHub accounts younger than 30 days cannot vote yet.');
+  const signInLink = () => ({ href: `${desk}/api/auth/login?return=${encodeURIComponent(location.pathname)}`, label: 'Sign in with GitHub' });
 
   const me = await fetch(`${desk}/api/auth/me`, { credentials: 'include' }).catch(() => null);
-  if (!me || me.status === 401) {
-    const back = encodeURIComponent(location.pathname);
-    return say('Sign in to compare versions.', { href: `${desk}/api/auth/login?return=${back}`, label: 'Sign in with GitHub' });
-  }
+  if (!me || me.status === 401)
+    return say(signin === 'failed' ? 'Sign-in did not complete. Try again:' : 'Sign in to compare versions.', signInLink());
   if (!me.ok) return say('The desk is not answering. Try again later.');
 
   const template = (id: string) => document.querySelector<HTMLElement>(`[data-item="${CSS.escape(id)}"]`);
@@ -66,9 +65,20 @@ async function run(root: HTMLElement) {
     show(true);
   }
 
+  let busy = false;
   actions.addEventListener('click', async (e) => {
     const choice = (e.target as HTMLElement).closest<HTMLElement>('[data-choose]')?.dataset.choose;
-    if (!choice || !current) return;
+    if (!choice || !current || busy) return;
+    busy = true;
+    try {
+      await choose(choice);
+    } finally {
+      busy = false;
+    }
+  });
+
+  async function choose(choice: string): Promise<void> {
+    if (!current) return;
     const [x, y] = current.shown;
     const [a, b] = [x, y].sort();
     if (choice === 'skip') {
@@ -82,10 +92,17 @@ async function run(root: HTMLElement) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ pool: current.pool, a, b, winner }),
     }).catch(() => null);
-    if (r?.status === 429) return say('That is the most votes for today. Thank you!');
+    if (r?.status === 401) {
+      show(false);
+      return say('Your session has ended. Sign in again to keep comparing:', signInLink());
+    }
+    if (r?.status === 429) {
+      show(false);
+      return say('That is the most votes for today. Thank you!');
+    }
     if (!r || !r.ok) skip.add(`${a},${b}`);
     return nextPair();
-  });
+  }
 
   await nextPair();
 }

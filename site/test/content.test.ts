@@ -160,3 +160,9 @@ describe('join.txt', () => {
 describe('structureStatuses', () => {
   for (const v of STATUS_VECTORS) it(v.name, () => expect(structureStatuses(v.merged)).toEqual(v.expected));
 });
+
+describe('styles', () => {
+  it('the hidden attribute always hides, even with an inline display', () => {
+    expect(readFileSync(path.join(SITE, 'src', 'styles', 'tokens.css'), 'utf8')).toMatch(/\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+  });
+});

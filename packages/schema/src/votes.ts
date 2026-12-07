@@ -60,11 +60,17 @@ export function ratings(votes: Vote[]): Record<string, Record<string, Rating>> {
   return out;
 }
 
-/** pool → its leader: the top-rated item, if it alone is top and has at least MIN_LEAD_VOTES votes. */
-export function leaders(votes: Vote[]): Record<string, string> {
+/**
+ * pool → its leader: among the items `isMember` accepts (the pool's current versions), the top-rated
+ * one, if it alone is top and has at least MIN_LEAD_VOTES votes. Votes on former members still count
+ * toward everyone's ratings; a former member just cannot lead.
+ */
+export function leaders(votes: Vote[], isMember: (pool: string, item: string) => boolean = () => true): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [pool, items] of Object.entries(ratings(votes))) {
-    const sorted = Object.entries(items).sort((x, y) => y[1].rating - x[1].rating);
+    const sorted = Object.entries(items)
+      .filter(([id]) => isMember(pool, id))
+      .sort((x, y) => y[1].rating - x[1].rating);
     const [top, second] = sorted;
     if (top && top[1].votes >= MIN_LEAD_VOTES && (!second || second[1].rating < top[1].rating)) out[pool] = top[0];
   }

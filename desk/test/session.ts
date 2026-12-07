@@ -23,11 +23,14 @@ export function fakeGithub(user: { login: string; id: number; created_at: string
 }
 
 /** Sign in as `login` and return the session cookie header value. */
-export async function signIn(login: string, createdAt = '2020-01-01T00:00:00Z'): Promise<string> {
+/** A stable GitHub account number per login, unless the test gives one (a renamed account keeps its id). */
+const idFor = (login: string) => [...login].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 1_000_000_007, 7);
+
+export async function signIn(login: string, createdAt = '2020-01-01T00:00:00Z', id = idFor(login)): Promise<string> {
   const start = await call('/api/auth/login?return=/proofs/p/compare/');
   const state = new URL(start.headers.get('location')!).searchParams.get('state')!;
   const stateCookie = cookieOf(start, 'exp_oauth')!.split(';')[0];
-  const spy = fakeGithub({ login, id: 1, created_at: createdAt });
+  const spy = fakeGithub({ login, id, created_at: createdAt });
   const cb = await call(`/api/auth/callback?code=c&state=${state}`, { headers: { cookie: stateCookie } });
   spy.mockRestore();
   const session = cookieOf(cb, 'exp_session');
