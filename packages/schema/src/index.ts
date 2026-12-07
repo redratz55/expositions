@@ -140,3 +140,4 @@ export function newLeaseId(): string {
 }
 
 export * from './structure';
+export * from './votes';
