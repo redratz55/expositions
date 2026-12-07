@@ -3,7 +3,8 @@
 # The `extract` job compiles the upstream Lean file, and Lean can run arbitrary code while it
 # elaborates. So that job holds no secrets, only a read-only token, and uses no GitHub cache
 # (no actions/cache, no setup-node cache): GitHub's cache is shared across the repository, and an
-# entry written here could be restored by a trusted workflow. The `commit` job holds the secrets,
+# entry written here could be restored by a trusted workflow. Lean can still read the runner's
+# cache-service token, so no trusted workflow in this repository restores a cache at all. The `commit` job holds the secrets,
 # reads the artifacts as data, and never runs Lean.
 name: extract
 on:
@@ -100,6 +101,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -109,10 +112,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: extract-*
-          merge-multiple: true
           path: artifacts
       - name: Commit declarations and failure records, then tell the desk
         env:
           DESK_URL: ${{ vars.DESK_URL }}
           DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
-        run: node checks/dist/extract-commit-cli.js artifacts
+          IDS: ${{ needs.plan.outputs.ids }}
+        run: node checks/dist/extract-commit-cli.js artifacts --ids "$IDS"

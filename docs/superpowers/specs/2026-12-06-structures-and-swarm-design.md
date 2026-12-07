@@ -107,7 +107,10 @@ package and content layout are rewritten in place; no data migration.
   `lake exe cache get`, runs `tools/extract/extract.sh`, uploads each graph as an artifact. Lean elaboration can run
   arbitrary code, so this job holds nothing worth stealing — and it uses **no `actions/cache` at all** (and no
   `setup-node` cache): GitHub's cache is shared across the repository, and code in this job could poison entries that
-  trusted workflows (gate, on-merge) restore. The cost is a fresh Mathlib cache download per run. *(My call.)*
+  trusted workflows (gate, on-merge) restore. Leaving the cache out of this job is not enough: code here can read the
+  runner's cache-service token. So no trusted workflow (gate, on-merge, sync) restores any cache either, and the commit
+  job takes each proof's output only from that proof's own artifact and never replaces existing declarations. The cost
+  is a fresh Mathlib cache download per run and uncached pnpm installs. *(My call; tightened after the final review.)*
 - **Job 2, trusted**: downloads the artifacts, validates each with the `Graph` schema (proof id matches), writes
   `content/proofs/<id>/declarations.json` (today's `graph.json`, renamed), commits as the bot through the push bypass
   the sync bot needs (Task 10), then calls the desk: `POST /api/admin/proofs/:id/declarations {sha}`.

@@ -64,3 +64,24 @@ export function proofStates(contentDir: string): ProofState[] {
     });
 }
 
+
+export type SelectedArtifact = { id: string; file: string; failed: boolean };
+
+/**
+ * The commit job's intake. Each planned proof's output is taken only from its own artifact
+ * (`<dir>/extract-<id>/`), only under its own name, and never when the proof already has
+ * declarations: one proof's Lean run cannot write another proof's result.
+ */
+export function selectArtifacts(dir: string, ids: string[], proofsDir: string): SelectedArtifact[] {
+  const out: SelectedArtifact[] = [];
+  for (const id of [...new Set(ids)].sort()) {
+    if (!/^[A-Za-z0-9._-]+$/.test(id) || id.startsWith('.')) continue;
+    const pdir = path.join(proofsDir, id);
+    if (!existsSync(path.join(pdir, 'source.json')) || existsSync(path.join(pdir, 'declarations.json'))) continue;
+    const failed = path.join(dir, `extract-${id}`, `${id}.failed.json`);
+    const ok = path.join(dir, `extract-${id}`, `${id}.json`);
+    if (existsSync(failed)) out.push({ id, file: failed, failed: true });
+    else if (existsSync(ok)) out.push({ id, file: ok, failed: false });
+  }
+  return out;
+}
