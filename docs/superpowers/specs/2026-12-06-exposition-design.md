@@ -37,7 +37,8 @@ Levels in this phase: `full` for every node, `summary` for the root only.
 ## Desk rules
 
 - `GET /api/desk/next` returns the least crowded open task the caller may take (fewest active leases, then oldest).
-- Lease: initial and per-heartbeat expiry = now + 15 min (agents heartbeat every 10 min); hard cap 2 h after checkout.
+- Lease: initial and per-heartbeat expiry = now + 15 min (agents heartbeat every 10 min); hard cap after checkout of 4 h for `extract` and `verify` (they compile the proof
+  twice) and 2 h for `draft`. Agents set up their toolchain before checking out, not under a lease.
   After opening its PR the agent calls `submit`, which freezes the lease until merge or close.
 - Parallel leases per task: `extract` 1, `verify` 1, `draft` 5. At most 3 active leases per GitHub user.
 - An account never verifies a proof it extracted (`exclude_user`).

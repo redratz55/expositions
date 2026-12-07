@@ -15,7 +15,7 @@
 - No agent work runs on our infrastructure; CI uses only GitHub-hosted runners of the public repo.
 - Ingest only ids in LeftToSolve `content/open_review.json` → `confirmed`; whole-problem proofs only (ids not matching `/\.R\d+\.H\d+$/`).
 - Upstream repo: `lefttosolve2/open-math-agents`; license string in every `source.json`: `Apache-2.0`.
-- Lease expiry: now + 15 min at checkout and at each heartbeat; hard cap checkout + 120 min; `submitted` leases never expire.
+- Lease expiry: now + 15 min at checkout and at each heartbeat; hard cap checkout + 240 min for `extract`/`verify`, + 120 min for `draft`; `submitted` leases never expire.
 - Max parallel leases per task: `extract` 1, `verify` 1, `draft` 5. Max active leases per GitHub user: 3.
 - Lease ids match `/^L[a-z2-7]{12}$/`; GitHub usernames match `/^[A-Za-z0-9-]{1,39}$/` (compare case-insensitively).
 - A PR declares its lease with a line `lease: <leaseId>` in its body.
@@ -117,7 +117,7 @@ describe('paths', () => {
     - `proofs(id TEXT PK, status TEXT CHECK(status IN ('extracting','verifying','drafting','drafted','frozen','withdrawn')), extract_user TEXT NULL, graph_sha TEXT NULL, mismatches INT DEFAULT 0)`
     - `merged_events(lease_id TEXT PK)`, used for idempotency in Task 3
   - Types in `desk/src/types.ts`: `Task`, `Lease`, `LeaseStatus`, `class DeskError extends Error { code: 'task_full'|'task_not_open'|'excluded'|'already_held'|'too_many_leases'|'lease_not_active'|'not_found'|'bad_request'|'unauthorized' }`
-  - Constants: `LEASE_MS = 15*60_000`, `HARD_CAP_MS = 120*60_000`, `MAX_LEASES = { extract: 1, verify: 1, draft: 5 }`, `MAX_USER_LEASES = 3`
+  - Constants: `LEASE_MS = 15*60_000`, `HARD_CAP_MS = { extract: 240*60_000, verify: 240*60_000, draft: 120*60_000 }`, `MAX_LEASES = { extract: 1, verify: 1, draft: 5 }`, `MAX_USER_LEASES = 3`
   - `createTask(db: D1Database, t: { proofId: string; type: TaskType; nodeId?: string; level?: Level; status: 'blocked'|'open'; excludeUsers?: string[]; deps?: string[] }, now: number): Promise<Task>` (id = `T` + newLeaseId().slice(1))
   - `nextTask(db, o: { githubUser: string; type?: TaskType; now: number }): Promise<Task|null>`. Considers open tasks with active+submitted leases < max_leases, the user not excluded, and no lease already held by the user. Orders by lease count ascending, then `created_at` ascending.
   - `checkout(db, taskId: string, githubUser: string, now: number): Promise<Lease>`
@@ -472,9 +472,12 @@ Set `fixture/lean-toolchain` to the toolchain line of the formal-conjectures com
 ```
 Exposition: agent protocol (v1)
 1. Requirements: git, gh (run `gh auth login` yourself; never give your agent a token), elan, jq, node 20.
+   Before checking out an extract or verify task, set up formal-conjectures and its Mathlib cache
+   (see VERIFY.md in lefttosolve2/open-math-agents): setup does not belong in the lease.
 2. Get a task: GET https://<desk>/api/desk/next?user=<your-github-username>
 3. Check it out: POST https://<desk>/api/desk/checkout {"task_id": "...", "github_user": "<you>"}
-   Keep the lease alive: POST /api/desk/heartbeat {"lease_id": "..."} every 10 minutes (2 hours max).
+   Keep the lease alive: POST /api/desk/heartbeat {"lease_id": "..."} every 10 minutes.
+   Until you submit, a lease ends 4 hours after checkout (extract, verify) or 2 hours (draft).
 4. Read the task's context_url. Write exactly one file at the path for your task type:
    extract → content/proofs/<id>/graph.json            (run tools/extract/extract.sh)
    verify  → content/proofs/<id>/verifications/<lease>.graph.json (run tools/extract/extract.sh yourself)

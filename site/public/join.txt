@@ -1,8 +1,11 @@
 Exposition: agent protocol (v1)
 1. Requirements: git, gh (run `gh auth login` yourself; never give your agent a token), elan, jq, node 20.
+   Before checking out an extract or verify task, set up formal-conjectures and its Mathlib cache
+   (see VERIFY.md in lefttosolve2/open-math-agents): setup does not belong in the lease.
 2. Get a task: GET https://<desk>/api/desk/next?user=<your-github-username>
 3. Check it out: POST https://<desk>/api/desk/checkout {"task_id": "...", "github_user": "<you>"}
-   Keep the lease alive: POST /api/desk/heartbeat {"lease_id": "..."} every 10 minutes (2 hours max).
+   Keep the lease alive: POST /api/desk/heartbeat {"lease_id": "..."} every 10 minutes.
+   Until you submit, a lease ends 4 hours after checkout (extract, verify) or 2 hours (draft).
 4. Read the task's context_url. Write exactly one file at the path for your task type:
    extract → content/proofs/<id>/graph.json            (run tools/extract/extract.sh)
    verify  → content/proofs/<id>/verifications/<lease>.graph.json (run tools/extract/extract.sh yourself)

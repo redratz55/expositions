@@ -85,7 +85,7 @@ export async function checkout(db: D1Database, taskId: string, githubUser: strin
 
   const lease: Lease = {
     id: newLeaseId(), taskId, githubUser: user, createdAt: now, expiresAt: now + LEASE_MS,
-    hardExpiresAt: now + HARD_CAP_MS, status: 'active', prNumber: null,
+    hardExpiresAt: now + HARD_CAP_MS[task.type], status: 'active', prNumber: null,
   };
   // The slot check and the insert are one statement, so two racing checkouts cannot both win.
   const res = await db

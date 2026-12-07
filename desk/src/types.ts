@@ -47,7 +47,9 @@ export class DeskError extends Error {
 }
 
 export const LEASE_MS = 15 * 60_000;
-export const HARD_CAP_MS = 120 * 60_000;
+/** Hard cap from checkout until the PR is opened (then submit freezes the lease). Extract and verify
+ * compile the proof twice (upstream check.sh, then the extractor), so they get longer than a draft. */
+export const HARD_CAP_MS: Record<TaskType, number> = { extract: 240 * 60_000, verify: 240 * 60_000, draft: 120 * 60_000 };
 export const MAX_LEASES: Record<TaskType, number> = { extract: 1, verify: 1, draft: 5 };
 export const MAX_USER_LEASES = 3;
 

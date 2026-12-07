@@ -24,10 +24,18 @@ it('excluded user cannot see or check out', async () => {
   await expect(checkout(env.DB, t.id, 'alice', 0)).rejects.toMatchObject({ code: 'excluded' });
 });
 it('heartbeat extends but never past the hard cap', async () => {
-  const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 0);
+  const t = await createTask(env.DB, { proofId: 'p', type: 'draft', nodeId: 'A', level: 'full', status: 'open' }, 0);
   const l = await checkout(env.DB, t.id, 'alice', 0);
   expect(l.expiresAt).toBe(15 * 60_000);
   expect((await heartbeat(env.DB, l.id, 110 * 60_000)).expiresAt).toBe(120 * 60_000);
+});
+it('extract and verify leases get a 4-hour hard cap', async () => {
+  for (const type of ['extract', 'verify'] as const) {
+    const t = await createTask(env.DB, { proofId: 'p-' + type, type, status: 'open' }, 0);
+    const l = await checkout(env.DB, t.id, 'alice', 0);
+    expect(l.hardExpiresAt).toBe(240 * 60_000);
+    expect((await heartbeat(env.DB, l.id, 230 * 60_000)).expiresAt).toBe(240 * 60_000);
+  }
 });
 it('expired lease rejects heartbeat and frees the slot', async () => {
   const t = await createTask(env.DB, { proofId: 'p', type: 'extract', status: 'open' }, 0);

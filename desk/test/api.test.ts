@@ -38,7 +38,7 @@ describe('public desk API', () => {
     expect(c.status).toBe(201);
     const co = await c.json<{ lease_id: string; expires_at: number; hard_expires_at: number; context_url: string }>();
     expect(co.lease_id).toMatch(/^L[a-z2-7]{12}$/);
-    expect(co.hard_expires_at - co.expires_at).toBe(105 * 60_000);
+    expect(co.hard_expires_at - co.expires_at).toBe(225 * 60_000);
     expect(co.context_url).toBe('https://content.test/proofs/p1');
     expect((await post('/api/desk/checkout', { task_id: task.id, github_user: 'bob' })).status).toBe(409);
 
