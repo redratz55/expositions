@@ -1,11 +1,17 @@
+/**
+ * Leases, mirroring LeftToSolve's rules for concurrent work: leases are not exclusive (any number of
+ * agents per task, one live lease per handle per task), 10 live leases per handle, 30 checkouts per
+ * minute per IP, no hard cap, and a lapsed lease comes back on its next heartbeat. STOP is answered
+ * only when it means something.
+ */
 import { newLeaseId, type Level, type TaskType } from '@exposition/schema';
 import {
-  DeskError, HARD_CAP_MS, LEASE_MS, SUBMITTED_MS, MAX_LEASES, MAX_USER_LEASES, toLease, toTask,
+  DeskError, LEASE_MS, MAX_CHECKOUTS_PER_MINUTE, MAX_USER_LEASES, SUBMITTED_MS, toLease, toTask,
   type Lease, type LeaseRow, type Task, type TaskRow,
 } from './types';
 
-/** Leases that still occupy a task slot. */
-const HOLDING = `('active','submitted')`;
+/** Lease statuses that still belong to their holder (one per handle per task). */
+const LIVE = `('active','expired','submitted')`;
 
 export function newTaskId(): string {
   return 'T' + newLeaseId().slice(1);
@@ -14,32 +20,31 @@ export function newTaskId(): string {
 export interface NewTask {
   proofId: string;
   type: TaskType;
-  nodeId?: string;
+  nodeKey?: string;
   level?: Level;
-  status: 'blocked' | 'open';
-  excludeUsers?: string[];
-  deps?: string[];
 }
 
-/** The INSERT for a task, so callers can put it in a batch. */
-export function insertTaskStmt(db: D1Database, t: NewTask, now: number, id = newTaskId()): { stmt: D1PreparedStatement; task: Task } {
-  const task: Task = {
-    id, proofId: t.proofId, type: t.type, nodeId: t.nodeId ?? null, level: t.level ?? null, status: t.status,
-    maxLeases: MAX_LEASES[t.type], excludeUsers: (t.excludeUsers ?? []).map((u) => u.toLowerCase()), deps: t.deps ?? [],
-    createdAt: now,
-  };
-  const stmt = db
-    .prepare(`INSERT INTO tasks (id, proof_id, type, node_id, level, status, max_leases, exclude_users, deps, created_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(task.id, task.proofId, task.type, task.nodeId, task.level, task.status, task.maxLeases,
-      JSON.stringify(task.excludeUsers), JSON.stringify(task.deps), now);
-  return { stmt, task };
+/** An idempotent INSERT for a task (one per proof/type/key/level), so callers can put it in a batch. */
+export function insertTaskStmt(db: D1Database, t: NewTask, now: number, id = newTaskId()): D1PreparedStatement {
+  return db
+    .prepare(
+      `INSERT OR IGNORE INTO tasks (id, proof_id, type, node_key, level, status, created_at)
+       VALUES (?, ?, ?, ?, ?, 'open', ?)`,
+    )
+    .bind(id, t.proofId, t.type, t.nodeKey ?? null, t.level ?? null, now);
+}
+
+export async function findTask(db: D1Database, t: NewTask): Promise<Task | null> {
+  const r = await db
+    .prepare(`SELECT * FROM tasks WHERE proof_id = ? AND type = ? AND COALESCE(node_key, '') = ? AND COALESCE(level, '') = ?`)
+    .bind(t.proofId, t.type, t.nodeKey ?? '', t.level ?? '')
+    .first<TaskRow>();
+  return r ? toTask(r) : null;
 }
 
 export async function createTask(db: D1Database, t: NewTask, now: number): Promise<Task> {
-  const { stmt, task } = insertTaskStmt(db, t, now);
-  await stmt.run();
-  return task;
+  await insertTaskStmt(db, t, now).run();
+  return (await findTask(db, t))!;
 }
 
 export async function getTask(db: D1Database, id: string): Promise<Task | null> {
@@ -47,17 +52,46 @@ export async function getTask(db: D1Database, id: string): Promise<Task | null> 
   return r ? toTask(r) : null;
 }
 
+async function proofStatus(db: D1Database, proofId: string): Promise<string | null> {
+  return (await db.prepare('SELECT status FROM proofs WHERE id = ?').bind(proofId).first<{ status: string }>())?.status ?? null;
+}
+
+/** Whether the gate may still accept a PR for this task: structure while the proof is open; draft also once done (alternatives). */
+export async function takesPrs(db: D1Database, task: Task): Promise<boolean> {
+  if ((await proofStatus(db, task.proofId)) !== 'open') return false;
+  return task.type === 'structure' ? task.status === 'open' : task.status === 'open' || task.status === 'done';
+}
+
+/**
+ * A draft task is offerable when its key is in a live structure and, in at least one live structure
+ * holding it, every dependency's draft at that level is done. A summary needs the key to be a live
+ * structure's root and its full draft done. `t` is the outer tasks alias.
+ */
+const OFFERABLE_DRAFT = `(
+  (t.level = 'full' AND EXISTS (
+    SELECT 1 FROM structure_nodes sn JOIN structures s ON s.lease_id = sn.lease_id AND s.status = 'live'
+     WHERE s.proof_id = t.proof_id AND sn.node_key = t.node_key
+       AND NOT EXISTS (
+         SELECT 1 FROM json_each(sn.deps) d
+          WHERE NOT EXISTS (SELECT 1 FROM tasks t2 WHERE t2.proof_id = t.proof_id AND t2.type = 'draft'
+                              AND t2.node_key = d.value AND t2.level = 'full' AND t2.status = 'done'))))
+  OR (t.level = 'summary'
+    AND EXISTS (SELECT 1 FROM structures s WHERE s.proof_id = t.proof_id AND s.status = 'live' AND s.root_key = t.node_key)
+    AND EXISTS (SELECT 1 FROM tasks t2 WHERE t2.proof_id = t.proof_id AND t2.type = 'draft' AND t2.node_key = t.node_key
+                  AND t2.level = 'full' AND t2.status = 'done')))`;
+
 export async function nextTask(db: D1Database, o: { githubUser: string; type?: TaskType; now: number }): Promise<Task | null> {
   const user = o.githubUser.toLowerCase();
   const r = await db
     .prepare(
-      `SELECT t.*, (SELECT COUNT(*) FROM leases l WHERE l.task_id = t.id AND l.status IN ${HOLDING}) AS held
-         FROM tasks t
-        WHERE t.status = 'open'
+      `SELECT t.*, (SELECT COUNT(*) FROM leases l WHERE l.task_id = t.id AND l.status IN ('active','submitted')) AS held
+         FROM tasks t JOIN proofs p ON p.id = t.proof_id
+        WHERE t.status = 'open' AND p.status = 'open'
           AND (?1 IS NULL OR t.type = ?1)
-          AND NOT EXISTS (SELECT 1 FROM json_each(t.exclude_users) e WHERE e.value = ?2)
-          AND NOT EXISTS (SELECT 1 FROM leases l WHERE l.task_id = t.id AND l.github_user = ?2 AND l.status IN ${HOLDING})
-          AND held < t.max_leases
+          AND NOT EXISTS (SELECT 1 FROM leases l WHERE l.task_id = t.id AND l.github_user = ?2 AND l.status IN ${LIVE})
+          AND (t.type <> 'structure' OR NOT EXISTS (
+                SELECT 1 FROM structures s WHERE s.proof_id = t.proof_id AND s.github_user = ?2 AND s.status = 'live'))
+          AND (t.type <> 'draft' OR ${OFFERABLE_DRAFT})
         ORDER BY held ASC, t.created_at ASC, t.id ASC
         LIMIT 1`,
     )
@@ -66,40 +100,65 @@ export async function nextTask(db: D1Database, o: { githubUser: string; type?: T
   return r ? toTask(r) : null;
 }
 
-export async function checkout(db: D1Database, taskId: string, githubUser: string, now: number): Promise<Lease> {
+async function liveLeaseOf(db: D1Database, taskId: string, user: string): Promise<Lease | null> {
+  const r = await db
+    .prepare(`SELECT * FROM leases WHERE task_id = ? AND github_user = ? AND status IN ${LIVE}`)
+    .bind(taskId, user)
+    .first<LeaseRow>();
+  return r ? toLease(r) : null;
+}
+
+/** Hand the handle its own lease back (reviving it if it lapsed), or say why it cannot have one. */
+async function reuse(db: D1Database, lease: Lease, now: number): Promise<{ lease: Lease; reused: true }> {
+  if (lease.status === 'submitted') throw new DeskError('already_held', `lease ${lease.id} is bound to PR ${lease.prNumber}`);
+  const expiresAt = now + LEASE_MS;
+  await db.prepare(`UPDATE leases SET status = 'active', expires_at = ? WHERE id = ? AND status IN ('active','expired')`)
+    .bind(expiresAt, lease.id)
+    .run();
+  return { lease: { ...lease, status: 'active', expiresAt }, reused: true };
+}
+
+export async function checkout(
+  db: D1Database,
+  taskId: string,
+  githubUser: string,
+  now: number,
+  ipHash: string,
+): Promise<{ lease: Lease; reused: boolean }> {
   const user = githubUser.toLowerCase();
   const task = await getTask(db, taskId);
   if (!task) throw new DeskError('not_found', `task ${taskId} not found`);
-  if (task.status !== 'open') throw new DeskError('task_not_open');
-  if (task.excludeUsers.includes(user)) throw new DeskError('excluded');
-  const counts = await db
-    .prepare(
-      `SELECT
-         (SELECT COUNT(*) FROM leases WHERE task_id = ?1 AND github_user = ?2 AND status IN ${HOLDING}) AS mine,
-         (SELECT COUNT(*) FROM leases WHERE github_user = ?2 AND status = 'active') AS user_active`,
-    )
-    .bind(taskId, user)
-    .first<{ mine: number; user_active: number }>();
-  if (counts!.mine > 0) throw new DeskError('already_held');
-  if (counts!.user_active >= MAX_USER_LEASES) throw new DeskError('too_many_leases');
+  if (task.status !== 'open' || (await proofStatus(db, task.proofId)) !== 'open') throw new DeskError('task_not_open');
 
-  const lease: Lease = {
-    id: newLeaseId(), taskId, githubUser: user, createdAt: now, expiresAt: now + LEASE_MS,
-    hardExpiresAt: now + HARD_CAP_MS[task.type], status: 'active', prNumber: null,
-  };
-  // The slot check and the insert are one statement, so two racing checkouts cannot both win.
-  const res = await db
-    .prepare(
-      `INSERT INTO leases (id, task_id, github_user, created_at, expires_at, hard_expires_at, status)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6, 'active'
-        WHERE (SELECT status FROM tasks WHERE id = ?2) = 'open'
-          AND (SELECT COUNT(*) FROM leases WHERE task_id = ?2 AND status IN ${HOLDING}) < (SELECT max_leases FROM tasks WHERE id = ?2)
-          AND (SELECT COUNT(*) FROM leases WHERE github_user = ?3 AND status = 'active') < ?7`,
-    )
-    .bind(lease.id, taskId, user, now, lease.expiresAt, lease.hardExpiresAt, MAX_USER_LEASES)
-    .run();
-  if (res.meta.changes !== 1) throw new DeskError('task_full');
-  return lease;
+  const mine = await liveLeaseOf(db, taskId, user);
+  if (mine) return reuse(db, mine, now);
+
+  const lease: Lease = { id: newLeaseId(), taskId, githubUser: user, createdAt: now, expiresAt: now + LEASE_MS, status: 'active', prNumber: null };
+  // The caps and the insert are one statement, so racing checkouts cannot both slip under a cap.
+  let inserted = false;
+  try {
+    const [res] = await db.batch([
+      db
+        .prepare(
+          `INSERT INTO leases (id, task_id, github_user, created_at, expires_at, status)
+           SELECT ?1, ?2, ?3, ?4, ?5, 'active'
+            WHERE (SELECT COUNT(*) FROM leases WHERE github_user = ?3 AND status = 'active') < ?6
+              AND (SELECT COUNT(*) FROM checkouts WHERE ip_hash = ?7 AND at > ?4 - 60000) < ?8`,
+        )
+        .bind(lease.id, taskId, user, now, lease.expiresAt, MAX_USER_LEASES, ipHash, MAX_CHECKOUTS_PER_MINUTE),
+      db.prepare(`INSERT INTO checkouts (ip_hash, at) SELECT ?, ? WHERE EXISTS (SELECT 1 FROM leases WHERE id = ?)`).bind(ipHash, now, lease.id),
+    ]);
+    inserted = res.meta.changes === 1;
+  } catch (e) {
+    // The one-live-lease-per-handle index: another checkout by this handle won the race.
+    if (!/UNIQUE/i.test(String((e as Error).message))) throw e;
+    const won = await liveLeaseOf(db, taskId, user);
+    if (won) return reuse(db, won, now);
+    throw e;
+  }
+  if (inserted) return { lease, reused: false };
+  const active = await db.prepare(`SELECT COUNT(*) AS n FROM leases WHERE github_user = ? AND status = 'active'`).bind(user).first<{ n: number }>();
+  throw new DeskError(active!.n >= MAX_USER_LEASES ? 'too_many_leases' : 'rate_limited');
 }
 
 export async function getLeaseRow(db: D1Database, id: string): Promise<Lease | null> {
@@ -114,62 +173,79 @@ export async function getLease(db: D1Database, id: string): Promise<(Lease & { t
   return task ? { ...lease, task } : null;
 }
 
-async function requireActive(db: D1Database, leaseId: string): Promise<Lease> {
-  const lease = await getLeaseRow(db, leaseId);
+export type Beat = { stop: true; status: string } | { ok: true; lease: Lease };
+
+export async function heartbeat(db: D1Database, leaseId: string, now: number): Promise<Beat> {
+  const lease = await getLease(db, leaseId);
   if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
-  // Expiry is decided by expireLeases (run before every request), not here.
-  if (lease.status !== 'active') throw new DeskError('lease_not_active');
-  return lease;
+  if (lease.status !== 'active' && lease.status !== 'expired') return { stop: true, status: lease.status };
+  if (!(await takesPrs(db, lease.task))) {
+    await db.prepare(`UPDATE leases SET status = 'settled' WHERE id = ? AND status IN ('active','expired')`).bind(leaseId).run();
+    return { stop: true, status: 'settled' };
+  }
+  const expiresAt = now + LEASE_MS;
+  await db.prepare(`UPDATE leases SET status = 'active', expires_at = ? WHERE id = ? AND status IN ('active','expired')`)
+    .bind(expiresAt, leaseId)
+    .run();
+  const { task: _task, ...rest } = lease;
+  return { ok: true, lease: { ...rest, status: 'active', expiresAt } };
 }
 
-export async function heartbeat(db: D1Database, leaseId: string, now: number): Promise<Lease> {
-  const lease = await requireActive(db, leaseId);
-  const expiresAt = Math.min(now + LEASE_MS, lease.hardExpiresAt);
-  await db.prepare(`UPDATE leases SET expires_at = ? WHERE id = ? AND status = 'active'`).bind(expiresAt, leaseId).run();
-  return { ...lease, expiresAt };
-}
-
-/** Public: an agent gives up an active lease. Lease ids are public, so submitted leases are not releasable here. */
+/** Public: an agent gives up its lease. Lease ids are public, so submitted leases are not releasable here. */
 export async function release(db: D1Database, leaseId: string, _now: number): Promise<void> {
   const lease = await getLeaseRow(db, leaseId);
   if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
-  if (lease.status !== 'active') throw new DeskError('lease_not_active');
-  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status = 'active'`).bind(leaseId).run();
+  if (lease.status !== 'active' && lease.status !== 'expired') throw new DeskError('lease_not_active');
+  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status IN ('active','expired')`).bind(leaseId).run();
 }
 
 /**
  * Admin: release the lease of a PR closed without merging. PR bodies are editable, so the lease must
- * be bound to that PR (submitted) or, if the gate never passed it, be held by the PR's author.
+ * be held by the PR's author and, once submitted, bound to that PR. A settled lease needs nothing.
  */
 export async function releaseSubmitted(db: D1Database, leaseId: string, pr: { prNumber: number; author: string }): Promise<void> {
   const lease = await getLeaseRow(db, leaseId);
   if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
+  const holder = lease.githubUser === pr.author.toLowerCase();
+  if (lease.status === 'settled' && holder) return;
   const ours =
-    lease.githubUser === pr.author.toLowerCase() &&
-    ((lease.status === 'submitted' && lease.prNumber === pr.prNumber) || lease.status === 'active');
+    holder && ((lease.status === 'submitted' && lease.prNumber === pr.prNumber) || lease.status === 'active' || lease.status === 'expired');
   if (!ours) throw new DeskError('bad_request', `lease ${leaseId} is not bound to PR ${pr.prNumber}`);
-  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status IN ('active','submitted')`).bind(leaseId).run();
+  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status IN ${LIVE}`).bind(leaseId).run();
 }
 
 /**
- * Admin (called by the gate once a PR passes): binds the lease to its PR and stops the hard cap.
- * A submitted lease lasts until its PR is merged or closed, with a 7-day backstop.
+ * Admin (called by the gate once a PR passes): binds the lease to its PR. A lapsed lease is revived
+ * here if its task still takes PRs, so finished work is never lost to a missed heartbeat.
  * Re-submitting the same PR (the gate runs again on every push) is a no-op.
  */
 export async function submit(db: D1Database, leaseId: string, prNumber: number, now: number): Promise<Lease> {
-  const lease = await getLeaseRow(db, leaseId);
+  const lease = await getLease(db, leaseId);
   if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
-  if (lease.status === 'submitted' && lease.prNumber === prNumber) return lease;
-  if (lease.status !== 'active') throw new DeskError('lease_not_active');
+  const { task, ...row } = lease;
+  if (row.status === 'submitted' && row.prNumber === prNumber) return row;
+  if (row.status !== 'active' && row.status !== 'expired') throw new DeskError('lease_not_active');
+  if (!(await takesPrs(db, task))) throw new DeskError('lease_not_active', `task ${task.id} no longer takes PRs`);
   const expiresAt = now + SUBMITTED_MS;
   await db
-    .prepare(`UPDATE leases SET status = 'submitted', pr_number = ?, expires_at = ? WHERE id = ? AND status = 'active'`)
+    .prepare(`UPDATE leases SET status = 'submitted', pr_number = ?, expires_at = ? WHERE id = ? AND status IN ('active','expired')`)
     .bind(prNumber, expiresAt, leaseId)
     .run();
-  return { ...lease, status: 'submitted', prNumber, expiresAt };
+  return { ...row, status: 'submitted', prNumber, expiresAt };
 }
 
+/** Marks lapsed leases expired (they revive on their next heartbeat) and prunes the checkout log. */
 export async function expireLeases(db: D1Database, now: number): Promise<number> {
-  const res = await db.prepare(`UPDATE leases SET status = 'expired' WHERE status IN ('active','submitted') AND expires_at <= ?`).bind(now).run();
+  const [res] = await db.batch([
+    db.prepare(`UPDATE leases SET status = 'expired' WHERE status IN ('active','submitted') AND expires_at <= ?`).bind(now),
+    db.prepare(`DELETE FROM checkouts WHERE at <= ? - 60000`).bind(now),
+  ]);
   return res.meta.changes;
+}
+
+/** Settles every lease still held on a proof's tasks (proof frozen or withdrawn). */
+export function settleProofLeases(db: D1Database, proofId: string): D1PreparedStatement {
+  return db
+    .prepare(`UPDATE leases SET status = 'settled' WHERE status IN ${LIVE} AND task_id IN (SELECT id FROM tasks WHERE proof_id = ?)`)
+    .bind(proofId);
 }
