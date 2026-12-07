@@ -117,7 +117,7 @@ describe('build', () => {
 describe('join.txt', () => {
   it('join.txt names every route and path', () => {
     const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
-    for (const s of ['/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions'])
+    for (const s of ['node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions'])
       expect(txt).toContain(s);
   });
 });
