@@ -1,0 +1,511 @@
+{
+  "proofId": "mo-15242",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "GridWitness.Vertex",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "GridWitness.clear",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "GridWitness.cutOK",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.gone"
+      ]
+    },
+    {
+      "id": "GridWitness.cut_block",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), cutOK h v = true → ¬connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.cutOK",
+        "GridWitness.cut_sound",
+        "GridWitness.gone"
+      ]
+    },
+    {
+      "id": "GridWitness.cut_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v hc vc : List ℕ) (mark : ℕ → Bool),\n  mark 0 ≠ mark 22 →\n    (∀ (i : Fin 20), ↑i ∈ hc ∨ mark (↑i / 4 * 5 + ↑i % 4) = mark (↑i / 4 * 5 + ↑i % 4 + 1)) →\n      (∀ (i : Fin 20), ↑i ∈ vc ∨ mark ↑i = mark (↑i + 5)) → gone hc h = true → gone vc v = true → ¬connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.Vertex",
+        "GridWitness.gone"
+      ]
+    },
+    {
+      "id": "GridWitness.double",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "GridWitness.filter_mono",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} {f g : α → Bool},\n  (∀ (a : α), f a = true → g a = true) → ∀ (l : List α), (List.filter f l).length ≤ (List.filter g l).length",
+      "deps": []
+    },
+    {
+      "id": "GridWitness.gone",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "GridWitness.horizontal",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ) (i : Fin 20) (x y : Vertex),\n  ↑x = ↑i / 4 * 5 + ↑i % 4 → ↑y = ↑x + 1 → ↑i ∉ h → (grid 4 h v).Reachable x y",
+      "deps": [
+        "GridWitness.Vertex"
+      ]
+    },
+    {
+      "id": "GridWitness.lower",
+      "kind": "theorem",
+      "statement": "3780 ≤ tally routeOK single double",
+      "deps": [
+        "GridWitness.double",
+        "GridWitness.routeOK",
+        "GridWitness.single",
+        "GridWitness.tally"
+      ]
+    },
+    {
+      "id": "GridWitness.present",
+      "kind": "theorem",
+      "statement": "∀ {used removed : List ℕ}, clear used removed = true → ∀ {i : ℕ}, i ∈ used → i ∉ removed",
+      "deps": [
+        "GridWitness.clear"
+      ]
+    },
+    {
+      "id": "GridWitness.route0",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.clear"
+      ]
+    },
+    {
+      "id": "GridWitness.route0_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), route0 h v = true → connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.Vertex",
+        "GridWitness.clear",
+        "GridWitness.horizontal",
+        "GridWitness.present",
+        "GridWitness.route0",
+        "GridWitness.vertical"
+      ]
+    },
+    {
+      "id": "GridWitness.route1",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.clear"
+      ]
+    },
+    {
+      "id": "GridWitness.route1_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), route1 h v = true → connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.Vertex",
+        "GridWitness.clear",
+        "GridWitness.horizontal",
+        "GridWitness.present",
+        "GridWitness.route1",
+        "GridWitness.vertical"
+      ]
+    },
+    {
+      "id": "GridWitness.route2",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.clear"
+      ]
+    },
+    {
+      "id": "GridWitness.route2_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), route2 h v = true → connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.Vertex",
+        "GridWitness.clear",
+        "GridWitness.horizontal",
+        "GridWitness.present",
+        "GridWitness.route2",
+        "GridWitness.vertical"
+      ]
+    },
+    {
+      "id": "GridWitness.route3",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.clear"
+      ]
+    },
+    {
+      "id": "GridWitness.route3_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), route3 h v = true → connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.Vertex",
+        "GridWitness.clear",
+        "GridWitness.horizontal",
+        "GridWitness.present",
+        "GridWitness.route3",
+        "GridWitness.vertical"
+      ]
+    },
+    {
+      "id": "GridWitness.route4",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.clear"
+      ]
+    },
+    {
+      "id": "GridWitness.route4_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), route4 h v = true → connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.Vertex",
+        "GridWitness.clear",
+        "GridWitness.horizontal",
+        "GridWitness.present",
+        "GridWitness.route4",
+        "GridWitness.vertical"
+      ]
+    },
+    {
+      "id": "GridWitness.route5",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.clear"
+      ]
+    },
+    {
+      "id": "GridWitness.route5_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), route5 h v = true → connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.Vertex",
+        "GridWitness.clear",
+        "GridWitness.horizontal",
+        "GridWitness.present",
+        "GridWitness.route5",
+        "GridWitness.vertical"
+      ]
+    },
+    {
+      "id": "GridWitness.routeOK",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "GridWitness.route0",
+        "GridWitness.route1",
+        "GridWitness.route2",
+        "GridWitness.route3",
+        "GridWitness.route4",
+        "GridWitness.route5"
+      ]
+    },
+    {
+      "id": "GridWitness.route_sound",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ), routeOK h v = true → connectedTo 4 h v 2 4",
+      "deps": [
+        "GridWitness.route0",
+        "GridWitness.route0_sound",
+        "GridWitness.route1",
+        "GridWitness.route1_sound",
+        "GridWitness.route2",
+        "GridWitness.route2_sound",
+        "GridWitness.route3",
+        "GridWitness.route3_sound",
+        "GridWitness.route4",
+        "GridWitness.route4_sound",
+        "GridWitness.route5",
+        "GridWitness.route5_sound",
+        "GridWitness.routeOK"
+      ]
+    },
+    {
+      "id": "GridWitness.single",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "GridWitness.tally",
+      "kind": "def",
+      "statement": "(List ℕ → List ℕ → Bool) → List (List ℕ) → List (List ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "GridWitness.tally_mono",
+      "kind": "theorem",
+      "statement": "∀ {f g : List ℕ → List ℕ → Bool},\n  (∀ (a b : List ℕ), f a b = true → g a b = true) → ∀ (H V : List (List ℕ)), tally f H V ≤ tally g H V",
+      "deps": [
+        "GridWitness.filter_mono",
+        "GridWitness.tally"
+      ]
+    },
+    {
+      "id": "GridWitness.upper",
+      "kind": "theorem",
+      "statement": "tally (fun h v => !cutOK h v) double single ≤ 3779",
+      "deps": [
+        "GridWitness.cutOK",
+        "GridWitness.double",
+        "GridWitness.single",
+        "GridWitness.tally"
+      ]
+    },
+    {
+      "id": "GridWitness.vertical",
+      "kind": "theorem",
+      "statement": "∀ (h v : List ℕ) (i : Fin 20) (x y : Vertex), ↑x = ↑i → ↑y = ↑x + 5 → ↑i ∉ v → (grid 4 h v).Reachable x y",
+      "deps": [
+        "GridWitness.Vertex"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (n x y m p : ℕ), x ≤ n → y ≤ n → x < y → p < m → count n x y m p ≤ count n x y p m",
+      "deps": [
+        "GridWitness.cutOK",
+        "GridWitness.cut_block",
+        "GridWitness.double",
+        "GridWitness.lower",
+        "GridWitness.routeOK",
+        "GridWitness.route_sound",
+        "GridWitness.single",
+        "GridWitness.tally",
+        "GridWitness.tally_mono",
+        "GridWitness.upper"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_eq_true_iff",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Classical.propDecidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff.mp",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.all_eq_true._simp_1",
+    "List.cons",
+    "List.contains",
+    "List.contains_eq_mem",
+    "List.filter",
+    "List.filter_cons_of_neg",
+    "List.filter_cons_of_pos",
+    "List.foldr",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.length",
+    "List.map",
+    "List.nil",
+    "List.range",
+    "List.rec",
+    "List.sublistsLen",
+    "List.sum",
+    "Membership.mem",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.add_le_add",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.lt_of_not_le",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_mo_15242.adjacent",
+    "OMA.S_mo_15242.connectedTo",
+    "OMA.S_mo_15242.count",
+    "OMA.S_mo_15242.grid",
+    "OMA.S_mo_15242.origin",
+    "OMA.S_mo_15242.size",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.rec",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.reachable_iff_reflTransGen",
+    "True",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_le_add_iff_right._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true",
+    "decide_eq_true_eq",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "funext",
+    "id",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_congr_ctx",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "le_of_le_of_eq",
+    "le_refl",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "rfl"
+  ]
+}
