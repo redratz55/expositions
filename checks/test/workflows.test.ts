@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -74,6 +74,13 @@ describe('workflows', () => {
       const installs = wf(name).match(/pnpm install[^\n]*/g) ?? [];
       expect(installs.length, name).toBeGreaterThan(0);
       for (const line of installs) expect(line, name).toContain('--ignore-scripts');
+    }
+  });
+
+  it('every workflow runs on Node 22 or newer, which wrangler requires', () => {
+    const dir = path.join(__dirname, '..', '..', '.github', 'workflows');
+    for (const name of readdirSync(dir)) {
+      for (const [, v] of wf(name).matchAll(/node-version: (\d+)/g)) expect(Number(v), name).toBeGreaterThanOrEqual(22);
     }
   });
 

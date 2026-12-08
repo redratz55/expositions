@@ -24,7 +24,7 @@ so they don't end up in your shell history.
   gh auth login
   ```
 
-- **Node.js 20 or newer** and **pnpm**. Check with `node --version` and `pnpm --version`. If pnpm is missing:
+- **Node.js 22.12 or newer** and **pnpm**. Check with `node --version` and `pnpm --version`. If pnpm is missing:
 
   ```powershell
   npm install -g pnpm@9.15.9
