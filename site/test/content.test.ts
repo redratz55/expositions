@@ -248,6 +248,14 @@ describe('build', () => {
     expect(home).toContain('data-more');
     expect(home).toMatch(/<details[^>]*data-by-source/);
     expect(home).toContain('data-lines="3"');
+    // Contributors: without the desk, no ratings, but everyone's merged work is listed; the header links it.
+    const people = readFileSync(path.join(SITE, 'dist', 'contributors', 'index.html'), 'utf8');
+    expect(people).toContain('Ratings are not available right now');
+    expect(people).toContain('data-contributions');
+    expect(people).toContain('@alice');
+    expect(home).toContain('href="/contributors/"');
+    // Each step's explanation names its author.
+    expect(done).toContain('by @quinn');
     // The snapshot a reviewer verifies exists only for fully explained proofs.
     const snap = JSON.parse(readFileSync(path.join(SITE, 'dist', 'proofs', 'done', 'snapshot.json'), 'utf8'));
     expect(snap).toMatchObject({ proofId: 'done', structure: 'Laaaaaaaaaaaa' });

@@ -3,7 +3,7 @@
  * Pools come from the desk's own records: live structures, their nodes, and merged drafts.
  * Ratings are recomputed from the votes whenever they are read.
  */
-import { leaders, MAX_VOTES_PER_DAY, ratings, type Vote } from '@expositions/schema';
+import { board, leaders, MAX_VOTES_PER_DAY, ratings, type Authorship, type Board, type Rating, type Vote } from '@expositions/schema';
 import type { Voter } from './auth';
 import { DeskError } from './types';
 
@@ -134,6 +134,38 @@ export async function allLeaders(db: D1Database, now: number): Promise<Record<st
   const value = leaders(await votesWhere(db, ''), (pool, item) => members.has(`${pool} ${item}`));
   await db
     .prepare(`INSERT INTO cached (key, value, at) VALUES ('leaders', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, at = excluded.at`)
+    .bind(JSON.stringify(value), now)
+    .run();
+  return value;
+}
+
+export const BOARD_TTL_MS = 5 * 60_000;
+export type DeskBoard = Board & { versions: Record<string, Rating> };
+
+/**
+ * Ratings of people and models per track (docs/superpowers/specs/2026-12-08-ratings-design.md), and of
+ * every version within its pool. A version's author is its structure's or its lease's GitHub account; its
+ * model is the one declared on its lease. Kept for 5 minutes in `cached`, like the leaders.
+ */
+export async function deskBoard(db: D1Database, now: number): Promise<DeskBoard> {
+  const hit = await db.prepare(`SELECT value, at FROM cached WHERE key = 'board'`).first<{ value: string; at: number }>();
+  if (hit && hit.at > now - BOARD_TTL_MS) return JSON.parse(hit.value) as DeskBoard;
+  const votes = await votesWhere(db, '');
+  const rows = await db
+    .prepare(
+      `SELECT s.lease_id AS id, s.github_user AS author, l.model AS model FROM structures s LEFT JOIN leases l ON l.id = s.lease_id
+       UNION ALL
+       SELECT l.id, l.github_user, l.model FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type = 'draft'`,
+    )
+    .all<{ id: string; author: string; model: string | null }>();
+  const byLease = new Map(rows.results.map((r) => [r.id, { author: r.author, model: r.model } as Authorship]));
+  // Item ids are "s:<lease>", "t:<lease>:<key>" or "d:<lease>".
+  const of = (item: string) => byLease.get(item.split(':')[1] ?? '') ?? null;
+  const versions: Record<string, Rating> = {};
+  for (const pool of Object.values(ratings(votes))) Object.assign(versions, pool);
+  const value: DeskBoard = { ...board(votes, of), versions };
+  await db
+    .prepare(`INSERT INTO cached (key, value, at) VALUES ('board', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, at = excluded.at`)
     .bind(JSON.stringify(value), now)
     .run();
   return value;

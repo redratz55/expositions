@@ -1,12 +1,12 @@
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { z } from 'zod';
-import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, AGENT_NOTE_KINDS, NOTE_KINDS, TaskType } from '@expositions/schema';
+import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, AGENT_NOTE_KINDS, NOTE_KINDS, TaskType, normalizeModel } from '@expositions/schema';
 import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
 import { gateResult, hideNote, listNotes, notesSince, postNote, team, tips } from './team';
 import { auth, requireSiteOrigin, sessionUser, type AuthEnv, type Voter } from './auth';
-import { allLeaders, castVote, nextPair, proofRatings } from './votes';
+import { allLeaders, castVote, deskBoard, nextPair, proofRatings } from './votes';
 import { DeskError, type DeskErrorCode, type Task } from './types';
 
 export interface Env extends AuthEnv {
@@ -125,6 +125,7 @@ app.get('/api/votes/ratings', async (c) => {
 });
 
 app.get('/api/votes/leaders', async (c) => c.json({ leaders: await allLeaders(c.env.DB, Date.now()) }));
+app.get('/api/votes/board', async (c) => c.json(await deskBoard(c.env.DB, Date.now())));
 
 app.get('/api/desk/next', async (c) => {
   const q = z.object({ user: GithubUser, type: TaskType.optional(), proof: ProofId.optional() }).safeParse(c.req.query());
@@ -134,8 +135,12 @@ app.get('/api/desk/next', async (c) => {
 });
 
 app.post('/api/desk/checkout', async (c) => {
-  const b = await body(c, z.object({ task_id: z.string().min(1).max(64), github_user: GithubUser }));
+  const b = await body(c, z.object({ task_id: z.string().min(1).max(64), github_user: GithubUser, model: z.string().max(200).optional() }));
+  // The model the agent says it runs (self-reported), tidied; a name that cannot be tidied is refused.
+  const model = b.model === undefined ? null : normalizeModel(b.model);
+  if (b.model !== undefined && !model) throw new DeskError('bad_request', 'model: use letters, digits and . _ : / - (at most 64)');
   const { lease, reused } = await checkout(c.env.DB, b.task_id, b.github_user, Date.now(), await ipHash(c));
+  if (model) await c.env.DB.prepare('UPDATE leases SET model = ? WHERE id = ?').bind(model, lease.id).run();
   const full = (await getLease(c.env.DB, lease.id))!;
   const notes = await notesSince(c.env.DB, full.task.proofId, 0);
   return c.json(

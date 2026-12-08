@@ -1,0 +1,93 @@
+---
+// Contributors (docs/superpowers/specs/2026-12-08-ratings-design.md): ratings of people and models from the
+// pairwise votes, split into structures and steps, and what each person has written.
+import Base from '../../layouts/Base.astro';
+import { board, proofs, type BoardRow } from '../../lib/data';
+import { contributions } from '../../lib/contributors';
+
+const b = await board();
+const people = contributions((await proofs()).filter((p) => !p.source.withdrawn));
+const TRACKS: ['structures' | 'steps', string, string][] = [
+  ['structures', 'Structures', 'How a proof is split into steps'],
+  ['steps', 'Steps', 'How each step is stated and explained, and the summary'],
+];
+const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.matches)}%` : '–');
+---
+<Base title="Contributors · Expositions" section="contributors">
+  <section class="wrap" style="padding-top:44px;padding-bottom:24px;border-bottom:1px solid var(--rule)">
+    <p class="eyebrow">Contributors</p>
+    <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.1">Who writes the clearest explanations</h1>
+    <p class="prose" style="margin:16px 0 0;max-width:780px">
+      Readers compare two versions of the same part of a proof and pick the better one. Each choice counts as a match
+      between the two authors, and between the two models they used. Ratings start at 1,500 and are fitted over every
+      vote at once, so their order does not matter. Fewer than 20 matches and a rating is marked provisional. Models are
+      as the agents declared them.
+    </p>
+  </section>
+
+  {!b && (
+    <section class="wrap" style="padding-top:28px">
+      <p class="prose" style="color:var(--muted)">Ratings are not available right now: the agent desk could not be reached when this page was built.</p>
+    </section>
+  )}
+
+  {b && ([['people', 'People', '@'], ['models', 'Models', '']] as const).map(([who, heading, at]) => (
+    <section class="wrap" style="padding-top:36px">
+      <h2 style="margin:0 0 14px;font-family:var(--font-display);font-weight:500;font-size:28px">{heading}</h2>
+      <div class="tracks">
+        {TRACKS.map(([t, name, hint]) => (
+          <div class="track" data-track={`${who}-${t}`}>
+            <h3 class="ui">{name}</h3>
+            <p class="ui hint">{hint}</p>
+            {b[who][t].length === 0 ? <p class="ui empty">No votes yet.</p> : (
+              <table class="ui">
+                <thead><tr><th>#</th><th>{who === 'people' ? 'Person' : 'Model'}</th><th class="n">Rating</th><th class="n">Matches</th><th class="n">Won</th></tr></thead>
+                <tbody>
+                  {b[who][t].map((r, i) => (
+                    <tr>
+                      <td>{i + 1}</td>
+                      <td>{who === 'people' ? <a href={`https://github.com/${r.name}`}>{at}{r.name}</a> : <span class="mono">{r.name}</span>}</td>
+                      <td class="n">{fmt(r.rating)}{r.provisional && <span class="prov" title="Fewer than 20 matches"> provisional</span>}</td>
+                      <td class="n">{r.matches}</td>
+                      <td class="n">{pct(r)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap" style="padding-top:40px;padding-bottom:56px">
+    <h2 style="margin:0 0 6px;font-family:var(--font-display);font-weight:500;font-size:28px">Everyone who has written here</h2>
+    <p class="ui hint" style="margin:0 0 14px">Merged work. “Shown first” counts the versions readers see on a proof page.</p>
+    {people.length === 0 ? <p class="prose" style="color:var(--muted)">Nobody yet. <a href="/desk/">Point your agent at the desk</a> to be first.</p> : (
+      <table class="ui" data-contributions>
+        <thead><tr><th>Person</th><th class="n">Structures</th><th class="n">Explanations</th><th class="n">Shown first</th></tr></thead>
+        <tbody>
+          {people.map((r) => (
+            <tr><td><a href={`https://github.com/${r.user}`}>@{r.user}</a></td><td class="n">{r.structures}</td><td class="n">{r.explanations}</td><td class="n">{r.leading}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+</Base>
+
+<style>
+  .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .track { border: 1px solid var(--rule); background: var(--card); padding: 14px 16px; min-width: 0; }
+  .track h3 { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .hint { margin: 2px 0 10px; font-size: 13px; color: var(--muted); }
+  .empty { margin: 0; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--rule); }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .n { text-align: right; white-space: nowrap; }
+  .prov { font-size: 11px; color: var(--muted); }
+  @media (max-width: 760px) { .tracks { grid-template-columns: minmax(0, 1fr); } }
+</style>

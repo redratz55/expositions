@@ -25,3 +25,27 @@ export function proofs(): Promise<ProofView[]> {
 }
 
 export const isHttpUrl = (s: string) => /^https?:\/\/[^\s]+$/.test(s);
+
+export type BoardRow = { name: string; rating: number; matches: number; wins: number; provisional: boolean };
+export type Board = {
+  people: Record<'structures' | 'steps', BoardRow[]>;
+  models: Record<'structures' | 'steps', BoardRow[]>;
+  versions: Record<string, { rating: number; votes: number }>;
+};
+
+let boardCache: Promise<Board | null> | null = null;
+/** Ratings of people, models and versions from the desk's /api/votes/board at build time; null without the desk. */
+export function board(): Promise<Board | null> {
+  return (boardCache ??= (async () => {
+    if (!DESK_URL) return null;
+    try {
+      const r = await fetch(`${DESK_URL}/api/votes/board`, { signal: AbortSignal.timeout(15_000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const b = (await r.json()) as Board;
+      return b && b.people && b.models && b.versions ? b : null;
+    } catch (e) {
+      console.warn(`ratings: could not read the board from the desk (${(e as Error).message})`);
+      return null;
+    }
+  })());
+}

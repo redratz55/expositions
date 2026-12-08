@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import LeanBlock from '../../components/LeanBlock.astro';
-import { isHttpUrl, proofs } from '../../lib/data';
+import { board, isHttpUrl, proofs } from '../../lib/data';
+import { ratedText } from '../../lib/contributors';
 import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -45,6 +46,9 @@ const graphData = lead && rootId && {
 const reviewed = new Date(source.verdict.reviewed + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source.upstream.commit}/${source.proofPath}`;
 const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
+const versions = (await board())?.versions ?? {};
+/** " · rated 1,532 · 12 votes" for a version that has votes, else nothing. */
+const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(versions[item])}` : '');
 ---
 <Base title={`${source.id} · Expositions`} section="proofs">
   {source.withdrawn && (
@@ -85,7 +89,7 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
           <div data-graph={JSON.stringify(graphData)} style="width:100%;height:300px" role="img"
             aria-label={`Structure with ${graphData.nodes.length} nodes; filled nodes have an explanation.`}></div>
           <p class="ui" style="margin:8px 0 0;font-size:12px;color:var(--muted)">
-            Structure by @{lead!.author}. Filled: explained. Hollow: still open on the desk. ·
+            Structure by @{lead!.author}{rated(`s:${lead!.leaseId}`)}. Filled: explained. Hollow: still open on the desk. ·
             <a href={`/proofs/${source.id}/blueprint.tex`}>blueprint.tex</a>
           </p>
         </div>
@@ -97,7 +101,7 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
           <ul class="ui" style="margin:0;padding:0;list-style:none;font-size:14px">
             {others.map((s) => (
               <li style="padding:6px 0;border-top:1px solid var(--rule)">
-                @{s.author} · {s.structure.nodes.length} node{s.structure.nodes.length === 1 ? '' : 's'} · <span style="color:var(--muted)">{s.status}</span>
+                @{s.author} · {s.structure.nodes.length} node{s.structure.nodes.length === 1 ? '' : 's'} · <span style="color:var(--muted)">{s.status}{rated(`s:${s.leaseId}`)}</span>
               </li>
             ))}
           </ul>
@@ -110,7 +114,7 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
         <div style="padding:20px 22px;background:var(--panel)" class="rule-top">
           <h2 style="margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px">Summary</h2>
           <div class="prose" set:html={summary.leading.html} />
-          <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{summary.others > 0 && ` · ${otherVersions(summary.others)}`}</p>
+          <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{rated(`d:${summary.leading.leaseId}`)}{summary.others > 0 && ` · ${otherVersions(summary.others)}`}</p>
         </div>
       )}
 
@@ -129,7 +133,7 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
               {d ? <div class="prose" set:html={d.leading.html} /> : <p class="prose" style="color:var(--muted)">Not explained yet.</p>}
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
                 {node.decls.map((r) => <span class="leanref">{r}</span>)}
-                {d && d.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{otherVersions(d.others)}</span>}
+                {d && <span class="ui" style="font-size:12px;color:var(--muted)">by @{d.leading.author}{rated(`d:${d.leading.leaseId}`)}{d.others > 0 && ` · ${otherVersions(d.others)}`}</span>}
               </div>
               <LeanBlock decls={lead!.lean[id]} />
             </div>

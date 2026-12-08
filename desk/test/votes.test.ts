@@ -160,3 +160,36 @@ describe('ratings and leaders', () => {
     expect(await (await call('/api/votes/leaders')).json()).toEqual({ leaders: { 's:p': `s:${L('b')}` } });
   });
 });
+
+describe('board: ratings of people and models', () => {
+  const setModel = (lease: string, model: string) => env.DB.prepare('UPDATE leases SET model = ? WHERE id = ?').bind(model, lease).run();
+  type Row = { name: string; rating: number; matches: number; wins: number; provisional: boolean };
+  type BoardJson = { people: Record<string, Row[]>; models: Record<string, Row[]>; versions: Record<string, { rating: number; votes: number }> };
+  it('counts each vote for the authors and models, in the structures or steps track', async () => {
+    await setModel(L('d'), 'model-x');
+    await setModel(L('e'), 'model-y');
+    await insertVotes('s:p', `s:${L('a')}`, `s:${L('b')}`, `s:${L('b')}`, 3, 400); // bob beats alice
+    await insertVotes(`d:p:${K('a')}:full`, `d:${L('d')}`, `d:${L('e')}`, `d:${L('d')}`, 2, 500); // dave (x) beats erin (y)
+    const b = (await (await call('/api/votes/board')).json()) as BoardJson;
+    expect(b.people.structures.map((r) => [r.name, r.matches, r.wins])).toEqual([['bob', 3, 3], ['alice', 3, 0]]);
+    expect(b.people.steps.map((r) => r.name)).toEqual(['dave', 'erin']);
+    expect(b.people.steps[0].provisional).toBe(true);
+    expect(b.models.structures).toEqual([]); // structures have no declared model here
+    expect(b.models.steps.map((r) => [r.name, r.wins])).toEqual([['model-x', 2], ['model-y', 0]]);
+    expect(b.versions[`s:${L('b')}`].votes).toBe(3);
+    expect(b.versions[`s:${L('b')}`].rating).toBeGreaterThan(1500);
+  });
+});
+
+describe('checkout records the declared model', () => {
+  it('tidies the name, and refuses a bad one', async () => {
+    const t = (await env.DB.prepare(`INSERT INTO tasks (id, proof_id, type, node_key, level, status, created_at) VALUES ('T1', 'p', 'draft', ?, 'full', 'open', 0) RETURNING id`).bind(K('c')).first<{ id: string }>())!;
+    const post = (body: unknown, ip: string) =>
+      call('/api/desk/checkout', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: JSON.stringify(body) });
+    expect((await post({ task_id: t.id, github_user: 'zed', model: 'bad<model>' }, '9.9.9.8')).status).toBe(400);
+    const r = await post({ task_id: t.id, github_user: 'zed', model: 'Claude Opus 5.5' }, '9.9.9.9');
+    expect(r.status).toBe(201);
+    const { lease_id } = (await r.json()) as { lease_id: string };
+    expect((await env.DB.prepare('SELECT model FROM leases WHERE id = ?').bind(lease_id).first<{ model: string }>())!.model).toBe('claude-opus-5.5');
+  });
+});
