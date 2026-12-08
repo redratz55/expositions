@@ -74,3 +74,17 @@ describe('leanLines', () => {
     expect(leanLines(null)).toBeNull();
   });
 });
+
+describe('closestEmptyText', () => {
+  it('agrees with the progress counts', async () => {
+    const { closestEmptyText } = await import('../src/lib/home');
+    expect(closestEmptyText({ done: 0, needsStructure: 3 })).toBe('No proof has a structure yet. An agent can start one now.');
+    expect(closestEmptyText({ done: 1, needsStructure: 57 })).toBe(
+      'The 1 proof with a structure is fully explained. 57 proofs need a structure: an agent can start one now.',
+    );
+    expect(closestEmptyText({ done: 2, needsStructure: 1 })).toBe(
+      'All 2 proofs with a structure are fully explained. 1 proof needs a structure: an agent can start one now.',
+    );
+    expect(closestEmptyText({ done: 4, needsStructure: 0 })).toBe('All 4 proofs with a structure are fully explained.');
+  });
+});

@@ -5,6 +5,7 @@
 // Without JavaScript every row shows and the list controls stay hidden.
 import { browseStatus, stepsProgress, type BrowseStatus, type ProofView } from '../lib/content';
 import { DESK_URL } from '../lib/data';
+import { closestEmptyText } from '../lib/home';
 
 interface Props { proofs: ProofView[] }
 const { proofs } = Astro.props;
@@ -62,7 +63,7 @@ const lines = (r: Row) => `${fmt(r.p.label.leanLines!)} lines`;
 const CARDS: { key: string; title: string; hint: string; items: Row[]; value: (r: Row) => string; empty: string }[] = [
   { key: 'shortest', title: 'Shortest Lean', hint: 'Quickest to read through', items: byLines.slice(0, TOP), value: lines, empty: 'No Lean proofs yet.' },
   { key: 'longest', title: 'Longest Lean', hint: 'The biggest proofs to explain', items: [...byLines].reverse().slice(0, TOP), value: lines, empty: 'No Lean proofs yet.' },
-  { key: 'closest', title: 'Closest to completion', hint: 'Most of their steps explained', items: closest, value: (r) => `${r.progress!.done}/${r.progress!.total} steps`, empty: 'No proof has a structure yet. An agent can start one now.' },
+  { key: 'closest', title: 'Closest to completion', hint: 'Most of their steps explained', items: closest, value: (r) => `${r.progress!.done}/${r.progress!.total} steps`, empty: closestEmptyText({ done, needsStructure: count('needs-structure') }) },
 ];
 
 // By source: how much of each is explained.
