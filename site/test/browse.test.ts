@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseStatementHeader, proofKind, sourceLabel } from '../src/lib/browse';
+import { leanLines, parseStatementHeader, proofKind, sourceLabel } from '../src/lib/browse';
 
 const KELLY = `import Mathlib
 
@@ -62,5 +62,15 @@ describe('proofKind', () => {
     expect(proofKind(null, 'theorem OMA.disproof : ¬ P := by simp')).toBe('disproof');
     expect(proofKind(null, 'theorem OMA.solution : P := by simp')).toBe('proof');
     expect(proofKind(null, null)).toBe('proof');
+  });
+});
+
+describe('leanLines', () => {
+  it('counts lines of Lean code, not blanks or comments', () => {
+    const text = ['import Mathlib', '', '/-! # Title', 'Some prose.', '-/', '-- a note', 'theorem t : True := by', '  trivial  -- done', '/- block', ' comment -/', 'end'].join('\n');
+    expect(leanLines(text)).toBe(4);
+  });
+  it('is null without a proof file', () => {
+    expect(leanLines(null)).toBeNull();
   });
 });

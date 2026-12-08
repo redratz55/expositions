@@ -7,7 +7,7 @@ import {
   byCodePoint, canonicalHash, Declarations, groupingHash, nodeKey, parseDraft, rootNodeId, SourceRecord, Structure,
   structureDeps, validateStructure, type Level,
 } from '@expositions/schema';
-import { parseStatementHeader, proofKind, sourceLabel, type ProofKind } from './browse';
+import { leanLines, parseStatementHeader, proofKind, sourceLabel, type ProofKind } from './browse';
 import { renderMarkdown } from './markdown';
 
 export type DraftView = { author: string; leaseId: string; html: string; leanRefs: string[]; mergedAt: number };
@@ -52,7 +52,7 @@ export type ProofView = {
   /** What the proof is about, for finding it: from statement.lean's header, the id and the main theorem. */
   label: ProofLabel;
 };
-export type ProofLabel = { title: string; excerpt: string; source: string; sourceUrl: string | null; kind: ProofKind; fields: string[] };
+export type ProofLabel = { title: string; excerpt: string; source: string; sourceUrl: string | null; kind: ProofKind; fields: string[]; leanLines: number | null };
 /** Pool key → leading item id, from the desk's /api/votes/leaders (see @expositions/schema votes). */
 export type Leaders = Record<string, string>;
 
@@ -261,13 +261,15 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
     const readText = async (name: string) => (existsSync(path.join(pdir, name)) ? readFile(path.join(pdir, name), 'utf8') : null);
     const header = parseStatementHeader((await readText('statement.lean')) ?? '');
     const fields = (source as { fields?: unknown }).fields;
+    const original = await readText('original.lean');
     const label: ProofLabel = {
       title: header?.title ?? id,
       excerpt: header?.excerpt ?? '',
       source: sourceLabel(id, header?.sourceUrl ?? null),
       sourceUrl: header?.sourceUrl ?? null,
-      kind: proofKind(declarations?.root ?? null, declarations ? null : await readText('original.lean')),
+      kind: proofKind(declarations?.root ?? null, declarations ? null : original),
       fields: Array.isArray(fields) ? fields.filter((x): x is string => typeof x === 'string') : [],
+      leanLines: leanLines(original),
     };
     out.push({ id, source, declarations, structures, drafts, wordings, verified, label });
   }

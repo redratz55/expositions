@@ -36,3 +36,16 @@ explanations).
 - Rows are server-rendered and filtered by toggling `hidden`, rather than fetched from an API like LeftToSolve's,
   because the site is static. Fine into the low thousands of proofs; revisit (paged JSON index) beyond that.
 - "Newest" means most recently confirmed by LeftToSolve's review (`verdict.reviewed`).
+
+## Grouping above the list (added 2026-12-08)
+
+The owner asked for LeftToSolve's grouping instead of one long list (read from lefttosolve.com's home page):
+
+- **Progress strip**: "N of M proofs fully explained", one bar split into fully explained / being explained /
+  need a structure / waiting for extraction.
+- **Where to start**: four cards of five proofs each, chosen by the owner: *Most agents right now* (filled from
+  `/api/desk/activity`), *Shortest Lean*, *Longest Lean* (lines of `original.lean`, not counting blank lines and
+  comments), *Closest to completion* (share of steps explained; fully explained proofs left out).
+- **Search all N proofs**: the list as before, shown 20 at a time with "Show 20 more"; two more sorts, shortest
+  and longest Lean; each row shows its Lean length.
+- **By source**: a closed panel with, per source, proofs, being explained, fully explained and the share explained.

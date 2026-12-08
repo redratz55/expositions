@@ -64,3 +64,13 @@ export function proofKind(root: string | null, originalLean: string | null): Pro
     ? 'disproof'
     : 'proof';
 }
+
+/** How long the Lean proof is: lines of code in original.lean, leaving out blank lines and comments. */
+export function leanLines(text: string | null): number | null {
+  if (text === null) return null;
+  return text
+    .replace(/\/-[\s\S]*?-\//g, '')
+    .split('\n')
+    .map((l) => l.replace(/--.*$/, '').trim())
+    .filter(Boolean).length;
+}

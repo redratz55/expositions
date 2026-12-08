@@ -188,7 +188,7 @@ describe('browse', () => {
   });
   it('without a statement header, the label falls back to the id', async () => {
     const open = (await loadProofs(FIXTURE, mergedAt)).find((p) => p.id === 'open')!;
-    expect(open.label).toEqual({ title: 'open', excerpt: '', source: 'Other', sourceUrl: null, kind: 'proof', fields: [] });
+    expect(open.label).toEqual({ title: 'open', excerpt: '', source: 'Other', sourceUrl: null, kind: 'proof', fields: [], leanLines: 6 });
   });
 });
 
@@ -230,6 +230,24 @@ describe('build', () => {
     expect(home).toMatch(/data-tab="all"[^>]*>All · 2</);
     expect(home).toContain('data-id="done"');
     expect(home).not.toContain('data-id="demo"'); // withdrawn: listed apart, not browsed
+    // Grouping above the list: overall progress, four "where to start" cards, the list capped, a by-source panel.
+    expect(home).toContain('1 of 2 proofs fully explained');
+    const card = (name: string) => { const i = home.indexOf(`data-card="${name}"`); return home.slice(i, home.indexOf('</section>', i)); };
+    const order = (html: string, ...parts: string[]) => parts.map((x) => html.indexOf(x));
+    const shortest = order(card('shortest'), 'proofs/done/', '3 lines', 'proofs/open/', '6 lines');
+    expect(shortest.every((i) => i >= 0)).toBe(true);
+    expect([...shortest].sort((a, b) => a - b)).toEqual(shortest);
+    const longest = order(card('longest'), 'proofs/open/', 'proofs/done/');
+    expect(longest[0]).toBeGreaterThanOrEqual(0);
+    expect(longest[0]).toBeLessThan(longest[1]);
+    expect(card('closest')).toContain('proofs/open/');
+    expect(card('closest')).toContain('1/3 steps');
+    expect(card('closest')).not.toContain('proofs/done/'); // complete already
+    expect(card('agents')).toContain('No agents are working right now');
+    expect(home).toContain('Search all 2 proofs');
+    expect(home).toContain('data-more');
+    expect(home).toMatch(/<details[^>]*data-by-source/);
+    expect(home).toContain('data-lines="3"');
     // The snapshot a reviewer verifies exists only for fully explained proofs.
     const snap = JSON.parse(readFileSync(path.join(SITE, 'dist', 'proofs', 'done', 'snapshot.json'), 'utf8'));
     expect(snap).toMatchObject({ proofId: 'done', structure: 'Laaaaaaaaaaaa' });
