@@ -14,6 +14,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { SourceRecord } from '@expositions/schema';
 import { deskCalls, planSync, type OpenReview } from './plan';
+import { pushRebasing } from './push';
 
 const UPSTREAM_URL = 'https://github.com/lefttosolve2/open-math-agents.git';
 const BOT = { name: 'expositions-bot', email: 'expositions-bot@users.noreply.github.com' };
@@ -118,7 +119,7 @@ async function main() {
     git(repo, 'add', '--', 'content/proofs');
     const msg = `sync: ingest ${plan.ingest.length}, withdraw ${plan.withdraw.length} (upstream ${commit.slice(0, 7)})`;
     git(repo, '-c', `user.name=${BOT.name}`, '-c', `user.email=${BOT.email}`, 'commit', '--quiet', '-m', msg);
-    if (!values['no-push']) git(repo, 'push', '--quiet', 'origin', 'HEAD');
+    if (!values['no-push']) pushRebasing(repo, 'main');
     console.log(msg);
     }
 
