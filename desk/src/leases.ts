@@ -5,6 +5,7 @@
  * only when it means something.
  */
 import { newLeaseId, type Level, type TaskType } from '@exposition/schema';
+import { handoffStatement } from './team';
 import {
   DeskError, LEASE_MS, MAX_CHECKOUTS_PER_MINUTE, MAX_USER_LEASES, SUBMITTED_MS, toLease, toTask,
   type Lease, type LeaseRow, type Task, type TaskRow,
@@ -192,11 +193,15 @@ export async function heartbeat(db: D1Database, leaseId: string, now: number): P
 }
 
 /** Public: an agent gives up its lease. Lease ids are public, so submitted leases are not releasable here. */
-export async function release(db: D1Database, leaseId: string, _now: number): Promise<void> {
+/** Release a lease; `handoff` (already checked by noteText) is written as its handoff note in the same batch. */
+export async function release(db: D1Database, leaseId: string, now: number, handoff?: string): Promise<void> {
   const lease = await getLeaseRow(db, leaseId);
   if (!lease) throw new DeskError('not_found', `lease ${leaseId} not found`);
   if (lease.status !== 'active' && lease.status !== 'expired') throw new DeskError('lease_not_active');
-  await db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status IN ('active','expired')`).bind(leaseId).run();
+  await db.batch([
+    ...(handoff ? [handoffStatement(db, leaseId, handoff, now)] : []),
+    db.prepare(`UPDATE leases SET status = 'released' WHERE id = ? AND status IN ('active','expired')`).bind(leaseId),
+  ]);
 }
 
 /**

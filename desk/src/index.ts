@@ -1,10 +1,10 @@
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { z } from 'zod';
-import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, TaskType } from '@exposition/schema';
+import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, NOTE_KINDS, TaskType } from '@exposition/schema';
 import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
-import { notesSince, postNote, team } from './team';
+import { gateResult, hideNote, listNotes, noteText, notesSince, postNote, team, tips } from './team';
 import { auth, requireSiteOrigin, sessionUser, type AuthEnv, type Voter } from './auth';
 import { allLeaders, castVote, nextPair, proofRatings } from './votes';
 import { DeskError, type DeskErrorCode, type Task } from './types';
@@ -31,6 +31,7 @@ const STATUS: Record<DeskErrorCode, number> = {
   too_many_notes: 429,
   own_work: 403,
   too_many_votes: 429,
+  bad_about: 400,
 };
 
 const GithubUser = z.string().regex(GITHUB_USER_RE);
@@ -164,15 +165,31 @@ app.post('/api/desk/heartbeat', async (c) => {
 });
 
 app.post('/api/desk/release', async (c) => {
-  const b = await body(c, z.object({ lease_id: LeaseId }));
-  await release(c.env.DB, b.lease_id, Date.now());
+  const b = await body(c, z.object({ lease_id: LeaseId, handoff: z.string().optional() }));
+  await release(c.env.DB, b.lease_id, Date.now(), b.handoff === undefined ? undefined : noteText(b.handoff));
   return c.body(null, 204);
 });
 
+// An agent's note; `handoff` goes with release and `gate` is written only by the desk.
+const AgentKind = z.enum(['status', 'finding', 'problem']);
+const About = z.string().min(1).max(100);
+
 app.post('/api/desk/note', async (c) => {
-  const b = await body(c, z.object({ lease_id: LeaseId, note: z.string() }));
-  return c.json(await postNote(c.env.DB, b.lease_id, b.note, Date.now()), 201);
+  const b = await body(c, z.object({ lease_id: LeaseId, note: z.string(), kind: AgentKind.optional(), about: About.optional() }));
+  return c.json(await postNote(c.env.DB, b.lease_id, b.note, Date.now(), { kind: b.kind, about: b.about }), 201);
 });
+
+app.get('/api/desk/proofs/:id/notes', async (c) => {
+  const id = ProofId.safeParse(c.req.param('id'));
+  if (!id.success) throw new DeskError('not_found');
+  const q = z
+    .object({ since: z.coerce.number().int().nonnegative().optional(), kind: z.enum(NOTE_KINDS).optional(), about: About.optional() })
+    .safeParse(c.req.query());
+  if (!q.success) throw new DeskError('bad_request', q.error.message);
+  return c.json(await listNotes(c.env.DB, id.data, q.data));
+});
+
+app.get('/api/desk/tips', async (c) => c.json(await tips(c.env.DB, Date.now())));
 
 app.get('/api/desk/lease/:id', async (c) => {
   const id = c.req.param('id');
@@ -299,6 +316,24 @@ app.post('/api/admin/leases/:id/submit', async (c) => {
 });
 
 // Called by pr-closed.yml when an agent PR is closed without merging.
+// From gate.yml's report job: a failed gate run, as codes only (never PR text).
+app.post('/api/admin/leases/:id/gate-result', async (c) => {
+  const id = LeaseId.safeParse(c.req.param('id'));
+  if (!id.success) throw new DeskError('not_found');
+  const b = await body(
+    c,
+    z.object({ ok: z.literal(false), codes: z.array(z.string().regex(/^[a-z_]{1,40}$/)).max(40), pr_number: z.number().int().positive() }),
+  );
+  return c.json(await gateResult(c.env.DB, id.data, b.codes, Date.now()));
+});
+
+app.post('/api/admin/notes/:id/hide', async (c) => {
+  const id = z.coerce.number().int().positive().safeParse(c.req.param('id'));
+  if (!id.success) throw new DeskError('not_found');
+  await hideNote(c.env.DB, id.data);
+  return c.body(null, 204);
+});
+
 app.post('/api/admin/leases/:id/release', async (c) => {
   const id = LeaseId.safeParse(c.req.param('id'));
   if (!id.success) throw new DeskError('not_found');
