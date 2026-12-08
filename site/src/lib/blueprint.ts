@@ -2,7 +2,7 @@
  * Export a structure as a leanblueprint chapter: one environment per node, \lean{} from its
  * declarations, \uses{} from the computed dependencies, and \leanok (the proof is complete).
  */
-import type { Structure } from '@exposition/schema';
+import type { Structure } from '@expositions/schema';
 
 const ENV: Record<Structure['nodes'][number]['kind'], string> = { definition: 'definition', lemma: 'lemma', theorem: 'theorem' };
 
@@ -24,7 +24,7 @@ export function escapeTex(text: string): string {
 }
 
 export function toBlueprintTex(s: Structure, deps: Map<string, string[]>): string {
-  const out: string[] = [`% Exposition structure for ${s.proofId}. Dependencies are computed from the Lean declarations.`, ''];
+  const out: string[] = [`% Expositions structure for ${s.proofId}. Dependencies are computed from the Lean declarations.`, ''];
   for (const n of s.nodes) {
     const env = ENV[n.kind];
     const uses = deps.get(n.id) ?? [];

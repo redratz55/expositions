@@ -4,7 +4,7 @@
  * minute per IP, no hard cap, and a lapsed lease comes back on its next heartbeat. STOP is answered
  * only when it means something.
  */
-import { newLeaseId, type Level, type TaskType } from '@exposition/schema';
+import { newLeaseId, type Level, type TaskType } from '@expositions/schema';
 import { handoffStatement, noteText } from './team';
 import {
   DeskError, LEASE_MS, MAX_CHECKOUTS_PER_MINUTE, MAX_USER_LEASES, SUBMITTED_MS, toLease, toTask,

@@ -3,7 +3,7 @@
  * Pools come from the desk's own records: live structures, their nodes, and merged drafts.
  * Ratings are recomputed from the votes whenever they are read.
  */
-import { leaders, MAX_VOTES_PER_DAY, ratings, type Vote } from '@exposition/schema';
+import { leaders, MAX_VOTES_PER_DAY, ratings, type Vote } from '@expositions/schema';
 import type { Voter } from './auth';
 import { DeskError } from './types';
 

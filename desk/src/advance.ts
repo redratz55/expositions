@@ -4,7 +4,7 @@
  * structure adds draft tasks for its node keys. Draft gating is derived from the live structures
  * (see leases.ts), so nothing here blocks or parks a task.
  */
-import type { KeyedStructure, MergedEvent } from '@exposition/schema';
+import type { KeyedStructure, MergedEvent } from '@expositions/schema';
 import { getLease, insertTaskStmt, settleProofLeases } from './leases';
 import { DeskError } from './types';
 

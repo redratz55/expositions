@@ -12,11 +12,11 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { SourceRecord } from '@exposition/schema';
+import { SourceRecord } from '@expositions/schema';
 import { deskCalls, planSync, type OpenReview } from './plan';
 
 const UPSTREAM_URL = 'https://github.com/lefttosolve2/open-math-agents.git';
-const BOT = { name: 'exposition-bot', email: 'exposition-bot@users.noreply.github.com' };
+const BOT = { name: 'expositions-bot', email: 'expositions-bot@users.noreply.github.com' };
 
 const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'inherit'] });
@@ -72,7 +72,7 @@ async function main() {
   const max = Number(values.max);
   if (!Number.isInteger(max) || max < 0) throw new Error('--max must be a non-negative integer');
 
-  const up = mkdtempSync(path.join(tmpdir(), 'exposition-sync-'));
+  const up = mkdtempSync(path.join(tmpdir(), 'expositions-sync-'));
   try {
     // Shallow, blob-less clone: trees come down, file contents only when we ask for them.
     git(up, 'clone', '--quiet', '--depth', '1', '--filter=blob:none', '--no-checkout', values.upstream!, 'oma');

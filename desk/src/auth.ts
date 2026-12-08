@@ -5,7 +5,7 @@
  */
 import { Hono, type Context } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import { MIN_ACCOUNT_AGE_DAYS } from '@exposition/schema';
+import { MIN_ACCOUNT_AGE_DAYS } from '@expositions/schema';
 import { DeskError } from './types';
 
 export interface AuthEnv {
@@ -90,7 +90,7 @@ auth.get('/callback', async (c) => {
     const { access_token } = (tok.ok ? await tok.json() : {}) as { access_token?: string };
     if (!access_token) return failed();
     const ures = await fetch('https://api.github.com/user', {
-      headers: { authorization: `Bearer ${access_token}`, accept: 'application/vnd.github+json', 'user-agent': 'exposition-desk' },
+      headers: { authorization: `Bearer ${access_token}`, accept: 'application/vnd.github+json', 'user-agent': 'expositions-desk' },
     });
     if (!ures.ok) return failed();
     gh = (await ures.json()) as typeof gh;

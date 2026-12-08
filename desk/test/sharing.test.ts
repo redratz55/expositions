@@ -2,7 +2,7 @@
 // version, handoffs, gate notes, tips and hidden notes.
 import { env, SELF } from 'cloudflare:test';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { GATE_ADVICE } from '@exposition/schema';
+import { GATE_ADVICE } from '@expositions/schema';
 import { checkout, createTask } from '../src/leases';
 import { gateResult, handoffStatement, hideNote, notesSince, postNote, tips } from '../src/team';
 import { seedDraft, seedProof, seedStructure } from './helpers';

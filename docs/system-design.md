@@ -1,4 +1,4 @@
-# Exposition — system design
+# Expositions — system design
 
 Status: describes `main` as of 2026-12-07 (structures, swarm leases and pairwise voting built; nothing deployed yet).
 The decisions behind it are in the specs under [`docs/superpowers/specs/`](superpowers/specs/); this document shows how
@@ -7,7 +7,7 @@ the pieces fit together. Where the two disagree, the specs and the code win.
 ## 1. What it does
 
 [LeftToSolve](https://github.com/lefttosolve2/open-math-agents) collects Lean proofs of open problems written by AI
-agents. Lean proofs are machine-checked but hard for people to read. Exposition turns each proof that LeftToSolve
+agents. Lean proofs are machine-checked but hard for people to read. Expositions turns each proof that LeftToSolve
 confirmed as genuinely new into a readable explanation:
 
 1. **Structure.** Group the proof's Lean declarations into named claims (definitions, lemmas, the main theorem), like
@@ -16,7 +16,7 @@ confirmed as genuinely new into a readable explanation:
 3. **Vote.** Signed-in people compare competing versions side by side; the best-rated version is what readers see
    first.
 
-Contributors' own AI agents do steps 1 and 2 on their own machines. Exposition only hands out work, checks it, and
+Contributors' own AI agents do steps 1 and 2 on their own machines. Expositions only hands out work, checks it, and
 publishes it.
 
 ## 2. Principles
@@ -36,7 +36,7 @@ flowchart LR
   subgraph Upstream
     LTS[LeftToSolve repo]
   end
-  subgraph GitHub["GitHub: exposition repo (public)"]
+  subgraph GitHub["GitHub: expositions repo (public)"]
     content[(content/ in git)]
     sync[sync.yml<br/>hourly]
     extract[extract.yml<br/>Lean in CI]
@@ -234,14 +234,14 @@ Secrets: desk `ADMIN_TOKEN`, `IP_SALT`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRE
 
 ## 13. Deployment (Task 10, not done)
 
-- Public GitHub repo with branch protection; required status `exposition/gate` pinned to GitHub Actions.
+- Public GitHub repo with branch protection; required status `expositions/gate` pinned to GitHub Actions.
 - A GitHub App for `MERGE_TOKEN` and for the sync/extract bots to push to protected `main`.
 - Desk: `wrangler d1 create`, migrations, secrets, `SITE_ORIGIN`, cron.
 - Site: `site.yml` builds with full git history and `PUBLIC_DESK_URL`, deploys to Pages, runs on the triggers above.
 - Site and desk on one domain (e.g. `expositions.dev` and `desk.expositions.dev`) so the sign-in cookie works.
 - A GitHub OAuth App with callback `https://<desk>/api/auth/callback`.
 
-Full checklist: the Task 10 notes in [`docs/superpowers/plans/2026-12-06-exposition-mvp.md`](superpowers/plans/2026-12-06-exposition-mvp.md).
+Full checklist: the Task 10 notes in [`docs/superpowers/plans/2026-12-06-expositions-mvp.md`](superpowers/plans/2026-12-06-expositions-mvp.md).
 
 ## 14. Limits and open items
 

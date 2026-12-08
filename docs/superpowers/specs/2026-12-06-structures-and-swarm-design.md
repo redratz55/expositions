@@ -1,6 +1,6 @@
 # Structures and swarm concurrency — design
 
-Status: approved 2026-12-06. Amends `2026-12-06-exposition-design.md` (the MVP spec); where they disagree, this wins.
+Status: approved 2026-12-06. Amends `2026-12-06-expositions-design.md` (the MVP spec); where they disagree, this wins.
 Replaces the earlier "swarm concurrency" draft (2-of-N extraction), which git history keeps.
 
 ## Intent
@@ -22,10 +22,10 @@ Two changes, decided together:
   hand and nothing checks it against Lean, not even for cycles.
 - **LeanArchitect** (Zhu, Monticone, Avigad, Welleck; ITP 2026): infers blueprint dependencies from the Lean code
   instead of trusting hand-written ones.
-- Exposition differs from both in direction (the Lean exists first; the structure is written afterwards) and in
+- Expositions differs from both in direction (the Lean exists first; the structure is written afterwards) and in
   number (several structures per proof compete). It takes LeanArchitect's rule: dependencies are computed from Lean,
   never authored. It does not use LeanArchitect itself: that needs `@[blueprint]` attributes in the Lean source, and
-  Exposition never edits the accepted proof. `tools/extract/Dump.lean` already computes the same dependency graph.
+  Expositions never edits the accepted proof. `tools/extract/Dump.lean` already computes the same dependency graph.
 
 ## LeftToSolve's concurrency rules (read from `lefttosolve2/open-math-agents`, `supabase/migrations/`)
 

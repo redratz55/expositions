@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyStructure } from '@exposition/schema';
+import { keyStructure } from '@expositions/schema';
 import { buildMergedEvent } from '../src/merged';
 import { D, draft, KEY, L, lease, structure } from './fixture';
 

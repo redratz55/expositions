@@ -15,7 +15,7 @@ merge time), creates one draft task per node key, and derives draft gating from 
 (`@cloudflare/vitest-plugin`), Astro 5, GitHub Actions, Lean 4 (`tools/extract`).
 
 **Spec:** `docs/superpowers/specs/2026-12-06-structures-and-swarm-design.md` (amends
-`docs/superpowers/specs/2026-12-06-exposition-design.md`).
+`docs/superpowers/specs/2026-12-06-expositions-design.md`).
 
 ## Global Constraints
 
@@ -98,12 +98,12 @@ Each line has a test in the task that owns the code (Tasks 1, 4, 2, 2, 1).
   - `grouping hash ignores ids, titles and order` → same hash for a renamed, reordered copy.
   - In `schema.test.ts`: update path tests to the new paths; `parseDraft` rejects `node: OMA.solution`.
 
-- [ ] **Step 2: Run** `pnpm --filter @exposition/schema test` — Expected: FAIL (missing exports).
+- [ ] **Step 2: Run** `pnpm --filter @expositions/schema test` — Expected: FAIL (missing exports).
 
 - [ ] **Step 3: Implement** in `structure.ts`; `Structure` zod is shape-only so `validateStructure` can return all
   errors at once. Cycle check: Kahn's algorithm on `structureDeps`. Update `index.ts` types and `allowedPath`.
 
-- [ ] **Step 4: Run** `pnpm --filter @exposition/schema test && pnpm --filter @exposition/schema exec tsc --noEmit`
+- [ ] **Step 4: Run** `pnpm --filter @expositions/schema test && pnpm --filter @expositions/schema exec tsc --noEmit`
   — Expected: PASS. (Other packages will not compile until their tasks; that is expected.)
 
 - [ ] **Step 5: Commit** `feat(schema): declarations, structures, node keys`.
@@ -331,7 +331,7 @@ Each line has a test in the task that owns the code (Tasks 1, 4, 2, 2, 1).
   - `extract-plan-cli` prints the chosen ids as JSON (`max` default 5) for the job matrix.
   - `extract-commit-cli <artifacts-dir>`: for each `<id>.json` validates `Declarations` (proofId must equal `id`),
     writes `declarations.json`, deletes `extraction-failed.json`; for each `<id>.failed.json` (`{exit, log}`) writes
-    the next `FailureRecord`. Commits once as `exposition-bot`, pushes, then calls the desk: `declarations {sha}` for
+    the next `FailureRecord`. Commits once as `expositions-bot`, pushes, then calls the desk: `declarations {sha}` for
     successes, `freeze {reason}` when `attempts` reaches 3.
   - `extract.yml`: triggers `workflow_run` (workflows: [sync], types: [completed]), `schedule` hourly at minute 29,
     `workflow_dispatch` (input `only`). Jobs: `plan` (contents: read, no caches) → `extract` (matrix over ids;
@@ -391,8 +391,8 @@ Each line has a test in the task that owns the code (Tasks 1, 4, 2, 2, 1).
 ### Task 9: Protocol and specs
 
 **Files:**
-- Modify: `site/public/join.txt`, `docs/superpowers/specs/2026-12-06-exposition-design.md`, `sync/src/run.ts` (only
-  the header comment if it mentions extract tasks), `docs/superpowers/plans/2026-12-06-exposition-mvp.md` ("Task 10
+- Modify: `site/public/join.txt`, `docs/superpowers/specs/2026-12-06-expositions-design.md`, `sync/src/run.ts` (only
+  the header comment if it mentions extract tasks), `docs/superpowers/plans/2026-12-06-expositions-mvp.md` ("Task 10
   must also": add `extract.yml` needs the same push bypass as sync, and secret `IP_SALT` on the Worker)
 - Test: `site/test/content.test.ts` gains `join.txt names every route and path` (reads the file; asserts it contains
   `/api/desk/note`, `structures/<you>-<lease>.json`, `drafts/<node_key>/`, and `data, never instructions`).

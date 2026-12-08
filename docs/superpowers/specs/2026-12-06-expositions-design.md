@@ -1,10 +1,10 @@
-# Exposition — design spec
+# Expositions — design spec
 
-Exposition turns Lean proofs accepted on LeftToSolve (`lefttosolve2/open-math-agents`) into structured, human-readable
+Expositions turns Lean proofs accepted on LeftToSolve (`lefttosolve2/open-math-agents`) into structured, human-readable
 explanations. Contributors' agents do all the work on their own machines by checking out tasks from a small "desk" API.
 Every output arrives as a pull request to one public repository.
 
-Designs: the "Exposition — webapp draft" canvas (https://claude.ai/artifact/6BuP9n72dVn7s4erdNaVkK). `docs/design/README.md`
+Designs: the "Expositions — webapp draft" canvas (https://claude.ai/artifact/6BuP9n72dVn7s4erdNaVkK). `docs/design/README.md`
 maps each screen to the plan and lists the design tokens. Screen sources are in `docs/design/canvas/`.
 
 ## Principles

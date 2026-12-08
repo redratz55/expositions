@@ -13,10 +13,10 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { canonicalHash, Declarations } from '@exposition/schema';
+import { canonicalHash, Declarations } from '@expositions/schema';
 import { MAX_ATTEMPTS, nextFailure, proofStates, selectArtifacts, type FailureRecord } from './extract-plan';
 
-const BOT = { name: 'exposition-bot', email: 'exposition-bot@users.noreply.github.com' };
+const BOT = { name: 'expositions-bot', email: 'expositions-bot@users.noreply.github.com' };
 
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 

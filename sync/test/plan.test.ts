@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SourceRecord } from '@exposition/schema';
+import type { SourceRecord } from '@expositions/schema';
 import { deskCalls, planSync, type OpenReview } from '../src/plan';
 import review from './fixtures/open_review.json';
 

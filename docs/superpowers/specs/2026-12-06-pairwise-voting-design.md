@@ -1,6 +1,6 @@
 # Pairwise voting — design
 
-Amends the [Exposition design](2026-12-06-exposition-design.md) and the
+Amends the [Expositions design](2026-12-06-expositions-design.md) and the
 [structures and swarm design](2026-12-06-structures-and-swarm-design.md): their rule "until voting exists, the earliest
 one leads" is replaced here once an item has enough votes.
 

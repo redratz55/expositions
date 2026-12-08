@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupingHash } from '@exposition/schema';
+import { groupingHash } from '@expositions/schema';
 import { evaluatePr, gateOutputs, parseLeaseId, type GateDeps, type LeaseInfo, type PrFile } from '../src/gate';
 import { D, draft, KEY, L, lease, sha, structure } from './fixture';
 

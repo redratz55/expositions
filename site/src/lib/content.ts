@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 import {
   byCodePoint, canonicalHash, Declarations, groupingHash, nodeKey, parseDraft, rootNodeId, SourceRecord, Structure,
   structureDeps, validateStructure, type Level,
-} from '@exposition/schema';
+} from '@expositions/schema';
 import { renderMarkdown } from './markdown';
 
 export type DraftView = { author: string; leaseId: string; html: string; leanRefs: string[]; mergedAt: number };
@@ -47,7 +47,7 @@ export type ProofView = {
   /** node key → the wording shown (rated leader, else the leading structure's) and every live version. */
   wordings: Record<string, { leading: Wording; all: Wording[] }>;
 };
-/** Pool key → leading item id, from the desk's /api/votes/leaders (see @exposition/schema votes). */
+/** Pool key → leading item id, from the desk's /api/votes/leaders (see @expositions/schema votes). */
 export type Leaders = Record<string, string>;
 
 /** Topological order: dependencies before dependents, ties by id, root last. */

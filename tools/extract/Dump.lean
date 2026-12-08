@@ -1,6 +1,6 @@
 
-/-! Exposition extractor (v0.1.0). Appended to a proof file; logs one message
-`EXPOSITION_GRAPH {root, nodes, premises}` describing the file's declaration graph. -/
+/-! Expositions extractor (v0.1.0). Appended to a proof file; logs one message
+`EXPOSITIONS_GRAPH {root, nodes, premises}` describing the file's declaration graph. -/
 open Lean Elab Command Meta in
 run_cmd do
   let env ← getEnv
@@ -56,4 +56,4 @@ run_cmd do
       ("deps", toJson (sortNames deps))]
   let out := Json.mkObj [
     ("root", toJson "OMA.solution"), ("nodes", Json.arr nodes), ("premises", toJson (sortNames premises))]
-  logInfo m!"EXPOSITION_GRAPH {out.compress}"
+  logInfo m!"EXPOSITIONS_GRAPH {out.compress}"

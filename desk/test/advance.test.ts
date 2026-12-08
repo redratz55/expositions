@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:test';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { STATUS_VECTORS } from '@exposition/schema/status-vectors';
-import type { KeyedStructure } from '@exposition/schema';
+import { STATUS_VECTORS } from '@expositions/schema/status-vectors';
+import type { KeyedStructure } from '@expositions/schema';
 import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from '../src/advance';
 import { checkout, createTask, findTask, submit } from '../src/leases';
 import { leaseStatus } from './helpers';

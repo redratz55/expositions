@@ -1,4 +1,4 @@
-import { canonicalHash, type Declarations, type Structure } from '@exposition/schema';
+import { canonicalHash, type Declarations, type Structure } from '@expositions/schema';
 import type { LeaseInfo } from '../src/gate';
 
 export const L = 'Labcdefghijkl';

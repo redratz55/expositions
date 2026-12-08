@@ -1,6 +1,6 @@
 # Design references
 
-The designs live on the **"Exposition — webapp draft" canvas**:
+The designs live on the **"Expositions — webapp draft" canvas**:
 https://claude.ai/artifact/6BuP9n72dVn7s4erdNaVkK
 
 The architecture, cost and timeline whiteboard is at https://claude.ai/artifact/EWbh51WsaByfbRrHceLh9a

@@ -31,6 +31,6 @@ cat "$UP/proofs/$ID.lean" "$HERE/Dump.lean" > "$TMP/Sub.lean"
 MSGS="$(cd "$OMA_FC" && lake env lean --json "$TMP/Sub.lean")" || { echo "$MSGS" >&2; echo "lean failed" >&2; exit 1; }
 
 # 3. Take the graph message and wrap it.
-GRAPH="$(printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITION_GRAPH ")) | .data | ltrimstr("EXPOSITION_GRAPH ")')"
-[ "$(printf '%s\n' "$GRAPH" | grep -c .)" = 1 ] || { echo "expected exactly one EXPOSITION_GRAPH message" >&2; exit 1; }
+GRAPH="$(printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITIONS_GRAPH ")) | .data | ltrimstr("EXPOSITIONS_GRAPH ")')"
+[ "$(printf '%s\n' "$GRAPH" | grep -c .)" = 1 ] || { echo "expected exactly one EXPOSITIONS_GRAPH message" >&2; exit 1; }
 printf '%s' "$GRAPH" | jq -S --arg id "$ID" '{proofId: $id, extractorVersion: "0.1.0"} + .'

@@ -47,7 +47,7 @@
 Codes: `no_lease_line, lease_not_found, author_not_holder, lease_not_open, proof_not_open, task_cancelled, not_one_file, bad_lease_path, wrong_path, not_added, unreadable, bad_json, no_declarations, schema, proof_mismatch, stale_declarations, bad_node_id, duplicate_node_id, title_too_long, statement_too_long, empty_node, unknown_declaration, declaration_twice, declaration_missing, cycle, root_not_theorem, duplicate_grouping, bad_draft, front_matter_mismatch, lean_refs_mismatch`.
 
 - [ ] **Step 1: Failing tests** — every code matches `^[a-z_]{1,40}$`; every code has non-empty advice; `validateStructureIssues` returns `cycle`, `declaration_missing`, `declaration_twice`, `stale_declarations`, `root_not_theorem`, `schema` for the existing structure.test cases; `validateStructure` still returns the same messages as before (existing tests unchanged).
-- [ ] **Step 2: Run** `pnpm --filter @exposition/schema test` — Expected: FAIL (module missing).
+- [ ] **Step 2: Run** `pnpm --filter @expositions/schema test` — Expected: FAIL (module missing).
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** — Expected: PASS.
 - [ ] **Step 5: Commit** `feat(schema): gate error codes, advice and note kinds`.
@@ -60,7 +60,7 @@ Codes: `no_lease_line, lease_not_found, author_not_holder, lease_not_open, proof
 - Test: `desk/test/team.test.ts`, `desk/test/api.test.ts`; `desk/test/reset.ts` (new table)
 
 **Interfaces:**
-- Consumes: Task 1 exports; `parseItem` from `@exposition/schema`.
+- Consumes: Task 1 exports; `parseItem` from `@expositions/schema`.
 - Produces (desk HTTP):
   - `POST /api/desk/note {lease_id, note, kind?, about?}` → 201 `{id}`
   - `POST /api/desk/release {lease_id, handoff?}` → 204

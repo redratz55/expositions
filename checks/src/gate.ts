@@ -1,7 +1,7 @@
 import {
   allowedPath, byCodePoint, groupingHash, parseDraft, Structure, validateStructureIssues,
   type Declarations, type GateCode, type GateIssue, type Level, type ProofStatus, type TaskType,
-} from '@exposition/schema';
+} from '@expositions/schema';
 
 export type LeaseInfo = {
   id: string;

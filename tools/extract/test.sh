@@ -8,7 +8,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 cat "$FIX/Fixture.lean" "$HERE/Dump.lean" > "$TMP/Sub.lean"
 cp "$FIX/lean-toolchain" "$TMP/lean-toolchain"
 MSGS="$(cd "$TMP" && lean --json Sub.lean)" || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (lean)" >&2; exit 1; }
-GRAPH="$(printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITION_GRAPH ")) | .data | ltrimstr("EXPOSITION_GRAPH ")')"
+GRAPH="$(printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITIONS_GRAPH ")) | .data | ltrimstr("EXPOSITIONS_GRAPH ")')"
 [ "$(printf '%s\n' "$GRAPH" | grep -c .)" = 1 ] || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (expected one graph message)" >&2; exit 1; }
 got="$(printf '%s' "$GRAPH" | jq -cS '[.nodes[]|{id,kind,deps}]')"
 want="$(jq -cS . "$FIX/expected-nodes.json")"

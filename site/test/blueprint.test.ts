@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Structure } from '@exposition/schema';
+import type { Structure } from '@expositions/schema';
 import { toBlueprintTex } from '../src/lib/blueprint';
 
 const s: Structure = {

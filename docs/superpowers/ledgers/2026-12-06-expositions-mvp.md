@@ -1,9 +1,9 @@
-# SDD ledger — plan: docs/superpowers/plans/2026-12-06-exposition-mvp.md
-Note: spec present at docs/superpowers/specs/2026-12-06-exposition-design.md.
+# SDD ledger — plan: docs/superpowers/plans/2026-12-06-expositions-mvp.md
+Note: spec present at docs/superpowers/specs/2026-12-06-expositions-design.md.
 Pre-flight: T2 consumes T1 TaskType/Level/newLeaseId — match. T3 consumes MergedEvent — match. T4 lease route snake_case ↔ T7 fetchLeaseFromDesk maps it — match. T5 uses canonicalHash (unused by planSync; harmless). T8 consumes parseLeaseId from T7 — match.
 Ruling: env has Node 26, not 20; no elan/jq/wrangler global — use local devDeps; Task 6 Lean steps cannot run until elan is installed — cost: extractor untested locally.
-Ruling: @exposition/schema ships TS source (exports ./src/index.ts), no build — consumers bundle it (vitest/wrangler/astro/esbuild) — cost: Node CLIs need a bundler.
-Task 1: complete (tests: pnpm --filter @exposition/schema test → 10 passed)
+Ruling: @expositions/schema ships TS source (exports ./src/index.ts), no build — consumers bundle it (vitest/wrangler/astro/esbuild) — cost: Node CLIs need a bundler.
+Task 1: complete (tests: pnpm --filter @expositions/schema test → 10 passed)
 Task 2: Ruling: @cloudflare/vitest-pool-workers is deprecated and renamed @cloudflare/vitest-plugin (needs vitest 4, vite 7) — used the plugin's cloudflareTest(); bumped vitest to ^4.1 repo-wide — cost: none known.
 Task 2: Ruling: tests call resetDb() in beforeEach (plugin storage isolation not relied on) — cost: none.
 Task 2: Ruling: heartbeat/submit check lease status only; time-based expiry is expireLeases' job (run before every request) — the plan's hard-cap test heartbeats at 110 min on a lease whose expires_at was 15 min — cost: a direct library caller that skips expireLeases can revive a stale lease.
@@ -15,7 +15,7 @@ Task 3: Ruling: withdrawProof upserts the proof row (sync may withdraw a proof t
 Task 3: complete (tests: pnpm --filter desk test → 14 passed)
 Task 4: Ruling: POST /api/admin/events/merged takes the MergedEvent shape in camelCase (what Task 8 builds), not snake_case — cost: inconsistent with other bodies.
 Task 4: Ruling: task JSON also carries `deps` (agents can see blockers) — cost: none.
-Task 4: Ruling: CONTENT_BASE_URL placeholder points at github.com/OWNER/exposition tree until the repo exists — cost: must be set in Task 10.
+Task 4: Ruling: CONTENT_BASE_URL placeholder points at github.com/OWNER/expositions tree until the repo exists — cost: must be set in Task 10.
 Task 4: complete (tests: pnpm --filter desk test → 23 passed)
 Task 5: Ruling: a proof is "available" only when both proofs/<id>.lean and statements/<id>.lean exist upstream — cost: none.
 Task 5: Ruling: `only` scopes withdrawals too, not just ingests — cost: a targeted run skips pending withdrawals until the next hourly run.
@@ -32,7 +32,7 @@ Task 7: Ruling: gate fetches content only for a single added file and only parse
 Task 7: Ruling: added tests `rejects a graph for another proof` and two parseLeaseId cases (13 total vs plan's 10) — cost: none.
 Task 7: complete (tests: pnpm --filter checks test gate → 13 passed; audit grep → no output)
 Task 8: Ruling: task type is inferred from the merged file's path (graph.json / verifications/*.graph.json / drafts) — cost: none, the gate already pinned the path.
-Task 8: Ruling: bot commits are skipped both by `if: github.actor != 'exposition-bot'` and by commit-author check in the CLI — cost: none.
+Task 8: Ruling: bot commits are skipped both by `if: github.actor != 'expositions-bot'` and by commit-author check in the CLI — cost: none.
 Task 8: complete (tests: pnpm --filter checks test → 17 passed; build → gate-cli.js, merged-cli.js)
 Task 9: Ruling: CommonMark HTML blocks disabled (htmlFlow) so a leading <script> line can't swallow the math after it; inline raw HTML is dropped by remark-rehype, then sanitize — cost: none.
 Task 9: Ruling: uncommitted drafts get mergedAt = Infinity (sort last); no Summary/Full toggle — summary shown above the full steps — cost: layout differs from canvas.
@@ -61,7 +61,7 @@ Final: minor (deferred): Graph not .strict(); hash is over raw JSON; gate does n
 Final: minor (deferred): merged graphSha regex accepts non-hex 1–64 chars.
 Final: minor (deferred): admin ProofId accepts "." and "..".
 Final: minor (deferred): gate comment escapes only backticks and <>; @mentions and links possible.
-Final: minor (deferred): branch protection should pin exposition/gate to the Actions app (noted for Task 10).
+Final: minor (deferred): branch protection should pin expositions/gate to the Actions app (noted for Task 10).
 Final: minor (deferred): Graph.ts edge ids can collide when node ids contain "->".
 Final: minor (deferred): checkout response does not return the exact allowed path (join.txt now explains the escaping).
 Final: minor (deferred): .claude/launch.json committed.

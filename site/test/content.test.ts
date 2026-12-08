@@ -2,8 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Structure } from '@exposition/schema';
-import { STATUS_VECTORS } from '@exposition/schema/status-vectors';
+import type { Structure } from '@expositions/schema';
+import { STATUS_VECTORS } from '@expositions/schema/status-vectors';
 import { loadProofs, orderNodes, structureStatuses } from '../src/lib/content';
 import { renderMarkdown } from '../src/lib/markdown';
 

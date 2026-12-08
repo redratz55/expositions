@@ -11,11 +11,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { Octokit } from '@octokit/rest';
-import { Declarations } from '@exposition/schema';
+import { Declarations } from '@expositions/schema';
 import { fetchLeaseFromDesk, parseLeaseId } from './gate';
 import { buildMergedEvent } from './merged';
 
-const BOT = 'exposition-bot';
+const BOT = 'expositions-bot';
 const SCAN_DAYS = 3;
 
 function env(name: string): string {
@@ -99,7 +99,7 @@ async function main() {
   const sha = env('GITHUB_SHA');
   const { data: commit } = await gh.repos.getCommit({ owner, repo, ref: sha });
   if (commit.commit.author?.name === BOT || commit.author?.login === BOT) {
-    console.log('commit by exposition-bot; nothing to report');
+    console.log('commit by expositions-bot; nothing to report');
     return;
   }
   const { data: prs } = await gh.repos.listPullRequestsAssociatedWithCommit({ owner, repo, commit_sha: sha });

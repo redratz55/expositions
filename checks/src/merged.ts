@@ -1,4 +1,4 @@
-import { allowedPath, keyStructure, Structure, type Declarations, type MergedEvent } from '@exposition/schema';
+import { allowedPath, keyStructure, Structure, type Declarations, type MergedEvent } from '@expositions/schema';
 import { parseLeaseId, type LeaseInfo } from './gate';
 
 /**

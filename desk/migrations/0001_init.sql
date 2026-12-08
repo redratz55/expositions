@@ -1,4 +1,4 @@
--- Exposition desk: task, lease, structure and note bookkeeping. Content lives in git.
+-- Expositions desk: task, lease, structure and note bookkeeping. Content lives in git.
 CREATE TABLE proofs (
   id TEXT PRIMARY KEY,
   status TEXT NOT NULL CHECK (status IN ('extracting','open','frozen','withdrawn')),

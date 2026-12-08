@@ -4,7 +4,7 @@
  * shown on the site. Swarm sharing (docs/superpowers/specs/2026-12-07-swarm-sharing-design.md) adds
  * kinds, notes about one version, handoffs, gate notes written from fixed advice, tips and hiding.
  */
-import { GATE_ADVICE, isGateCode, parseItem, type GateCode, type NoteKind } from '@exposition/schema';
+import { GATE_ADVICE, isGateCode, parseItem, type GateCode, type NoteKind } from '@expositions/schema';
 import { DeskError, LEASE_MS } from './types';
 
 export const MIN_NOTE = 20;

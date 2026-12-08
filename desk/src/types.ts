@@ -1,4 +1,4 @@
-import type { Level, ProofStatus, TaskType } from '@exposition/schema';
+import type { Level, ProofStatus, TaskType } from '@expositions/schema';
 
 export type { ProofStatus };
 export type TaskStatus = 'open' | 'done' | 'cancelled';

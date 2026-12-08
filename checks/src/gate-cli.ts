@@ -6,10 +6,10 @@
  */
 import { appendFileSync } from 'node:fs';
 import { Octokit } from '@octokit/rest';
-import { canonicalHash, Declarations } from '@exposition/schema';
+import { canonicalHash, Declarations } from '@expositions/schema';
 import { evaluatePr, fetchLeaseFromDesk, gateOutputs, fetchLiveGroupingsFromDesk, parseLeaseId, type GateDeps, type PrFile } from './gate';
 
-const MARKER = '<!-- exposition-gate -->';
+const MARKER = '<!-- expositions-gate -->';
 const MAX_BYTES = 1_000_000;
 
 function env(name: string): string {
@@ -69,7 +69,7 @@ async function main() {
     owner,
     repo,
     sha: headSha,
-    context: 'exposition/gate',
+    context: 'expositions/gate',
     state: result.ok ? 'success' : 'failure',
     description: (result.ok ? 'Lease, path and content check out' : result.errors[0]).slice(0, 140),
   });
@@ -78,8 +78,8 @@ async function main() {
   const comments = await gh.paginate(gh.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
   const mine = comments.find((c) => c.body?.startsWith(MARKER));
   const body = result.ok
-    ? `${MARKER}\n**Exposition gate: passed.** The lease is now submitted and auto-merge is being enabled.`
-    : `${MARKER}\n**Exposition gate: not accepted.**\n\n${result.errors.map((e) => `- ${e.replace(/[`<>]/g, '')}`).join('\n')}\n\nSee https://github.com/${owner}/${repo}/blob/main/site/public/join.txt for the protocol.`;
+    ? `${MARKER}\n**Expositions gate: passed.** The lease is now submitted and auto-merge is being enabled.`
+    : `${MARKER}\n**Expositions gate: not accepted.**\n\n${result.errors.map((e) => `- ${e.replace(/[`<>]/g, '')}`).join('\n')}\n\nSee https://github.com/${owner}/${repo}/blob/main/site/public/join.txt for the protocol.`;
   if (mine) await gh.issues.updateComment({ owner, repo, comment_id: mine.id, body });
   else if (!result.ok) await gh.issues.createComment({ owner, repo, issue_number: pull_number, body });
 

@@ -1,4 +1,4 @@
-import { LICENSE, PARTIAL_PROOF_RE, SourceRecord, UPSTREAM_REPO } from '@exposition/schema';
+import { LICENSE, PARTIAL_PROOF_RE, SourceRecord, UPSTREAM_REPO } from '@expositions/schema';
 
 export type OpenReview = {
   confirmed: Record<string, { pr: number; date: string; evidence: string[] }>;
