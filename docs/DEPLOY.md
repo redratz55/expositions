@@ -27,7 +27,7 @@ so they don't end up in your shell history.
 - **Node.js 20 or newer** and **pnpm**. Check with `node --version` and `pnpm --version`. If pnpm is missing:
 
   ```powershell
-  corepack enable
+  npm install -g pnpm@9.15.9
   ```
 
 - Install the project's packages (this also installs `wrangler`, Cloudflare's tool):
@@ -44,10 +44,15 @@ and the desk on it.
 1. Create a free account at https://dash.cloudflare.com/sign-up.
 2. In the Cloudflare dashboard, choose **Add a domain**, enter `expositions.dev`, and pick the **Free** plan.
    Cloudflare shows two **nameservers** (like `xxx.ns.cloudflare.com`). Keep that page open.
-3. In GoDaddy: **My Products → Domains → expositions.dev → DNS → Nameservers → Change nameservers →
+3. Cloudflare then lists the DNS records it copied from GoDaddy. **Delete the GoDaddy parking records**: the `A`
+   record for `expositions.dev` (shown as `@`) and the `CNAME` for `www`. They point at GoDaddy's "parked" page and
+   would block the site's own address in section 5.
+4. In GoDaddy, first check **My Products → Domains → expositions.dev → DNS → DNSSEC** is **off** (new domains have
+   it off; if it's on, turn it off and wait an hour, or the domain stops resolving during the move).
+5. In GoDaddy: **My Products → Domains → expositions.dev → DNS → Nameservers → Change nameservers →
    I'll use my own nameservers**. Replace GoDaddy's with the two from Cloudflare and save.
-4. Back in Cloudflare, click **Check nameservers**. It usually becomes **Active** within an hour (sometimes up to a
-   day). Continue with the steps below meanwhile; step 5 needs it active.
+6. Back in Cloudflare, click **Check nameservers**. It usually becomes **Active** within an hour (sometimes up to a
+   day). You can do sections 3 and 4 below meanwhile, but **wait until it says Active before section 5**.
 
 `.dev` domains only work over HTTPS. Cloudflare issues the certificates for you.
 
@@ -120,7 +125,8 @@ Make a random admin token and copy it somewhere safe for a minute (it goes to Cl
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Set the desk's secrets. Each command asks for the value; paste it and press Enter:
+Set the desk's secrets. Each command asks for the value; paste it and press Enter. The first time, wrangler may say
+the Worker doesn't exist yet and ask whether to create it: answer `y`.
 
 ```powershell
 cd desk
@@ -168,15 +174,16 @@ Expected: `{"open":0,"held":0,"proofs":{}}`.
 
 ## 7. Repository settings
 
-**A Cloudflare API token for GitHub Actions.** Cloudflare → **My Profile → API Tokens → Create Token → Create Custom
-Token**, with these permissions:
+**A Cloudflare API token for GitHub Actions.** Cloudflare → **My Profile → API Tokens → Create Token**, then
+**Use template** next to **Edit Cloudflare Workers**. Keep its permissions and add three rows with **+ Add more**:
 
-- Account → **Cloudflare Pages** → Edit
-- Account → **Workers Scripts** → Edit
 - Account → **D1** → Edit
-- Zone → **Workers Routes** → Edit, for the zone `expositions.dev`
+- Account → **Cloudflare Pages** → Edit
+- Zone → **DNS** → Edit
 
-Create it and copy the token (shown once).
+Under **Account Resources** pick your account; under **Zone Resources** pick **Specific zone → expositions.dev**.
+**Continue to summary → Create Token**, and copy the token (shown once). If the `desk` workflow later fails with an
+authentication or permission error, this token is missing a permission: edit it and re-run the workflow.
 
 **Variables** (not secret):
 
@@ -209,8 +216,10 @@ gh secret set CLOUDFLARE_API_TOKEN --repo OWNER/expositions
 ```
 
 ```powershell
-Get-Content <path to the .pem file> -Raw | gh secret set BOT_APP_PRIVATE_KEY --repo OWNER/expositions
+Get-Content "$HOME\Downloads\expositions-bot.2026-12-07.private-key.pem" -Raw | gh secret set BOT_APP_PRIVATE_KEY --repo OWNER/expositions
 ```
+
+(Use the real name of the downloaded `.pem` file; keep the quotes.)
 
 Then delete the `.pem` file.
 
@@ -219,7 +228,22 @@ auto-merge**. Under **Actions → General → Workflow permissions**, keep **Rea
 
 ## 8. Push the code
 
-Replace `OWNER` in `.github/CODEOWNERS` with your GitHub login, commit, then:
+Replace `OWNER` in `.github/CODEOWNERS` with your GitHub login (keep the `@`). Together with the `database_id` and
+`OWNER` you put in `desk/wrangler.toml` in step 5, save these changes in git:
+
+```powershell
+git checkout main
+```
+
+```powershell
+git add .github/CODEOWNERS desk/wrangler.toml
+```
+
+```powershell
+git commit -m "Set the owner and the database id"
+```
+
+Then connect the repository and push:
 
 ```powershell
 git remote add origin https://github.com/OWNER/expositions.git
@@ -238,13 +262,17 @@ GitHub → the repository → **Settings → Rules → Rulesets → New ruleset 
 
 1. **Name:** `main`. **Enforcement:** Active. **Target branches:** Add target → **Include default branch**.
 2. **Bypass list:** add the **expositions-bot** app (it pushes synced proofs and declarations to main) and the
-   **Repository admin** role (so you can fix things in an emergency).
+   **Repository admin** role, each set to **Always allow**.
 3. Tick **Restrict deletions** and **Block force pushes**.
 4. Tick **Require a pull request before merging**, with **Required approvals: 0** and **Require review from Code
-   Owners** (only files listed in CODEOWNERS need your review; agent content doesn't).
-5. Tick **Require status checks to pass** → **Add checks** → `expositions/gate`, and set its source to **GitHub
-   Actions** (so only the gate workflow can set it).
+   Owners** (agent content under `content/` needs no review; everything else needs yours).
+5. Tick **Require status checks to pass** → **Add checks**, type `expositions/gate` (it isn't listed until the gate has
+   run once; type it anyway and add it), and set its source to **GitHub Actions** (so only the gate workflow can set it).
 6. Create.
+
+**Your own code changes:** GitHub doesn't let you approve your own pull request, and the gate only checks agent
+content. So when you (or Claude, on your OK) change code, open a pull request, check the `ci` run passed, and use
+**Merge without waiting for requirements to be met** (offered to you because admins are on the bypass list).
 
 ## 10. Soft launch: ten proofs
 

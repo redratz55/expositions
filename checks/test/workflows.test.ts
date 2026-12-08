@@ -68,4 +68,17 @@ describe('workflows', () => {
     expect(d).toBeGreaterThan(m);
     expect(desk).toContain('--remote');
   });
+
+  it('workflows that hold secrets install packages without running their scripts', () => {
+    for (const name of ['sync.yml', 'site.yml', 'desk.yml', 'extract.yml', 'gate.yml']) {
+      const installs = wf(name).match(/pnpm install[^\n]*/g) ?? [];
+      expect(installs.length, name).toBeGreaterThan(0);
+      for (const line of installs) expect(line, name).toContain('--ignore-scripts');
+    }
+  });
+
+  it('the default token only reads where the bot app pushes', () => {
+    expect(wf('sync.yml')).not.toContain('contents: write');
+    expect(wf('extract.yml')).not.toContain('contents: write');
+  });
 });

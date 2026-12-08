@@ -4,7 +4,14 @@ name: desk
 on:
   push:
     branches: [main]
-    paths: ['desk/**', 'packages/schema/**', 'pnpm-lock.yaml']
+    paths:
+      - 'desk/**'
+      - 'packages/schema/**'
+      - '.github/workflows/desk.yml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'package.json'
+      - 'tsconfig.base.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter desk test
       - name: Apply database migrations
         working-directory: desk
