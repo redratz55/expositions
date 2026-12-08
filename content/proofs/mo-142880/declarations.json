@@ -1,0 +1,3458 @@
+{
+  "proofId": "mo-142880",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "N0.Q0",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℝ → NNReal → Ω → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q1",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → [inst : MeasurableSpace Ω] → (NNReal → Ω → ℝ) → MeasureTheory.Measure Ω → ℕ → ℝ → ℝ",
+      "deps": [
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q10",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℝ → NNReal → Ω → ENNReal",
+      "deps": [
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q100",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ (r m : ℕ),\n      0 < m →\n        ∀ (barrier y : ℝ), P.real (N0.Q8 B (r + m + r) barrier y) ≤ (√↑m)⁻¹ * N0.Q1 B P r barrier * N0.Q1 B P r (y + 1)",
+      "deps": [
+        "N0.Q1",
+        "N0.Q11",
+        "N0.Q12",
+        "N0.Q124",
+        "N0.Q181",
+        "N0.Q22",
+        "N0.Q41",
+        "N0.Q68",
+        "N0.Q78",
+        "N0.Q8",
+        "N0.Q97",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q101",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {n : ℕ},\n      0 < n →\n        ∀ {d : ℝ},\n          0 ≤ d →\n            ∀ (barrier y : ℝ),\n              N0.Q9 (-d) (↑n) (y - barrier + 1) * P (N0.Q8 B n barrier y) ≤ P (N0.Q8 (N0.Q0 B d) n barrier y) ∧\n                P (N0.Q8 (N0.Q0 B d) n barrier y) ≤ N0.Q9 (-d) (↑n) (y - barrier) * P (N0.Q8 B n barrier y)",
+      "deps": [
+        "N0.Q0",
+        "N0.Q20",
+        "N0.Q50",
+        "N0.Q59",
+        "N0.Q64",
+        "N0.Q65",
+        "N0.Q8",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q102",
+      "kind": "theorem",
+      "statement": "∀ (times : ℕ → NNReal) (T : NNReal) (a l u : ℝ), MeasurableSet (N0.Q26 times T a l u)",
+      "deps": [
+        "N0.Q26"
+      ]
+    },
+    {
+      "id": "N0.Q103",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ {T : NNReal},\n      2 ≤ T →\n        ∀ {d : ℝ},\n          0 ≤ d → N0.Q48 d * Real.exp (-(d ^ 2 * ↑T / 2)) / √↑T ^ 3 ≤ P.real (N0.Q18 (N0.Q0 B d) 1 T (1 / 2) 1 3)",
+      "deps": [
+        "N0.Q0",
+        "N0.Q143",
+        "N0.Q18",
+        "N0.Q31",
+        "N0.Q48",
+        "N0.Q9",
+        "N0.Q96"
+      ]
+    },
+    {
+      "id": "N0.Q104",
+      "kind": "def",
+      "statement": "(n : ℕ) → ℝ → ℝ → Set (↑(Set.Iic ↑n) → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q105",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q38",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q106",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : ℝ → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal (N0.Q14 B) P →\n    ProbabilityTheory.IsBrownianReal (N0.Q24 B) P →\n      ProbabilityTheory.IndepFun (fun ω t => N0.Q14 B t ω) (fun ω t => N0.Q24 B t ω) P →\n        ∀ {d : ℝ},\n          0 < d →\n            ∀ {x : ℝ},\n              1 ≤ x →\n                ∀ {T : Ω → ℝ},\n                  (∀ᵐ (ω : Ω) ∂P, ∀ (t : ℝ), OMA.S_mo_142880.height B d t ω ≤ OMA.S_mo_142880.height B d (T ω) ω) →\n                    N0.Q105 d * N0.Q7 d x ≤ P.real {ω | x < T ω}",
+      "deps": [
+        "N0.Q105",
+        "N0.Q121",
+        "N0.Q14",
+        "N0.Q24",
+        "N0.Q43",
+        "N0.Q44",
+        "N0.Q7",
+        "N0.Q71"
+      ]
+    },
+    {
+      "id": "N0.Q107",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : ℝ → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal (N0.Q14 B) P →\n    ∀ {d : ℝ},\n      0 < d →\n        ∀ {x : ℝ},\n          1 ≤ x →\n            ∀ {T : Ω → ℝ},\n              (∀ᵐ (ω : Ω) ∂P, ∀ (t : ℝ), OMA.S_mo_142880.height B d t ω ≤ OMA.S_mo_142880.height B d (T ω) ω) →\n                P.real {ω | x ≤ T ω} ≤ N0.Q75 d * N0.Q7 d x",
+      "deps": [
+        "N0.Q0",
+        "N0.Q120",
+        "N0.Q133",
+        "N0.Q14",
+        "N0.Q21",
+        "N0.Q36",
+        "N0.Q40",
+        "N0.Q44",
+        "N0.Q67",
+        "N0.Q7",
+        "N0.Q75",
+        "N0.Q93",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q108",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ {h a : ℝ},\n      a ≤ h →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ∀ (l u : ℝ) (T : NNReal),\n              P (N0.Q74 B h a l u T) ≤ P {ω | N0.Q2 B h T ω ∈ Set.Icc (2 * (a - ε) - u) (2 * a - l)}",
+      "deps": [
+        "N0.Q138",
+        "N0.Q151",
+        "N0.Q2",
+        "N0.Q35",
+        "N0.Q72",
+        "N0.Q74"
+      ]
+    },
+    {
+      "id": "N0.Q109",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal},\n  v ≠ 0 →\n    ∀ {s : Set ℝ},\n      MeasurableSet s →\n        MeasureTheory.volume s ≠ ⊤ →\n          ∀ (c : ℝ),\n            (∀ x ∈ s, c ≤ ProbabilityTheory.gaussianPDFReal 0 v x) →\n              (MeasureTheory.volume s).toReal * c ≤ (ProbabilityTheory.gaussianReal 0 v).real s",
+      "deps": [
+        "N0.Q53"
+      ]
+    },
+    {
+      "id": "N0.Q11",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → NNReal → NNReal → Ω → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q110",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → 0 < N0.Q38 d",
+      "deps": [
+        "N0.Q38",
+        "N0.Q48",
+        "N0.Q81"
+      ]
+    },
+    {
+      "id": "N0.Q111",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ {h a : ℝ},\n      a ≤ h → ∀ (l u : ℝ) (T : NNReal), P (N0.Q74 B h a l u T) ≤ P {ω | N0.Q2 B h T ω ∈ Set.Icc (2 * a - u) (2 * a - l)}",
+      "deps": [
+        "N0.Q108",
+        "N0.Q16",
+        "N0.Q2",
+        "N0.Q74"
+      ]
+    },
+    {
+      "id": "N0.Q112",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B C : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ProbabilityTheory.IsBrownianReal C P →\n      ProbabilityTheory.IndepFun (fun ω t => B t ω) (fun ω t => C t ω) P →\n        ∀ {T : NNReal},\n          1 ≤ T →\n            ∀ (d : ℝ),\n              P.real (N0.Q43 B C d T) =\n                P.real (N0.Q18 (N0.Q0 (N0.Q12 B T) d) 1 T (1 / 2) 1 3) * P.real (N0.Q33 C d (1 / 2))ᶜ",
+      "deps": [
+        "N0.Q0",
+        "N0.Q102",
+        "N0.Q12",
+        "N0.Q127",
+        "N0.Q170",
+        "N0.Q18",
+        "N0.Q26",
+        "N0.Q30",
+        "N0.Q33",
+        "N0.Q43",
+        "N0.Q61",
+        "N0.Q90",
+        "N0.Q91"
+      ]
+    },
+    {
+      "id": "N0.Q113",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q49",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q114",
+      "kind": "theorem",
+      "statement": "∀ {v u : ℝ}, 0 < v → 0 < u → u ≤ 2 * v → v⁻¹ ≤ 2 / u",
+      "deps": []
+    },
+    {
+      "id": "N0.Q115",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B : NNReal → Ω → ℝ} (I : Finset NNReal) (d y : ℝ),\n  Pairwise fun s t => Disjoint (N0.Q60 B I d y ↑s) (N0.Q60 B I d y ↑t)",
+      "deps": [
+        "N0.Q0",
+        "N0.Q46",
+        "N0.Q60"
+      ]
+    },
+    {
+      "id": "N0.Q116",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P → ∀ {T : NNReal}, 1 ≤ T → N0.Q13 / √↑T ^ 3 ≤ P.real (N0.Q18 B 0 T (-1 / 2) 0 1)",
+      "deps": [
+        "N0.Q111",
+        "N0.Q13",
+        "N0.Q18",
+        "N0.Q2",
+        "N0.Q73",
+        "N0.Q74"
+      ]
+    },
+    {
+      "id": "N0.Q117",
+      "kind": "theorem",
+      "statement": "0 < N0.Q31",
+      "deps": [
+        "N0.Q13",
+        "N0.Q31",
+        "N0.Q66",
+        "N0.Q79",
+        "N0.Q89"
+      ]
+    },
+    {
+      "id": "N0.Q118",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ), Antitone (N0.decay d)",
+      "deps": [
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q119",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ) {x b : ℝ}, 0 ≤ x → 0 ≤ b → N0.Q7 d (x + b) ≤ N0.decay d b * N0.Q7 d x",
+      "deps": [
+        "N0.Q176",
+        "N0.Q39",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q12",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → NNReal → NNReal → Ω → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q120",
+      "kind": "theorem",
+      "statement": "∀ {x : ℝ}, 1 ≤ x → 1 ≤ ⌊x⌋₊",
+      "deps": []
+    },
+    {
+      "id": "N0.Q121",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : ℝ → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal (N0.Q14 B) P →\n    ProbabilityTheory.IsBrownianReal (N0.Q24 B) P →\n      ProbabilityTheory.IndepFun (fun ω t => N0.Q14 B t ω) (fun ω t => N0.Q24 B t ω) P →\n        ∀ {d : ℝ},\n          0 < d → ∀ {x : ℝ}, 1 ≤ x → N0.Q105 d * N0.Q7 d x ≤ P.real (N0.Q43 (N0.Q14 B) (N0.Q24 B) d ↑(⌊x⌋₊ + 2))",
+      "deps": [
+        "N0.Q105",
+        "N0.Q110",
+        "N0.Q14",
+        "N0.Q154",
+        "N0.Q164",
+        "N0.Q24",
+        "N0.Q38",
+        "N0.Q43",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q122",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : ℝ → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal (N0.Q14 B) P →\n    ProbabilityTheory.IsBrownianReal (N0.Q24 B) P →\n      ProbabilityTheory.IndepFun (fun ω t => N0.Q14 B t ω) (fun ω t => N0.Q24 B t ω) P →\n        ∀ {d : ℝ},\n          0 < d →\n            ∀ {x : ℝ},\n              1 ≤ x →\n                ∀ {D : Ω → ℤ},\n                  (∀ᵐ (ω : Ω) ∂P,\n                      ∀ (n : ℤ), OMA.S_mo_142880.height B d (↑n) ω ≤ OMA.S_mo_142880.height B d (↑(D ω)) ω) →\n                    N0.Q105 d * N0.Q7 d x ≤ P.real {ω | x < ↑(D ω)}",
+      "deps": [
+        "N0.Q105",
+        "N0.Q121",
+        "N0.Q14",
+        "N0.Q24",
+        "N0.Q43",
+        "N0.Q44",
+        "N0.Q7",
+        "N0.Q71"
+      ]
+    },
+    {
+      "id": "N0.Q123",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : ℝ → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal (N0.Q14 B) P →\n    ∀ {d : ℝ},\n      0 < d →\n        ∀ {x : ℝ},\n          1 ≤ x →\n            ∀ {D : Ω → ℤ},\n              (∀ᵐ (ω : Ω) ∂P, ∀ (n : ℤ), OMA.S_mo_142880.height B d (↑n) ω ≤ OMA.S_mo_142880.height B d (↑(D ω)) ω) →\n                P.real {ω | x ≤ ↑(D ω)} ≤ N0.Q113 d * N0.Q7 d x",
+      "deps": [
+        "N0.Q0",
+        "N0.Q113",
+        "N0.Q120",
+        "N0.Q14",
+        "N0.Q165",
+        "N0.Q40",
+        "N0.Q44",
+        "N0.Q45",
+        "N0.Q49",
+        "N0.Q7",
+        "N0.Q82",
+        "N0.Q93",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q124",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} {V : Type u_2} [inst : MeasurableSpace U] [inst_1 : MeasurableSpace V] {A : Set U} {C : Set V},\n  MeasurableSet A →\n    MeasurableSet C →\n      ∀ {f : U → ℝ} {g : V → ℝ}, Measurable f → Measurable g → ∀ (y : ℝ), MeasurableSet (N0.Q41 A C f g y)",
+      "deps": [
+        "N0.Q41"
+      ]
+    },
+    {
+      "id": "N0.Q125",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (d : ℝ) (t : NNReal) (ω : Ω),\n  N0.Q10 B d t ω = ENNReal.ofReal (Real.exp (2 * d * N0.Q0 B d t ω))",
+      "deps": [
+        "N0.Q0",
+        "N0.Q10",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q126",
+      "kind": "theorem",
+      "statement": "∀ (I : Finset NNReal) (d y : ℝ) (s : NNReal), MeasurableSet (N0.Q70 I d y s)",
+      "deps": [
+        "N0.Q70"
+      ]
+    },
+    {
+      "id": "N0.Q127",
+      "kind": "def",
+      "statement": "Set NNReal → ℝ → ℝ → Set (NNReal → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q128",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P → ∀ {n : ℕ} (k : Fin (n + 1)), MeasureTheory.NullMeasurableSet (N0.Q69 B k) P",
+      "deps": [
+        "N0.Q69"
+      ]
+    },
+    {
+      "id": "N0.Q129",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (d : ℝ) (s r : NNReal) (ω : Ω),\n  N0.Q10 B d (s + r) ω = N0.Q10 B d s ω * N0.Q10 (N0.Q11 B s) d r ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q10",
+        "N0.Q11",
+        "N0.Q125"
+      ]
+    },
+    {
+      "id": "N0.Q13",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q130",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {s T : NNReal},\n      s ≤ T →\n        ∀ (h : ℝ) {A : Set (↑(Set.Iic s) → ℝ)},\n          MeasurableSet A →\n            MeasureTheory.NullMeasurableSet (N0.Q3 B s ⁻¹' A) P →\n              ∀ {W : Set ℝ},\n                MeasurableSet W →\n                  P (N0.Q3 B s ⁻¹' A ∩ {ω | N0.Q2 B h T ω ∈ W}) =\n                    P (N0.Q3 B s ⁻¹' A ∩ {ω | 2 * N0.Q2 B h s ω - N0.Q2 B h T ω ∈ W})",
+      "deps": [
+        "N0.Q16",
+        "N0.Q2",
+        "N0.Q3"
+      ]
+    },
+    {
+      "id": "N0.Q131",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (d : ℝ) {s t : NNReal},\n  s ≤ t → ∀ (ω : Ω), N0.Q0 (N0.Q11 B s) d (t - s) ω = N0.Q0 B d t ω - N0.Q0 B d s ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q11"
+      ]
+    },
+    {
+      "id": "N0.Q132",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (d : ℝ) (n : ℕ),\n  N0.Q36 B d n ⊆ ⋃ k, N0.Q52 B n d (↑k + 1) ∩ N0.Q33 (N0.Q11 B ↑n) d (↑k - 1)",
+      "deps": [
+        "N0.Q0",
+        "N0.Q11",
+        "N0.Q131",
+        "N0.Q171",
+        "N0.Q33",
+        "N0.Q36",
+        "N0.Q52",
+        "N0.Q78"
+      ]
+    },
+    {
+      "id": "N0.Q133",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ {n : ℕ},\n      1 ≤ n → ∀ {d : ℝ}, 0 < d → P.real (N0.Q36 B d n) ≤ N0.Q21 d * Real.exp (-(d ^ 2 * ↑n / 2)) / √(↑n + 1) ^ 3",
+      "deps": [
+        "N0.Q0",
+        "N0.Q11",
+        "N0.Q12",
+        "N0.Q132",
+        "N0.Q153",
+        "N0.Q159",
+        "N0.Q19",
+        "N0.Q21",
+        "N0.Q22",
+        "N0.Q23",
+        "N0.Q25",
+        "N0.Q33",
+        "N0.Q36",
+        "N0.Q5",
+        "N0.Q52",
+        "N0.Q6",
+        "N0.Q87",
+        "N0.Q92",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q134",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ) {x : ℝ}, 0 ≤ x → 0 < N0.Q7 d x",
+      "deps": [
+        "N0.Q39",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q135",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ) {w r y : ℝ}, 0 ≤ w → 0 ≤ r → w + r ≤ y → N0.Q7 d y ≤ N0.decay d r * N0.Q7 d w",
+      "deps": [
+        "N0.Q118",
+        "N0.Q119",
+        "N0.Q134",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q136",
+      "kind": "def",
+      "statement": "ℕ → Set (NNReal → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q137",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B : NNReal → Ω → ℝ} {I : Finset NNReal} {h a ε : ℝ} {s : NNReal} {ω : Ω},\n  ω ∈ N0.Q42 B I h a ε s ↔ N0.Q2 B h s ω < a ∧ (∀ t ∈ I, t < s → a ≤ N0.Q2 B h t ω) ∧ a - ε ≤ N0.Q2 B h s ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q2",
+        "N0.Q42",
+        "N0.Q46",
+        "N0.Q60"
+      ]
+    },
+    {
+      "id": "N0.Q138",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ (I : Finset NNReal) (h a ε l u : ℝ) (T : NNReal),\n      (∀ s ∈ I, s ≤ T) → P (N0.Q35 B I h a ε l u T) ≤ P {ω | N0.Q2 B h T ω ∈ Set.Icc (2 * (a - ε) - u) (2 * a - l)}",
+      "deps": [
+        "N0.Q115",
+        "N0.Q130",
+        "N0.Q137",
+        "N0.Q150",
+        "N0.Q16",
+        "N0.Q2",
+        "N0.Q3",
+        "N0.Q35",
+        "N0.Q42",
+        "N0.Q60",
+        "N0.Q88"
+      ]
+    },
+    {
+      "id": "N0.Q139",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℝ → Set (↑(Set.Iic ↑m) → ℝ)",
+      "deps": [
+        "N0.Q97"
+      ]
+    },
+    {
+      "id": "N0.Q14",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (ℝ → Ω → ℝ) → NNReal → Ω → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q140",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal},\n  1 ≤ v →\n    N0.Q13 / √↑v ^ 3 ≤ 1 / 2 * (ProbabilityTheory.gaussianPDFReal 0 v (1 / 2) - ProbabilityTheory.gaussianPDFReal 0 v 1)",
+      "deps": [
+        "N0.Q13",
+        "N0.Q188"
+      ]
+    },
+    {
+      "id": "N0.Q141",
+      "kind": "theorem",
+      "statement": "∀ {d U L r w y : ℝ}, 0 ≤ U → 0 ≤ r → U * N0.decay d r ≤ L → 0 ≤ w → w + r ≤ y → U * N0.Q7 d y ≤ L * N0.Q7 d w",
+      "deps": [
+        "N0.Q134",
+        "N0.Q135",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q142",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} [inst : MeasurableSpace U] (μ : MeasureTheory.Measure U) [MeasureTheory.IsProbabilityMeasure μ]\n  (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν] (A : Set (U × ℝ)),\n  MeasurableSet A →\n    (∀ (u : U), IsUpperSet (Prod.mk u ⁻¹' A)) →\n      ∀ (y : ℝ), (μ.prod ν) A * ν (Set.Ici y) ≤ (μ.prod ν) (A ∩ Set.univ ×ˢ Set.Ici y)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q143",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P → ∀ {T : NNReal}, 2 ≤ T → N0.Q31 / √↑T ^ 3 ≤ P.real (N0.Q18 B 1 T (1 / 2) 1 3)",
+      "deps": [
+        "N0.Q102",
+        "N0.Q11",
+        "N0.Q116",
+        "N0.Q13",
+        "N0.Q18",
+        "N0.Q26",
+        "N0.Q30",
+        "N0.Q31",
+        "N0.Q66",
+        "N0.Q79",
+        "N0.Q89"
+      ]
+    },
+    {
+      "id": "N0.Q144",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B C : NNReal → Ω → ℝ} {T : NNReal} {d : ℝ} {ω : Ω},\n  ω ∈ N0.Q43 B C d T → B 0 ω = 0 → ∀ (t : NNReal), N0.Q0 C d t ω < N0.Q0 B d T ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q12",
+        "N0.Q17",
+        "N0.Q18",
+        "N0.Q33",
+        "N0.Q43"
+      ]
+    },
+    {
+      "id": "N0.Q145",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℝ},\n  (∀ (n : ℕ), 0 ≤ a n) →\n    Antitone a → (∀ (n : ℕ), ∑ k ∈ Finset.range (n + 1), a k * a (n - k) = 1) → ∀ (n : ℕ), a n ≤ (√(↑n + 1))⁻¹",
+      "deps": []
+    },
+    {
+      "id": "N0.Q146",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ}, ProbabilityTheory.IsPreBrownianReal B P → ∀ {s t : NNReal}, s ≠ t → P {ω | B s ω = B t ω} = 0",
+      "deps": []
+    },
+    {
+      "id": "N0.Q147",
+      "kind": "theorem",
+      "statement": "∀ {i k : ℕ}, i ≤ k → ↑k - ↑(k - i) = ↑i",
+      "deps": []
+    },
+    {
+      "id": "N0.Q148",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {m : ℕ},\n      0 < m →\n        ∀ (n : ℕ) (y : ℝ),\n          P (N0.survives B m 0) * P {ω | y ≤ B (↑m) ω} * P (N0.survives B n y) ≤ P (N0.survives B (m + n) 0)",
+      "deps": [
+        "N0.Q11",
+        "N0.Q139",
+        "N0.Q179",
+        "N0.Q191",
+        "N0.Q3",
+        "N0.Q68",
+        "N0.Q76",
+        "N0.Q98",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q149",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ (I : Finset NNReal) (d y : ℝ) (s : NNReal), MeasureTheory.NullMeasurableSet (N0.Q60 B I d y s) P",
+      "deps": [
+        "N0.Q0",
+        "N0.Q46",
+        "N0.Q60"
+      ]
+    },
+    {
+      "id": "N0.Q15",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ} (n : ℕ) (y : ℝ), 0 ≤ N0.Q1 B P n y",
+      "deps": [
+        "N0.Q1",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q150",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (I : Finset NNReal) (h a ε : ℝ) (s : NNReal),\n  ∃ A, MeasurableSet A ∧ N0.Q42 B I h a ε s = N0.Q3 B s ⁻¹' A",
+      "deps": [
+        "N0.Q126",
+        "N0.Q3",
+        "N0.Q42",
+        "N0.Q70"
+      ]
+    },
+    {
+      "id": "N0.Q151",
+      "kind": "theorem",
+      "statement": "∀ {T : NNReal} (times : ℕ → ↑(Set.Icc 0 T)),\n  DenseRange times →\n    ∀ {f : NNReal → ℝ},\n      Continuous f →\n        ∀ {a ε : ℝ}, a ≤ f 0 → 0 < ε → (∃ t ≤ T, f t < a) → ∃ k, f ↑(times k) < a ∧ ∀ r ≤ ↑(times k), a - ε ≤ f r",
+      "deps": []
+    },
+    {
+      "id": "N0.Q152",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B C : NNReal → Ω → ℝ} {T : NNReal} {d : ℝ} {ω : Ω},\n  ω ∈ N0.Q43 B C d T → ∀ {t : NNReal}, t + 1 ≤ T → N0.Q0 B d t ω < N0.Q0 B d T ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q12",
+        "N0.Q17",
+        "N0.Q18",
+        "N0.Q33",
+        "N0.Q43"
+      ]
+    },
+    {
+      "id": "N0.Q153",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ (n : ℕ) (d y z : ℝ),\n      P (N0.Q52 B n d y ∩ N0.Q33 (N0.Q11 B ↑n) d z) = P (N0.Q52 B n d y) * P (N0.Q33 (N0.Q11 B ↑n) d z)",
+      "deps": [
+        "N0.Q104",
+        "N0.Q11",
+        "N0.Q127",
+        "N0.Q170",
+        "N0.Q175",
+        "N0.Q3",
+        "N0.Q33",
+        "N0.Q52",
+        "N0.Q61"
+      ]
+    },
+    {
+      "id": "N0.Q154",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ) {x : ℝ}, 1 ≤ x → N0.decay d 2 / 8 * N0.Q7 d x ≤ N0.decay d (↑⌊x⌋₊ + 2) / √(↑⌊x⌋₊ + 2) ^ 3",
+      "deps": [
+        "N0.Q118",
+        "N0.Q176",
+        "N0.Q39",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q155",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : ℝ → Ω → ℝ) (d t : ℝ) (ω : Ω),\n  OMA.S_mo_142880.height (fun s => B (-s)) d t ω = OMA.S_mo_142880.height B d (-t) ω",
+      "deps": []
+    },
+    {
+      "id": "N0.Q156",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) {n : ℕ} (k : Fin (n + 1)),\n  N0.Q69 B k = N0.Q3 B ↑↑k ⁻¹' N0.Q167 ↑k ∩ (fun ω t => N0.Q11 B (↑↑k) t ω) ⁻¹' N0.Q136 (n - ↑k)",
+      "deps": [
+        "N0.Q11",
+        "N0.Q136",
+        "N0.Q147",
+        "N0.Q167",
+        "N0.Q3",
+        "N0.Q69"
+      ]
+    },
+    {
+      "id": "N0.Q157",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {n : ℕ}, 1 ≤ n → ∀ {d : ℝ}, 0 < d → P.real (N0.Q45 B d n) ≤ N0.Q6 d * Real.exp (-(d ^ 2 * ↑n / 2)) / √(↑n + 1) ^ 3",
+      "deps": [
+        "N0.Q0",
+        "N0.Q1",
+        "N0.Q12",
+        "N0.Q22",
+        "N0.Q45",
+        "N0.Q6",
+        "N0.Q84",
+        "N0.Q87",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q158",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal},\n  v ≠ 0 →\n    ∀ {s : Set ℝ},\n      MeasurableSet s →\n        MeasureTheory.volume s ≠ ⊤ →\n          ∀ (c : ℝ),\n            (∀ x ∈ s, ProbabilityTheory.gaussianPDFReal 0 v x ≤ c) →\n              (ProbabilityTheory.gaussianReal 0 v).real s ≤ (MeasureTheory.volume s).toReal * c",
+      "deps": [
+        "N0.Q53"
+      ]
+    },
+    {
+      "id": "N0.Q159",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (n : ℕ) (d y : ℝ),\n  N0.Q52 B n d y = N0.survives (N0.Q0 (N0.Q12 B ↑n) d) n y",
+      "deps": [
+        "N0.Q0",
+        "N0.Q12",
+        "N0.Q17",
+        "N0.Q171",
+        "N0.Q52",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q16",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ}, ProbabilityTheory.IsPreBrownianReal B P → ∀ (h : ℝ) (t : NNReal), AEMeasurable (N0.Q2 B h t) P",
+      "deps": [
+        "N0.Q2"
+      ]
+    },
+    {
+      "id": "N0.Q160",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → 0 < N0.Q75 d",
+      "deps": [
+        "N0.Q21",
+        "N0.Q39",
+        "N0.Q67",
+        "N0.Q75",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q161",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ),\n  0 < d →\n    ∃ b,\n      ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]\n        (B : ℝ → Ω → ℝ),\n        ProbabilityTheory.IsBrownianReal (N0.Q14 B) P →\n          ProbabilityTheory.IsBrownianReal (N0.Q24 B) P →\n            ProbabilityTheory.IndepFun (fun ω t => N0.Q14 B t ω) (fun ω t => N0.Q24 B t ω) P →\n              ∀ (D : Ω → ℤ) (T : Ω → ℝ),\n                AEMeasurable D P →\n                  AEMeasurable T P →\n                    (∀ᵐ (ω : Ω) ∂P,\n                        ∀ (n : ℤ), OMA.S_mo_142880.height B d (↑n) ω ≤ OMA.S_mo_142880.height B d (↑(D ω)) ω) →\n                      (∀ᵐ (ω : Ω) ∂P, ∀ (t : ℝ), OMA.S_mo_142880.height B d t ω ≤ OMA.S_mo_142880.height B d (T ω) ω) →\n                        ∀ (x : ℝ), P {ω | x < ↑(D ω)} ≤ P {ω | x < T ω + b}",
+      "deps": [
+        "N0.Q105",
+        "N0.Q106",
+        "N0.Q107",
+        "N0.Q113",
+        "N0.Q122",
+        "N0.Q123",
+        "N0.Q14",
+        "N0.Q155",
+        "N0.Q160",
+        "N0.Q166",
+        "N0.Q177",
+        "N0.Q182",
+        "N0.Q184",
+        "N0.Q24",
+        "N0.Q39",
+        "N0.Q7",
+        "N0.Q75",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q162",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (k m : ℕ),\n  (fun ω t => N0.Q11 B (↑k) t ω) ⁻¹' N0.Q136 m = N0.survives (-N0.Q11 B ↑k) m 0",
+      "deps": [
+        "N0.Q11",
+        "N0.Q136",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q163",
+      "kind": "theorem",
+      "statement": "∀ (δ : ℝ) {v : NNReal},\n  v ≠ 0 → ∀ (x : ℝ), ProbabilityTheory.gaussianPDF (δ * ↑v) v x = ProbabilityTheory.gaussianPDF 0 v x * N0.Q9 δ v x",
+      "deps": [
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q164",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B C : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ProbabilityTheory.IsBrownianReal C P →\n      ProbabilityTheory.IndepFun (fun ω t => B t ω) (fun ω t => C t ω) P →\n        ∀ {T : NNReal},\n          2 ≤ T → ∀ {d : ℝ}, 0 < d → N0.Q38 d * Real.exp (-(d ^ 2 * ↑T / 2)) / √↑T ^ 3 ≤ P.real (N0.Q43 B C d T)",
+      "deps": [
+        "N0.Q0",
+        "N0.Q103",
+        "N0.Q112",
+        "N0.Q12",
+        "N0.Q18",
+        "N0.Q33",
+        "N0.Q38",
+        "N0.Q43",
+        "N0.Q48",
+        "N0.Q81",
+        "N0.Q91",
+        "N0.Q92"
+      ]
+    },
+    {
+      "id": "N0.Q165",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {m : ℕ}, 1 ≤ m → ∀ {d : ℝ}, 0 < d → P.real (⋃ k, N0.Q45 B d (m + k)) ≤ N0.Q49 d * N0.Q7 d ↑m",
+      "deps": [
+        "N0.Q119",
+        "N0.Q134",
+        "N0.Q157",
+        "N0.Q172",
+        "N0.Q189",
+        "N0.Q23",
+        "N0.Q39",
+        "N0.Q45",
+        "N0.Q49",
+        "N0.Q6",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q166",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {d U V L r : ℝ},\n  0 ≤ U →\n    0 ≤ V →\n      0 ≤ r →\n        U * N0.decay d r ≤ L →\n          V * N0.decay d r ≤ L →\n            ∀ {D T : Ω → ℝ},\n              AEMeasurable D P →\n                AEMeasurable T P →\n                  (∀ y ≥ 1, P.real {ω | y ≤ D ω} ≤ U * N0.Q7 d y) →\n                    (∀ y ≥ 1, L * N0.Q7 d y ≤ P.real {ω | y < T ω}) →\n                      (∀ y ≥ 1, L * N0.Q7 d y ≤ P.real {ω | D ω ≤ -y}) →\n                        (∀ y ≥ 1, P.real {ω | T ω ≤ -y} ≤ V * N0.Q7 d y) →\n                          ∀ (x : ℝ), P {ω | x < D ω} ≤ P {ω | x < T ω + (2 * r + 2)}",
+      "deps": [
+        "N0.Q141",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q167",
+      "kind": "def",
+      "statement": "(k : ℕ) → Set (↑(Set.Iic ↑k) → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q168",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {n : ℕ} (k : Fin (n + 1)), P (N0.Q69 B k) = P (N0.survives B (↑k) 0) * P (N0.survives B (n - ↑k) 0)",
+      "deps": [
+        "N0.Q11",
+        "N0.Q12",
+        "N0.Q136",
+        "N0.Q156",
+        "N0.Q162",
+        "N0.Q167",
+        "N0.Q173",
+        "N0.Q186",
+        "N0.Q190",
+        "N0.Q22",
+        "N0.Q3",
+        "N0.Q68",
+        "N0.Q69",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q169",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {d : ℝ},\n      0 < d →\n        ∀ (I : Finset NNReal) (y : ℝ), P {ω | ∃ t ∈ I, y < N0.Q0 B d t ω} ≤ ENNReal.ofReal (Real.exp (-(2 * d * y)))",
+      "deps": [
+        "N0.Q0",
+        "N0.Q10",
+        "N0.Q115",
+        "N0.Q125",
+        "N0.Q126",
+        "N0.Q149",
+        "N0.Q174",
+        "N0.Q3",
+        "N0.Q46",
+        "N0.Q51",
+        "N0.Q60",
+        "N0.Q70",
+        "N0.Q85"
+      ]
+    },
+    {
+      "id": "N0.Q17",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (d : ℝ) {t n : NNReal},\n  t ≤ n → ∀ (ω : Ω), N0.Q0 (N0.Q12 B n) d t ω = N0.Q0 B d n ω - N0.Q0 B d (n - t) ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q12"
+      ]
+    },
+    {
+      "id": "N0.Q170",
+      "kind": "theorem",
+      "statement": "∀ {S : Set NNReal}, S.Countable → ∀ (d y : ℝ), MeasurableSet (N0.Q127 S d y)",
+      "deps": [
+        "N0.Q127"
+      ]
+    },
+    {
+      "id": "N0.Q171",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B : NNReal → Ω → ℝ} {n : ℕ} {d y : ℝ} {ω : Ω},\n  ω ∈ N0.Q52 B n d y ↔ ∀ (j : Fin (n + 1)), N0.Q0 B d (↑n - ↑↑j) ω ≤ N0.Q0 B d (↑n) ω + y",
+      "deps": [
+        "N0.Q0",
+        "N0.Q3",
+        "N0.Q52"
+      ]
+    },
+    {
+      "id": "N0.Q172",
+      "kind": "theorem",
+      "statement": "∀ {d x : ℝ}, 0 < d → 0 < x → N0.decay d x < 1",
+      "deps": [
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q173",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (k : ℕ),\n  N0.Q3 B ↑k ⁻¹' N0.Q167 k = N0.survives (N0.Q12 B ↑k) k 0",
+      "deps": [
+        "N0.Q12",
+        "N0.Q167",
+        "N0.Q3",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q174",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B : NNReal → Ω → ℝ} (I : Finset NNReal) (d y : ℝ),\n  ⋃ s, N0.Q60 B I d y ↑s = {ω | ∃ t ∈ I, y < N0.Q0 B d t ω}",
+      "deps": [
+        "N0.Q0",
+        "N0.Q46",
+        "N0.Q60"
+      ]
+    },
+    {
+      "id": "N0.Q175",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (d y : ℝ), MeasurableSet (N0.Q104 n d y)",
+      "deps": [
+        "N0.Q104"
+      ]
+    },
+    {
+      "id": "N0.Q176",
+      "kind": "theorem",
+      "statement": "∀ (d x y : ℝ), N0.decay d (x + y) = N0.decay d x * N0.decay d y",
+      "deps": [
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q177",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → 0 < N0.Q113 d",
+      "deps": [
+        "N0.Q113",
+        "N0.Q39",
+        "N0.Q49",
+        "N0.Q82",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q178",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ∑ k ∈ Finset.range n, (√(↑k + 1))⁻¹ ≤ 2 * √↑n",
+      "deps": [
+        "N0.Q187"
+      ]
+    },
+    {
+      "id": "N0.Q179",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (y : ℝ), MeasurableSet (N0.Q76 n y)",
+      "deps": [
+        "N0.Q76"
+      ]
+    },
+    {
+      "id": "N0.Q18",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → NNReal → NNReal → ℝ → ℝ → ℝ → Set Ω",
+      "deps": []
+    },
+    {
+      "id": "N0.Q180",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal}, v ≠ 0 → ∀ (x : ℝ), ProbabilityTheory.gaussianPDFReal 0 v x ≤ (√↑v)⁻¹",
+      "deps": []
+    },
+    {
+      "id": "N0.Q181",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} {V : Type u_2} [inst : MeasurableSpace U] [inst_1 : MeasurableSpace V] (μ : MeasureTheory.Measure U)\n  [MeasureTheory.IsProbabilityMeasure μ] (ν : MeasureTheory.Measure V) (v : NNReal),\n  v ≠ 0 →\n    ∀ {A : Set U} {C : Set V},\n      MeasurableSet A →\n        MeasurableSet C →\n          ∀ {f : U → ℝ} {g : V → ℝ},\n            Measurable f →\n              Measurable g →\n                ∀ (y : ℝ),\n                  (ν.prod (μ.prod (ProbabilityTheory.gaussianReal 0 v))) (N0.Q41 A C f g y) ≤\n                    ENNReal.ofReal (√↑v)⁻¹ * μ A * ν C",
+      "deps": [
+        "N0.Q124",
+        "N0.Q41",
+        "N0.Q55",
+        "N0.Q86"
+      ]
+    },
+    {
+      "id": "N0.Q182",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → 0 < N0.Q105 d",
+      "deps": [
+        "N0.Q105",
+        "N0.Q110",
+        "N0.Q38",
+        "N0.Q39",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q183",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : ℝ → Ω → ℝ) (d : ℝ) (t : NNReal) (ω : Ω),\n  OMA.S_mo_142880.height B d (-↑t) ω = N0.Q0 (N0.Q24 B) d t ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q24"
+      ]
+    },
+    {
+      "id": "N0.Q184",
+      "kind": "theorem",
+      "statement": "∀ {d U L : ℝ}, 0 < d → 0 < U → 0 < L → ∃ r, 0 ≤ r ∧ U * N0.decay d r ≤ L",
+      "deps": [
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q185",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ → ℝ},\n  (∀ (n : ℕ), 0 ≤ a n) →\n    Antitone a → (∀ (n : ℕ), ∑ k ∈ Finset.range (n + 1), a k * a (n - k) = 1) → ∀ (n : ℕ), (6 * √(↑n + 1))⁻¹ ≤ a n",
+      "deps": [
+        "N0.Q145",
+        "N0.Q178"
+      ]
+    },
+    {
+      "id": "N0.Q186",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), MeasurableSet (N0.Q136 m)",
+      "deps": [
+        "N0.Q136"
+      ]
+    },
+    {
+      "id": "N0.Q187",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (√(↑n + 1))⁻¹ ≤ 2 * (√(↑n + 1) - √↑n)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q188",
+      "kind": "theorem",
+      "statement": "∀ {z : ℝ}, 0 ≤ z → z ≤ 1 → z / 2 ≤ 1 - Real.exp (-z)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q189",
+      "kind": "theorem",
+      "statement": "∀ (d x : ℝ) (n : ℕ), N0.decay d (↑n * x) = N0.decay d x ^ n",
+      "deps": [
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q19",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → Summable (N0.Q5 d)",
+      "deps": [
+        "N0.Q5"
+      ]
+    },
+    {
+      "id": "N0.Q190",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), MeasurableSet (N0.Q167 k)",
+      "deps": [
+        "N0.Q167"
+      ]
+    },
+    {
+      "id": "N0.Q191",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (y : ℝ), MeasurableSet (N0.Q139 m y)",
+      "deps": [
+        "N0.Q139",
+        "N0.Q97"
+      ]
+    },
+    {
+      "id": "N0.Q2",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℝ → NNReal → Ω → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q20",
+      "kind": "def",
+      "statement": "{m : ℕ} → Fin (m + 1) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q21",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q5",
+        "N0.Q6"
+      ]
+    },
+    {
+      "id": "N0.Q22",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P → ∀ (k : NNReal), ProbabilityTheory.IsPreBrownianReal (N0.Q12 B k) P",
+      "deps": [
+        "N0.Q12"
+      ]
+    },
+    {
+      "id": "N0.Q23",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → 0 < N0.Q6 d",
+      "deps": [
+        "N0.Q19",
+        "N0.Q25",
+        "N0.Q27",
+        "N0.Q4",
+        "N0.Q5",
+        "N0.Q6"
+      ]
+    },
+    {
+      "id": "N0.Q24",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (ℝ → Ω → ℝ) → NNReal → Ω → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q25",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ) (k : ℕ), 0 ≤ N0.Q5 d k",
+      "deps": [
+        "N0.Q5"
+      ]
+    },
+    {
+      "id": "N0.Q26",
+      "kind": "def",
+      "statement": "(ℕ → NNReal) → NNReal → ℝ → ℝ → ℝ → Set (NNReal → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q27",
+      "kind": "theorem",
+      "statement": "0 < N0.Q4",
+      "deps": [
+        "N0.Q4"
+      ]
+    },
+    {
+      "id": "N0.Q28",
+      "kind": "def",
+      "statement": "NNReal → NNReal → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q29",
+      "kind": "theorem",
+      "statement": "∀ (δ : ℝ) {v : NNReal},\n  v ≠ 0 → ProbabilityTheory.gaussianReal (δ * ↑v) v = (ProbabilityTheory.gaussianReal 0 v).withDensity (N0.Q9 δ v)",
+      "deps": [
+        "N0.Q163",
+        "N0.Q32",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q3",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → (k : NNReal) → Ω → ↑(Set.Iic k) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q30",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ} {s T : NNReal} (times : ℕ → ↑(Set.Icc s T)),\n  DenseRange times →\n    (∀ᵐ (ω : Ω) ∂P, Continuous fun x => B x ω) →\n      ∀ (a l u : ℝ), N0.Q18 B s T a l u =ᵐ[P] (fun ω t => B t ω) ⁻¹' N0.Q26 (fun k => ↑(times k)) T a l u",
+      "deps": [
+        "N0.Q18",
+        "N0.Q26"
+      ]
+    },
+    {
+      "id": "N0.Q31",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": [
+        "N0.Q13",
+        "N0.Q89"
+      ]
+    },
+    {
+      "id": "N0.Q32",
+      "kind": "theorem",
+      "statement": "∀ (δ : ℝ) (v : NNReal), Measurable (N0.Q9 δ v)",
+      "deps": [
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q33",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℝ → ℝ → Set Ω",
+      "deps": [
+        "N0.Q0"
+      ]
+    },
+    {
+      "id": "N0.Q34",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → NNReal → NNReal → Ω → ℝ",
+      "deps": [
+        "N0.Q28"
+      ]
+    },
+    {
+      "id": "N0.Q35",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → Finset NNReal → ℝ → ℝ → ℝ → ℝ → ℝ → NNReal → Set Ω",
+      "deps": [
+        "N0.Q2",
+        "N0.Q42"
+      ]
+    },
+    {
+      "id": "N0.Q36",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℝ → ℕ → Set Ω",
+      "deps": [
+        "N0.Q0"
+      ]
+    },
+    {
+      "id": "N0.Q37",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P → ∀ (n : ℕ) {y : ℝ}, 0 ≤ y → N0.Q1 B P n y ≤ 18 / N0.Q4 * (1 + y) / √(↑n + 1)",
+      "deps": [
+        "N0.Q1",
+        "N0.Q148",
+        "N0.Q15",
+        "N0.Q27",
+        "N0.Q4",
+        "N0.Q94",
+        "N0.Q95",
+        "N0.Q99",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q38",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q48"
+      ]
+    },
+    {
+      "id": "N0.Q39",
+      "kind": "theorem",
+      "statement": "∀ (d x : ℝ), 0 < N0.decay d x",
+      "deps": [
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q4",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q40",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : ℝ → Ω → ℝ) (d : ℝ) (t : NNReal) (ω : Ω),\n  OMA.S_mo_142880.height B d (↑t) ω = N0.Q0 (N0.Q14 B) d t ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q14"
+      ]
+    },
+    {
+      "id": "N0.Q41",
+      "kind": "def",
+      "statement": "{U : Type u_1} → {V : Type u_2} → Set U → Set V → (U → ℝ) → (V → ℝ) → ℝ → Set (V × U × ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q42",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → Finset NNReal → ℝ → ℝ → ℝ → NNReal → Set Ω",
+      "deps": [
+        "N0.Q2",
+        "N0.Q60"
+      ]
+    },
+    {
+      "id": "N0.Q43",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → (NNReal → Ω → ℝ) → ℝ → NNReal → Set Ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q12",
+        "N0.Q18",
+        "N0.Q33"
+      ]
+    },
+    {
+      "id": "N0.Q44",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {A E : Set Ω}, A ≤ᵐ[P] E → P.real A ≤ P.real E",
+      "deps": []
+    },
+    {
+      "id": "N0.Q45",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℝ → ℕ → Set Ω",
+      "deps": [
+        "N0.Q0"
+      ]
+    },
+    {
+      "id": "N0.Q46",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B : NNReal → Ω → ℝ} {I : Finset NNReal} {d y : ℝ} {s : NNReal} {ω : Ω},\n  ω ∈ N0.Q60 B I d y s ↔ y < N0.Q0 B d s ω ∧ ∀ t ∈ I, t < s → N0.Q0 B d t ω ≤ y",
+      "deps": [
+        "N0.Q0",
+        "N0.Q3",
+        "N0.Q60",
+        "N0.Q70"
+      ]
+    },
+    {
+      "id": "N0.Q47",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ (n : ℕ), ∑ k ∈ Finset.range (n + 1), N0.Q1 B P k 0 * N0.Q1 B P (n - k) 0 = 1",
+      "deps": [
+        "N0.Q1",
+        "N0.Q128",
+        "N0.Q146",
+        "N0.Q168",
+        "N0.Q69",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q48",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q31"
+      ]
+    },
+    {
+      "id": "N0.Q49",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q6",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q5",
+      "kind": "def",
+      "statement": "ℝ → ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q50",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P → ∀ {m : ℕ} (j : Fin (m + 1)), AEMeasurable (N0.Q64 B j) P",
+      "deps": [
+        "N0.Q20",
+        "N0.Q64"
+      ]
+    },
+    {
+      "id": "N0.Q51",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {X : Ω → ℝ} {v : NNReal},\n  ProbabilityTheory.HasLaw X (ProbabilityTheory.gaussianReal 0 v) P → ∀ (δ : ℝ), ∫⁻ (ω : Ω), N0.Q9 δ v (X ω) ∂P = 1",
+      "deps": [
+        "N0.Q29",
+        "N0.Q32",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q52",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℕ → ℝ → ℝ → Set Ω",
+      "deps": [
+        "N0.Q104",
+        "N0.Q3"
+      ]
+    },
+    {
+      "id": "N0.Q53",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal},\n  v ≠ 0 →\n    ∀ (s : Set ℝ), (ProbabilityTheory.gaussianReal 0 v).real s = ∫ (x : ℝ) in s, ProbabilityTheory.gaussianPDFReal 0 v x",
+      "deps": []
+    },
+    {
+      "id": "N0.Q54",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ}, ProbabilityTheory.IsPreBrownianReal B P → ∀ (T t : NNReal), AEMeasurable (N0.Q34 B T t) P",
+      "deps": [
+        "N0.Q28",
+        "N0.Q34"
+      ]
+    },
+    {
+      "id": "N0.Q55",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal}, v ≠ 0 → ∀ (c : ℝ), (ProbabilityTheory.gaussianReal 0 v) (Set.Icc c (c + 1)) ≤ ENNReal.ofReal (√↑v)⁻¹",
+      "deps": [
+        "N0.Q77"
+      ]
+    },
+    {
+      "id": "N0.Q56",
+      "kind": "theorem",
+      "statement": "∀ {d a : ℝ},\n  0 ≤ d →\n    ∀ {v : NNReal},\n      v ≠ 0 →\n        ∀ {s : Set ℝ},\n          MeasurableSet s →\n            s ⊆ Set.Ici a →\n              (ProbabilityTheory.gaussianReal (-d * ↑v) v) s ≤ N0.Q9 (-d) v a * (ProbabilityTheory.gaussianReal 0 v) s",
+      "deps": [
+        "N0.Q29",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q57",
+      "kind": "theorem",
+      "statement": "∀ {d b : ℝ},\n  0 ≤ d →\n    ∀ {v : NNReal},\n      v ≠ 0 →\n        ∀ {s : Set ℝ},\n          MeasurableSet s →\n            s ⊆ Set.Iic b →\n              N0.Q9 (-d) v b * (ProbabilityTheory.gaussianReal 0 v) s ≤ (ProbabilityTheory.gaussianReal (-d * ↑v) v) s",
+      "deps": [
+        "N0.Q29",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q58",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ} (y : ℝ), Antitone fun n => N0.Q1 B P n y",
+      "deps": [
+        "N0.Q1",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q59",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {m : ℕ}, 0 < m → ProbabilityTheory.IndepFun (fun ω j => N0.Q64 B j ω) (B ↑m) P",
+      "deps": [
+        "N0.Q20",
+        "N0.Q50",
+        "N0.Q64"
+      ]
+    },
+    {
+      "id": "N0.Q6",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q4",
+        "N0.Q5"
+      ]
+    },
+    {
+      "id": "N0.Q60",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → Finset NNReal → ℝ → ℝ → NNReal → Set Ω",
+      "deps": [
+        "N0.Q3",
+        "N0.Q70"
+      ]
+    },
+    {
+      "id": "N0.Q61",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ {S : Set NNReal}, Dense S → ∀ (d y : ℝ), N0.Q33 B d y =ᵐ[P] (fun ω t => B t ω) ⁻¹' N0.Q127 S d y",
+      "deps": [
+        "N0.Q0",
+        "N0.Q127",
+        "N0.Q33"
+      ]
+    },
+    {
+      "id": "N0.Q62",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal} {x y : ℝ},\n  0 ≤ x → x ≤ y → ProbabilityTheory.gaussianPDFReal 0 v y ≤ ProbabilityTheory.gaussianPDFReal 0 v x",
+      "deps": []
+    },
+    {
+      "id": "N0.Q63",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ}, ProbabilityTheory.IsPreBrownianReal B P → ∀ (d : ℝ) (t : NNReal), AEMeasurable (N0.Q10 B d t) P",
+      "deps": [
+        "N0.Q10",
+        "N0.Q32",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q64",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → {m : ℕ} → Fin (m + 1) → Ω → ℝ",
+      "deps": [
+        "N0.Q20"
+      ]
+    },
+    {
+      "id": "N0.Q65",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} [inst : MeasurableSpace U] (μ : MeasureTheory.Measure U) {A : Set (U × ℝ)},\n  MeasurableSet A →\n    ∀ {d a b : ℝ},\n      0 ≤ d →\n        (∀ z ∈ A, z.2 ∈ Set.Icc a b) →\n          ∀ {v : NNReal},\n            v ≠ 0 →\n              N0.Q9 (-d) v b * (μ.prod (ProbabilityTheory.gaussianReal 0 v)) A ≤\n                  (μ.prod (ProbabilityTheory.gaussianReal (-d * ↑v) v)) A ∧\n                (μ.prod (ProbabilityTheory.gaussianReal (-d * ↑v) v)) A ≤\n                  N0.Q9 (-d) v a * (μ.prod (ProbabilityTheory.gaussianReal 0 v)) A",
+      "deps": [
+        "N0.Q56",
+        "N0.Q57",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q66",
+      "kind": "theorem",
+      "statement": "0 < N0.Q13",
+      "deps": [
+        "N0.Q13"
+      ]
+    },
+    {
+      "id": "N0.Q67",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → 0 < N0.Q21 d",
+      "deps": [
+        "N0.Q19",
+        "N0.Q21",
+        "N0.Q23",
+        "N0.Q25",
+        "N0.Q5",
+        "N0.Q6"
+      ]
+    },
+    {
+      "id": "N0.Q68",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B C : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ProbabilityTheory.IsPreBrownianReal C P →\n      ∀ (n : ℕ) (barrier : ℝ), P (N0.survives B n barrier) = P (N0.survives C n barrier)",
+      "deps": [
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q69",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → {n : ℕ} → Fin (n + 1) → Set Ω",
+      "deps": []
+    },
+    {
+      "id": "N0.Q7",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ",
+      "deps": [
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q70",
+      "kind": "def",
+      "statement": "Finset NNReal → ℝ → ℝ → (s : NNReal) → Set (↑(Set.Iic s) → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q71",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] {B : ℝ → Ω → ℝ} {d : ℝ} {ω : Ω} {n : ℕ} {x z : ℝ},\n  ω ∈ N0.Q43 (N0.Q14 B) (N0.Q24 B) d ↑n →\n    B 0 ω = 0 → x + 1 < ↑n → z ≤ x → OMA.S_mo_142880.height B d z ω < OMA.S_mo_142880.height B d (↑n) ω",
+      "deps": [
+        "N0.Q0",
+        "N0.Q14",
+        "N0.Q144",
+        "N0.Q152",
+        "N0.Q183",
+        "N0.Q24",
+        "N0.Q40",
+        "N0.Q43"
+      ]
+    },
+    {
+      "id": "N0.Q72",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (I : Finset NNReal) (h a ε l u : ℝ) (T : NNReal) {ω : Ω}\n  {t : NNReal},\n  t ∈ I →\n    N0.Q2 B h t ω < a → (∀ r ≤ t, a - ε ≤ N0.Q2 B h r ω) → N0.Q2 B h T ω ∈ Set.Icc l u → ω ∈ N0.Q35 B I h a ε l u T",
+      "deps": [
+        "N0.Q137",
+        "N0.Q2",
+        "N0.Q35",
+        "N0.Q42"
+      ]
+    },
+    {
+      "id": "N0.Q73",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal},\n  1 ≤ v →\n    N0.Q13 / √↑v ^ 3 ≤\n      (ProbabilityTheory.gaussianReal 0 v).real (Set.Icc 0 1) - (ProbabilityTheory.gaussianReal 0 v).real (Set.Icc 1 2)",
+      "deps": [
+        "N0.Q109",
+        "N0.Q13",
+        "N0.Q140",
+        "N0.Q158",
+        "N0.Q62"
+      ]
+    },
+    {
+      "id": "N0.Q74",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℝ → ℝ → ℝ → ℝ → NNReal → Set Ω",
+      "deps": [
+        "N0.Q2"
+      ]
+    },
+    {
+      "id": "N0.Q75",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": [
+        "N0.Q21",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q76",
+      "kind": "def",
+      "statement": "ℕ → ℝ → Set (NNReal → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q77",
+      "kind": "theorem",
+      "statement": "∀ {v : NNReal}, v ≠ 0 → ∀ (c : ℝ), (ProbabilityTheory.gaussianReal 0 v).real (Set.Icc c (c + 1)) ≤ (√↑v)⁻¹",
+      "deps": [
+        "N0.Q180"
+      ]
+    },
+    {
+      "id": "N0.Q78",
+      "kind": "theorem",
+      "statement": "∀ {i n : ℕ}, i ≤ n → ↑(n - i) = ↑n - ↑i",
+      "deps": []
+    },
+    {
+      "id": "N0.Q79",
+      "kind": "theorem",
+      "statement": "0 < N0.Q89",
+      "deps": [
+        "N0.Q89"
+      ]
+    },
+    {
+      "id": "N0.Q8",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℕ → ℝ → ℝ → Set Ω",
+      "deps": [
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q80",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {T : NNReal},\n      T ≠ 0 →\n        ∀ {t : ℕ → NNReal}, (∀ (k : ℕ), t k ≤ T) → ProbabilityTheory.IndepFun (fun ω k => N0.Q34 B T (t k) ω) (B T) P",
+      "deps": [
+        "N0.Q28",
+        "N0.Q34",
+        "N0.Q54"
+      ]
+    },
+    {
+      "id": "N0.Q81",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ), 0 < N0.Q48 d",
+      "deps": [
+        "N0.Q117",
+        "N0.Q31",
+        "N0.Q48"
+      ]
+    },
+    {
+      "id": "N0.Q82",
+      "kind": "theorem",
+      "statement": "∀ {d : ℝ}, 0 < d → 0 < N0.Q49 d",
+      "deps": [
+        "N0.Q172",
+        "N0.Q23",
+        "N0.Q49",
+        "N0.Q6",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q83",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {n : ℕ},\n      1 ≤ n →\n        ∀ {barrier y : ℝ},\n          0 ≤ barrier →\n            0 ≤ y → P.real (N0.Q8 B n barrier y) ≤ 5184 / N0.Q4 ^ 2 * (1 + barrier) * (1 + y) / √(↑n + 1) ^ 3",
+      "deps": [
+        "N0.Q1",
+        "N0.Q100",
+        "N0.Q114",
+        "N0.Q15",
+        "N0.Q27",
+        "N0.Q37",
+        "N0.Q4",
+        "N0.Q8"
+      ]
+    },
+    {
+      "id": "N0.Q84",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [MeasurableSpace Ω] (B : NNReal → Ω → ℝ) (d : ℝ) (n : ℕ),\n  N0.Q45 B d n = N0.survives (N0.Q0 (N0.Q12 B ↑n) d) n 0",
+      "deps": [
+        "N0.Q0",
+        "N0.Q12",
+        "N0.Q147",
+        "N0.Q17",
+        "N0.Q45",
+        "N0.Q78",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q85",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ (d : ℝ) (s r : NNReal) {A : Set (↑(Set.Iic s) → ℝ)},\n      MeasurableSet A →\n        MeasureTheory.NullMeasurableSet (N0.Q3 B s ⁻¹' A) P →\n          ∫⁻ (ω : Ω) in N0.Q3 B s ⁻¹' A, N0.Q10 B d (s + r) ω ∂P = ∫⁻ (ω : Ω) in N0.Q3 B s ⁻¹' A, N0.Q10 B d s ω ∂P",
+      "deps": [
+        "N0.Q10",
+        "N0.Q11",
+        "N0.Q129",
+        "N0.Q3",
+        "N0.Q32",
+        "N0.Q51",
+        "N0.Q63",
+        "N0.Q9"
+      ]
+    },
+    {
+      "id": "N0.Q86",
+      "kind": "theorem",
+      "statement": "∀ {U : Type u_1} {V : Type u_2} [inst : MeasurableSpace U] [inst_1 : MeasurableSpace V] (μ : MeasureTheory.Measure U)\n  (ν : MeasureTheory.Measure V) [MeasureTheory.SFinite ν] {A : Set U},\n  MeasurableSet A →\n    ∀ {S : Set (U × V)},\n      MeasurableSet S →\n        ∀ (c : ENNReal), (∀ (u : U), ν (Prod.mk u ⁻¹' S) ≤ A.indicator (fun x => c) u) → (μ.prod ν) S ≤ c * μ A",
+      "deps": []
+    },
+    {
+      "id": "N0.Q87",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {n : ℕ},\n      1 ≤ n →\n        ∀ {d : ℝ},\n          0 < d →\n            ∀ {barrier : ℝ},\n              0 ≤ barrier →\n                N0.Q1 (N0.Q0 B d) P n barrier ≤\n                  N0.Q6 d * (1 + barrier) * Real.exp (d * barrier - d ^ 2 * ↑n / 2) / √(↑n + 1) ^ 3",
+      "deps": [
+        "N0.Q0",
+        "N0.Q1",
+        "N0.Q101",
+        "N0.Q19",
+        "N0.Q25",
+        "N0.Q4",
+        "N0.Q5",
+        "N0.Q6",
+        "N0.Q8",
+        "N0.Q83",
+        "N0.Q9",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q88",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ (I : Finset NNReal) (h a ε : ℝ) (s : NNReal), MeasureTheory.NullMeasurableSet (N0.Q42 B I h a ε s) P",
+      "deps": [
+        "N0.Q149",
+        "N0.Q16",
+        "N0.Q2",
+        "N0.Q42",
+        "N0.Q60"
+      ]
+    },
+    {
+      "id": "N0.Q89",
+      "kind": "def",
+      "statement": "ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.Q9",
+      "kind": "def",
+      "statement": "ℝ → NNReal → ℝ → ENNReal",
+      "deps": []
+    },
+    {
+      "id": "N0.Q90",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P → ∀ (d : ℝ), ∀ᵐ (ω : Ω) ∂P, Continuous fun x => N0.Q0 B d x ω",
+      "deps": [
+        "N0.Q0"
+      ]
+    },
+    {
+      "id": "N0.Q91",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P → ∀ (T : NNReal), ProbabilityTheory.IsBrownianReal (N0.Q12 B T) P",
+      "deps": [
+        "N0.Q12",
+        "N0.Q22"
+      ]
+    },
+    {
+      "id": "N0.Q92",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ {d : ℝ}, 0 < d → ∀ (y : ℝ), P (N0.Q33 B d y) ≤ ENNReal.ofReal (Real.exp (-(2 * d * y)))",
+      "deps": [
+        "N0.Q0",
+        "N0.Q127",
+        "N0.Q169",
+        "N0.Q33",
+        "N0.Q61"
+      ]
+    },
+    {
+      "id": "N0.Q93",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ) {x : ℝ}, 1 ≤ x → N0.Q7 d ↑⌊x⌋₊ ≤ 8 * N0.decay d (-1) * N0.Q7 d x",
+      "deps": [
+        "N0.Q118",
+        "N0.Q176",
+        "N0.Q39",
+        "N0.Q7",
+        "N0.decay"
+      ]
+    },
+    {
+      "id": "N0.Q94",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ}, ProbabilityTheory.IsPreBrownianReal B P → ∀ (n : ℕ), N0.Q1 B P n 0 ≤ (√(↑n + 1))⁻¹",
+      "deps": [
+        "N0.Q1",
+        "N0.Q145",
+        "N0.Q15",
+        "N0.Q47",
+        "N0.Q58"
+      ]
+    },
+    {
+      "id": "N0.Q95",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ}, ProbabilityTheory.IsPreBrownianReal B P → ∀ (n : ℕ), (6 * √(↑n + 1))⁻¹ ≤ N0.Q1 B P n 0",
+      "deps": [
+        "N0.Q1",
+        "N0.Q15",
+        "N0.Q185",
+        "N0.Q47",
+        "N0.Q58"
+      ]
+    },
+    {
+      "id": "N0.Q96",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsBrownianReal B P →\n    ∀ {T : NNReal},\n      1 ≤ T → ∀ {d : ℝ}, 0 ≤ d → N0.Q9 (-d) T 3 * P (N0.Q18 B 1 T (1 / 2) 1 3) ≤ P (N0.Q18 (N0.Q0 B d) 1 T (1 / 2) 1 3)",
+      "deps": [
+        "N0.Q0",
+        "N0.Q18",
+        "N0.Q26",
+        "N0.Q28",
+        "N0.Q30",
+        "N0.Q34",
+        "N0.Q54",
+        "N0.Q65",
+        "N0.Q80",
+        "N0.Q9",
+        "N0.Q90"
+      ]
+    },
+    {
+      "id": "N0.Q97",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin (n + 1) → ↑(Set.Iic ↑n)",
+      "deps": []
+    },
+    {
+      "id": "N0.Q98",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {m : ℕ},\n      0 < m → ∀ (y : ℝ), P (N0.survives B m 0) * P {ω | y ≤ B (↑m) ω} ≤ P (N0.survives B m 0 ∩ {ω | y ≤ B (↑m) ω})",
+      "deps": [
+        "N0.Q142",
+        "N0.Q20",
+        "N0.Q50",
+        "N0.Q59",
+        "N0.Q64",
+        "N0.survives"
+      ]
+    },
+    {
+      "id": "N0.Q99",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]\n  {B : NNReal → Ω → ℝ},\n  ProbabilityTheory.IsPreBrownianReal B P →\n    ∀ {r : ℕ}, 0 < r → ∀ {y : ℝ}, y ≤ ↑r → N0.Q4 ≤ P.real {ω | y ≤ B (↑(r ^ 2)) ω}",
+      "deps": [
+        "N0.Q4"
+      ]
+    },
+    {
+      "id": "N0.decay",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.survives",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → (NNReal → Ω → ℝ) → ℕ → ℝ → Set Ω",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (d : ℝ),\n  0 < d →\n    ∃ a b,\n      0 < a ∧\n        ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]\n          (B : ℝ → Ω → ℝ),\n          ProbabilityTheory.IsBrownianReal (fun t => B ↑t) P →\n            ProbabilityTheory.IsBrownianReal (fun t => B (-↑t)) P →\n              ProbabilityTheory.IndepFun (fun ω t => B (↑t) ω) (fun ω t => B (-↑t) ω) P →\n                ∀ (D : Ω → ℤ) (T : Ω → ℝ),\n                  AEMeasurable D P →\n                    AEMeasurable T P →\n                      (∀ᵐ (ω : Ω) ∂P,\n                          ∀ (n : ℤ), OMA.S_mo_142880.height B d (↑n) ω ≤ OMA.S_mo_142880.height B d (↑(D ω)) ω) →\n                        (∀ᵐ (ω : Ω) ∂P,\n                            ∀ (t : ℝ), OMA.S_mo_142880.height B d t ω ≤ OMA.S_mo_142880.height B d (T ω) ω) →\n                          ∀ (x : ℝ), P {ω | x < ↑(D ω)} ≤ P {ω | x < a * T ω + b}",
+      "deps": [
+        "N0.Q14",
+        "N0.Q161",
+        "N0.Q24"
+      ]
+    }
+  ],
+  "premises": [
+    "AEMeasurable",
+    "AEMeasurable.add",
+    "AEMeasurable.indicator₀",
+    "AEMeasurable.mul",
+    "AEMeasurable.neg",
+    "AEMeasurable.nullMeasurableSet_preimage",
+    "AEMeasurable.prodMk",
+    "AEMeasurable.sub",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddHom.mk",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightMono",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Antitone",
+    "Antitone.measure_iInter",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BorelSpace.opensMeasurable",
+    "BoundedOrder.toOrderBot",
+    "CategoryTheory.CountableCategory.countableObj",
+    "CategoryTheory.instCountableCategoryOfFinCategory",
+    "CategoryTheory.instFinCategoryOfFintypeOfIsThin",
+    "ChainCompletePartialOrder.instOfCompleteLattice",
+    "ChainCompletePartialOrder.toPartialOrder",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.not_imp._simp_2",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "CompactIccSpace.isCompact_Icc",
+    "Compl.compl",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteDistribLattice",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteDistribLattice.toFrame",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompleteLinearOrder.toCompletelyDistribLattice",
+    "CompleteLinearOrder.toConditionallyCompleteLinearOrderBot",
+    "CompletePartialOrder.toOrderBot",
+    "CompletePartialOrder.toPartialOrder",
+    "CompletelyDistribLattice.toCompleteLattice",
+    "CompletelyRegularSpace.instRegularSpace",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toCompactIccSpace",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderInf.toInfSet",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "ConditionallyCompletePartialOrderSup.toSupSet",
+    "Continuous",
+    "Continuous.add",
+    "Continuous.comp",
+    "Continuous.const_mul",
+    "Continuous.continuousOn",
+    "Continuous.fun_sub",
+    "Continuous.max",
+    "Continuous.mul",
+    "Continuous.sub",
+    "ContinuousAdd.measurableAdd",
+    "ContinuousAdd.measurableMul₂",
+    "ContinuousLinearMap",
+    "ContinuousLinearMap.funLike",
+    "ContinuousLinearMap.mk",
+    "ContinuousMul.measurableMul",
+    "ContinuousMul.measurableMul₂",
+    "ContinuousNeg.measurableNeg",
+    "ContinuousSub.measurableSub",
+    "ContinuousSub.measurableSub₂",
+    "Countable.LindelofSpace",
+    "DFunLike",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Dense",
+    "Dense.inter_open_nonempty",
+    "Dense.nonempty",
+    "DenseRange",
+    "DenseRange.exists_mem_open",
+    "DenseRange.induction_on",
+    "Disjoint",
+    "Disjoint.aedisjoint",
+    "Disjoint.mono",
+    "Dist.dist",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EMetric.instIsCountablyGeneratedUniformity",
+    "EMetricSpace.metrizableSpace",
+    "EMetricSpace.toPseudoEMetricSpace",
+    "ENNReal",
+    "ENNReal.instAddCommMonoid",
+    "ENNReal.instAddCommMonoidWithOne",
+    "ENNReal.instCharZero",
+    "ENNReal.instCommSemiring",
+    "ENNReal.instCompleteLinearOrder",
+    "ENNReal.instIsOrderedMonoid",
+    "ENNReal.instLE",
+    "ENNReal.instOne",
+    "ENNReal.instOrderTop",
+    "ENNReal.instPartialOrder",
+    "ENNReal.instTop",
+    "ENNReal.instTopologicalSpace",
+    "ENNReal.instZero",
+    "ENNReal.measurableSpace",
+    "ENNReal.mul_le_mul_iff_right",
+    "ENNReal.mul_ne_top",
+    "ENNReal.ofReal",
+    "ENNReal.ofReal_eq_zero._simp_1",
+    "ENNReal.ofReal_le_ofReal",
+    "ENNReal.ofReal_mul",
+    "ENNReal.ofReal_ne_top",
+    "ENNReal.ofReal_ne_top._simp_1",
+    "ENNReal.ofReal_one",
+    "ENNReal.ofReal_tsum_of_nonneg",
+    "ENNReal.one_lt_top._simp_1",
+    "ENNReal.toReal",
+    "ENNReal.toReal_le_toReal",
+    "ENNReal.toReal_mono",
+    "ENNReal.toReal_mul",
+    "ENNReal.toReal_nonneg",
+    "ENNReal.toReal_ofReal",
+    "ENNReal.toReal_one",
+    "ENNReal.toReal_pos",
+    "ENNReal.toReal_sum",
+    "ENNReal.top_ne_zero",
+    "ENNReal.tsum_le_tsum",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.substr",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Even.neg_pow",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter.Eventually",
+    "Filter.Eventually.mono",
+    "Filter.EventuallyEq",
+    "Filter.EventuallyLE",
+    "Filter.mp_mem",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_range",
+    "Finset.exists_max_image",
+    "Finset.filter",
+    "Finset.image",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.le_sup",
+    "Finset.le_sup'",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_univ",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.restrict",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_le_sum",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sup",
+    "Finset.sup'",
+    "Finset.sup'_le",
+    "Finset.univ",
+    "Finset.univ_nonempty",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasSolidNorm.orderClosedTopology",
+    "HeytingAlgebra.toOrderBot",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "InnerProductSpace.toNormedSpace",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_inj._simp_1",
+    "Int.cast_le._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMeasurableSingletonClass",
+    "Int.instMeasurableSpace",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.max_def",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsClosed",
+    "IsCompact",
+    "IsCompact.exists_isMinOn",
+    "IsCompact.inter_right",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsMinOn",
+    "IsOpen",
+    "IsOpen.inter",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedMonoid.toMulLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower.right",
+    "IsSemitopologicalRing.toContinuousNeg",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "IsUpperSet",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Left.nonneg_neg_iff._simp_1",
+    "LinearMap.mk",
+    "LinearOrder.toDecidableEq",
+    "LinearOrder.toDecidableLT",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommGroupWithZero.toLinearOrderedCommMonoidWithZero",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_div",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.div_nonneg_of_pos_of_nonneg",
+    "Mathlib.Meta.Positivity.nnreal_coe_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.int_rawCast_neg",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.mul_neg",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Mathlib.Tactic.RingNF.nnrat_rawCast",
+    "Mathlib.Tactic.RingNF.rat_rawCast_neg",
+    "Max.max",
+    "Measurable",
+    "Measurable.add",
+    "Measurable.add_const",
+    "Measurable.aemeasurable",
+    "Measurable.comp",
+    "Measurable.comp_aemeasurable",
+    "Measurable.const_mul",
+    "Measurable.ennreal_ofReal",
+    "Measurable.exp",
+    "Measurable.fun_sub",
+    "Measurable.indicator",
+    "Measurable.mul",
+    "Measurable.neg",
+    "Measurable.prodMk",
+    "Measurable.sub",
+    "Measurable.sub_const",
+    "MeasurableNeg.measurable_neg",
+    "MeasurableSet",
+    "MeasurableSet.compl",
+    "MeasurableSet.iInter",
+    "MeasurableSet.iUnion",
+    "MeasurableSet.inter",
+    "MeasurableSet.prod",
+    "MeasurableSet.univ",
+    "MeasurableSet.univ._simp_1",
+    "MeasurableSingletonClass.measurableSet_singleton",
+    "MeasurableSpace",
+    "MeasurableSpace.pi",
+    "MeasureTheory.AEDisjoint",
+    "MeasureTheory.Integrable",
+    "MeasureTheory.Integrable.restrict",
+    "MeasureTheory.IsFiniteMeasure.mk",
+    "MeasureTheory.IsFiniteMeasure.toSigmaFinite",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.IsProbabilityMeasure.measure_univ",
+    "MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure",
+    "MeasureTheory.Measure",
+    "MeasureTheory.Measure.InnerRegularCompactLTTop.instRegularOfBorelSpaceOfR1SpaceOfIsFiniteMeasure",
+    "MeasureTheory.Measure.Regular.toIsFiniteMeasureOnCompacts",
+    "MeasureTheory.Measure.dirac",
+    "MeasureTheory.Measure.ext",
+    "MeasureTheory.Measure.instFunLike",
+    "MeasureTheory.Measure.instOuterMeasureClass",
+    "MeasureTheory.Measure.isProbabilityMeasure_map",
+    "MeasureTheory.Measure.map",
+    "MeasureTheory.Measure.map_apply_of_aemeasurable",
+    "MeasureTheory.Measure.prod",
+    "MeasureTheory.Measure.prod.instSFinite",
+    "MeasureTheory.Measure.prod_apply",
+    "MeasureTheory.Measure.real",
+    "MeasureTheory.Measure.restrict",
+    "MeasureTheory.Measure.restrict_apply",
+    "MeasureTheory.Measure.restrict_apply_univ",
+    "MeasureTheory.Measure.restrict_univ",
+    "MeasureTheory.Measure.withDensity",
+    "MeasureTheory.MeasureSpace.toMeasurableSpace",
+    "MeasureTheory.MeasureSpace.volume",
+    "MeasureTheory.MemLp.const_mul",
+    "MeasureTheory.NullMeasurableSet",
+    "MeasureTheory.NullMeasurableSet.iInter",
+    "MeasureTheory.NullMeasurableSet.inter",
+    "MeasureTheory.NullSingletonClass.measure_singleton",
+    "MeasureTheory.SFinite",
+    "MeasureTheory.ae",
+    "MeasureTheory.ae_restrict_mem",
+    "MeasureTheory.ae_restrict_mem₀",
+    "MeasureTheory.instInnerRegularCompactLTTopOfIsCompletelyPseudoMetrizableSpace",
+    "MeasureTheory.instIsZeroOrProbabilityMeasureOfIsProbabilityMeasure",
+    "MeasureTheory.instSFiniteOfSigmaFinite",
+    "MeasureTheory.integrable_const",
+    "MeasureTheory.integral",
+    "MeasureTheory.integral_const",
+    "MeasureTheory.integral_mono",
+    "MeasureTheory.integral_mono_ae",
+    "MeasureTheory.integral_nonneg",
+    "MeasureTheory.integral_sub",
+    "MeasureTheory.isLocallyFiniteMeasure_of_isFiniteMeasureOnCompacts",
+    "MeasureTheory.lintegral",
+    "MeasureTheory.lintegral_congr",
+    "MeasureTheory.lintegral_const",
+    "MeasureTheory.lintegral_const_mul'",
+    "MeasureTheory.lintegral_dirac'",
+    "MeasureTheory.lintegral_iUnion₀",
+    "MeasureTheory.lintegral_indicator",
+    "MeasureTheory.lintegral_indicator₀",
+    "MeasureTheory.lintegral_mono",
+    "MeasureTheory.lintegral_mono_ae",
+    "MeasureTheory.lintegral_mono_set",
+    "MeasureTheory.lintegral_mul_const'",
+    "MeasureTheory.measureReal_compl₀",
+    "MeasureTheory.measureReal_mono",
+    "MeasureTheory.measureReal_nonneg",
+    "MeasureTheory.measureReal_union",
+    "MeasureTheory.measureReal_union_le",
+    "MeasureTheory.measure_congr",
+    "MeasureTheory.measure_empty",
+    "MeasureTheory.measure_iUnion_le",
+    "MeasureTheory.measure_iUnion₀",
+    "MeasureTheory.measure_mono",
+    "MeasureTheory.measure_mono_ae",
+    "MeasureTheory.measure_mono_null",
+    "MeasureTheory.measure_ne_top",
+    "MeasureTheory.probReal_univ",
+    "MeasureTheory.prob_le_one",
+    "MeasureTheory.setIntegral_const",
+    "MeasureTheory.setLIntegral_const",
+    "MeasureTheory.setLIntegral_withDensity_eq_setLIntegral_mul",
+    "MeasureTheory.sigmaFinite_of_locallyFinite",
+    "MeasureTheory.withDensity_apply",
+    "Membership.mem",
+    "MetricSpace.toEMetricSpace",
+    "MetricSpace.toPseudoMetricSpace",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Monotone",
+    "Monotone.measure_iUnion",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NNDist.nndist",
+    "NNRat.rawCast",
+    "NNReal",
+    "NNReal.addLeftMono",
+    "NNReal.addLeftReflectLT",
+    "NNReal.coe_inj._simp_1",
+    "NNReal.coe_le_coe._simp_1",
+    "NNReal.coe_lt_coe._simp_1",
+    "NNReal.coe_natCast",
+    "NNReal.coe_nonneg",
+    "NNReal.coe_sub",
+    "NNReal.continuous_coe",
+    "NNReal.eq",
+    "NNReal.instAddCancelCommMonoid",
+    "NNReal.instCanonicallyOrderedAdd",
+    "NNReal.instCommSemiring",
+    "NNReal.instConditionallyCompleteLinearOrderBot",
+    "NNReal.instContinuousSub",
+    "NNReal.instDenselyOrdered",
+    "NNReal.instFloorSemiring",
+    "NNReal.instInhabited",
+    "NNReal.instIsOrderedRing_1",
+    "NNReal.instIsStrictOrderedRing_1",
+    "NNReal.instLinearOrder",
+    "NNReal.instLinearOrderedCommGroupWithZero",
+    "NNReal.instNontrivial",
+    "NNReal.instOne",
+    "NNReal.instOrderBot",
+    "NNReal.instOrderTopology",
+    "NNReal.instOrderedSub",
+    "NNReal.instPartialOrder",
+    "NNReal.instSecondCountableTopology",
+    "NNReal.instSemilatticeInf",
+    "NNReal.instSemilatticeSup",
+    "NNReal.instSemiring",
+    "NNReal.instStarOrderedRing",
+    "NNReal.instSub",
+    "NNReal.instTopologicalSpace",
+    "NNReal.instZero",
+    "NNReal.toReal",
+    "NNReal.toReal_le._simp_1",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_sub_of_le",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_sub",
+    "Nat.cast_succ",
+    "Nat.cast_zero",
+    "Nat.ceil",
+    "Nat.ceil_lt_add_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.floor",
+    "Nat.floor_le",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMetricSpace",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.le_ceil",
+    "Nat.le_floor_iff",
+    "Nat.le_of_not_lt",
+    "Nat.lt_floor_add_one",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_le",
+    "Nat.succ",
+    "Nat.succ_le_succ",
+    "Ne",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "Nonempty.intro",
+    "Norm.norm",
+    "NormedAddCommGroup.toAddCommGroup",
+    "NormedAddCommGroup.toSeminormedAddCommGroup",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "NormedRing.toRing",
+    "NormedRing.toSeminormedRing",
+    "NormedSpace.toModule",
+    "Not",
+    "OMA.S_mo_142880.height",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.Frame.toHeytingAlgebra",
+    "Order.lt_add_one_iff._simp_1",
+    "OrderTop.toTop",
+    "OrderTopology.of_linearLocallyFinite",
+    "OrderTopology.to_orderClosedTopology",
+    "Pairwise",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.Function.module",
+    "Pi.addCommMonoid",
+    "Pi.instAdd",
+    "Pi.instCompl",
+    "Pi.instMul",
+    "Pi.instNeg",
+    "Pi.instSub",
+    "Pi.topologicalSpace",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.smallCategory",
+    "Preorder.subsingleton_hom",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "ProbabilityTheory.BrownianReal.projectiveFamily",
+    "ProbabilityTheory.HasGaussianLaw.memLp_two",
+    "ProbabilityTheory.HasLaw",
+    "ProbabilityTheory.HasLaw._auto_1",
+    "ProbabilityTheory.HasLaw.lintegral_comp",
+    "ProbabilityTheory.HasLaw.map_eq",
+    "ProbabilityTheory.HasLaw.measureReal_eq",
+    "ProbabilityTheory.HasLaw.measure_eq",
+    "ProbabilityTheory.IndepFun",
+    "ProbabilityTheory.IndepFun._auto_1",
+    "ProbabilityTheory.IndepFun.comp",
+    "ProbabilityTheory.IndepFun.map_prod_eq_prod_map_map",
+    "ProbabilityTheory.IndepFun.measure_inter_preimage_eq_mul",
+    "ProbabilityTheory.IndepFun.symm",
+    "ProbabilityTheory.IsBrownianReal",
+    "ProbabilityTheory.IsBrownianReal._auto_1",
+    "ProbabilityTheory.IsBrownianReal.cont",
+    "ProbabilityTheory.IsBrownianReal.mk",
+    "ProbabilityTheory.IsBrownianReal.shift",
+    "ProbabilityTheory.IsBrownianReal.toIsPreBrownianReal",
+    "ProbabilityTheory.IsGaussianProcess",
+    "ProbabilityTheory.IsGaussianProcess.hasGaussianLaw_eval",
+    "ProbabilityTheory.IsGaussianProcess.indepFun_of_covariance_eq_zero",
+    "ProbabilityTheory.IsGaussianProcess.isPreBrownianReal_of_covariance",
+    "ProbabilityTheory.IsGaussianProcess.of_isGaussianProcess",
+    "ProbabilityTheory.IsPreBrownianReal",
+    "ProbabilityTheory.IsPreBrownianReal.aemeasurable",
+    "ProbabilityTheory.IsPreBrownianReal.covariance_eval",
+    "ProbabilityTheory.IsPreBrownianReal.covariance_fun_eval",
+    "ProbabilityTheory.IsPreBrownianReal.eval_zero_ae_eq_zero",
+    "ProbabilityTheory.IsPreBrownianReal.hasLaw",
+    "ProbabilityTheory.IsPreBrownianReal.hasLaw_eval",
+    "ProbabilityTheory.IsPreBrownianReal.hasLaw_sub",
+    "ProbabilityTheory.IsPreBrownianReal.indepFun_shift",
+    "ProbabilityTheory.IsPreBrownianReal.integrable_eval",
+    "ProbabilityTheory.IsPreBrownianReal.integral_eval",
+    "ProbabilityTheory.IsPreBrownianReal.isGaussianProcess",
+    "ProbabilityTheory.IsPreBrownianReal.neg",
+    "ProbabilityTheory.IsPreBrownianReal.shift",
+    "ProbabilityTheory.IsPreBrownianReal.smul",
+    "ProbabilityTheory.covariance",
+    "ProbabilityTheory.covariance_const_mul_left",
+    "ProbabilityTheory.covariance_fun_sub_fun_sub",
+    "ProbabilityTheory.covariance_fun_sub_left",
+    "ProbabilityTheory.gaussianPDF",
+    "ProbabilityTheory.gaussianPDFReal",
+    "ProbabilityTheory.gaussianPDFReal._proof_1",
+    "ProbabilityTheory.gaussianPDFReal_nonneg",
+    "ProbabilityTheory.gaussianReal",
+    "ProbabilityTheory.gaussianReal_absolutelyContinuous'",
+    "ProbabilityTheory.gaussianReal_add_const",
+    "ProbabilityTheory.gaussianReal_apply",
+    "ProbabilityTheory.gaussianReal_apply_eq_integral",
+    "ProbabilityTheory.gaussianReal_neg",
+    "ProbabilityTheory.gaussianReal_of_var_ne_zero",
+    "ProbabilityTheory.gaussianReal_zero_var",
+    "ProbabilityTheory.instIsProbabilityMeasureGaussianReal",
+    "ProbabilityTheory.integrable_gaussianPDFReal",
+    "ProbabilityTheory.lintegral_mul_eq_lintegral_mul_lintegral_of_indepFun''",
+    "ProbabilityTheory.measurable_gaussianPDF",
+    "ProbabilityTheory.nullSingletonClass_gaussianReal",
+    "Prod",
+    "Prod.fst",
+    "Prod.instMeasurableSpace",
+    "Prod.mk",
+    "Prod.snd",
+    "Prop.instCompl",
+    "Prop.le",
+    "PseudoEMetricSpace.pseudoMetrizableSpace",
+    "PseudoMetricSpace.toDist",
+    "PseudoMetricSpace.toNNDist",
+    "PseudoMetricSpace.toUniformSpace",
+    "RCLike.instStarModuleReal",
+    "RCLike.toInnerProductSpaceReal",
+    "Rat.rawCast",
+    "Real",
+    "Real.add_one_le_exp",
+    "Real.borelSpace",
+    "Real.commRing",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.dist_eq",
+    "Real.exp",
+    "Real.exp_add",
+    "Real.exp_le_exp",
+    "Real.exp_le_one_iff",
+    "Real.exp_lt_one_iff",
+    "Real.exp_nat_mul",
+    "Real.exp_neg",
+    "Real.exp_nonneg",
+    "Real.exp_pos",
+    "Real.exp_zero",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instCompleteSpace",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIntCast",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMax",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRCLike",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instSemilatticeSup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.le",
+    "Real.linearOrder",
+    "Real.lt",
+    "Real.measurableSpace",
+    "Real.measureSpace",
+    "Real.metricSpace",
+    "Real.neg",
+    "Real.norm",
+    "Real.norm_eq_abs",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.partialOrder",
+    "Real.pi",
+    "Real.pi_gt_three",
+    "Real.pi_pos",
+    "Real.pseudoMetricSpace",
+    "Real.ringHom_apply",
+    "Real.semiring",
+    "Real.sq_sqrt",
+    "Real.sqrt",
+    "Real.sqrt_le_iff",
+    "Real.sqrt_le_sqrt",
+    "Real.sqrt_mul",
+    "Real.sqrt_nonneg",
+    "Real.sqrt_pos",
+    "Real.sqrt_pos_of_pos",
+    "Real.sqrt_sq",
+    "Real.sqrt_zero",
+    "Real.volume_Icc",
+    "Real.volume_Ici",
+    "Real.volume_Ioc",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "SMulZeroClass.toSMul",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "SeminormedAddCommGroup.toPseudoMetricSpace",
+    "SeminormedAddCommGroup.toSeminormedAddGroup",
+    "SeminormedAddGroup.toContinuousENorm",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedRing.toPseudoMetricSpace",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Countable",
+    "Set.Countable.exists_eq_range",
+    "Set.Countable.to_subtype",
+    "Set.Elem",
+    "Set.Icc",
+    "Set.Ici",
+    "Set.Iic",
+    "Set.Ioc",
+    "Set.Nonempty",
+    "Set.disjoint_left",
+    "Set.ext",
+    "Set.iInter",
+    "Set.iInter₂_subset",
+    "Set.iUnion",
+    "Set.iUnion_coe_set",
+    "Set.iUnion_congr_Prop",
+    "Set.image",
+    "Set.indicator",
+    "Set.indicator_of_mem",
+    "Set.indicator_of_notMem",
+    "Set.instBoundedOrder",
+    "Set.instCompl",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instDistribLattice",
+    "Set.instEmptyCollection",
+    "Set.instInter",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSProd",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.inter_eq_left",
+    "Set.inter_eq_right",
+    "Set.inter_subset_left",
+    "Set.mem_Icc",
+    "Set.mem_Icc._simp_1",
+    "Set.mem_Ici._simp_1",
+    "Set.mem_Iic",
+    "Set.mem_Ioc",
+    "Set.mem_compl_iff._simp_1",
+    "Set.mem_iInter",
+    "Set.mem_iInter._simp_1",
+    "Set.mem_iUnion",
+    "Set.mem_iUnion._simp_1",
+    "Set.mem_inter_iff._simp_1",
+    "Set.mem_preimage",
+    "Set.mem_preimage._simp_1",
+    "Set.mem_prod._simp_1",
+    "Set.mem_setOf_eq",
+    "Set.mem_union",
+    "Set.mem_univ",
+    "Set.mem_univ._simp_1",
+    "Set.mk_preimage_prod_right",
+    "Set.not_subset",
+    "Set.ofPred",
+    "Set.preimage",
+    "Set.preimage_inter",
+    "Set.range",
+    "Set.subset_univ",
+    "Set.union_compl_self",
+    "Set.univ",
+    "Set.univ_inter",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StandardBorelSpace.instMeasurableEq",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.forall._simp_1",
+    "Subtype.mk",
+    "Subtype.preorder",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inr",
+    "Summable",
+    "Summable.add",
+    "Summable.congr",
+    "Summable.le_tsum",
+    "Summable.mul_left",
+    "Summable.tsum_mul_left",
+    "Summable.tsum_pos",
+    "SummationFilter",
+    "SummationFilter.instLeAtTopUnconditional",
+    "SummationFilter.instNeBotUnconditional",
+    "SummationFilter.unconditional",
+    "T35Space.toT0Space",
+    "T4Space.instT35Space",
+    "Top.top",
+    "TopologicalSpace.IsCompletelyMetrizableSpace.of_completeSpace_metrizable",
+    "TopologicalSpace.IsCompletelyMetrizableSpace.toIsCompletelyPseudoMetrizableSpace",
+    "TopologicalSpace.SecondCountableTopology.to_separableSpace",
+    "TopologicalSpace.Subtype.secondCountableTopology",
+    "TopologicalSpace.denseRange_denseSeq",
+    "TopologicalSpace.denseSeq",
+    "TopologicalSpace.exists_countable_dense",
+    "TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace",
+    "TopologicalSpace.t2Space_of_metrizableSpace",
+    "Trans.trans",
+    "True",
+    "UniformSpace.toCompletelyRegularSpace",
+    "UniformSpace.toTopologicalSpace",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_neg",
+    "abs_of_nonneg",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_le_add_right",
+    "add_mul",
+    "add_neg_cancel",
+    "add_neg_le_iff_le_add._simp_1",
+    "add_pos",
+    "add_pos'",
+    "add_pos_of_pos_of_nonneg",
+    "add_sub_cancel",
+    "add_sub_cancel_left",
+    "add_tsub_assoc_of_le",
+    "add_tsub_cancel_of_le",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "aemeasurable_const",
+    "aemeasurable_pi_lambda",
+    "and_imp._simp_1",
+    "and_self",
+    "autoParam",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "continuous_apply",
+    "continuous_const",
+    "continuous_id",
+    "continuous_sub_left",
+    "continuous_subtype_val",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "covariant_swap_mul_of_covariant_mul",
+    "dite",
+    "div_eq_mul_inv",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_left",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_lt_iff₀",
+    "div_mul_div_comm",
+    "div_nonpos_of_nonpos_of_nonneg",
+    "div_one",
+    "div_pos",
+    "eq_comm",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_two._simp_1",
+    "even_two_mul",
+    "exists_nat_gt",
+    "exists_prop._simp_1",
+    "exists_prop_congr",
+    "false_and",
+    "forall_and_index._simp_1",
+    "forall_congr",
+    "forall_congr'",
+    "forall_prop_domain_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "heq_of_eq",
+    "iInf",
+    "iSup",
+    "iSup_le",
+    "id",
+    "iff_self",
+    "iff_true",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instClosedIciTopology",
+    "instClosedIicTopology",
+    "instCountableFin",
+    "instCountableInt",
+    "instCountableNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDiscreteTopologyNat",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instHasSummableGeomSeries",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsCountablyGenerated_atTop",
+    "instIsDirectedOrder",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsOrderedModule",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTNat",
+    "instMeasurableSingletonClassOfMeasurableEq",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPolishSpaceOfSeparableSpaceOfIsCompletelyMetrizableSpace",
+    "instProperSpaceReal",
+    "instR1Space",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSecondCountableTopologyReal",
+    "instSeparatelyContinuousAddOfContinuousAdd",
+    "instStarRingNNReal",
+    "instStarRingReal",
+    "instSubNat",
+    "instT4SpaceOfMetrizableSpace",
+    "instTopologicalSpaceNat",
+    "instTopologicalSpaceSubtype",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "instWeaklyLocallyCompactSpaceOfLocallyCompactSpace",
+    "instZeroLEOneClass",
+    "intermediate_value_Icc'",
+    "inv_anti₀",
+    "inv_mul_eq_div",
+    "inv_nonneg",
+    "inv_nonneg_of_nonneg",
+    "inv_pos_of_pos",
+    "isClosed_le",
+    "isOpen_lt",
+    "ite",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_add_of_nonneg_left",
+    "le_add_of_nonneg_right",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_iInf",
+    "le_max_left",
+    "le_max_right",
+    "le_neg_add_iff_add_le._simp_1",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_or_gt",
+    "le_refl",
+    "le_rfl",
+    "le_trans",
+    "le_tsub_of_add_le_right",
+    "locallyCompact_of_proper",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_le_of_ne'",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_or_gt_of_ne",
+    "lt_top_iff_ne_top",
+    "max_eq_left",
+    "max_eq_right",
+    "max_le",
+    "max_le_max_left",
+    "max_self",
+    "measurableSet_Icc",
+    "measurableSet_Ici",
+    "measurableSet_Ioc",
+    "measurableSet_Ioi",
+    "measurableSet_eq_fun",
+    "measurableSet_le",
+    "measurableSet_lt",
+    "measurable_const",
+    "measurable_fst",
+    "measurable_id",
+    "measurable_id'",
+    "measurable_of_countable",
+    "measurable_pi_apply",
+    "measurable_pi_lambda",
+    "measurable_snd",
+    "min_eq_left",
+    "min_eq_right",
+    "min_self",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_le_mul",
+    "mul_le_mul'",
+    "mul_le_mul_iff_left₀",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "ne_of_gt",
+    "neg_add_rev",
+    "neg_div",
+    "neg_eq_zero",
+    "neg_le_neg",
+    "neg_mul",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_nonpos",
+    "neg_sub",
+    "neg_zero",
+    "nndist_eq_zero",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "nsmul_eq_mul",
+    "nullMeasurableSet_le",
+    "nullMeasurableSet_lt",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "optParam",
+    "or_true",
+    "outParam",
+    "pos_iff_ne_zero",
+    "pow_le_pow_left₀",
+    "pow_nonneg",
+    "pow_one",
+    "pow_pos",
+    "propext",
+    "rfl",
+    "sq",
+    "sq_nonneg",
+    "standardBorel_of_polish",
+    "sub_add_cancel",
+    "sub_eq_add_neg",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_le_sub_right",
+    "sub_lt_iff_lt_add",
+    "sub_nonneg",
+    "sub_nonpos",
+    "sub_pos",
+    "sub_self",
+    "sub_sub_sub_cancel_right",
+    "sub_zero",
+    "summable_geometric_of_lt_one",
+    "summable_geometric_of_norm_lt_one",
+    "summable_pow_mul_geometric_of_norm_lt_one",
+    "true_and",
+    "true_or",
+    "tsub_add_cancel_of_le",
+    "tsub_eq_zero_of_le",
+    "tsub_le_iff_right._simp_1",
+    "tsub_le_self",
+    "tsub_le_tsub_left",
+    "tsub_le_tsub_right",
+    "tsub_self",
+    "tsub_tsub_cancel_of_le",
+    "tsub_zero",
+    "tsum",
+    "tsum_congr",
+    "tsum_fintype",
+    "tsum_geometric_of_lt_one",
+    "tsum_nonneg",
+    "zero_add",
+    "zero_div",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_lt_one",
+    "zero_lt_one._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_sub"
+  ]
+}
