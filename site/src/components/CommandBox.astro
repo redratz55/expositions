@@ -1,0 +1,55 @@
+---
+// A one-line instruction to paste into an agent, with a copy button at its right end.
+// `text` is copied exactly as shown.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<div class="cmd mono" data-cmd={text}>
+  <span class="cmd-text">{text}</span>
+  <button type="button" class="cmd-copy ui" aria-label="Copy this instruction">
+    <svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="9" rx="1.2" /><path d="M3 10.5V3.2C3 2.5 3.5 2 4.2 2h6.3" /></svg>
+    <svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+    <span data-label>Copy</span>
+  </button>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-cmd]')) {
+    const b = box.querySelector<HTMLButtonElement>('.cmd-copy')!;
+    const label = b.querySelector<HTMLElement>('[data-label]')!;
+    let timer = 0;
+    b.addEventListener('click', async () => {
+      let ok = true;
+      try {
+        await navigator.clipboard.writeText(box.dataset.cmd!);
+      } catch {
+        ok = false;
+      }
+      b.classList.toggle('is-done', ok);
+      label.textContent = ok ? 'Copied' : 'Copy failed';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        b.classList.remove('is-done');
+        label.textContent = 'Copy';
+      }, 1800);
+    });
+  }
+</script>
+<style>
+  .cmd {
+    display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px;
+    background: var(--ink); color: var(--paper); font-size: 14px;
+  }
+  .cmd-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; line-height: 1.5; padding: 4px 0; }
+  .cmd-copy {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 10px;
+    border: 1px solid rgba(255, 253, 248, 0.28); border-radius: 15px; background: transparent; color: var(--paper);
+    font: 500 12px/1 var(--font-ui); cursor: pointer; transition: background-color 120ms, border-color 120ms, color 120ms;
+  }
+  .cmd-copy:hover { background: rgba(255, 253, 248, 0.12); border-color: rgba(255, 253, 248, 0.6); }
+  .cmd-copy:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+  .cmd-copy svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cmd-copy .i-done { display: none; }
+  .cmd-copy.is-done { background: var(--success); border-color: var(--success); }
+  .cmd-copy.is-done .i-copy { display: none; }
+  .cmd-copy.is-done .i-done { display: block; }
+</style>

@@ -289,6 +289,13 @@ describe('build', () => {
     expect(people).toContain('data-contributions');
     expect(people).toContain('@alice');
     expect(home).toContain('href="/contributors/"');
+    // Every "point your agent here" box copies a complete instruction, with the full join.txt address.
+    const deskPage = readFileSync(path.join(SITE, 'dist', 'desk', 'index.html'), 'utf8');
+    const openProofPage = openPage;
+    expect(home).toContain('data-cmd="Read https://expositions.dev/join.txt and follow it."');
+    expect(deskPage).toContain('data-cmd="Read https://expositions.dev/join.txt and follow it."');
+    expect(openProofPage).toContain('data-cmd="Read https://expositions.dev/join.txt and follow it, working only on proof open."');
+    for (const h of [home, deskPage, openProofPage]) expect(h).toMatch(/<button[^>]*class="cmd-copy/);
     // Every page's footer states the license.
     expect(home).toContain('Contributed structures and explanations are licensed');
     expect(home).toContain('CC BY-SA 4.0');

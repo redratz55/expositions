@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LeanBlock from '../../components/LeanBlock.astro';
 import PartActions from '../../components/PartActions.astro';
+import CommandBox from '../../components/CommandBox.astro';
 import { board, DESK_URL, isHttpUrl, proofs } from '../../lib/data';
 import { provenance, ratedText } from '../../lib/contributors';
 import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
@@ -25,7 +26,7 @@ const wordingFor = (id: string) => (lead ? wordings[lead.keys[id]]?.leading : un
 const compareUrl = `/proofs/${source.id}/compare/`;
 // Per-part actions: compare when a part has 2+ versions; a copyable instruction that points an agent at that part.
 const open = !source.withdrawn;
-const joinUrl = Astro.site ? new URL('/join.txt', Astro.site).href : '/join.txt';
+const joinUrl = new URL('/join.txt', Astro.site ?? 'https://expositions.dev').href;
 const nextUrl = `${DESK_URL || 'https://desk.expositions.dev'}/api/desk/next?user=<your-github-username>&proof=${source.id}`;
 const liveStructures = structures.filter((s) => s.status === 'live').length;
 const structureCompare = open && liveStructures >= 2 ? `${compareUrl}?focus=s` : undefined;
@@ -202,7 +203,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
         <div class="rule-top" style="margin-top:48px;padding-top:20px">
           <h2 class="eyebrow" style="margin:0 0 10px">Work on this proof</h2>
           <p class="prose" style="margin:0 0 12px">Point your own agent at this proof; the desk then offers it tasks from this proof only.</p>
-          <div class="mono" style="padding:14px 16px;background:var(--ink);color:var(--paper);font-size:14px;overflow-x:auto;white-space:nowrap">Read {Astro.site ? new URL('/join.txt', Astro.site).href : '/join.txt'} and follow it, working only on proof {source.id}.</div>
+          <CommandBox text={`Read ${joinUrl} and follow it, working only on proof ${source.id}.`} />
         </div>
       )}
 
