@@ -8,7 +8,7 @@
  * never points agents at a proof that is not on main.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -100,6 +100,11 @@ async function main() {
     }
     if (!plan.ingest.length && !plan.withdraw.length) console.log('sync: no content changes');
     else await writeAndPush();
+    // More proofs are waiting: tell the workflow to start the next run now. Only when this run took
+    // some, so a run that cannot make progress (max 0, a push that never lands) does not loop.
+    const more = !values.only && plan.ingest.length > 0 && plan.waiting > 0;
+    console.log(`sync: ${plan.waiting} more waiting${more ? '; starting the next run' : ''}`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `more=${more}\n`);
 
     async function writeAndPush() {
     for (const rec of plan.ingest) {

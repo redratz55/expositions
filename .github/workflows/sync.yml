@@ -20,6 +20,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      more: ${{ steps.sync.outputs.more }}
     steps:
       # Pushes made with the default token start no other workflow (site, extract); the bot app's token does.
       - id: app
@@ -37,6 +39,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter sync build
       - name: Sync from LeftToSolve
+        id: sync
         env:
           DESK_URL: ${{ vars.DESK_URL }}
           DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
@@ -47,3 +50,18 @@ jobs:
         run: |
           [[ "$MAX" =~ ^[0-9]+$ ]] || { echo "max must be a number"; exit 1; }
           if [ -n "$ONLY" ]; then node sync/dist/run.js --only "$ONLY"; else node sync/dist/run.js --max "$MAX"; fi
+
+  # GitHub often skips scheduled runs, so the hourly cron alone lets a backlog sit for hours. While
+  # proofs are waiting, each run starts the next one (the default token may start workflow_dispatch).
+  # The chain ends when nothing is left, or when a run ingests nothing (see sync/src/run.ts).
+  again:
+    needs: sync
+    if: needs.sync.result == 'success' && needs.sync.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run sync.yml --repo "$REPO" --ref main

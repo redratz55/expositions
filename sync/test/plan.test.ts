@@ -37,6 +37,11 @@ describe('planSync', () => {
     expect(planSync({ ...base, only: 'oeis-a000001' }).ingest.map((s) => s.id)).toEqual(['oeis-a000001']);
     expect(planSync({ ...base, ingested: { 'oeis-a000001': rec('oeis-a000001') }, only: 'oeis-a000001' }).ingest).toEqual([]);
   });
+  it('counts the proofs still waiting after this run, so the workflow can start the next one', () => {
+    expect(planSync({ ...base, max: 1 }).waiting).toBe(1);
+    expect(planSync(base).waiting).toBe(0);
+    expect(planSync({ ...base, max: 0 }).waiting).toBe(2);
+  });
   it('withdraws when verdict moves to known', () => {
     const r = planSync({ ...base, ingested: { 'mo-114530': rec('mo-114530') }, available: new Set() });
     expect(r.withdraw).toEqual([{ id: 'mo-114530', reason: 'verdict changed to known' }]);

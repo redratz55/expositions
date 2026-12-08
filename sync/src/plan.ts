@@ -11,6 +11,8 @@ export type SyncPlan = {
   withdraw: { id: string; reason: string }[];
   /** Upstream records that do not fit the schema; logged and retried on later runs. */
   skipped: { id: string; error: string }[];
+  /** New proofs left for later runs because of max. */
+  waiting: number;
 };
 
 const isOeis = (id: string) => id.startsWith('oeis-') || id.startsWith('Oeis');
@@ -54,10 +56,10 @@ export function planSync(i: {
       const d = ra.verdict.reviewed.localeCompare(rb.verdict.reviewed);
       if (d) return d;
       return a < b ? -1 : a > b ? 1 : 0;
-    })
-    .slice(0, Math.max(0, i.max));
+    });
 
-  const ingest = candidates;
+  const ingest = candidates.slice(0, Math.max(0, i.max));
+  const waiting = candidates.length - ingest.length;
 
   const withdraw = Object.keys(i.ingested)
     .filter((id) => inScope(id) && !i.ingested[id].withdrawn && !(id in confirmed))
@@ -71,7 +73,7 @@ export function planSync(i: {
           : 'no longer confirmed',
     }));
 
-  return { ingest, withdraw, skipped };
+  return { ingest, withdraw, skipped, waiting };
 }
 
 /**
