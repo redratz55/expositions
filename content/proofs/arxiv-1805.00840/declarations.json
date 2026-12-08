@@ -1,0 +1,2040 @@
+{
+  "proofId": "arxiv-1805.00840",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "BridgeCubic.cubic_four",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (v : V), G.degree v = 3) →\n      (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n        4 ∣ Fintype.card V → ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgeCubic.drop_one",
+        "BridgeCubic.split_proper",
+        "BridgeMatching.bridgeless_cubic_perfect",
+        "BridgeMatching.matching_size"
+      ]
+    },
+    {
+      "id": "BridgeCubic.drop_one",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] (M : G.Subgraph),\n  M.IsMatching → ∀ (x : V), ∃ A, A.IsMatching ∧ x ∉ A.verts ∧ M.edgeSet.ncard ≤ A.edgeSet.ncard + 1",
+      "deps": [
+        "BridgeMatching.matching_size",
+        "OMA.R_arxiv_1805_00840_R1.matching_induce_closed"
+      ]
+    },
+    {
+      "id": "BridgeCubic.sparse_proper",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (v : V), G.degree v ≤ 3) →\n      ∀ (s : Finset V), s.Nonempty → (∃ v, v ∉ s) → ∃ u ∈ s, {x ∈ G.neighborFinset u | x ∈ s}.card ≤ 2",
+      "deps": []
+    },
+    {
+      "id": "BridgeCubic.split_proper",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (v : V), G.degree v ≤ 3) →\n      ∀ (M : G.Subgraph),\n        M.IsMatching →\n          (∃ v, v ∉ M.verts) →\n            ∃ A B, IsUniquelyRestricted A ∧ IsUniquelyRestricted B ∧ Disjoint A.verts B.verts ∧ A ⊔ B = M",
+      "deps": [
+        "BridgeCubic.sparse_proper",
+        "OMA.R_arxiv_1805_00840_R1.empty_ur",
+        "OMA.R_arxiv_1805_00840_R1.matching_induce_closed",
+        "OMA.R_arxiv_1805_00840_R1.split_insert",
+        "OMA.R_arxiv_1805_00840_R1.unique_other_neighbor"
+      ]
+    },
+    {
+      "id": "BridgeJoin.Certificate",
+      "kind": "def",
+      "statement": "{V : Type} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (V → ℕ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.ComponentOracle",
+      "kind": "def",
+      "statement": "{V : Type} → [Fintype V] → SimpleGraph V → Sym2 V → Prop",
+      "deps": [
+        "BridgeJoin.Certificate"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides",
+      "kind": "other",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → V → Type u_1",
+      "deps": [
+        "BridgeJoin.CutSides.mk"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.cross",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} (self : CutSides G a b) {x y : V},\n  x ∈ self.left → y ∈ self.right → G.Adj x y → x = a ∧ y = b",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.right"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.flip",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → {a b : V} → CutSides G a b → CutSides G b a",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.cross",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.left_port",
+        "BridgeJoin.CutSides.mk",
+        "BridgeJoin.CutSides.partition",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.CutSides.right_port"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.left",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → {a b : V} → CutSides G a b → Set V",
+      "deps": [
+        "BridgeJoin.CutSides"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.left_port",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} (self : CutSides G a b), a ∈ self.left",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.mk",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    {a b : V} →\n      (left right : Set V) →\n        a ∈ left →\n          b ∈ right →\n            (∀ (x : V), x ∈ right ↔ x ∉ left) →\n              (∀ {x y : V}, x ∈ left → y ∈ right → G.Adj x y → x = a ∧ y = b) → CutSides G a b",
+      "deps": [
+        "BridgeJoin.CutSides"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.partition",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} (self : CutSides G a b) (x : V), x ∈ self.right ↔ x ∉ self.left",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.right"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.right",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → {a b : V} → CutSides G a b → Set V",
+      "deps": [
+        "BridgeJoin.CutSides"
+      ]
+    },
+    {
+      "id": "BridgeJoin.CutSides.right_port",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} (self : CutSides G a b), b ∈ self.right",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.right"
+      ]
+    },
+    {
+      "id": "BridgeJoin.bridge_induce",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (S : Set V) (x y : ↑S), G.IsBridge s(↑x, ↑y) → (induce S G).IsBridge s(x, y)",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.complementary_sides",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V},\n  G.Connected → G.IsBridge s(a, b) → ∀ (x : V), x ∈ side G b a ↔ x ∉ side G a b",
+      "deps": [
+        "BridgeJoin.side"
+      ]
+    },
+    {
+      "id": "BridgeJoin.count_sides",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} [Finite V] (C : CutSides G a b) (k : Bool),\n  (counted G k).ncard ≤ (counted (induce C.left G) k).ncard + (counted (induce C.right G) k).ncard + 1",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.cross",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.partition",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.bridge_induce",
+        "BridgeJoin.counted"
+      ]
+    },
+    {
+      "id": "BridgeJoin.counted",
+      "kind": "def",
+      "statement": "{W : Type u_2} → SimpleGraph W → Bool → Set (Sym2 W)",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.cutAt",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → {a b : V} → G.Connected → G.IsBridge s(a, b) → CutSides G a b",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.mk",
+        "BridgeJoin.complementary_sides",
+        "BridgeJoin.side"
+      ]
+    },
+    {
+      "id": "BridgeJoin.free_left",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} {a b : V} (C : CutSides G a b) (e : G.Adj a b)\n  (A : (induce C.left G).Subgraph) (B : (induce C.right G).Subgraph) (mark : Prop) [inst : Decidable mark],\n  ∀ x ∉ A.verts, ↑x ≠ a ∨ ¬mark → ↑x ∉ (joinSlot e (liftSide A) (liftSide B) mark).verts",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.partition",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.CutSides.right_port",
+        "BridgeJoin.joinSlot",
+        "BridgeJoin.liftSide",
+        "BridgeJoin.lift_mem",
+        "BridgePortHelpers.lift_in_side"
+      ]
+    },
+    {
+      "id": "BridgeJoin.free_right",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} {a b : V} (C : CutSides G a b) (e : G.Adj a b)\n  (A : (induce C.left G).Subgraph) (B : (induce C.right G).Subgraph) (mark : Prop) [inst : Decidable mark],\n  ∀ x ∉ B.verts, ↑x ≠ b ∨ ¬mark → ↑x ∉ (joinSlot e (liftSide A) (liftSide B) mark).verts",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.flip",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.free_left",
+        "BridgeJoin.joinSlot",
+        "BridgeJoin.liftSide"
+      ]
+    },
+    {
+      "id": "BridgeJoin.glue",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj] {a b : V} [inst_2 : DecidableEq V]\n  (C : CutSides G a b),\n  G.Adj a b →\n    G.IsBridge s(a, b) →\n      ∀ [inst_3 : Fintype ↑C.left] [inst_4 : Fintype ↑C.right] (t : V → ℕ),\n        (Certificate (induce C.left G) fun x => t ↑x + if ↑x = a then 1 else 0) →\n          (Certificate (induce C.right G) fun x => t ↑x + if ↑x = b then 1 else 0) → Certificate G t",
+      "deps": [
+        "BridgeJoin.Certificate",
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.left_port",
+        "BridgeJoin.CutSides.partition",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.CutSides.right_port",
+        "BridgeJoin.free_left",
+        "BridgeJoin.free_right",
+        "BridgeJoin.joinSlot",
+        "BridgeJoin.join_slot_result",
+        "BridgeJoin.liftSide",
+        "BridgeJoin.marks_for",
+        "BridgeJoin.reindex_size",
+        "BridgeJoin.slot_budget",
+        "BridgeJoin.sum_marks",
+        "BridgeJoin.total_cost"
+      ]
+    },
+    {
+      "id": "BridgeJoin.gluing_step",
+      "kind": "theorem",
+      "statement": "H2",
+      "deps": [
+        "BridgeJoin.ComponentOracle",
+        "BridgeJoin.CutSides",
+        "BridgeJoin.cutAt",
+        "BridgeJoin.glue",
+        "BridgeJoin.local_certificate",
+        "BridgeJoin.side",
+        "OMA.R_arxiv_1805_00840_R1.H2"
+      ]
+    },
+    {
+      "id": "BridgeJoin.joinSlot",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {G : SimpleGraph V} → {a b : V} → G.Adj a b → G.Subgraph → G.Subgraph → (mark : Prop) → [Decidable mark] → G.Subgraph",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.join_slot_result",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} {a b : V} (C : CutSides G a b) (e : G.Adj a b),\n  G.IsBridge s(a, b) →\n    ∀ (A : (induce C.left G).Subgraph) (B : (induce C.right G).Subgraph),\n      IsUniquelyRestricted A →\n        IsUniquelyRestricted B →\n          ∀ (mark : Prop) [inst : Decidable mark],\n            (mark → ⟨a, ⋯⟩ ∉ A.verts ∧ ⟨b, ⋯⟩ ∉ B.verts) →\n              have M := joinSlot e (liftSide A) (liftSide B) mark;\n              IsUniquelyRestricted M ∧ M.edgeSet.ncard = A.edgeSet.ncard + B.edgeSet.ncard + if mark then 1 else 0",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.cross",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.left_port",
+        "BridgeJoin.CutSides.partition",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.CutSides.right_port",
+        "BridgeJoin.joinSlot",
+        "BridgeJoin.liftSide",
+        "BridgeJoin.lift_mem",
+        "BridgeJoin.sup_size",
+        "BridgeJoin.ur_insert_bridge",
+        "BridgeJoin.ur_map",
+        "BridgeJoin.ur_sup_separated",
+        "BridgePortHelpers.lift_in_side",
+        "BridgePortHelpers.lift_size"
+      ]
+    },
+    {
+      "id": "BridgeJoin.liftSide",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {G : SimpleGraph V} → {s : Set V} → (induce s G).Subgraph → G.Subgraph",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.lift_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} {s : Set V} (M : (induce s G).Subgraph) (x : ↑s),\n  ↑x ∈ (liftSide M).verts ↔ x ∈ M.verts",
+      "deps": [
+        "BridgeJoin.liftSide"
+      ]
+    },
+    {
+      "id": "BridgeJoin.local_certificate",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj] {a b : V} [inst_2 : DecidableEq V],\n  G.Connected →\n    (∀ (x : V), G.degree x ≤ 3) →\n      G.Adj a b →\n        G.IsBridge s(a, b) →\n          ComponentOracle G s(a, b) →\n            ∀ [inst_3 : Fintype ↑(side G a b)] (t : V → ℕ),\n              (∀ (x : V), G.degree x + t x ≤ 3) →\n                Certificate (induce (side G a b) G) fun x => t ↑x + if ↑x = a then 1 else 0",
+      "deps": [
+        "BridgeJoin.Certificate",
+        "BridgeJoin.ComponentOracle",
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.cutAt",
+        "BridgeJoin.side",
+        "BridgeJoin.side_connected",
+        "BridgeJoin.side_degree",
+        "BridgeJoin.side_not_K33",
+        "BridgeJoin.side_smaller"
+      ]
+    },
+    {
+      "id": "BridgeJoin.marks_for",
+      "kind": "theorem",
+      "statement": "∀ (L R : Set (Fin 6)), 2 ≤ L.ncard → 2 ≤ R.ncard → ∃ K σ, K.card = 2 ∧ ∀ j ∈ K, j ∈ L ∧ σ j ∈ R",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.reindex_size",
+      "kind": "theorem",
+      "statement": "∀ (σ : Equiv.Perm (Fin 6)) (F : Set (Fin 6)), (⇑σ ⁻¹' F).ncard = F.ncard",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.side",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → V → V → Set V",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.side_connected",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (x y : V), (induce (side G x y) G).Connected",
+      "deps": [
+        "BridgeJoin.side"
+      ]
+    },
+    {
+      "id": "BridgeJoin.side_degree",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {a b : V}\n  (C : CutSides G a b) [inst_3 : Fintype ↑C.left],\n  G.Adj a b → ∀ (x : ↑C.left), ((induce C.left G).degree x + if ↑x = a then 1 else 0) ≤ G.degree ↑x",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.partition",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.CutSides.right_port"
+      ]
+    },
+    {
+      "id": "BridgeJoin.side_not_K33",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {a b : V}\n  (C : CutSides G a b) [Fintype ↑C.left],\n  G.Adj a b → (∀ (x : V), G.degree x ≤ 3) → IsEmpty (induce C.left G ≃g completeBipartiteGraph (Fin 3) (Fin 3))",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.left_port",
+        "BridgeJoin.side_degree"
+      ]
+    },
+    {
+      "id": "BridgeJoin.side_smaller",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} [inst : Fintype V] (C : CutSides G a b) [inst_1 : Fintype ↑C.left],\n  Fintype.card ↑C.left < Fintype.card V",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.partition",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.CutSides.right_port"
+      ]
+    },
+    {
+      "id": "BridgeJoin.slot_budget",
+      "kind": "theorem",
+      "statement": "∀ (F F' : Set (Fin 6)) (K : Finset (Fin 6)) (port : Prop) [inst : Decidable port] (d : ℕ),\n  K.card = 2 → 2 * (d + if port then 1 else 0) ≤ F.ncard → (∀ j ∈ F, ¬port ∨ j ∉ K → j ∈ F') → 2 * d ≤ F'.ncard",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.sum_marks",
+      "kind": "theorem",
+      "statement": "∀ (K : Finset (Fin 6)), (∑ j, if j ∈ K then 1 else 0) = K.card",
+      "deps": []
+    },
+    {
+      "id": "BridgeJoin.sup_size",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} (A B : G.Subgraph),\n  Disjoint A.verts B.verts → (A ⊔ B).edgeSet.ncard = A.edgeSet.ncard + B.edgeSet.ncard",
+      "deps": [
+        "BridgePortHelpers.sup_size"
+      ]
+    },
+    {
+      "id": "BridgeJoin.total_cost",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {a b : V} [inst : Fintype V] [inst_1 : DecidableRel G.Adj] (C : CutSides G a b)\n  [inst_2 : Fintype ↑C.left] [inst_3 : Fintype ↑C.right],\n  G.edgeFinset.card + {e | e ∈ G.edgeSet ∧ G.IsBridge e}.ncard ≤\n    (induce C.left G).edgeFinset.card + {e | e ∈ (induce C.left G).edgeSet ∧ (induce C.left G).IsBridge e}.ncard +\n        ((induce C.right G).edgeFinset.card +\n          {e | e ∈ (induce C.right G).edgeSet ∧ (induce C.right G).IsBridge e}.ncard) +\n      2",
+      "deps": [
+        "BridgeJoin.CutSides",
+        "BridgeJoin.CutSides.left",
+        "BridgeJoin.CutSides.right",
+        "BridgeJoin.count_sides",
+        "BridgeJoin.counted"
+      ]
+    },
+    {
+      "id": "BridgeJoin.ur_insert_bridge",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_2} {H : SimpleGraph W} [Finite W] (M : H.Subgraph),\n  IsUniquelyRestricted M →\n    ∀ {a b : W} (e : H.Adj a b),\n      H.IsBridge s(a, b) → a ∉ M.verts → b ∉ M.verts → IsUniquelyRestricted (M ⊔ H.subgraphOfAdj e)",
+      "deps": [
+        "OMA.S_arxiv_1805_00840.uniquelyRestricted_of_bridge_pieces"
+      ]
+    },
+    {
+      "id": "BridgeJoin.ur_map",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} (f : G ↪g H) (M : G.Subgraph),\n  IsUniquelyRestricted M → IsUniquelyRestricted (Subgraph.map f.toHom M)",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.matching_eq_of_le_verts"
+      ]
+    },
+    {
+      "id": "BridgeJoin.ur_sup_separated",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_2} {H : SimpleGraph W} [Finite W] {A B : H.Subgraph},\n  IsUniquelyRestricted A →\n    IsUniquelyRestricted B →\n      Disjoint A.verts B.verts →\n        (∀ x ∈ A.verts, ∀ y ∈ B.verts, H.Adj x y → H.IsBridge s(x, y)) → IsUniquelyRestricted (A ⊔ B)",
+      "deps": [
+        "OMA.S_arxiv_1805_00840.uniquelyRestricted_of_bridge_pieces"
+      ]
+    },
+    {
+      "id": "BridgeMatching.bridgeless_cubic_perfect",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), G.degree x = 3) → (∀ e ∈ G.edgeSet, ¬G.IsBridge e) → ∃ M, M.IsPerfectMatching",
+      "deps": [
+        "BridgeMatching.cubic_odd_cut",
+        "BridgeMatching.cut_pair_injective"
+      ]
+    },
+    {
+      "id": "BridgeMatching.cubic_odd_cut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), G.degree x = 3) →\n    (∀ e ∈ G.edgeSet, ¬G.IsBridge e) → ∀ (s : Set V), Odd s.ncard → 3 ≤ Nat.card ((x : ↑s) × { y // ↑y ∉ s })",
+      "deps": [
+        "BridgeMatching.cut_handshake",
+        "BridgeMatching.cut_not_one"
+      ]
+    },
+    {
+      "id": "BridgeMatching.cut_handshake",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (s : Set V) [inst_2 : Fintype ↑s]\n  [DecidablePred fun x => x ∈ s],\n  Nat.card ((x : ↑s) × { y // ↑y ∉ s }) + 2 * (induce s G).edgeFinset.card = ∑ x, G.degree ↑x",
+      "deps": []
+    },
+    {
+      "id": "BridgeMatching.cut_not_one",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n  (∀ e ∈ G.edgeSet, ¬G.IsBridge e) → ∀ (s : Set V), Nat.card ((x : ↑s) × { y // ↑y ∉ s }) ≠ 1",
+      "deps": []
+    },
+    {
+      "id": "BridgeMatching.cut_pair_injective",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (s : Set V),\n  Function.Injective fun e => (↑e.fst, ↑↑e.snd)",
+      "deps": []
+    },
+    {
+      "id": "BridgeMatching.deficit_identity",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_2} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), 2 ≤ G.degree x ∧ G.degree x ≤ 3) → 2 * G.edgeFinset.card + {x | G.degree x = 2}.ncard = 3 * Fintype.card V",
+      "deps": []
+    },
+    {
+      "id": "BridgeMatching.exceptional_from_unweighted",
+      "kind": "theorem",
+      "statement": "(∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n    G.Connected →\n      (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n        (∀ (x : V), 2 ≤ G.degree x ∧ G.degree x ≤ 3) →\n          IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) →\n            (∀ (u v : V), G.degree u = 2 → G.degree v = 2 → u = v) →\n              ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard) →\n  ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n    G.Connected →\n      (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n        (∀ (x : V), G.degree x ≤ 3) →\n          IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) →\n            ((∃ x, G.degree x < 2) ∨ ∀ (u v : V), G.degree u = 2 → G.degree v = 2 → u = v) →\n              ∀ (t : V → ℕ),\n                (∀ (x : V), G.degree x + t x ≤ 3) →\n                  ∃ L,\n                    (∀ (i : Fin 6), IsUniquelyRestricted (L i)) ∧\n                      G.edgeFinset.card ≤ ∑ i, (L i).edgeSet.ncard ∧ ∀ (x : V), 2 * t x ≤ {i | x ∉ (L i).verts}.ncard",
+      "deps": [
+        "BridgeMatching.deficit_identity",
+        "BridgeMatching.one_port_slots",
+        "BridgeMatching.small_degree_singleton",
+        "OMA.R_arxiv_1805_00840_R1.empty_ur"
+      ]
+    },
+    {
+      "id": "BridgeMatching.matching_size",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] {G : SimpleGraph V} [Finite V] (M : G.Subgraph),\n  M.IsMatching → 2 * M.edgeSet.ncard = M.verts.ncard",
+      "deps": []
+    },
+    {
+      "id": "BridgeMatching.one_port_slots",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (u : V) (t : V → ℕ),\n  t u ≤ 1 →\n    (∀ (x : V), x ≠ u → t x = 0) →\n      G.edgeFinset.card % 3 = 1 →\n        ∀ (M : G.Subgraph),\n          IsUniquelyRestricted M →\n            G.edgeFinset.card ≤ 6 * M.edgeSet.ncard →\n              ∃ L,\n                (∀ (i : Fin 6), IsUniquelyRestricted (L i)) ∧\n                  G.edgeFinset.card ≤ ∑ i, (L i).edgeSet.ncard ∧ ∀ (x : V), 2 * t x ≤ {i | x ∉ (L i).verts}.ncard",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.free_port"
+      ]
+    },
+    {
+      "id": "BridgeMatching.ordinary_block_bound",
+      "kind": "theorem",
+      "statement": "∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n      (∀ (x : V), 2 ≤ G.degree x ∧ G.degree x ≤ 3) →\n        (∃ u v, u ≠ v ∧ G.degree u = 2 ∧ G.degree v = 2) → ∃ M, M.IsMatching ∧ G.edgeFinset.card ≤ 3 * M.edgeSet.ncard",
+      "deps": [
+        "BridgeMatching.bridgeless_cubic_perfect",
+        "BridgeMatching.deficit_identity",
+        "BridgeMatching.matching_size"
+      ]
+    },
+    {
+      "id": "BridgeMatching.small_degree_singleton",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  G.Connected → (∀ e ∈ G.edgeSet, ¬G.IsBridge e) → ∀ (x : V), G.degree x < 2 → ∀ (y : V), y = x",
+      "deps": []
+    },
+    {
+      "id": "BridgePort.Incoming",
+      "kind": "def",
+      "statement": "{V : Type} → SimpleGraph V → Set V → Type",
+      "deps": []
+    },
+    {
+      "id": "BridgePort.SixRegion",
+      "kind": "other",
+      "statement": "{V : Type} → SimpleGraph V → Type",
+      "deps": [
+        "BridgePort.SixRegion.mk"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.D",
+      "kind": "def",
+      "statement": "{V : Type} → {G : SimpleGraph V} → SixRegion G → Set V",
+      "deps": [
+        "BridgePort.SixRegion"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.a",
+      "kind": "def",
+      "statement": "{V : Type} → {G : SimpleGraph V} → SixRegion G → V",
+      "deps": [
+        "BridgePort.SixRegion"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.aN",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), G.neighborSet self.a ⊆ self.D",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.a"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.ain",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.a ∈ self.D",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.a"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.az",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), G.Adj self.a self.z",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.a",
+        "BridgePort.SixRegion.z"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.b",
+      "kind": "def",
+      "statement": "{V : Type} → {G : SimpleGraph V} → SixRegion G → V",
+      "deps": [
+        "BridgePort.SixRegion"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.bN",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G) (y : V), G.Adj self.b y → y ∈ self.D ∨ y = self.w",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.b",
+        "BridgePort.SixRegion.w"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.ba",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.b ≠ self.a",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.a",
+        "BridgePort.SixRegion.b"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.bin",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.b ∈ self.D",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.b"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.bz",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.b ≠ self.z",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.b",
+        "BridgePort.SixRegion.z"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.card",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.D.ncard = 6",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.cut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), Nat.card (Incoming G self.Dᶜ) ≤ 5",
+      "deps": [
+        "BridgePort.Incoming",
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.mk",
+      "kind": "other",
+      "statement": "{V : Type} →\n  {G : SimpleGraph V} →\n    (D : Set V) →\n      (p a b z w : V) →\n        D.ncard = 6 →\n          Nat.card (Incoming G Dᶜ) ≤ 5 →\n            p ∈ D →\n              a ∈ D →\n                b ∈ D →\n                  z ∈ D →\n                    G.Adj p b →\n                      G.Adj a z →\n                        p ≠ a →\n                          p ≠ z →\n                            b ≠ a →\n                              b ≠ z →\n                                ¬G.Adj b a →\n                                  ¬G.Adj b z →\n                                    G.neighborSet p ⊆ D →\n                                      G.neighborSet a ⊆ D → (∀ (y : V), G.Adj b y → y ∈ D ∨ y = w) → SixRegion G",
+      "deps": [
+        "BridgePort.Incoming",
+        "BridgePort.SixRegion"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.noBA",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), ¬G.Adj self.b self.a",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.a",
+        "BridgePort.SixRegion.b"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.noBZ",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), ¬G.Adj self.b self.z",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.b",
+        "BridgePort.SixRegion.z"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.p",
+      "kind": "def",
+      "statement": "{V : Type} → {G : SimpleGraph V} → SixRegion G → V",
+      "deps": [
+        "BridgePort.SixRegion"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.pN",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), G.neighborSet self.p ⊆ self.D",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.p"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.pa",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.p ≠ self.a",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.a",
+        "BridgePort.SixRegion.p"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.pb",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), G.Adj self.p self.b",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.b",
+        "BridgePort.SixRegion.p"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.pin",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.p ∈ self.D",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.p"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.pz",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.p ≠ self.z",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.p",
+        "BridgePort.SixRegion.z"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.w",
+      "kind": "def",
+      "statement": "{V : Type} → {G : SimpleGraph V} → SixRegion G → V",
+      "deps": [
+        "BridgePort.SixRegion"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.z",
+      "kind": "def",
+      "statement": "{V : Type} → {G : SimpleGraph V} → SixRegion G → V",
+      "deps": [
+        "BridgePort.SixRegion"
+      ]
+    },
+    {
+      "id": "BridgePort.SixRegion.zin",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} {G : SimpleGraph V} (self : SixRegion G), self.z ∈ self.D",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.z"
+      ]
+    },
+    {
+      "id": "BridgePort.add_outside_star",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (x : V), G.degree x ≤ 3) →\n      ∀ (W : Set V) {p u : V},\n        G.Adj p u →\n          p ∉ W →\n            (∀ x ∈ W, ¬G.Adj p x) →\n              ∀ (P : (induce W G).Subgraph),\n                P.IsPerfectMatching → ∃ M, IsUniquelyRestricted M ∧ W.ncard + 4 ≤ 4 * M.edgeSet.ncard",
+      "deps": [
+        "BridgeCubic.split_proper",
+        "BridgeMatching.matching_size",
+        "BridgePortHelpers.lift_in_side",
+        "BridgePortHelpers.lift_size",
+        "BridgePortHelpers.sup_size",
+        "OMA.R_arxiv_1805_00840_R1.uniquelyRestricted_add_forced"
+      ]
+    },
+    {
+      "id": "BridgePort.balanced_of_order_twice",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj] (p : V) (d : ℕ),\n  (∀ (x : V), G.degree x = d) →\n    (∀ (x y z : V), G.Adj x y → G.Adj x z → ¬G.Adj y z) →\n      Fintype.card V = 2 * d → Nonempty (G ≃g completeBipartiteGraph (Fin d) (Fin d))",
+      "deps": []
+    },
+    {
+      "id": "BridgePort.bounded_twin_cut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), G.degree x = 3) →\n    ∀ (D : Set V),\n      D.ncard = 6 →\n        ∀ {p q a z : V},\n          p ∈ D →\n            q ∈ D →\n              a ∈ D →\n                z ∈ D →\n                  G.neighborSet p ⊆ D →\n                    G.neighborSet q ⊆ D →\n                      p ≠ q → ¬G.Adj p q → G.Adj a z → p ≠ a → p ≠ z → q ≠ a → q ≠ z → Nat.card (Incoming G Dᶜ) ≤ 5",
+      "deps": [
+        "BridgePort.Incoming",
+        "BridgePort.cut_cap",
+        "BridgePort.two_stars_edges"
+      ]
+    },
+    {
+      "id": "BridgePort.cubic_triangle",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (x : V), G.degree x = 3) →\n      (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n        ∀ {p u v : V},\n          G.Adj p u → G.Adj p v → G.Adj u v → ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgePort.add_outside_star",
+        "BridgePort.cut_cap",
+        "BridgePort.perfect_small_cut"
+      ]
+    },
+    {
+      "id": "BridgePort.cut_cap",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), G.degree x ≤ 3) →\n    ∀ (D : Set V), Nat.card ((v : ↑Dᶜᶜ) × { y // ↑y ∈ Dᶜ }) + 2 * (induce D G).edgeSet.ncard ≤ 3 * D.ncard",
+      "deps": [
+        "BridgeMatching.cut_handshake"
+      ]
+    },
+    {
+      "id": "BridgePort.extend_matching",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] (W : Set V) {x y : V},\n  G.Adj x y →\n    x ∈ W →\n      y ∈ W →\n        ∀ (M : G.Subgraph),\n          IsUniquelyRestricted M →\n            M.verts ⊆ W →\n              x ∉ M.verts →\n                y ∉ M.verts →\n                  (∀ z ∈ M.verts, ¬G.Adj x z) →\n                    ∃ T, IsUniquelyRestricted T ∧ T.verts ⊆ W ∧ T.edgeSet.ncard = M.edgeSet.ncard + 1",
+      "deps": [
+        "BridgeJoin.sup_size",
+        "OMA.R_arxiv_1805_00840_R1.uniquelyRestricted_add_forced"
+      ]
+    },
+    {
+      "id": "BridgePort.greedy_region",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), G.degree x ≤ 3) →\n    (∀ (x y : V), x ≠ y → (G.neighborSet x ∩ G.neighborSet y).ncard ≤ 2) →\n      ∀ (W : Finset V),\n        (∀ x ∈ W, ∃ y ∈ W, G.Adj x y) → ∃ M, IsUniquelyRestricted M ∧ M.verts ⊆ ↑W ∧ W.card ≤ 4 * M.edgeSet.ncard",
+      "deps": [
+        "BridgePort.extend_matching",
+        "BridgePort.small_biclique",
+        "OMA.R_arxiv_1805_00840_R1.empty_ur"
+      ]
+    },
+    {
+      "id": "BridgePort.odd_internal_cut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n    ∀ (s : Set V), Odd s.ncard → (∀ (x : ↑s), G.degree ↑x = 3) → 3 ≤ Nat.card ((x : ↑s) × { y // ↑y ∉ s })",
+      "deps": [
+        "BridgeMatching.cut_handshake",
+        "BridgeMatching.cut_not_one"
+      ]
+    },
+    {
+      "id": "BridgePort.one_port_bound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    ∀ (p : V),\n      G.degree p = 2 →\n        (∀ (x : V), x ≠ p → G.degree x = 3) →\n          (∀ e ∈ G.edgeSet, ¬G.IsBridge e) → ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgeMatching.deficit_identity",
+        "BridgePort.add_outside_star",
+        "BridgePort.perfect_small_cut",
+        "BridgePort.star_cost"
+      ]
+    },
+    {
+      "id": "BridgePort.perfect_small_cut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj] (W : Set V),\n  Even W.ncard →\n    (∀ (x : ↑W), G.degree ↑x = 3) →\n      (∀ e ∈ G.edgeSet, ¬G.IsBridge e) → Nat.card ((v : ↑Wᶜ) × { y // ↑y ∈ W }) ≤ 5 → ∃ P, P.IsPerfectMatching",
+      "deps": [
+        "BridgeMatching.cut_pair_injective",
+        "BridgePort.odd_internal_cut"
+      ]
+    },
+    {
+      "id": "BridgePort.region_from_twins",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (x : V), G.degree x = 3) →\n      (∀ (a b c : V), G.Adj a b → G.Adj a c → ¬G.Adj b c) →\n        6 < Fintype.card V → ∀ {p q : V}, p ≠ q → G.neighborSet q = G.neighborSet p → Nonempty (SixRegion G)",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.mk",
+        "BridgePort.bounded_twin_cut",
+        "BridgePort.third_neighbor"
+      ]
+    },
+    {
+      "id": "BridgePort.residual_bound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n      (∀ (x : V), G.degree x = 3) →\n        IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) →\n          Fintype.card V % 4 = 2 →\n            (∀ (a b c : V), G.Adj a b → G.Adj a c → ¬G.Adj b c) →\n              ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgePort.SixRegion",
+        "BridgePort.region_from_twins",
+        "BridgePort.residual_order",
+        "BridgePort.unweighted_without_biclique",
+        "BridgePort.use_six_region"
+      ]
+    },
+    {
+      "id": "BridgePort.residual_order",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (x : V), G.degree x = 3) →\n      (∀ (x y z : V), G.Adj x y → G.Adj x z → ¬G.Adj y z) →\n        Fintype.card V % 4 = 2 → IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) → 10 ≤ Fintype.card V",
+      "deps": [
+        "BridgePort.balanced_of_order_twice"
+      ]
+    },
+    {
+      "id": "BridgePort.small_biclique",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), G.degree x ≤ 3) →\n    (∀ (x y : V), x ≠ y → (G.neighborSet x ∩ G.neighborSet y).ncard ≤ 2) →\n      ∀ (A B : Finset V), A.Nonempty → B.Nonempty → (∀ x ∈ A, ∀ y ∈ B, G.Adj x y) → A.card + B.card ≤ 4",
+      "deps": []
+    },
+    {
+      "id": "BridgePort.star_cost",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj] (p : V),\n  (∀ (x : V), G.degree x ≤ 3) →\n    ∀ (D : Set V), p ∈ D → G.neighborSet p ⊆ D → Nat.card ((v : ↑Dᶜᶜ) × { y // ↑y ∈ Dᶜ }) + 2 * G.degree p ≤ 3 * D.ncard",
+      "deps": [
+        "BridgePort.cut_cap"
+      ]
+    },
+    {
+      "id": "BridgePort.third_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj] {p q x : V},\n  p ≠ q →\n    G.Adj p x →\n      G.Adj q x → G.degree x = 3 → ∃ z, G.Adj x z ∧ z ≠ p ∧ z ≠ q ∧ ∀ (y : V), G.Adj x y → y = p ∨ y = q ∨ y = z",
+      "deps": []
+    },
+    {
+      "id": "BridgePort.two_stars_edges",
+      "kind": "theorem",
+      "statement": "∀ {X : Type} [inst : Fintype X] (B : SimpleGraph X) [inst_1 : DecidableRel B.Adj] (p q a z : X),\n  p ≠ q → ¬B.Adj p q → B.Adj a z → p ≠ a → p ≠ z → q ≠ a → q ≠ z → B.degree p + B.degree q < B.edgeFinset.card",
+      "deps": []
+    },
+    {
+      "id": "BridgePort.unweighted_without_biclique",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  (∀ (x : V), G.degree x = 3) →\n    (∀ (x y : V), x ≠ y → (G.neighborSet x ∩ G.neighborSet y).ncard ≤ 2) →\n      ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgePort.greedy_region"
+      ]
+    },
+    {
+      "id": "BridgePort.use_six_region",
+      "kind": "theorem",
+      "statement": "∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (x : V), G.degree x = 3) →\n      (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n        Fintype.card V % 4 = 2 →\n          ∀ (C : SixRegion G), ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgeCubic.split_proper",
+        "BridgeJoin.liftSide",
+        "BridgeJoin.sup_size",
+        "BridgeMatching.matching_size",
+        "BridgePort.SixRegion",
+        "BridgePort.SixRegion.D",
+        "BridgePort.SixRegion.a",
+        "BridgePort.SixRegion.aN",
+        "BridgePort.SixRegion.ain",
+        "BridgePort.SixRegion.az",
+        "BridgePort.SixRegion.b",
+        "BridgePort.SixRegion.bN",
+        "BridgePort.SixRegion.ba",
+        "BridgePort.SixRegion.bin",
+        "BridgePort.SixRegion.bz",
+        "BridgePort.SixRegion.card",
+        "BridgePort.SixRegion.cut",
+        "BridgePort.SixRegion.noBA",
+        "BridgePort.SixRegion.noBZ",
+        "BridgePort.SixRegion.p",
+        "BridgePort.SixRegion.pN",
+        "BridgePort.SixRegion.pa",
+        "BridgePort.SixRegion.pb",
+        "BridgePort.SixRegion.pin",
+        "BridgePort.SixRegion.pz",
+        "BridgePort.SixRegion.w",
+        "BridgePort.SixRegion.z",
+        "BridgePort.SixRegion.zin",
+        "BridgePort.extend_matching",
+        "BridgePort.perfect_small_cut",
+        "BridgePortHelpers.lift_in_side",
+        "BridgePortHelpers.lift_size"
+      ]
+    },
+    {
+      "id": "BridgePortHelpers.lift_in_side",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} {s : Set V} (M : (induce s G).Subgraph),\n  (Subgraph.map (Embedding.induce s).toHom M).verts ⊆ s",
+      "deps": []
+    },
+    {
+      "id": "BridgePortHelpers.lift_size",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} {s : Set V} (M : (induce s G).Subgraph),\n  (Subgraph.map (Embedding.induce s).toHom M).edgeSet.ncard = M.edgeSet.ncard",
+      "deps": []
+    },
+    {
+      "id": "BridgePortHelpers.sup_size",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} (A B : G.Subgraph),\n  Disjoint A.verts B.verts → (A ⊔ B).edgeSet.ncard = A.edgeSet.ncard + B.edgeSet.ncard",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.H1",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.H2",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.certificates_by_order",
+      "kind": "theorem",
+      "statement": "H1 →\n  H2 →\n    ∀ (n : ℕ) (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n      Fintype.card V = n →\n        G.Connected →\n          (∀ (x : V), G.degree x ≤ 3) →\n            IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) →\n              ∀ (t : V → ℕ),\n                (∀ (x : V), G.degree x + t x ≤ 3) →\n                  ∃ L,\n                    (∀ (i : Fin 6), IsUniquelyRestricted (L i)) ∧\n                      G.edgeFinset.card + {f | f ∈ G.edgeSet ∧ G.IsBridge f}.ncard ≤ ∑ i, (L i).edgeSet.ncard ∧\n                        ∀ (x : V), 2 * t x ≤ {i | x ∉ (L i).verts}.ncard",
+      "deps": [
+        "BridgeMatching.exceptional_from_unweighted",
+        "BridgeMatching.ordinary_block_bound",
+        "OMA.R_arxiv_1805_00840_R1.H1",
+        "OMA.R_arxiv_1805_00840_R1.H2",
+        "OMA.R_arxiv_1805_00840_R1.six_slots_from_matching",
+        "OMA.R_arxiv_1805_00840_R1.unweighted_from_residual"
+      ]
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.empty_ur",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V}, IsUniquelyRestricted ⊥",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.free_port",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Finite V] {G : SimpleGraph V} (M : G.Subgraph),\n  IsUniquelyRestricted M → ∀ (x : V), ∃ A, IsUniquelyRestricted A ∧ x ∉ A.verts ∧ M.edgeSet.ncard ≤ A.edgeSet.ncard + 1",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.matching_eq_of_le_verts",
+        "OMA.R_arxiv_1805_00840_R1.matching_induce_closed"
+      ]
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.main",
+      "kind": "theorem",
+      "statement": "H1 →\n  H2 →\n    ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n      G.Connected →\n        (∀ (v : V), G.degree v ≤ 3) →\n          IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) →\n            ∃ M,\n              IsUniquelyRestricted M ∧\n                G.edgeFinset.card + {e | e ∈ G.edgeSet ∧ G.IsBridge e}.ncard ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.H1",
+        "OMA.R_arxiv_1805_00840_R1.H2",
+        "OMA.R_arxiv_1805_00840_R1.certificates_by_order"
+      ]
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.matching_eq_of_le_verts",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {A N : G.Subgraph}, A.IsMatching → N.IsMatching → A ≤ N → N.verts = A.verts → N = A",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.matching_induce_closed",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {N : G.Subgraph},\n  N.IsMatching → ∀ {s : Set V}, s ⊆ N.verts → (∀ {x y : V}, x ∈ s → N.Adj x y → y ∈ s) → (N.induce s).IsMatching",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.six_slots_from_matching",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (v : V), G.degree v ≤ 3) →\n      (∃ v, G.degree v < 3) →\n        ∀ (M : G.Subgraph),\n          M.IsMatching →\n            G.edgeFinset.card ≤ 3 * M.edgeSet.ncard →\n              ∃ L,\n                (∀ (i : Fin 6), IsUniquelyRestricted (L i)) ∧\n                  G.edgeFinset.card ≤ ∑ i, (L i).edgeSet.ncard ∧ ∀ (x : V), 3 ≤ {i | x ∉ (L i).verts}.ncard",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.subcubic_matching_split"
+      ]
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.split_insert",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {M : G.Subgraph},\n  M.IsMatching →\n    ∀ {u v : V},\n      M.Adj u v →\n        (∀ x ∈ M.verts, ∀ y ∈ M.verts, G.Adj u x → G.Adj u y → x ≠ v → y ≠ v → x = y) →\n          (∃ A B,\n              IsUniquelyRestricted A ∧\n                IsUniquelyRestricted B ∧\n                  Disjoint A.verts B.verts ∧ A ⊔ B = M.induce {x | x ∈ M.verts ∧ x ≠ u ∧ x ≠ v}) →\n            ∃ A B, IsUniquelyRestricted A ∧ IsUniquelyRestricted B ∧ Disjoint A.verts B.verts ∧ A ⊔ B = M",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.matching_eq_of_le_verts",
+        "OMA.R_arxiv_1805_00840_R1.uniquelyRestricted_add_forced"
+      ]
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.subcubic_matching_split",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (v : V), G.degree v ≤ 3) →\n      (∃ v, G.degree v < 3) →\n        ∀ (M : G.Subgraph),\n          M.IsMatching → ∃ A B, IsUniquelyRestricted A ∧ IsUniquelyRestricted B ∧ Disjoint A.verts B.verts ∧ A ⊔ B = M",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.empty_ur",
+        "OMA.R_arxiv_1805_00840_R1.matching_induce_closed",
+        "OMA.R_arxiv_1805_00840_R1.split_insert",
+        "OMA.R_arxiv_1805_00840_R1.subcubic_sparse_vertex",
+        "OMA.R_arxiv_1805_00840_R1.unique_other_neighbor"
+      ]
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.subcubic_sparse_vertex",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (v : V), G.degree v ≤ 3) →\n      (∃ v, G.degree v < 3) → ∀ (s : Finset V), s.Nonempty → ∃ u ∈ s, {x ∈ G.neighborFinset u | x ∈ s}.card ≤ 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.unique_other_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj]\n  {s : Finset V} {u v : V},\n  v ∈ s →\n    G.Adj u v →\n      {x ∈ G.neighborFinset u | x ∈ s}.card ≤ 2 →\n        ∀ {x y : V}, x ∈ s → y ∈ s → G.Adj u x → G.Adj u y → x ≠ v → y ≠ v → x = y",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.uniquelyRestricted_add_forced",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {A : G.Subgraph} {u v : V},\n  IsUniquelyRestricted A →\n    ∀ (e : G.Adj u v),\n      u ∉ A.verts → v ∉ A.verts → (∀ x ∈ A.verts, ¬G.Adj u x) → IsUniquelyRestricted (A ⊔ G.subgraphOfAdj e)",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.matching_eq_of_le_verts",
+        "OMA.R_arxiv_1805_00840_R1.matching_induce_closed"
+      ]
+    },
+    {
+      "id": "OMA.R_arxiv_1805_00840_R1.unweighted_from_residual",
+      "kind": "theorem",
+      "statement": "H1 →\n  ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n    G.Connected →\n      (∀ e ∈ G.edgeSet, ¬G.IsBridge e) →\n        (∀ (x : V), 2 ≤ G.degree x ∧ G.degree x ≤ 3) →\n          IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) →\n            (∀ (u v : V), G.degree u = 2 → G.degree v = 2 → u = v) →\n              ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgeCubic.cubic_four",
+        "BridgePort.cubic_triangle",
+        "BridgePort.one_port_bound",
+        "OMA.R_arxiv_1805_00840_R1.H1"
+      ]
+    },
+    {
+      "id": "OMA.S_arxiv_1805_00840.equal_support_difference_cycles",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {M N : G.Subgraph},\n  M.IsMatching → N.IsMatching → M.verts = N.verts → (symmDiff M.spanningCoe N.spanningCoe).IsCycles",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_arxiv_1805_00840.matchings_agree_on_bridge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {M N : G.Subgraph} [Finite V],\n  M.IsMatching → N.IsMatching → M.verts = N.verts → ∀ {x y : V}, G.IsBridge s(x, y) → (M.Adj x y ↔ N.Adj x y)",
+      "deps": [
+        "OMA.S_arxiv_1805_00840.equal_support_difference_cycles"
+      ]
+    },
+    {
+      "id": "OMA.S_arxiv_1805_00840.uniquelyRestricted_of_bridge_pieces",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {M : G.Subgraph} [Finite V] {I : Type u_2} (P : I → G.Subgraph),\n  M.IsMatching →\n    (∀ (i : I), IsUniquelyRestricted (P i)) →\n      (∀ (i : I), P i ≤ M) →\n        (∀ {x y : V}, M.Adj x y → G.IsBridge s(x, y) ∨ ∃ i, (P i).Adj x y) →\n          (∀ (i : I),\n              ∀ x ∈ (P i).verts,\n                ∀ y ∈ M.verts, y ∉ (P i).verts → G.Adj x y → G.IsBridge s(x, y) ∨ ∃ z, M.Adj y z ∧ G.IsBridge s(y, z)) →\n            IsUniquelyRestricted M",
+      "deps": [
+        "OMA.R_arxiv_1805_00840_R1.matching_eq_of_le_verts",
+        "OMA.R_arxiv_1805_00840_R1.matching_induce_closed",
+        "OMA.S_arxiv_1805_00840.matchings_agree_on_bridge"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  G.Connected →\n    (∀ (v : V), G.degree v ≤ 3) →\n      IsEmpty (G ≃g completeBipartiteGraph (Fin 3) (Fin 3)) →\n        ∃ M, IsUniquelyRestricted M ∧ G.edgeFinset.card + {e | e ∈ G.edgeSet ∧ G.IsBridge e}.ncard ≤ 6 * M.edgeSet.ncard",
+      "deps": [
+        "BridgeJoin.gluing_step",
+        "BridgePort.residual_bound",
+        "OMA.R_arxiv_1805_00840_R1.main"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Aesop.BuiltinRules.not_intro",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Bot.bot",
+    "BoundedOrder.toOrderBot",
+    "ChainCompletePartialOrder.instOfCompleteLattice",
+    "ChainCompletePartialOrder.toPartialOrder",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_forall._simp_1",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not",
+    "Classical.not_not._simp_2",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CoheytingAlgebra.toGeneralizedCoheytingAlgebra",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "Compl.compl",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteDistribLattice",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteDistribLattice.toCoframe",
+    "CompleteDistribLattice.toFrame",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompleteLattice.toConditionallyCompleteLattice",
+    "CompletePartialOrder.toOrderBot",
+    "CompletePartialOrder.toPartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_not._simp_1",
+    "Decidable.not_or_of_imp",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "DecidableRel",
+    "Disjoint",
+    "Disjoint.mono",
+    "Disjoint.symm",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.ge",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_not",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_lt",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.Perm.exists_map_finset_eq",
+    "Equiv.Set.sumCompl",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.sumCompl",
+    "Equiv.sumCongr",
+    "Equiv.sum_comp",
+    "Equiv.surjective",
+    "Equiv.symm",
+    "Equiv.toEmbedding",
+    "Equiv.trans",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "ExistsUnique",
+    "ExistsUnique.unique",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instInhabited",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.succ_ne_zero._simp_1",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Fin.val_eq_zero",
+    "Fin.val_eq_zero_iff._simp_1",
+    "Finite",
+    "Finite.Set.finite_image",
+    "Finite.Set.finite_insert",
+    "Finite.Set.finite_inter_of_left",
+    "Finite.Set.finite_union",
+    "Finite.instProd",
+    "Finite.instSigma",
+    "Finite.instSum",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.card",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_lt_card",
+    "Finset.card_pos",
+    "Finset.card_sdiff_add_card_inter",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.card_union_of_disjoint",
+    "Finset.card_univ",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.disjoint_left",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.exists_max_image",
+    "Finset.exists_min_image",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_mem_eq_of_subset",
+    "Finset.filter_subset",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_subset_right",
+    "Finset.map",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_map",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.not_subset",
+    "Finset.one_lt_card_iff",
+    "Finset.sdiff_subset",
+    "Finset.ssubset_iff_subset_ne",
+    "Finset.subset_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_filter",
+    "Finset.sum_le_sum",
+    "Finset.union_subset",
+    "Finset.univ",
+    "Finset.univ_nonempty._simp_1",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_le_of_injective",
+    "Fintype.card_lt_of_injective_of_notMem",
+    "Fintype.card_ofFinset",
+    "Fintype.card_subtype",
+    "Fintype.card_subtype_lt",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "Fintype.equivFinOfCardEq",
+    "Fintype.ofFinite",
+    "Fintype.ofFinset",
+    "Function.Embedding",
+    "Function.Embedding.subtype",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.Surjective.range_eq",
+    "Function.instFunLikeEmbedding",
+    "GE.ge",
+    "GT.gt",
+    "GeneralizedCoheytingAlgebra.toLattice",
+    "GeneralizedCoheytingAlgebra.toSDiff",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HeytingAlgebra.toOrderBot",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "InvImage",
+    "IsEmpty",
+    "IsEmpty.false",
+    "IsEmpty.mk",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LE.le.not_gt",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Grind._simp_1",
+    "Lean.Grind.and_eq_of_eq_false_left",
+    "Lean.Grind.and_eq_of_eq_true_left",
+    "Lean.Grind.and_eq_of_eq_true_right",
+    "Lean.Grind.eq_congr'",
+    "Lean.Grind.eq_false_of_not_eq_true",
+    "Lean.Grind.eq_true_of_and_eq_true_right",
+    "Lean.Grind.false_of_not_eq_self",
+    "Lean.Grind.iff_eq",
+    "Lean.Grind.intro_with_eq",
+    "Lean.Grind.not_and",
+    "Lean.Grind.not_eq_of_eq_false",
+    "Lean.Grind.not_eq_prop",
+    "Lean.Grind.not_not",
+    "Lean.Grind.not_or",
+    "Lean.Grind.of_eq_eq_true",
+    "Lean.Grind.or_eq_of_eq_false_left",
+    "Lean.Grind.or_eq_of_eq_false_right",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.card",
+    "Nat.card_coe_set_eq",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_eq_one_iff_unique",
+    "Nat.card_fin",
+    "Nat.card_le_card_of_injective",
+    "Nat.card_le_card_of_surjective",
+    "Nat.card_of_isEmpty",
+    "Nat.card_prod",
+    "Nat.card_sigma",
+    "Nat.card_sum",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidable_dvd",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.even_iff",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_succ",
+    "Nat.odd_iff",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.one_mod",
+    "Nat.strong_induction_on",
+    "Nat.succ_ne_self._simp_1",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Nonempty.map",
+    "Not",
+    "OMA.S_arxiv_1805_00840.IsUniquelyRestricted",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.imp",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "Order.Coframe.toCoheytingAlgebra",
+    "Order.Frame.toHeytingAlgebra",
+    "Order.lt_two_iff._simp_1",
+    "OrderBot.toBot",
+    "PSigma",
+    "PSigma.casesOn",
+    "PSigma.mk",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Prod.swap",
+    "Quot.finite",
+    "Quot.ind",
+    "Quot.mk",
+    "RelEmbedding",
+    "RelEmbedding.injective",
+    "RelEmbedding.instFunLike",
+    "RelEmbedding.map_rel_iff",
+    "RelHom.instFunLike",
+    "RelHom.mk",
+    "RelIso.instFunLike",
+    "RelIso.mk",
+    "Relation.ReflTransGen",
+    "Relation.ReflTransGen.rec",
+    "SDiff.sdiff",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.Finite",
+    "Set.Nonempty",
+    "Set.Subset.antisymm",
+    "Set.compl_eq_univ_sdiff",
+    "Set.decidableCompl",
+    "Set.decidableInsert",
+    "Set.decidableSetOf",
+    "Set.disjoint_left",
+    "Set.empty_subset._simp_1",
+    "Set.eq_empty_iff_forall_notMem",
+    "Set.eq_of_subset_of_ncard_le",
+    "Set.eq_univ_of_forall",
+    "Set.exists_subset_card_eq",
+    "Set.ext",
+    "Set.finite_insert._simp_1",
+    "Set.finite_singleton._simp_1",
+    "Set.fintypeCard_eq_ncard",
+    "Set.fintypeImage",
+    "Set.image",
+    "Set.instBoundedOrder",
+    "Set.instCompl",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instDistribLattice",
+    "Set.instEmptyCollection",
+    "Set.instInsert",
+    "Set.instInter",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSDiff",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.inter_subset_left",
+    "Set.inter_subset_right",
+    "Set.mem_empty_iff_false._simp_1",
+    "Set.mem_insert",
+    "Set.mem_insert_iff",
+    "Set.mem_insert_iff._simp_1",
+    "Set.mem_sdiff._simp_1",
+    "Set.mem_singleton_iff",
+    "Set.mem_singleton_iff._simp_1",
+    "Set.mem_toFinset",
+    "Set.mem_toFinset._simp_1",
+    "Set.mem_union",
+    "Set.mem_union._simp_1",
+    "Set.mem_univ",
+    "Set.mem_univ._simp_1",
+    "Set.ncard",
+    "Set.ncard_add_ncard_compl",
+    "Set.ncard_coe_finset",
+    "Set.ncard_compl",
+    "Set.ncard_empty",
+    "Set.ncard_eq_toFinset_card'",
+    "Set.ncard_eq_two",
+    "Set.ncard_image_le",
+    "Set.ncard_image_of_injective",
+    "Set.ncard_insert_le",
+    "Set.ncard_insert_of_notMem",
+    "Set.ncard_le_ncard",
+    "Set.ncard_lt_ncard",
+    "Set.ncard_pair",
+    "Set.ncard_preimage_of_injective_subset_range",
+    "Set.ncard_singleton",
+    "Set.ncard_union_eq",
+    "Set.ncard_union_le",
+    "Set.ncard_univ",
+    "Set.nonempty_of_ncard_ne_zero",
+    "Set.not_nonempty_iff_eq_empty",
+    "Set.ofPred",
+    "Set.preimage",
+    "Set.preimage_image_eq",
+    "Set.range",
+    "Set.setOf_mem_eq",
+    "Set.ssubset_iff_subset_ne",
+    "Set.subset_insert",
+    "Set.subset_union_left",
+    "Set.subset_univ",
+    "Set.subset_univ._simp_1",
+    "Set.toFinite",
+    "Set.toFinset",
+    "Set.toFinset_card",
+    "Set.toFinset_nonempty",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.ne",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Connected.mono",
+    "SimpleGraph.Connected.nonempty",
+    "SimpleGraph.Connected.preconnected",
+    "SimpleGraph.ConnectedComponent",
+    "SimpleGraph.ConnectedComponent.connected_toSimpleGraph",
+    "SimpleGraph.ConnectedComponent.eq",
+    "SimpleGraph.ConnectedComponent.instSetLike",
+    "SimpleGraph.ConnectedComponent.mem_supp_iff",
+    "SimpleGraph.ConnectedComponent.mem_supp_of_adj_mem_supp",
+    "SimpleGraph.ConnectedComponent.supp",
+    "SimpleGraph.ConnectedComponent.toSimpleGraph",
+    "SimpleGraph.Embedding",
+    "SimpleGraph.Embedding.induce",
+    "SimpleGraph.Embedding.toHom",
+    "SimpleGraph.Hom",
+    "SimpleGraph.IsBridge",
+    "SimpleGraph.IsBridge.anti",
+    "SimpleGraph.IsCycles",
+    "SimpleGraph.IsCycles.reachable_deleteEdges",
+    "SimpleGraph.IsTutteViolator",
+    "SimpleGraph.Iso",
+    "SimpleGraph.Iso.degree_eq",
+    "SimpleGraph.Iso.symm",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.map",
+    "SimpleGraph.Reachable.refl",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.Subgraph",
+    "SimpleGraph.Subgraph.Adj",
+    "SimpleGraph.Subgraph.Adj.fst_mem",
+    "SimpleGraph.Subgraph.Adj.ne",
+    "SimpleGraph.Subgraph.Adj.snd_mem",
+    "SimpleGraph.Subgraph.Adj.symm",
+    "SimpleGraph.Subgraph.IsMatching",
+    "SimpleGraph.Subgraph.IsMatching.eq_of_adj_left",
+    "SimpleGraph.Subgraph.IsMatching.map",
+    "SimpleGraph.Subgraph.IsMatching.subgraphOfAdj",
+    "SimpleGraph.Subgraph.IsMatching.sup",
+    "SimpleGraph.Subgraph.IsPerfectMatching",
+    "SimpleGraph.Subgraph.IsSpanning",
+    "SimpleGraph.Subgraph.IsSpanning.verts_eq_univ",
+    "SimpleGraph.Subgraph.adj_sub",
+    "SimpleGraph.Subgraph.adj_symm",
+    "SimpleGraph.Subgraph.coe",
+    "SimpleGraph.Subgraph.comap",
+    "SimpleGraph.Subgraph.deleteVerts",
+    "SimpleGraph.Subgraph.edgeSet",
+    "SimpleGraph.Subgraph.edgeSet_bot",
+    "SimpleGraph.Subgraph.edgeSet_map",
+    "SimpleGraph.Subgraph.edgeSet_sup",
+    "SimpleGraph.Subgraph.edge_vert",
+    "SimpleGraph.Subgraph.image_coe_edgeSet_coe",
+    "SimpleGraph.Subgraph.induce",
+    "SimpleGraph.Subgraph.instBot",
+    "SimpleGraph.Subgraph.instCompleteLattice",
+    "SimpleGraph.Subgraph.instDecidableRelElemVertsAdjCoeOfAdj",
+    "SimpleGraph.Subgraph.instDecidableRel_deleteVerts_adj",
+    "SimpleGraph.Subgraph.instMax",
+    "SimpleGraph.Subgraph.instPartialOrder",
+    "SimpleGraph.Subgraph.instTop",
+    "SimpleGraph.Subgraph.isPerfectMatching_iff",
+    "SimpleGraph.Subgraph.map",
+    "SimpleGraph.Subgraph.map_le_iff_le_comap",
+    "SimpleGraph.Subgraph.mk",
+    "SimpleGraph.Subgraph.spanningCoe",
+    "SimpleGraph.Subgraph.spanningCoe_adj",
+    "SimpleGraph.Subgraph.spanningCoe_le",
+    "SimpleGraph.Subgraph.support",
+    "SimpleGraph.Subgraph.support_subset_verts",
+    "SimpleGraph.Subgraph.verts",
+    "SimpleGraph.adj_comm",
+    "SimpleGraph.adj_symm",
+    "SimpleGraph.card_incidenceFinset_eq_degree",
+    "SimpleGraph.card_neighborFinset_eq_degree",
+    "SimpleGraph.card_neighborSet_eq_degree",
+    "SimpleGraph.completeAtomicBooleanAlgebra",
+    "SimpleGraph.connectedComponentMk",
+    "SimpleGraph.decidableMemEdgeSet",
+    "SimpleGraph.degree",
+    "SimpleGraph.degree_eq_one_iff_existsUnique_adj",
+    "SimpleGraph.degree_induce_of_neighborSet_subset",
+    "SimpleGraph.degree_le_card_edgeFinset",
+    "SimpleGraph.degree_lt_card_verts",
+    "SimpleGraph.degree_pos_iff_exists_adj",
+    "SimpleGraph.deleteEdges",
+    "SimpleGraph.deleteEdges_adj",
+    "SimpleGraph.deleteEdges_le",
+    "SimpleGraph.edgeFinset",
+    "SimpleGraph.edgeFinset_card",
+    "SimpleGraph.edgeSet",
+    "SimpleGraph.edgeSet_subgraphOfAdj",
+    "SimpleGraph.fintypeEdgeSet",
+    "SimpleGraph.fromEdgeSet",
+    "SimpleGraph.fromEdgeSet_adj._simp_1",
+    "SimpleGraph.incidenceFinset",
+    "SimpleGraph.incidenceFinset_eq_filter",
+    "SimpleGraph.incidenceFinset_subset",
+    "SimpleGraph.incidenceSet",
+    "SimpleGraph.induce",
+    "SimpleGraph.instDecidableComapAdj",
+    "SimpleGraph.instDecidableMemSupp",
+    "SimpleGraph.instFintypeConnectedComponent",
+    "SimpleGraph.instLE",
+    "SimpleGraph.instMax",
+    "SimpleGraph.irrefl",
+    "SimpleGraph.isBridge_iff",
+    "SimpleGraph.loopless",
+    "SimpleGraph.mem_edgeFinset",
+    "SimpleGraph.mem_incidenceFinset",
+    "SimpleGraph.mem_neighborFinset",
+    "SimpleGraph.mem_neighborFinset._simp_1",
+    "SimpleGraph.mem_neighborSet",
+    "SimpleGraph.mem_neighborSet._simp_1",
+    "SimpleGraph.mk",
+    "SimpleGraph.mk'_mem_incidenceSet_iff",
+    "SimpleGraph.neighborFinset",
+    "SimpleGraph.neighborSet",
+    "SimpleGraph.neighborSet.memDecidable",
+    "SimpleGraph.oddComponents",
+    "SimpleGraph.odd_ncard_oddComponents",
+    "SimpleGraph.reachable_iff_reflTransGen",
+    "SimpleGraph.sdiff",
+    "SimpleGraph.sdiff_adj",
+    "SimpleGraph.subgraphOfAdj",
+    "SimpleGraph.subgraphOfAdj_adj_self",
+    "SimpleGraph.subgraphOfAdj_le_iff",
+    "SimpleGraph.subgraphOfAdj_le_of_adj",
+    "SimpleGraph.subgraphOfAdj_symm",
+    "SimpleGraph.subgraphOfAdj_verts",
+    "SimpleGraph.sum_degrees_eq_twice_card_edges",
+    "SimpleGraph.sup_adj",
+    "SimpleGraph.tutte",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Irrefl.irrefl",
+    "Std.Irrefl.mk",
+    "Std.Symm.mk",
+    "Std.le_refl._simp_1",
+    "Subsingleton",
+    "Subsingleton.elim",
+    "Subsingleton.intro",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.fintype._proof_1",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Subtype.val_injective",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inl.inj",
+    "Sum.inl.injEq",
+    "Sum.inr",
+    "Sum.inr.injEq",
+    "Sum.isLeft",
+    "Sum.isRight",
+    "Sym2",
+    "Sym2.Mem.decidable",
+    "Sym2.Rel",
+    "Sym2.eq._simp_1",
+    "Sym2.eq_iff",
+    "Sym2.eq_swap",
+    "Sym2.inductionOn",
+    "Sym2.instDecidableEq",
+    "Sym2.instFintype",
+    "Sym2.instSetLike",
+    "Sym2.map",
+    "Sym2.map.injective",
+    "Sym2.mem_iff",
+    "Sym2.mk",
+    "Sym2.rel_iff'._simp_1",
+    "Top.top",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "WellFounded.Nat.fix",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_le_iff_nonpos_left._simp_1",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "bot_unique",
+    "completeBipartiteGraph",
+    "completeBipartiteGraph._proof_2",
+    "completeBipartiteGraph._proof_4",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dif_neg",
+    "dif_pos",
+    "disjoint_bot_left",
+    "dite",
+    "dite_congr",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "false_implies",
+    "false_or",
+    "forall_congr",
+    "forall_const",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "iff_true",
+    "imp_iff_not_or",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedTrue",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_sup_left",
+    "le_sup_left._simp_2",
+    "le_sup_right",
+    "le_sup_right._simp_2",
+    "le_trans",
+    "lt_self_iff_false._simp_1",
+    "mt",
+    "mul_comm",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and",
+    "not_and._simp_1",
+    "not_exists._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_or",
+    "not_or._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "sup_comm",
+    "sup_le",
+    "sup_of_le_left",
+    "symmDiff",
+    "symmDiff_le_sup",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}
