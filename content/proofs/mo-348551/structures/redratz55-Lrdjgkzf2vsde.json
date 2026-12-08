@@ -1,0 +1,41 @@
+{
+  "proofId": "mo-348551",
+  "declarationsSha": "16264b0676b6ce50cac8cc20406426834ff98c3c62f45d000df1509e7b7aa511",
+  "nodes": [
+    {
+      "id": "counterexample",
+      "kind": "definition",
+      "title": "The counterexample matrix",
+      "statement": "Let $A$ be the non-negative $3\\times 3$ matrix\n$$A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & \\tfrac14 & 0 \\end{pmatrix},$$\nwhich fixes the first coordinate and acts on the other two as a weighted swap. Write $q_m = (1/4)^m$ for $m \\ge 0$.",
+      "decls": ["OMA.BoundedGap.A", "OMA.BoundedGap.Q0"]
+    },
+    {
+      "id": "powers",
+      "kind": "lemma",
+      "title": "Powers of A alternate between two shapes",
+      "statement": "For every $m \\ge 0$, the even power is diagonal and the odd power keeps the swap:\n$$A^{2m} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & q_m & 0 \\\\ 0 & 0 & q_m \\end{pmatrix}, \\qquad A^{2m+1} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & q_m \\\\ 0 & q_m/4 & 0 \\end{pmatrix}.$$",
+      "decls": ["OMA.BoundedGap.E", "OMA.BoundedGap.O", "OMA.BoundedGap.Q6", "OMA.BoundedGap.Q3", "OMA.BoundedGap.Q4"]
+    },
+    {
+      "id": "perron-root",
+      "kind": "lemma",
+      "title": "The Perron root of A is 1",
+      "statement": "The characteristic polynomial of $A$ is $(x-1)(x-\\tfrac12)(x+\\tfrac12)$, so its eigenvalues are $1$ and $\\pm\\tfrac12$. Hence $r = 1$ is a positive real eigenvalue with $|z| \\le 1$ for every complex eigenvalue $z$: it is the positive Perron root the conjecture asks for.",
+      "decls": ["OMA.BoundedGap.Q7"]
+    },
+    {
+      "id": "spectrum",
+      "kind": "lemma",
+      "title": "The ordered eigenvalues of the normalized Gram matrices",
+      "statement": "With $r = 1$, the normalized Gram matrix at time $k$ is $(A^{\\top})^k A^k$. Its eigenvalues, in decreasing order, are\n$$s_k = \\bigl(1,\\ q_{\\lfloor k/2 \\rfloor}^2,\\ q_{\\lfloor k/2 \\rfloor}^2\\bigr) \\text{ if } k \\text{ is even}, \\qquad s_k = \\bigl(1,\\ q_{\\lfloor k/2 \\rfloor}^2,\\ q_{\\lfloor k/2 \\rfloor}^2/16\\bigr) \\text{ if } k \\text{ is odd}.$$\nSince $0 < q_m \\le 1$, each list is decreasing, and it lists every eigenvalue with its multiplicity.",
+      "decls": ["OMA.BoundedGap.s", "OMA.BoundedGap.Q1", "OMA.BoundedGap.Q2", "OMA.BoundedGap.Q5"]
+    },
+    {
+      "id": "main",
+      "kind": "theorem",
+      "title": "The normalized spectral gap is not unimodal",
+      "statement": "The conjecture fails. For the matrix $A$ above, with Perron root $r = 1$ and the ordered spectra $s_k$, take the gap between the second and third eigenvalues, $g(k) = \\bigl(s_k(2) - s_k(3)\\bigr)/k$. There is no $k_0$ after which $g$ never increases: at every even time $g(2m) = 0$, while at the next time $g(2m+1) = \\tfrac{15}{16} q_m^2/(2m+1) > 0$.",
+      "decls": ["OMA.disproof"]
+    }
+  ]
+}
