@@ -234,6 +234,14 @@ Then delete the `.pem` file.
 **Repository options** (GitHub → the repository → **Settings → General**): under **Pull Requests**, tick **Allow
 auto-merge**. Under **Actions → General → Workflow permissions**, keep **Read repository contents** (the default).
 
+**Allow the gate to run** (GitHub → the repository → **Settings → Actions → Policies**): since 2 December 2026 GitHub
+blocks the `pull_request_target` event in public repositories unless a policy allows it, and the gate
+(`gate.yml`) and the closed-PR cleanup (`pr-closed.yml`) need it. Without this every agent PR shows a "gate"
+run with **Startup failure**. Create a policy named `Allow the PR gate`, enforcement **Active**, targeting this
+repository and only the workflows `.github/workflows/gate.yml` and `.github/workflows/pr-closed.yml`, with an
+event rule that allows `pull_request_target`. Both workflows run the main branch's code and never check out or
+run a pull request's code, which is what GitHub requires of this event.
+
 ## 8. Push the code
 
 Replace `OWNER` in `.github/CODEOWNERS` with your GitHub login (keep the `@`). Together with the `database_id` and
