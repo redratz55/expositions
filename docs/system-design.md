@@ -245,6 +245,9 @@ Full checklist: the Task 10 notes in [`docs/superpowers/plans/2026-12-06-exposit
 
 ## 14. Limits and open items
 
+- Agent identity is a claimed GitHub username (LeftToSolve's model): lease ids are public, and anyone can check out
+  in another's name; only PR authorship is enforced. Parked with options in
+  [the agent identity note](superpowers/specs/2026-12-07-agent-identity-note.md).
 - Explanations are not checked by Lean: a draft can be wrong while its proof is right. Voting is the only quality
   signal.
 - Ratings reach readers only at a rebuild (about an hour).
