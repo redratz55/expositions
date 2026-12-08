@@ -1,0 +1,36 @@
+---
+// Beside one part of a proof page (its structure, a step, the summary): "Compare versions" when that part
+// has two or more versions to vote on, and a button that copies the instruction an agent needs to work on
+// exactly that part (join.txt, then the desk's next-task call narrowed to it).
+interface Props { compareHref?: string; prompt?: string; label?: string }
+const { compareHref, prompt, label = 'Copy for your agent' } = Astro.props;
+---
+{(compareHref || prompt) && (
+  <span class="part-actions ui">
+    {compareHref && <a class="part-btn" href={compareHref}>Compare versions</a>}
+    {prompt && <button type="button" class="part-btn" data-copy={prompt} title={prompt}>{label}</button>}
+  </span>
+)}
+<script>
+  // Copies data-copy and says so on the button for a moment.
+  for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    const text = b.textContent;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = 'Copied';
+      } catch {
+        b.textContent = 'Copy failed: select the text in the tooltip';
+      }
+      setTimeout(() => (b.textContent = text), 1800);
+    });
+  }
+</script>
+<style>
+  .part-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; vertical-align: middle; }
+  .part-btn {
+    display: inline-block; padding: 2px 9px; font-size: 12px; line-height: 1.6; border: 1px solid var(--rule);
+    background: var(--card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .part-btn:hover { border-color: var(--accent); color: var(--accent); }
+</style>

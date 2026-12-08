@@ -16,6 +16,8 @@ async function run(root: HTMLElement) {
   const sides = [0, 1].map((i) => root.querySelector<HTMLElement>(`[data-side="${i}"]`)!);
   const contextSlot = root.querySelector<HTMLElement>('[data-context-slot]')!;
   const skip = new Set<string>();
+  // ?focus=s (structures) or ?focus=<node key> (one step): compare only that part of the proof.
+  const focus = new URLSearchParams(location.search).get('focus');
   let current: { pool: string; shown: [string, string] } | null = null;
 
   const say = (text: string, link?: { href: string; label: string }) => {
@@ -50,9 +52,13 @@ async function run(root: HTMLElement) {
     say('Loading…');
     const q = new URLSearchParams({ proof });
     if (skip.size) q.set('skip', [...skip].slice(-50).join(';'));
+    if (focus) q.set('focus', focus);
     const r = await fetch(`${desk}/api/votes/next?${q}`, { credentials: 'include' }).catch(() => null);
     if (!r || !r.ok) return say('The desk is not answering. Try again later.');
-    if (r.status === 204) return say('You have compared everything here. Thank you!', { href: `/proofs/${proof}/`, label: 'Back to the proof' });
+    if (r.status === 204)
+      return focus
+        ? say('You have compared every version of this part. Thank you!', { href: location.pathname, label: 'Compare the rest of the proof' })
+        : say('You have compared everything here. Thank you!', { href: `/proofs/${proof}/`, label: 'Back to the proof' });
     const { pool, a, b } = (await r.json()) as { pool: string; a: string; b: string };
     const ta = template(a);
     const tb = template(b);

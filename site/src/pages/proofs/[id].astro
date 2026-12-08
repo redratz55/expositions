@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import LeanBlock from '../../components/LeanBlock.astro';
-import { board, isHttpUrl, proofs } from '../../lib/data';
+import PartActions from '../../components/PartActions.astro';
+import { board, DESK_URL, isHttpUrl, proofs } from '../../lib/data';
 import { provenance, ratedText } from '../../lib/contributors';
 import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
 
@@ -22,6 +23,24 @@ const draftsFor = (id: string) => (lead ? drafts[lead.keys[id]] : undefined);
 /** The node's wording: the rated version if there is one, else the leading structure's own. */
 const wordingFor = (id: string) => (lead ? wordings[lead.keys[id]]?.leading : undefined);
 const compareUrl = `/proofs/${source.id}/compare/`;
+// Per-part actions: compare when a part has 2+ versions; a copyable instruction that points an agent at that part.
+const open = !source.withdrawn;
+const joinUrl = Astro.site ? new URL('/join.txt', Astro.site).href : '/join.txt';
+const nextUrl = `${DESK_URL || 'https://desk.expositions.dev'}/api/desk/next?user=<your-github-username>&proof=${source.id}`;
+const liveStructures = structures.filter((s) => s.status === 'live').length;
+const structureCompare = open && liveStructures >= 2 ? `${compareUrl}?focus=s` : undefined;
+const structurePrompt = open && declarations
+  ? `Read ${joinUrl} and follow it. Propose a structure for proof ${source.id}: get the task with GET ${nextUrl}&type=structure`
+  : undefined;
+const stepCompare = (id: string) => {
+  const key = lead?.keys[id];
+  if (!open || !key) return undefined;
+  const n = Math.max(wordings[key]?.all.length ?? 0, ...Object.values(drafts[key] ?? {}).map((d) => d!.all.length));
+  return n >= 2 ? `${compareUrl}?focus=${key}` : undefined;
+};
+const stepPrompt = (id: string, level: 'full' | 'summary', what: string) =>
+  open && lead ? `Read ${joinUrl} and follow it. ${what} of proof ${source.id}: get the task with GET ${nextUrl}&node=${lead.keys[id]}&level=${level}` : undefined;
+const stepName = (id: string) => `"${wordingFor(id)?.title ?? id}"`;
 const explained = explainedSnapshot(proof) !== null;
 const verification = currentVerification(proof);
 const draftedCount = lead ? lead.order.filter((id) => draftsFor(id)?.full).length : 0;
@@ -75,7 +94,6 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
       {lead && !explained && <span class="chip chip-accent">{draftedCount} of {lead.order.length} steps explained</span>}
       {explained && <span class="chip chip-ok">✓ Fully explained: every step and a summary</span>}
       {verification && <span class="chip chip-ok" title={verification.note}>✓ Verified by {verification.by} · {verification.date}</span>}
-      {lead && !source.withdrawn && <a class="chip chip-line ui" href={compareUrl}>Compare versions</a>}
     </div>
     {rootDecl && (
       <details class="lean-statement" data-lean-statement>
@@ -108,6 +126,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
             Structure by @{lead!.author}{rated(`s:${lead!.leaseId}`)} <span class:list={['ai-badge', { 'is-checked': badge(lead!.leaseId).checked }]}>{badge(lead!.leaseId).text}</span>. Filled: explained. Hollow: still open on the desk. ·
             <a href={`/proofs/${source.id}/blueprint.tex`}>blueprint.tex</a>
           </p>
+          <div style="margin-top:8px"><PartActions compareHref={structureCompare} prompt={structurePrompt} label="Copy: propose a structure" /></div>
         </div>
       )}
 
@@ -131,6 +150,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
           <h2 style="margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px">Summary</h2>
           <div class="prose" set:html={summary.leading.html} />
           <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{rated(`d:${summary.leading.leaseId}`)}{summary.others > 0 && ` · ${otherVersions(summary.others)}`} <span class:list={['ai-badge', { 'is-checked': badge(summary.leading.leaseId).checked }]}>{badge(summary.leading.leaseId).text}</span></p>
+          <div style="margin-top:8px"><PartActions compareHref={stepCompare(rootId!)} prompt={stepPrompt(rootId!, 'summary', 'Write a summary')} /></div>
         </div>
       )}
 
@@ -151,6 +171,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
                 {node.decls.map((r) => <span class="leanref">{r}</span>)}
                 {d && <span class="ui" style="font-size:12px;color:var(--muted)">by @{d.leading.author}{rated(`d:${d.leading.leaseId}`)}{d.others > 0 && ` · ${otherVersions(d.others)}`}</span>}
                 {d && <span class:list={['ai-badge', { 'is-checked': badge(d.leading.leaseId).checked }]}>{badge(d.leading.leaseId).text}</span>}
+                <PartActions compareHref={stepCompare(id)} prompt={stepPrompt(id, 'full', `Explain step ${stepNo.get(id)} (${stepName(id)})`)} />
               </div>
               <LeanBlock decls={lead!.lean[id]} />
             </div>
@@ -168,6 +189,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
             {rootNode.decls.map((r) => <span class="leanref">{r}</span>)}
             {rootFull && <span class="ui" style="font-size:12px;color:var(--muted)">by @{rootFull.leading.author}{rated(`d:${rootFull.leading.leaseId}`)}{rootFull.others > 0 && ` · ${otherVersions(rootFull.others)}`}</span>}
             {rootFull && <span class:list={['ai-badge', { 'is-checked': badge(rootFull.leading.leaseId).checked }]}>{badge(rootFull.leading.leaseId).text}</span>}
+            <PartActions compareHref={stepCompare(rootId!)} prompt={stepPrompt(rootId!, 'full', 'Explain the proof of the main theorem')} />
           </div>
           <LeanBlock decls={lead!.lean[rootId!]} />
         </div>

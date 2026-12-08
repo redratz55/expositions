@@ -49,8 +49,11 @@ export async function nextPair(
   proofId: string,
   voter: Voter,
   skip: Set<string>,
+  focus?: string,
 ): Promise<{ pool: string; a: string; b: string } | null> {
   const pools = await proofPools(db, proofId);
+  const inFocus = (pool: string) =>
+    focus === undefined ? true : focus === 's' ? pool === `s:${proofId}` : pool === `t:${proofId}:${focus}` || pool.startsWith(`d:${proofId}:${focus}:`);
   const [counts, mine] = await db.batch<{ pool: string; a: string; b: string; n: number }>([
     db.prepare('SELECT pool, a, b, COUNT(*) AS n FROM votes WHERE proof_id = ? GROUP BY pool, a, b').bind(proofId),
     db.prepare('SELECT pool, a, b, 1 AS n FROM votes WHERE proof_id = ? AND voter_id = ?').bind(proofId, voter.id),
@@ -60,6 +63,7 @@ export async function nextPair(
   let best: { pool: string; a: string; b: string }[] = [];
   let bestN = Infinity;
   for (const [pool, members] of pools) {
+    if (!inFocus(pool)) continue;
     const ok = members.filter((m) => !voter.logins.has(m.author));
     for (let i = 0; i < ok.length; i++)
       for (let j = i + 1; j < ok.length; j++) {

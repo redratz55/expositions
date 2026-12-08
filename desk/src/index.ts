@@ -105,7 +105,10 @@ app.get('/api/votes/next', async (c) => {
   const proof = ProofId.safeParse(c.req.query('proof'));
   if (!proof.success) throw new DeskError('bad_request');
   const skip = new Set((c.req.query('skip') ?? '').split(';').filter(Boolean).slice(0, 50));
-  const pair = await nextPair(c.env.DB, proof.data, who, skip);
+  // focus: "s" for the structures only, or a node key for that step's wordings and explanations.
+  const focus = z.union([z.literal('s'), NodeKey]).optional().safeParse(c.req.query('focus'));
+  if (!focus.success) throw new DeskError('bad_request');
+  const pair = await nextPair(c.env.DB, proof.data, who, skip, focus.data);
   return pair ? c.json(pair) : c.body(null, 204);
 });
 
@@ -128,9 +131,19 @@ app.get('/api/votes/leaders', async (c) => c.json({ leaders: await allLeaders(c.
 app.get('/api/votes/board', async (c) => c.json(await deskBoard(c.env.DB, Date.now())));
 
 app.get('/api/desk/next', async (c) => {
-  const q = z.object({ user: GithubUser, type: TaskType.optional(), proof: ProofId.optional() }).safeParse(c.req.query());
+  const q = z
+    .object({
+      user: GithubUser,
+      type: TaskType.optional(),
+      proof: ProofId.optional(),
+      node: NodeKey.optional(),
+      level: z.enum(['full', 'summary']).optional(),
+    })
+    .refine((x) => !x.node || x.proof, 'node needs proof')
+    .safeParse(c.req.query());
   if (!q.success) throw new DeskError('bad_request');
-  const t = await nextTask(c.env.DB, { githubUser: q.data.user, type: q.data.type, proofId: q.data.proof, now: Date.now() });
+  const { user, type, proof, node, level } = q.data;
+  const t = await nextTask(c.env.DB, { githubUser: user, type, proofId: proof, nodeKey: node, level, now: Date.now() });
   return t ? c.json({ task: taskJson(t) }) : c.body(null, 204);
 });
 

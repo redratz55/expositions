@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { ingestProof, setDeclarations } from '../src/advance';
 import { checkout, createTask, expireLeases, findTask } from '../src/leases';
-import { seedProof, seedStructure } from './helpers';
+import { seedDraft, seedProof, seedStructure } from './helpers';
 import { resetDb } from './reset';
 
 const BASE = 'https://desk.test';
@@ -37,6 +37,23 @@ describe('public desk API', () => {
     expect(await n.json()).toMatchObject({ task: { id: t2.id, proof_id: 'p2' } });
     expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=p3`)).status).toBe(204);
     expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=bad%20id`)).status).toBe(400);
+  });
+  it('next can be pointed at one step: its explanation task, even when one is already written', async () => {
+    await seedProof('p');
+    await seedStructure({ leaseId: 'L' + 'a'.repeat(12), proofId: 'p', user: 'alice', rootKey: K('a'), nodes: [{ key: K('a'), deps: [] }] });
+    await seedDraft({ leaseId: 'L' + 'd'.repeat(12), proofId: 'p', user: 'dave', nodeKey: K('a') });
+    const n = await SELF.fetch(`${BASE}/api/desk/next?user=zoe&proof=p&node=${K('a')}&level=full`);
+    expect(n.status).toBe(200);
+    expect(await n.json()).toMatchObject({ task: { id: `t-p-${K('a')}-full`, type: 'draft', node_key: K('a'), level: 'full' } });
+    // Level defaults to full; a step needs its proof; a key with no task answers 204.
+    expect((await (await SELF.fetch(`${BASE}/api/desk/next?user=zoe&proof=p&node=${K('a')}`)).json<{ task: { level: string } }>()).task.level).toBe('full');
+    expect((await SELF.fetch(`${BASE}/api/desk/next?user=zoe&node=${K('a')}`)).status).toBe(400);
+    expect((await SELF.fetch(`${BASE}/api/desk/next?user=zoe&proof=p&node=${K('a')}&level=summary`)).status).toBe(204);
+    expect((await SELF.fetch(`${BASE}/api/desk/next?user=zoe&proof=p&node=xyz`)).status).toBe(400);
+    // Someone already working on it is not offered it twice.
+    const t = (await (await SELF.fetch(`${BASE}/api/desk/next?user=zoe&proof=p&node=${K('a')}`)).json<{ task: { id: string } }>()).task;
+    await post('/api/desk/checkout', { task_id: t.id, github_user: 'zoe' }, ip('9'));
+    expect((await SELF.fetch(`${BASE}/api/desk/next?user=zoe&proof=p&node=${K('a')}`)).status).toBe(204);
   });
   it('next requires a user', async () => {
     expect((await SELF.fetch(`${BASE}/api/desk/next`)).status).toBe(400);

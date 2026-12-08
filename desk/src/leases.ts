@@ -83,14 +83,19 @@ const OFFERABLE_DRAFT = `(
 
 export async function nextTask(
   db: D1Database,
-  o: { githubUser: string; type?: TaskType; proofId?: string; now: number },
+  o: { githubUser: string; type?: TaskType; proofId?: string; nodeKey?: string; level?: 'full' | 'summary'; now: number },
 ): Promise<Task | null> {
+  // Pointed at one step (from a page's "copy for your agent" button): that step's draft task, also
+  // once it is done, since every further version is welcome and is voted on against the others.
+  const step = o.nodeKey !== undefined;
   const user = o.githubUser.toLowerCase();
   const r = await db
     .prepare(
       `SELECT t.*, (SELECT COUNT(*) FROM leases l WHERE l.task_id = t.id AND l.status IN ('active','submitted')) AS held
          FROM tasks t JOIN proofs p ON p.id = t.proof_id
-        WHERE t.status = 'open' AND p.status = 'open'
+        WHERE p.status = 'open'
+          AND (t.status = 'open' OR (?4 IS NOT NULL AND t.status = 'done'))
+          AND (?4 IS NULL OR (t.type = 'draft' AND t.node_key = ?4 AND t.level = ?5))
           AND (?1 IS NULL OR t.type = ?1)
           AND (?3 IS NULL OR t.proof_id = ?3)
           AND NOT EXISTS (SELECT 1 FROM leases l WHERE l.task_id = t.id AND l.github_user = ?2 AND l.status IN ${LIVE})
@@ -100,7 +105,7 @@ export async function nextTask(
         ORDER BY held ASC, t.created_at ASC, t.id ASC
         LIMIT 1`,
     )
-    .bind(o.type ?? null, user, o.proofId ?? null)
+    .bind(o.type ?? null, user, o.proofId ?? null, step ? o.nodeKey! : null, step ? (o.level ?? 'full') : null)
     .first<TaskRow & { held: number }>();
   return r ? toTask(r) : null;
 }
@@ -133,7 +138,8 @@ export async function checkout(
   const user = githubUser.toLowerCase();
   const task = await getTask(db, taskId);
   if (!task) throw new DeskError('not_found', `task ${taskId} not found`);
-  if (task.status !== 'open' || (await proofStatus(db, task.proofId)) !== 'open') throw new DeskError('task_not_open');
+  // A done draft task still takes further versions (the gate accepts them too): same rule as takesPrs.
+  if (!(await takesPrs(db, task))) throw new DeskError('task_not_open');
 
   const mine = await liveLeaseOf(db, taskId, user);
   if (mine) return reuse(db, mine, now);

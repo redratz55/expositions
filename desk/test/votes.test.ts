@@ -61,6 +61,15 @@ describe('next pair', () => {
     const skip = `&skip=${encodeURIComponent(`s:${L('a')},s:${L('b')};t:${L('a')}:${K('a')},t:${L('b')}:${K('a')}`)}`;
     for (let i = 0; i < 10; i++) expect(((await (await next(zoe, skip)).json()) as { pool: string }).pool).toBe(`d:p:${K('a')}:full`);
   });
+  it('focus=s offers only structures; focus=<node key> only that step\'s wordings and explanations', async () => {
+    const zoe = await signIn('zoe');
+    for (let i = 0; i < 10; i++) expect(((await (await next(zoe, '&focus=s')).json()) as { pool: string }).pool).toBe('s:p');
+    const pools = new Set<string>();
+    for (let i = 0; i < 30; i++) pools.add(((await (await next(zoe, `&focus=${K('a')}`)).json()) as { pool: string }).pool);
+    expect([...pools].sort()).toEqual([`d:p:${K('a')}:full`, `t:p:${K('a')}`]);
+    expect((await next(zoe, `&focus=${K('b')}`)).status).toBe(204); // one version only: nothing to compare
+    expect((await next(zoe, '&focus=nope')).status).toBe(400);
+  });
   it('prefers the least-voted pair', async () => {
     const zoe = await signIn('zoe');
     const others = ['yan', 'xia'];

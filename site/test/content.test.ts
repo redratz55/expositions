@@ -211,7 +211,18 @@ describe('build', () => {
     // A withdrawn proof takes no votes; an open one links to its compare page.
     expect(html).not.toContain('/compare/');
     expect(existsSync(path.join(SITE, 'dist', 'proofs', 'demo', 'compare'))).toBe(false);
-    expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8')).toContain('href="/proofs/open/compare/"');
+    {
+      // Compare and "copy for your agent" sit beside each part, not at the top of the page.
+      const o = readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8');
+      const dec = (h: string) => h.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;|&#34;/g, '"').replace(/&amp;|&#38;/g, '&');
+      expect(o).not.toContain('href="/proofs/open/compare/"');
+      expect(o).toContain('href="/proofs/open/compare/?focus=s"'); // two live structures
+      expect(o).toContain(`href="/proofs/open/compare/?focus=${KA}"`); // two explanations of step KA
+      expect(dec(o)).toContain('/api/desk/next?user=<your-github-username>&proof=open&type=structure');
+      expect(dec(o)).toContain(`/api/desk/next?user=<your-github-username>&proof=open&node=${KA}&level=full`);
+      expect(dec(o)).toContain(`&proof=open&node=${KR}&level=summary`);
+      expect(o).toMatch(/data-copy=/);
+    }
     // An open proof tells you how to point your agent at it; a withdrawn one doesn't.
     expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8')).toContain('working only on proof open');
     expect(html).not.toContain('working only on proof');
@@ -315,7 +326,8 @@ describe('join.txt', () => {
     const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
     for (const s of [
       'node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions',
-      '(v3)', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
+      '(v4)', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
+      '&node=<node_key>', 'CC BY-SA 4.0', '"model"',
     ])
       expect(txt).toContain(s);
   });
