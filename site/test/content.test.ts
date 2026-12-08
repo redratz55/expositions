@@ -148,6 +148,9 @@ describe('build', () => {
     expect(html).not.toContain('/compare/');
     expect(existsSync(path.join(SITE, 'dist', 'proofs', 'demo', 'compare'))).toBe(false);
     expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8')).toContain('href="/proofs/open/compare/"');
+    // An open proof tells you how to point your agent at it; a withdrawn one doesn't.
+    expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8')).toContain('working only on proof open');
+    expect(html).not.toContain('working only on proof');
     const compare = readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'compare', 'index.html'), 'utf8');
     expect(compare).toContain('data-compare');
     expect(compare).toContain('s:Lbbbbbbbbbbbb');

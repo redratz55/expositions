@@ -29,6 +29,15 @@ describe('public desk API', () => {
   it('next returns 204 when nothing is open', async () => {
     expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice`)).status).toBe(204);
   });
+  it('next can be pointed at one proof', async () => {
+    await openProof('p1');
+    const t2 = await openProof('p2');
+    const n = await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=p2`);
+    expect(n.status).toBe(200);
+    expect(await n.json()).toMatchObject({ task: { id: t2.id, proof_id: 'p2' } });
+    expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=p3`)).status).toBe(204);
+    expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=bad%20id`)).status).toBe(400);
+  });
   it('next requires a user', async () => {
     expect((await SELF.fetch(`${BASE}/api/desk/next`)).status).toBe(400);
   });

@@ -321,7 +321,9 @@ When the loop works, let the hourly sync ingest more:
 gh variable set SYNC_MAX --repo OWNER/expositions --body "25"
 ```
 
-Raise it later if extraction keeps up (each extraction run handles 5 proofs; see `checks/src/extract-plan-cli.ts`).
+Extraction keeps pace on its own: each run handles 10 proofs (`BATCH` in `checks/src/extract-plan.ts`) and, while more are
+waiting, starts the next run as soon as it has saved its results: about 10 proofs every 25 minutes, roughly 24 an hour.
+A `SYNC_MAX` of 25 keeps it supplied; a higher one just lists more proofs as waiting for extraction.
 
 ## If something fails
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { nextFailure, pickProofs, selectArtifacts, type FailureRecord } from '../src/extract-plan';
+import { nextFailure, pickProofs, planBatch, selectArtifacts, type FailureRecord } from '../src/extract-plan';
 
 const today = '2026-12-06';
 const fail = (attempts: number, date: string): FailureRecord => ({ attempts, lastExit: 1, lastLog: 'x', upstreamCommit: 'abc1234', date });
@@ -22,6 +22,18 @@ describe('pickProofs', () => {
   });
   it('caps the batch', () => {
     expect(pickProofs(['e', 'd', 'c', 'b', 'a'].map((id) => p(id)), today, 2)).toEqual(['a', 'b']);
+  });
+});
+
+describe('planBatch', () => {
+  it('takes ten proofs a run and says whether more are waiting', () => {
+    const many = Array.from({ length: 12 }, (_, i) => p('p' + String(i).padStart(2, '0')));
+    expect(planBatch(many, today)).toEqual({ ids: many.slice(0, 10).map((x) => x.id), more: true });
+    expect(planBatch(many.slice(0, 10), today)).toEqual({ ids: many.slice(0, 10).map((x) => x.id), more: false });
+  });
+  it('does not count proofs that already failed today as waiting', () => {
+    const ps = [...Array.from({ length: 10 }, (_, i) => p('a' + i)), p('z', { failure: fail(1, today) })];
+    expect(planBatch(ps, today).more).toBe(false);
   });
 });
 

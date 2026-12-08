@@ -4,6 +4,8 @@ import path from 'node:path';
 
 export const MAX_ATTEMPTS = 3;
 export const MAX_LOG = 4000;
+/** Proofs per extract run. Each runs as its own job; GitHub's free plan runs 20 jobs at once, and the gate and site need some. */
+export const BATCH = 10;
 
 export type FailureRecord = {
   attempts: number;
@@ -31,6 +33,12 @@ export function pickProofs(proofs: ProofState[], today: string, max: number): st
     .map((p) => p.id)
     .sort()
     .slice(0, max);
+}
+
+/** This run's batch, and whether proofs are still waiting after it (extract.yml then starts the next run). */
+export function planBatch(proofs: ProofState[], today: string, max: number = BATCH): { ids: string[]; more: boolean } {
+  const all = pickProofs(proofs, today, Infinity);
+  return { ids: all.slice(0, max), more: all.length > max };
 }
 
 export function nextFailure(prev: FailureRecord | null, exit: number, log: string, upstreamCommit: string, today: string): FailureRecord {

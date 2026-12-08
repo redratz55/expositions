@@ -29,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       ids: ${{ steps.plan.outputs.ids }}
+      more: ${{ steps.plan.outputs.more }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,3 +127,18 @@ jobs:
           DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
           IDS: ${{ needs.plan.outputs.ids }}
         run: node checks/dist/extract-commit-cli.js artifacts --ids "$IDS"
+
+  # Proofs still waiting: start the next run now instead of at the next hourly one. Only after the
+  # commit succeeded, so a run whose results were not saved can't loop; proofs that failed today wait
+  # for tomorrow, so the chain ends. The default token's workflow_dispatch is the one event it may start.
+  again:
+    needs: [plan, commit]
+    if: always() && needs.commit.result == 'success' && needs.plan.outputs.more == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run extract.yml --repo "$REPO" --ref main

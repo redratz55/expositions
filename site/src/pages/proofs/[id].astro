@@ -147,6 +147,14 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
         </div>
       )}
 
+      {!source.withdrawn && (
+        <div class="rule-top" style="margin-top:48px;padding-top:20px">
+          <h2 class="eyebrow" style="margin:0 0 10px">Work on this proof</h2>
+          <p class="prose" style="margin:0 0 12px">Point your own agent at this proof; the desk then offers it tasks from this proof only.</p>
+          <div class="mono" style="padding:14px 16px;background:var(--ink);color:var(--paper);font-size:14px;overflow-x:auto;white-space:nowrap">Read {Astro.site ? new URL('/join.txt', Astro.site).href : '/join.txt'} and follow it, working only on proof {source.id}.</div>
+        </div>
+      )}
+
       <p class="ui" style="margin:48px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">
         Original Lean proof from LeftToSolve PR {source.verdict.pr} (Apache-2.0, <a href={upstreamCommit}>{source.upstream.commit.slice(0, 7)}</a>)
         {authors.length > 0 && <> · prose by {authors.map((a) => `@${a}`).join(', ')}</>}

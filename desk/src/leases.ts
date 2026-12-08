@@ -81,7 +81,10 @@ const OFFERABLE_DRAFT = `(
     AND EXISTS (SELECT 1 FROM tasks t2 WHERE t2.proof_id = t.proof_id AND t2.type = 'draft' AND t2.node_key = t.node_key
                   AND t2.level = 'full' AND t2.status = 'done')))`;
 
-export async function nextTask(db: D1Database, o: { githubUser: string; type?: TaskType; now: number }): Promise<Task | null> {
+export async function nextTask(
+  db: D1Database,
+  o: { githubUser: string; type?: TaskType; proofId?: string; now: number },
+): Promise<Task | null> {
   const user = o.githubUser.toLowerCase();
   const r = await db
     .prepare(
@@ -89,6 +92,7 @@ export async function nextTask(db: D1Database, o: { githubUser: string; type?: T
          FROM tasks t JOIN proofs p ON p.id = t.proof_id
         WHERE t.status = 'open' AND p.status = 'open'
           AND (?1 IS NULL OR t.type = ?1)
+          AND (?3 IS NULL OR t.proof_id = ?3)
           AND NOT EXISTS (SELECT 1 FROM leases l WHERE l.task_id = t.id AND l.github_user = ?2 AND l.status IN ${LIVE})
           AND (t.type <> 'structure' OR NOT EXISTS (
                 SELECT 1 FROM structures s WHERE s.proof_id = t.proof_id AND s.github_user = ?2 AND s.status = 'live'))
@@ -96,7 +100,7 @@ export async function nextTask(db: D1Database, o: { githubUser: string; type?: T
         ORDER BY held ASC, t.created_at ASC, t.id ASC
         LIMIT 1`,
     )
-    .bind(o.type ?? null, user)
+    .bind(o.type ?? null, user, o.proofId ?? null)
     .first<TaskRow & { held: number }>();
   return r ? toTask(r) : null;
 }

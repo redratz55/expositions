@@ -127,9 +127,9 @@ app.get('/api/votes/ratings', async (c) => {
 app.get('/api/votes/leaders', async (c) => c.json({ leaders: await allLeaders(c.env.DB, Date.now()) }));
 
 app.get('/api/desk/next', async (c) => {
-  const q = z.object({ user: GithubUser, type: TaskType.optional() }).safeParse(c.req.query());
+  const q = z.object({ user: GithubUser, type: TaskType.optional(), proof: ProofId.optional() }).safeParse(c.req.query());
   if (!q.success) throw new DeskError('bad_request');
-  const t = await nextTask(c.env.DB, { githubUser: q.data.user, type: q.data.type, now: Date.now() });
+  const t = await nextTask(c.env.DB, { githubUser: q.data.user, type: q.data.type, proofId: q.data.proof, now: Date.now() });
   return t ? c.json({ task: taskJson(t) }) : c.body(null, 204);
 });
 

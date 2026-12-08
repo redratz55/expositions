@@ -84,6 +84,19 @@ describe('workflows', () => {
     }
   });
 
+  it('extract starts the next run only after a successful commit, while proofs are waiting', () => {
+    const x = wf('extract.yml');
+    expect(x).toMatch(/more: \$\{\{ steps\.plan\.outputs\.more \}\}/);
+    const again = x.split(/^  again:/m)[1];
+    expect(again).toBeDefined();
+    expect(again).toContain("needs.commit.result == 'success'");
+    expect(again).toContain("needs.plan.outputs.more == 'true'");
+    expect(again).toMatch(/permissions:\s*\n\s*actions: write/);
+    expect(again).toContain('gh workflow run extract.yml');
+    expect(again).not.toContain('secrets.');
+    expect(again).not.toContain('checkout');
+  });
+
   it('the default token only reads where the bot app pushes', () => {
     expect(wf('sync.yml')).not.toContain('contents: write');
     expect(wf('extract.yml')).not.toContain('contents: write');
