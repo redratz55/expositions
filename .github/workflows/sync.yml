@@ -8,6 +8,10 @@ on:
         description: 'Ingest only this proof id'
         required: false
         default: ''
+      max:
+        description: 'Ingest at most this many new proofs (default: the SYNC_MAX variable)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -37,5 +41,9 @@ jobs:
           DESK_URL: ${{ vars.DESK_URL }}
           DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
           ONLY: ${{ inputs.only }}
+          # New proofs per run. The repository variable SYNC_MAX sets it for scheduled runs; unset, scheduled runs
+          # ingest nothing new (they still re-send what content/ already holds), so a fresh deploy starts quietly.
+          MAX: ${{ inputs.max || vars.SYNC_MAX || '0' }}
         run: |
-          if [ -n "$ONLY" ]; then node sync/dist/run.js --only "$ONLY"; else node sync/dist/run.js; fi
+          [[ "$MAX" =~ ^[0-9]+$ ]] || { echo "max must be a number"; exit 1; }
+          if [ -n "$ONLY" ]; then node sync/dist/run.js --only "$ONLY"; else node sync/dist/run.js --max "$MAX"; fi

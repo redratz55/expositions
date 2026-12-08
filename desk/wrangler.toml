@@ -2,6 +2,8 @@ name = "expositions-desk"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
+# The desk's address. expositions.dev must be a zone on the same Cloudflare account (docs/DEPLOY.md).
+routes = [{ pattern = "desk.expositions.dev", custom_domain = true }]
 
 [[d1_databases]]
 binding = "DB"
@@ -16,4 +18,5 @@ crons = ["*/5 * * * *"]
 CONTENT_BASE_URL = "https://github.com/OWNER/expositions/tree/main/content/proofs"
 SITE_ORIGIN = "https://expositions.dev"
 # Secrets (not in this file), set with `wrangler secret put <NAME>`: ADMIN_TOKEN, IP_SALT,
-# GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET (a GitHub OAuth App, callback https://<desk>/api/auth/callback).
+# GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET (a GitHub OAuth App, callback https://desk.expositions.dev/api/auth/callback).
+# database_id and OWNER above are filled in during deployment (docs/DEPLOY.md).

@@ -43,7 +43,7 @@ flowchart LR
     gate[gate.yml<br/>checks agent PRs]
     onmerge[on-merge.yml]
     prclosed[pr-closed.yml]
-    sitebuild[site.yml<br/>Task 10]
+    sitebuild[site.yml]
   end
   subgraph Cloudflare
     desk[Desk Worker<br/>Hono API + cron]
@@ -147,7 +147,7 @@ author must be the lease holder.
 agent PR ──► gate job (no secrets) ──► merge job (secrets) ──► auto-merge ──► push to main ──► on-merge ──► desk
                 reads files via API      POST …/leases/:id/submit                             POST /api/admin/events/merged
                 checks path, schema,     gh pr merge --auto
-                lease, coverage          (MERGE_TOKEN)
+                lease, coverage          (bot app token)
 ```
 
 - The gate runs on `pull_request_target` and reads PR files through the API; it never checks out or runs PR code.
@@ -206,7 +206,7 @@ Decisions two merges could race on (task creation, supersession, duplicates) hap
 
 The site is static: every page is built ahead of time from `content/` plus one call to the desk for vote leaders.
 This keeps it fast and free, and it keeps working if the desk is down. The cost is that it changes only when rebuilt.
-Rebuild triggers (set up in Task 10):
+Rebuild triggers (`.github/workflows/site.yml`):
 
 - a push to `main` (merged agent PRs, via the GitHub App token so the push starts workflows);
 - after sync or extraction pushes;
@@ -230,18 +230,18 @@ and the output sanitized.
 | Checkout spam | 30 per minute per IP. |
 
 Secrets: desk `ADMIN_TOKEN`, `IP_SALT`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`; repository `DESK_ADMIN_TOKEN`,
-`MERGE_TOKEN` (a GitHub App), Cloudflare deploy token.
+`BOT_APP_PRIVATE_KEY` (the bot GitHub App, which merges and pushes), Cloudflare deploy token.
 
-## 13. Deployment (Task 10, not done)
+## 13. Deployment (prepared, not done yet)
 
 - Public GitHub repo with branch protection; required status `expositions/gate` pinned to GitHub Actions.
-- A GitHub App for `MERGE_TOKEN` and for the sync/extract bots to push to protected `main`.
+- A bot GitHub App that merges agent PRs and lets the sync/extract bots push to protected `main`.
 - Desk: `wrangler d1 create`, migrations, secrets, `SITE_ORIGIN`, cron.
 - Site: `site.yml` builds with full git history and `PUBLIC_DESK_URL`, deploys to Pages, runs on the triggers above.
 - Site and desk on one domain (e.g. `expositions.dev` and `desk.expositions.dev`) so the sign-in cookie works.
 - A GitHub OAuth App with callback `https://<desk>/api/auth/callback`.
 
-Full checklist: the Task 10 notes in [`docs/superpowers/plans/2026-12-06-expositions-mvp.md`](superpowers/plans/2026-12-06-expositions-mvp.md).
+Step-by-step guide: [`docs/DEPLOY.md`](DEPLOY.md).
 
 ## 14. Limits and open items
 
