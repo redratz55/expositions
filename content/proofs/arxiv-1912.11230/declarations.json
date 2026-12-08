@@ -1,0 +1,1483 @@
+{
+  "proofId": "arxiv-1912.11230",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "LSQ.D_dvd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b c d : Fin n),\n      4 ∣\n        ↑(OMA.S_arxiv_1912_11230.t L a c) - ↑(OMA.S_arxiv_1912_11230.t L b c) -\n          (↑(OMA.S_arxiv_1912_11230.t L a d) - ↑(OMA.S_arxiv_1912_11230.t L b d))",
+      "deps": [
+        "LSQ.beta",
+        "LSQ.beta_props",
+        "LSQ.neg_one_pow_cases",
+        "LSQ.pair_sum",
+        "LSQ.t_diff"
+      ]
+    },
+    {
+      "id": "LSQ.Fz",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Finset (Fin n) → Finset (Fin n) → ℤ → ℤ",
+      "deps": [
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.Fz_compl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (j : Fin n), Function.Injective fun i => L i j) →\n    ∀ (U T : Finset (Fin n)) (z : ℤ), LSQ.Fz L Uᶜ T z = (-1) ^ n * LSQ.Fz L U T (-z - ↑T.card)",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.cnt",
+        "LSQ.cnt_compl_rows"
+      ]
+    },
+    {
+      "id": "LSQ.Fz_expand",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (U T : Finset (Fin n)) (z : ℤ), LSQ.Fz L U T z = ∑ g, z ^ LSQ.mz g * if LSQ.cells L g ⊆ U ×ˢ T then 1 else 0",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.cells",
+        "LSQ.cnt",
+        "LSQ.hfun",
+        "LSQ.hsum",
+        "LSQ.mz",
+        "LSQ.prod_h"
+      ]
+    },
+    {
+      "id": "LSQ.Fz_minus",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) (m : ℤ),\n  LSQ.Fz L U T (-1 + m) = (-1) ^ n * ∏ s, (1 - (LSQ.cnt L U T s + m))",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.Fz_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) (z : ℤ), Odd (LSQ.Fz L U T z) ↔ LSQ.Kc L U T z = n",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Kc",
+        "LSQ.Kc_eq_n_iff",
+        "LSQ.cnt",
+        "LSQ.odd_prod"
+      ]
+    },
+    {
+      "id": "LSQ.Fz_plus",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) (m : ℤ),\n  LSQ.Fz L U T (1 + m) = ∏ s, (1 + (LSQ.cnt L U T s + m))",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.G_to_T",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a c : Fin n) (g : Fin n → Option (Fin n)),\n      LSQ.mz g = 1 →\n        LSQ.cls L g = {c}ᶜ → LSQ.rws L g = {a}ᶜ → OMA.S_arxiv_1912_11230.IsTransversalOfMinor L a c (LSQ.cells L g)",
+      "deps": [
+        "LSQ.cells",
+        "LSQ.cells_card_add",
+        "LSQ.cls",
+        "LSQ.mem_cells",
+        "LSQ.mz",
+        "LSQ.rws"
+      ]
+    },
+    {
+      "id": "LSQ.K0",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "LSQ.K1",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "LSQ.K2",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "LSQ.Kc",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Finset (Fin n) → Finset (Fin n) → ℤ → ℕ",
+      "deps": [
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.Kc_compl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (U T : Finset (Fin n)) (m : ℤ), LSQ.Kc L U Tᶜ m = LSQ.Kc L U T (↑U.card + m)",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.cnt",
+        "LSQ.cnt_compl_cols",
+        "LSQ.odd_congr"
+      ]
+    },
+    {
+      "id": "LSQ.Kc_eq_n_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) (m : ℤ),\n  LSQ.Kc L U T m = n ↔ ∀ (s : Fin n), Odd (LSQ.cnt L U T s + m)",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.Kc_even",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) {m : ℤ}, Even m → LSQ.Kc L U T m = LSQ.Kc L U T 0",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.cnt",
+        "LSQ.odd_congr"
+      ]
+    },
+    {
+      "id": "LSQ.Kc_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) (m : ℤ), LSQ.Kc L U T m ≤ n",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.Kc_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) {m : ℤ}, Odd m → LSQ.Kc L U T m + LSQ.Kc L U T 0 = n",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.Kc_parity",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)) (m : ℤ), 2 ∣ ↑U.card * ↑T.card + ↑n * m - ↑(LSQ.Kc L U T m)",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.card_odd_parity",
+        "LSQ.cnt",
+        "LSQ.cnt_sum"
+      ]
+    },
+    {
+      "id": "LSQ.NA",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Finset (Fin n) → ℕ → ℤ",
+      "deps": [
+        "LSQ.cls",
+        "LSQ.mz",
+        "LSQ.rws"
+      ]
+    },
+    {
+      "id": "LSQ.Phi",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Fin n → Finset (Fin n) → ℤ → ℤ",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.eps"
+      ]
+    },
+    {
+      "id": "LSQ.PhiA_affine",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a : Fin n) (T : Finset (Fin n)) (z : ℤ),\n      ∑ U, (if a ∈ U then 0 else 1) * (-1) ^ U.card * LSQ.Fz L U T z =\n        (-1) ^ (n - 1) * (LSQ.NA L a T 0 + LSQ.NA L a T 1 * z)",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.NA",
+        "LSQ.PhiA_expand",
+        "LSQ.cells",
+        "LSQ.cells_card_add",
+        "LSQ.cls",
+        "LSQ.mz",
+        "LSQ.rws"
+      ]
+    },
+    {
+      "id": "LSQ.PhiA_expand",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a : Fin n) (T : Finset (Fin n)) (z : ℤ),\n      ∑ U, (if a ∈ U then 0 else 1) * (-1) ^ U.card * LSQ.Fz L U T z =\n        (-1) ^ (n - 1) * ∑ g, z ^ LSQ.mz g * ((if LSQ.cls L g ⊆ T then 1 else 0) * if LSQ.rws L g = {a}ᶜ then 1 else 0)",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Fz_expand",
+        "LSQ.cells",
+        "LSQ.cls",
+        "LSQ.mz",
+        "LSQ.nu_sum",
+        "LSQ.rws",
+        "LSQ.subset_iff"
+      ]
+    },
+    {
+      "id": "LSQ.Phi_affine",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a b : Fin n) (T : Finset (Fin n)) (z : ℤ), LSQ.Phi L a b T z = LSQ.alpha L a b T + LSQ.beta L a b T * z",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.NA",
+        "LSQ.Phi",
+        "LSQ.PhiA_affine",
+        "LSQ.alpha",
+        "LSQ.beta",
+        "LSQ.eps"
+      ]
+    },
+    {
+      "id": "LSQ.Phi_eq_Xi",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)) (z : ℤ),\n      LSQ.Phi L a b T z = ∑ U ∈ LSQ.Ub a b, (-1) ^ U.card * (LSQ.Fz L U T z - LSQ.Fz L U T (-z - ↑T.card))",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Fz_compl",
+        "LSQ.Phi",
+        "LSQ.Ub",
+        "LSQ.eps",
+        "LSQ.neg_one_pow_compl",
+        "LSQ.pair_sum"
+      ]
+    },
+    {
+      "id": "LSQ.R1",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)),\n      Odd T.card → 4 ∣ LSQ.beta L a b T - 2 * ∑ U ∈ LSQ.Ub a b, if LSQ.Kc L U T 0 = 0 ∨ LSQ.Kc L U T 0 = n then 1 else 0",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Kc",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.master",
+        "LSQ.odd_diff",
+        "LSQ.sign_dvd2"
+      ]
+    },
+    {
+      "id": "LSQ.R2",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)), Even n → Even T.card → 4 ∣ LSQ.beta L a b T",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Kc",
+        "LSQ.Kc_parity",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.beta_even_form",
+        "LSQ.pm_even"
+      ]
+    },
+    {
+      "id": "LSQ.R3",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)),\n      Odd n →\n        ∀ (m : ℤ), ↑T.card = -2 * m → 4 ∣ LSQ.beta L a b T - 2 * ∑ U ∈ LSQ.Ub a b, if LSQ.Kc L U T m ≤ 1 then 1 else 0",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Kc",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.beta_even_form",
+        "LSQ.pm_odd",
+        "LSQ.sign_dvd4"
+      ]
+    },
+    {
+      "id": "LSQ.R4",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)),\n      Odd n →\n        2 ∣\n          LSQ.beta L a b T -\n            ∑ U ∈ LSQ.Ub a b, ((if LSQ.Kc L U T 0 ≤ 1 then 1 else 0) + if LSQ.Kc L U T (-↑T.card) ≤ 1 then 1 else 0)",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Kc",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.master",
+        "LSQ.pm_odd",
+        "LSQ.sign_dvd4"
+      ]
+    },
+    {
+      "id": "LSQ.T_to_G",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a c : Fin n) (F : Finset (Fin n × Fin n)),\n      OMA.S_arxiv_1912_11230.IsTransversalOfMinor L a c F →\n        (LSQ.mz (LSQ.gOf L F) = 1 ∧ LSQ.cls L (LSQ.gOf L F) = {c}ᶜ ∧ LSQ.rws L (LSQ.gOf L F) = {a}ᶜ) ∧\n          LSQ.cells L (LSQ.gOf L F) = F",
+      "deps": [
+        "LSQ.cells",
+        "LSQ.cells_card_add",
+        "LSQ.cells_gOf",
+        "LSQ.cls",
+        "LSQ.gOf",
+        "LSQ.mz",
+        "LSQ.rws"
+      ]
+    },
+    {
+      "id": "LSQ.Ub",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → Fin n → Finset (Finset (Fin n))",
+      "deps": []
+    },
+    {
+      "id": "LSQ.alpha",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Fin n → Finset (Fin n) → ℤ",
+      "deps": [
+        "LSQ.NA"
+      ]
+    },
+    {
+      "id": "LSQ.beta",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Fin n → Finset (Fin n) → ℤ",
+      "deps": [
+        "LSQ.NA"
+      ]
+    },
+    {
+      "id": "LSQ.beta_even_form",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)) (m : ℤ),\n      ↑T.card = -2 * m →\n        LSQ.beta L a b T = ∑ U ∈ LSQ.Ub a b, (-1) ^ U.card * (LSQ.Fz L U T (1 + m) - LSQ.Fz L U T (-1 + m))",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.master"
+      ]
+    },
+    {
+      "id": "LSQ.beta_props",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)), 2 ∣ LSQ.beta L a b T ∧ 4 ∣ LSQ.beta L a b T - LSQ.beta L a b Tᶜ",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.R1",
+        "LSQ.R2",
+        "LSQ.R3",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.card_compl_add",
+        "LSQ.diff_even_odd",
+        "LSQ.diff_odd"
+      ]
+    },
+    {
+      "id": "LSQ.card_G_eq_t",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a c : Fin n), {g | LSQ.mz g = 1 ∧ LSQ.cls L g = {c}ᶜ ∧ LSQ.rws L g = {a}ᶜ}.card = OMA.S_arxiv_1912_11230.t L a c",
+      "deps": [
+        "LSQ.G_to_T",
+        "LSQ.T_to_G",
+        "LSQ.cells",
+        "LSQ.cells_inj",
+        "LSQ.cls",
+        "LSQ.gOf",
+        "LSQ.mz",
+        "LSQ.rws"
+      ]
+    },
+    {
+      "id": "LSQ.card_compl_add",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (U : Finset (Fin n)), Uᶜ.card + U.card = n",
+      "deps": []
+    },
+    {
+      "id": "LSQ.card_odd_parity",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (S : Finset ι) (f : ι → ℤ), 2 ∣ ∑ i ∈ S, f i - ↑{i ∈ S | Odd (f i)}.card",
+      "deps": []
+    },
+    {
+      "id": "LSQ.cells",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → (Fin n → Option (Fin n)) → Finset (Fin n × Fin n)",
+      "deps": []
+    },
+    {
+      "id": "LSQ.cells_card_add",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) → ∀ (g : Fin n → Option (Fin n)), (LSQ.cells L g).card + LSQ.mz g = n",
+      "deps": [
+        "LSQ.cells",
+        "LSQ.mem_cells",
+        "LSQ.mz"
+      ]
+    },
+    {
+      "id": "LSQ.cells_gOf",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ {F : Finset (Fin n × Fin n)}, (∀ p ∈ F, ∀ q ∈ F, L p.1 p.2 = L q.1 q.2 → p = q) → LSQ.cells L (LSQ.gOf L F) = F",
+      "deps": [
+        "LSQ.cells",
+        "LSQ.gOf",
+        "LSQ.gOf_mem",
+        "LSQ.gOf_some",
+        "LSQ.mem_cells"
+      ]
+    },
+    {
+      "id": "LSQ.cells_inj",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) → ∀ (g g' : Fin n → Option (Fin n)), LSQ.cells L g = LSQ.cells L g' → g = g'",
+      "deps": [
+        "LSQ.cells",
+        "LSQ.mem_cells"
+      ]
+    },
+    {
+      "id": "LSQ.cls",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → (Fin n → Option (Fin n)) → Finset (Fin n)",
+      "deps": [
+        "LSQ.cells"
+      ]
+    },
+    {
+      "id": "LSQ.cnt",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Finset (Fin n) → Finset (Fin n) → Fin n → ℤ",
+      "deps": []
+    },
+    {
+      "id": "LSQ.cnt_compl_cols",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (U T : Finset (Fin n)) (s : Fin n), LSQ.cnt L U Tᶜ s = ↑U.card - LSQ.cnt L U T s",
+      "deps": [
+        "LSQ.cnt",
+        "LSQ.cnt_eq_sum"
+      ]
+    },
+    {
+      "id": "LSQ.cnt_compl_rows",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (j : Fin n), Function.Injective fun i => L i j) →\n    ∀ (U T : Finset (Fin n)) (s : Fin n), LSQ.cnt L Uᶜ T s = ↑T.card - LSQ.cnt L U T s",
+      "deps": [
+        "LSQ.cnt",
+        "LSQ.cnt_eq_sum_col"
+      ]
+    },
+    {
+      "id": "LSQ.cnt_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (U T : Finset (Fin n)) (s : Fin n), LSQ.cnt L U T s = ∑ r, if r ∈ U ∧ ∃ j ∈ T, L r j = s then 1 else 0",
+      "deps": [
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.cnt_eq_sum_col",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (j : Fin n), Function.Injective fun i => L i j) →\n    ∀ (U T : Finset (Fin n)) (s : Fin n), LSQ.cnt L U T s = ∑ j, if j ∈ T ∧ ∃ i ∈ U, L i j = s then 1 else 0",
+      "deps": [
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.cnt_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)), ∑ s, LSQ.cnt L U T s = ↑U.card * ↑T.card",
+      "deps": [
+        "LSQ.cnt"
+      ]
+    },
+    {
+      "id": "LSQ.diff_even_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)), Even n → Odd T.card → 4 ∣ LSQ.beta L a b T - LSQ.beta L a b Tᶜ",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.Kc_compl",
+        "LSQ.Kc_even",
+        "LSQ.Kc_le",
+        "LSQ.Kc_odd",
+        "LSQ.R1",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.card_compl_add"
+      ]
+    },
+    {
+      "id": "LSQ.diff_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)), Odd n → Odd T.card → 4 ∣ LSQ.beta L a b T - LSQ.beta L a b Tᶜ",
+      "deps": [
+        "LSQ.Kc",
+        "LSQ.Kc_compl",
+        "LSQ.Kc_even",
+        "LSQ.Kc_le",
+        "LSQ.Kc_odd",
+        "LSQ.Kc_parity",
+        "LSQ.R1",
+        "LSQ.R3",
+        "LSQ.R4",
+        "LSQ.Ub",
+        "LSQ.beta",
+        "LSQ.card_compl_add"
+      ]
+    },
+    {
+      "id": "LSQ.eps",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → Fin n → Finset (Fin n) → ℤ",
+      "deps": []
+    },
+    {
+      "id": "LSQ.gOf",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Finset (Fin n × Fin n) → Fin n → Option (Fin n)",
+      "deps": []
+    },
+    {
+      "id": "LSQ.gOf_mem",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n} {F : Finset (Fin n × Fin n)},\n  (∀ p ∈ F, ∀ q ∈ F, L p.1 p.2 = L q.1 q.2 → p = q) → ∀ {p : Fin n × Fin n}, p ∈ F → LSQ.gOf L F (L p.1 p.2) = some p.1",
+      "deps": [
+        "LSQ.gOf"
+      ]
+    },
+    {
+      "id": "LSQ.gOf_some",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n} {F : Finset (Fin n × Fin n)} {s r : Fin n},\n  LSQ.gOf L F s = some r → ∃ p ∈ F, L p.1 p.2 = s ∧ p.1 = r",
+      "deps": [
+        "LSQ.gOf"
+      ]
+    },
+    {
+      "id": "LSQ.hfun",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → Finset (Fin n) → Finset (Fin n) → ℤ → Fin n → Option (Fin n) → ℤ",
+      "deps": []
+    },
+    {
+      "id": "LSQ.hfun.match_1.splitter",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (motive : Option (Fin n) → Sort u_1) →\n    (x : Option (Fin n)) → (Unit → motive none) → ((r : Fin n) → motive (some r)) → motive x",
+      "deps": []
+    },
+    {
+      "id": "LSQ.hsum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (U T : Finset (Fin n)) (z : ℤ) (s : Fin n), z + LSQ.cnt L U T s = ∑ o, LSQ.hfun L U T z s o",
+      "deps": [
+        "LSQ.cnt",
+        "LSQ.cnt_eq_sum",
+        "LSQ.hfun"
+      ]
+    },
+    {
+      "id": "LSQ.main_thm",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (L : Fin n → Fin n → Fin n),\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b c d : Fin n),\n      (OMA.S_arxiv_1912_11230.t L a c + OMA.S_arxiv_1912_11230.t L b c + OMA.S_arxiv_1912_11230.t L a d +\n            OMA.S_arxiv_1912_11230.t L b d) %\n          4 =\n        0",
+      "deps": [
+        "LSQ.D_dvd",
+        "LSQ.t_parity_col",
+        "LSQ.t_transpose"
+      ]
+    },
+    {
+      "id": "LSQ.master",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b : Fin n) (T : Finset (Fin n)) (z : ℤ),\n      LSQ.beta L a b T * (2 * z + ↑T.card) =\n        2 * ∑ U ∈ LSQ.Ub a b, (-1) ^ U.card * (LSQ.Fz L U T z - LSQ.Fz L U T (-z - ↑T.card))",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Phi",
+        "LSQ.Phi_affine",
+        "LSQ.Phi_eq_Xi",
+        "LSQ.Ub",
+        "LSQ.alpha",
+        "LSQ.beta"
+      ]
+    },
+    {
+      "id": "LSQ.mem_cells",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n} {g : Fin n → Option (Fin n)} {p : Fin n × Fin n},\n  p ∈ LSQ.cells L g ↔ g (L p.1 p.2) = some p.1",
+      "deps": [
+        "LSQ.cells"
+      ]
+    },
+    {
+      "id": "LSQ.mz",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Option (Fin n)) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "LSQ.neg_one_pow_cases",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (-1) ^ k = 1 ∨ (-1) ^ k = -1",
+      "deps": []
+    },
+    {
+      "id": "LSQ.neg_one_pow_compl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (U : Finset (Fin n)), (-1) ^ Uᶜ.card = (-1) ^ n * (-1) ^ U.card",
+      "deps": [
+        "LSQ.card_compl_add"
+      ]
+    },
+    {
+      "id": "LSQ.nu_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : Fin n) (R : Finset (Fin n)),\n  (∑ U, (if a ∈ U then 0 else 1) * (-1) ^ U.card * if R ⊆ U then 1 else 0) = if R = {a}ᶜ then (-1) ^ (n - 1) else 0",
+      "deps": []
+    },
+    {
+      "id": "LSQ.odd_congr",
+      "kind": "theorem",
+      "statement": "∀ {x y w : ℤ}, x - y = 2 * w → (Odd x ↔ Odd y)",
+      "deps": []
+    },
+    {
+      "id": "LSQ.odd_diff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)),\n  0 < n → ∀ (z : ℤ), Odd (LSQ.Fz L U T z - LSQ.Fz L U T (z - 1)) ↔ LSQ.Kc L U T 0 = 0 ∨ LSQ.Kc L U T 0 = n",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Fz_odd",
+        "LSQ.Kc",
+        "LSQ.Kc_even",
+        "LSQ.Kc_le",
+        "LSQ.Kc_odd"
+      ]
+    },
+    {
+      "id": "LSQ.odd_prod",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [DecidableEq ι] (S : Finset ι) (f : ι → ℤ), Odd (∏ i ∈ S, f i) ↔ ∀ i ∈ S, Odd (f i)",
+      "deps": []
+    },
+    {
+      "id": "LSQ.pair_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x y : Fin n) (f : Finset (Fin n) → ℤ),\n  (∀ (U : Finset (Fin n)), (x ∈ U ↔ y ∈ U) → f U = 0) → ∑ U, f U = ∑ U with y ∈ U ∧ x ∉ U, (f U + f Uᶜ)",
+      "deps": []
+    },
+    {
+      "id": "LSQ.pm_even",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)),\n  Even n → ∀ (m : ℤ), 4 ∣ LSQ.Fz L U T (1 + m) - LSQ.Fz L U T (-1 + m) - 2 * if LSQ.Kc L U T m = 1 then 1 else 0",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Fz_minus",
+        "LSQ.Fz_plus",
+        "LSQ.Kc",
+        "LSQ.cnt",
+        "LSQ.prod_minus"
+      ]
+    },
+    {
+      "id": "LSQ.pm_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (U T : Finset (Fin n)),\n  Odd n → ∀ (m : ℤ), 4 ∣ LSQ.Fz L U T (1 + m) - LSQ.Fz L U T (-1 + m) - 2 * if LSQ.Kc L U T m ≤ 1 then 1 else 0",
+      "deps": [
+        "LSQ.Fz",
+        "LSQ.Fz_minus",
+        "LSQ.Fz_plus",
+        "LSQ.Kc",
+        "LSQ.cnt",
+        "LSQ.prod_plus"
+      ]
+    },
+    {
+      "id": "LSQ.prod_h",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (U T : Finset (Fin n)) (z : ℤ) (g : Fin n → Option (Fin n)),\n      ∏ s, LSQ.hfun L U T z s (g s) = z ^ LSQ.mz g * if LSQ.cells L g ⊆ U ×ˢ T then 1 else 0",
+      "deps": [
+        "LSQ.cells",
+        "LSQ.hfun",
+        "LSQ.mem_cells",
+        "LSQ.mz"
+      ]
+    },
+    {
+      "id": "LSQ.prod_inv",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [DecidableEq ι] (S : Finset ι) (f : ι → ℤ),\n  ({i ∈ S | Odd (f i)}.card = 0 → LSQ.K0 (∏ i ∈ S, (1 + f i)) (∏ i ∈ S, (1 - f i))) ∧\n    ({i ∈ S | Odd (f i)}.card = 1 → LSQ.K1 (∏ i ∈ S, (1 + f i)) (∏ i ∈ S, (1 - f i))) ∧\n      (2 ≤ {i ∈ S | Odd (f i)}.card → LSQ.K2 (∏ i ∈ S, (1 + f i)) (∏ i ∈ S, (1 - f i)))",
+      "deps": [
+        "LSQ.K0",
+        "LSQ.K1",
+        "LSQ.K2",
+        "LSQ.step2",
+        "LSQ.stepE0",
+        "LSQ.stepE1",
+        "LSQ.stepO0",
+        "LSQ.stepO1"
+      ]
+    },
+    {
+      "id": "LSQ.prod_minus",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [DecidableEq ι] (S : Finset ι) (f : ι → ℤ),\n  4 ∣ ∏ i ∈ S, (1 + f i) - ∏ i ∈ S, (1 - f i) - 2 * if {i ∈ S | Odd (f i)}.card = 1 then 1 else 0",
+      "deps": [
+        "LSQ.K0",
+        "LSQ.K1",
+        "LSQ.K2",
+        "LSQ.prod_inv"
+      ]
+    },
+    {
+      "id": "LSQ.prod_plus",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [DecidableEq ι] (S : Finset ι) (f : ι → ℤ),\n  4 ∣ ∏ i ∈ S, (1 + f i) + ∏ i ∈ S, (1 - f i) - 2 * if {i ∈ S | Odd (f i)}.card ≤ 1 then 1 else 0",
+      "deps": [
+        "LSQ.K0",
+        "LSQ.K1",
+        "LSQ.K2",
+        "LSQ.prod_inv"
+      ]
+    },
+    {
+      "id": "LSQ.rws",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin n → Fin n) → (Fin n → Option (Fin n)) → Finset (Fin n)",
+      "deps": [
+        "LSQ.cells"
+      ]
+    },
+    {
+      "id": "LSQ.sign_dvd2",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (D : ℤ) (P : Prop) [inst : Decidable P], (Odd D ↔ P) → 2 ∣ (-1) ^ k * D - if P then 1 else 0",
+      "deps": [
+        "LSQ.neg_one_pow_cases"
+      ]
+    },
+    {
+      "id": "LSQ.sign_dvd4",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (D E : ℤ), 4 ∣ D - 2 * E → 4 ∣ (-1) ^ k * D - 2 * E",
+      "deps": [
+        "LSQ.neg_one_pow_cases"
+      ]
+    },
+    {
+      "id": "LSQ.step2",
+      "kind": "theorem",
+      "statement": "∀ {A B : ℤ} (x : ℤ), LSQ.K2 A B → LSQ.K2 ((1 + x) * A) ((1 - x) * B)",
+      "deps": [
+        "LSQ.K2"
+      ]
+    },
+    {
+      "id": "LSQ.stepE0",
+      "kind": "theorem",
+      "statement": "∀ {A B x : ℤ}, Even x → LSQ.K0 A B → LSQ.K0 ((1 + x) * A) ((1 - x) * B)",
+      "deps": [
+        "LSQ.K0"
+      ]
+    },
+    {
+      "id": "LSQ.stepE1",
+      "kind": "theorem",
+      "statement": "∀ {A B x : ℤ}, Even x → LSQ.K1 A B → LSQ.K1 ((1 + x) * A) ((1 - x) * B)",
+      "deps": [
+        "LSQ.K1"
+      ]
+    },
+    {
+      "id": "LSQ.stepO0",
+      "kind": "theorem",
+      "statement": "∀ {A B x : ℤ}, Odd x → LSQ.K0 A B → LSQ.K1 ((1 + x) * A) ((1 - x) * B)",
+      "deps": [
+        "LSQ.K0",
+        "LSQ.K1"
+      ]
+    },
+    {
+      "id": "LSQ.stepO1",
+      "kind": "theorem",
+      "statement": "∀ {A B x : ℤ}, Odd x → LSQ.K1 A B → LSQ.K2 ((1 + x) * A) ((1 - x) * B)",
+      "deps": [
+        "LSQ.K1",
+        "LSQ.K2"
+      ]
+    },
+    {
+      "id": "LSQ.subset_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n} (g : Fin n → Option (Fin n)) (U T : Finset (Fin n)),\n  LSQ.cells L g ⊆ U ×ˢ T ↔ LSQ.rws L g ⊆ U ∧ LSQ.cls L g ⊆ T",
+      "deps": [
+        "LSQ.cells",
+        "LSQ.cls",
+        "LSQ.rws"
+      ]
+    },
+    {
+      "id": "LSQ.swap_trans",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (i j : Fin n) (F : Finset (Fin n × Fin n)),\n  OMA.S_arxiv_1912_11230.IsTransversalOfMinor (fun x y => L y x) i j F →\n    OMA.S_arxiv_1912_11230.IsTransversalOfMinor L j i (Finset.image Prod.swap F)",
+      "deps": []
+    },
+    {
+      "id": "LSQ.t_diff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a b c : Fin n),\n      ↑(OMA.S_arxiv_1912_11230.t L a c) - ↑(OMA.S_arxiv_1912_11230.t L b c) =\n        ∑ T, (if c ∈ T then 0 else 1) * (-1) ^ T.card * LSQ.beta L a b T",
+      "deps": [
+        "LSQ.NA",
+        "LSQ.beta",
+        "LSQ.t_eq"
+      ]
+    },
+    {
+      "id": "LSQ.t_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  (∀ (i : Fin n), Function.Injective (L i)) →\n    ∀ (a c : Fin n),\n      ↑(OMA.S_arxiv_1912_11230.t L a c) =\n        ∑ T, (if c ∈ T then 0 else 1) * (-1) ^ T.card * ((-1) ^ (n - 1) * LSQ.NA L a T 1)",
+      "deps": [
+        "LSQ.NA",
+        "LSQ.card_G_eq_t",
+        "LSQ.cls",
+        "LSQ.mz",
+        "LSQ.nu_sum",
+        "LSQ.rws"
+      ]
+    },
+    {
+      "id": "LSQ.t_parity_col",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {L : Fin n → Fin n → Fin n},\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b c : Fin n), 2 ∣ ↑(OMA.S_arxiv_1912_11230.t L a c) - ↑(OMA.S_arxiv_1912_11230.t L b c)",
+      "deps": [
+        "LSQ.beta",
+        "LSQ.beta_props",
+        "LSQ.t_diff"
+      ]
+    },
+    {
+      "id": "LSQ.t_transpose",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (L : Fin n → Fin n → Fin n) (i j : Fin n),\n  OMA.S_arxiv_1912_11230.t (fun x y => L y x) i j = OMA.S_arxiv_1912_11230.t L j i",
+      "deps": [
+        "LSQ.swap_trans"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (L : Fin n → Fin n → Fin n),\n  OMA.S_arxiv_1912_11230.IsLatinSquare L →\n    ∀ (a b c d : Fin n),\n      (OMA.S_arxiv_1912_11230.t L a c + OMA.S_arxiv_1912_11230.t L b c + OMA.S_arxiv_1912_11230.t L a d +\n            OMA.S_arxiv_1912_11230.t L b d) %\n          4 =\n        0",
+      "deps": [
+        "LSQ.main_thm"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BooleanAlgebra.toCompl",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toCommMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toSemigroup",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "Dvd.dvd.mul_left",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Even.neg_one_pow",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.fintype",
+    "Fin.pos",
+    "Finite.injective_iff_surjective",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subset.antisymm",
+    "Finset.booleanAlgebra",
+    "Finset.card",
+    "Finset.card_compl",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_erase_of_mem",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_filter_le",
+    "Finset.card_image_iff",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injOn",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_univ",
+    "Finset.card_pos",
+    "Finset.card_product",
+    "Finset.card_singleton",
+    "Finset.card_univ",
+    "Finset.coe_univ",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.dvd_sum",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.erase",
+    "Finset.erase_insert",
+    "Finset.erase_subset",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.filter_insert",
+    "Finset.filter_mem_eq_of_subset",
+    "Finset.filter_subset",
+    "Finset.filter_true_of_mem",
+    "Finset.fintype",
+    "Finset.forall_mem_insert",
+    "Finset.image",
+    "Finset.image_id",
+    "Finset.image_image",
+    "Finset.image_injective",
+    "Finset.image_subset_iff",
+    "Finset.induction_on",
+    "Finset.insert_erase",
+    "Finset.instDecidableLE",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_coe",
+    "Finset.mem_compl",
+    "Finset.mem_erase",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert_self",
+    "Finset.mem_product",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton_self",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.notMem_empty._simp_1",
+    "Finset.notMem_erase",
+    "Finset.prod",
+    "Finset.prod_boole",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_filter",
+    "Finset.prod_insert",
+    "Finset.prod_mul_distrib",
+    "Finset.subset_insert",
+    "Finset.subset_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_image",
+    "Finset.sum_involution",
+    "Finset.sum_mul",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_subtype",
+    "Fintype.prod_sum",
+    "Fintype.sum_option",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.decidableDvd",
+    "Int.emod_def",
+    "Int.emod_eq_zero_of_dvd",
+    "Int.emod_pos_of_not_dvd",
+    "Int.even_or_odd",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemigroup",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDecidablePredOdd",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.not_odd_iff_even",
+    "Int.odd_mul",
+    "Int.odd_sub",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.card",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_eq_of_bijective",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.decLe",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.eq_zero_or_pos",
+    "Nat.even_or_odd",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.rawCast",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_1912_11230.IsLatinSquare",
+    "OMA.S_arxiv_1912_11230.IsTransversalOfMinor",
+    "OMA.S_arxiv_1912_11230.t",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.neg_one_pow",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.decidableEqNone",
+    "Option.instDecidableEq",
+    "Option.none",
+    "Option.some",
+    "Option.some.inj",
+    "Option.some.injEq",
+    "Option.some_ne_none",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Prod.swap",
+    "Prod.swap_injective",
+    "Prod.swap_swap_eq",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SProd.sprod",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.InjOn",
+    "Set.instMembership",
+    "Set.mem_univ._simp_1",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_zero",
+    "cast",
+    "compl_compl",
+    "compl_injective",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_eq'._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_refl",
+    "mul_ite",
+    "mul_one",
+    "mul_pow",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "nsmul_eq_mul",
+    "odd_one._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_pow",
+    "pow_add",
+    "pow_succ",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "zero_add",
+    "zero_ne_one._simp_1"
+  ]
+}
