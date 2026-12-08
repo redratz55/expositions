@@ -30,6 +30,14 @@ so they don't end up in your shell history.
   npm install -g pnpm@9.15.9
   ```
 
+  If `pnpm` then fails with *"running scripts is disabled on this system"*, allow PowerShell to run signed scripts
+  and your own (this is Windows' recommended setting for your user; it doesn't change it for anyone else), then
+  close and reopen PowerShell:
+
+  ```powershell
+  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+  ```
+
 - Install the project's packages (this also installs `wrangler`, Cloudflare's tool):
 
   ```powershell
