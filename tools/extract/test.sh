@@ -23,4 +23,13 @@ MSGS="$(cd "$TMP" && lean --json Dis.lean)" || { echo "$MSGS" >&2; echo "extract
 printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITIONS_GRAPH ")) | .data | ltrimstr("EXPOSITIONS_GRAPH ")' \
   | jq -e '.root == "OMA.disproof" and (.nodes | map(.id) | index("OMA.disproof") != null)' >/dev/null \
   || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (disproof root)" >&2; exit 1; }
+
+# Every dep is a node, and Lean's generated helpers (match_N, splitter, ...) are never nodes.
+cat "$FIX/Split.lean" "$HERE/Dump.lean" > "$TMP/Split.lean"
+MSGS="$(cd "$TMP" && lean --json Split.lean)" || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (lean, split)" >&2; exit 1; }
+printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITIONS_GRAPH ")) | .data | ltrimstr("EXPOSITIONS_GRAPH ")' \
+  | jq -e '(.nodes | map(.id)) as $ids
+      | (($ids | sort) == ["Fix.sw", "Fix.sw_pos", "OMA.solution"])
+        and all(.nodes[]; all(.deps[]; . as $d | $ids | index($d) != null))' >/dev/null \
+  || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (split helpers leaked into the graph)" >&2; exit 1; }
 echo "extractor fixture: ok"

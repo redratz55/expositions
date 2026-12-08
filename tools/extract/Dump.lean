@@ -10,19 +10,24 @@ run_cmd do
   let auxSuffix (s : String) : Bool :=
     let num (p : String) := s.startsWith p && (s.drop p.length).all Char.isDigit && s.length > p.length
     num "eq_" || num "proof_" || num "match_" || num "_proof_" ||
-      ["eq_def", "eq_unfold", "induct", "sizeOf_spec", "inj", "injEq", "brecOn", "below", "ibelow",
+      ["eq_def", "eq_unfold", "induct", "splitter", "sizeOf_spec", "inj", "injEq", "brecOn", "below", "ibelow",
        "binductionOn", "recOn", "casesOn", "noConfusion", "noConfusionType", "rec", "ctorIdx"].contains s
   -- `private` declarations live under an internal `_private.<module>.<n>` prefix: judge and print
   -- them by their user-facing name, or every private lemma would be hidden as a helper.
   let userName (n : Name) : Name := (privateToUserName? n).getD n
+  -- A helper of a helper (`f.match_1.splitter`) is a helper too: check every component, not just the last.
+  let auxPath (n : Name) : Bool := n.components.any fun c => match c with | .str _ s => auxSuffix s | _ => false
   let isAux (n : Name) : Bool :=
     (userName n).isInternal || isAuxRecursor env n || isNoConfusion env n || Lean.Meta.isMatcherCore env n ||
-      (match n with | .str _ s => auxSuffix s | _ => false)
+      auxPath (userName n)
   let uses (n : Name) : Array Name :=
     match env.find? n with
     | some ci => ci.getUsedConstantsAsSet.toArray
     | none => #[]
-  -- Local nodes `n` reaches (through aux helpers), and the imported constants it reaches.
+  let nodeNames := (locals.toArray.filter (fun n => !isAux n)).qsort (fun a b => toString (userName a) < toString (userName b))
+  let nodeSet : NameSet := nodeNames.foldl (·.insert ·) {}
+  -- Local nodes `n` reaches (through aux helpers), and the imported constants it reaches. Only a
+  -- constant that is itself a node can be a dep, so every dep in the graph names a node.
   let reach (n : Name) : NameSet × NameSet := Id.run do
     let mut stack := uses n
     let mut seen : NameSet := {}
@@ -33,13 +38,13 @@ run_cmd do
       stack := stack.pop
       if seen.contains m || m == n then continue
       seen := seen.insert m
-      if locals.contains m then
-        if isAux m then stack := stack ++ uses m else deps := deps.insert m
+      if nodeSet.contains m then deps := deps.insert m
+      -- Not a node but made by this file (a helper, including ones Lean adds on demand): look through it.
+      else if locals.contains m || (env.getModuleIdxFor? m).isNone then stack := stack ++ uses m
       else
         prem := prem.insert m
     return (deps, prem)
   let sortNames (s : NameSet) : Array String := (s.toArray.map (toString ∘ userName)).qsort (· < ·)
-  let nodeNames := (locals.toArray.filter (fun n => !isAux n)).qsort (fun a b => toString (userName a) < toString (userName b))
   let mut nodes : Array Json := #[]
   let mut premises : NameSet := {}
   for n in nodeNames do
