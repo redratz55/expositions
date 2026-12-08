@@ -54,6 +54,8 @@ run_cmd do
     nodes := nodes.push <| Json.mkObj [
       ("id", toJson (toString (userName n))), ("kind", toJson kind), ("statement", toJson stmt),
       ("deps", toJson (sortNames deps))]
+  -- The main theorem: OMA.solution proves the conjecture, OMA.disproof refutes it.
+  let root := if env.contains `OMA.solution then "OMA.solution" else "OMA.disproof"
   let out := Json.mkObj [
-    ("root", toJson "OMA.solution"), ("nodes", Json.arr nodes), ("premises", toJson (sortNames premises))]
+    ("root", toJson root), ("nodes", Json.arr nodes), ("premises", toJson (sortNames premises))]
   logInfo m!"EXPOSITIONS_GRAPH {out.compress}"

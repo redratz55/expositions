@@ -65,7 +65,7 @@ export const GATE_ADVICE: Record<GateCode, string> = {
   declaration_twice: 'Each declaration belongs to exactly one node; remove the duplicates.',
   declaration_missing: 'Every declaration in declarations.json must be in some node, including small helpers.',
   cycle: 'Your grouping makes nodes depend on each other in a loop; move declarations so dependencies only point one way.',
-  root_not_theorem: 'The node holding OMA.solution must have kind "theorem".',
+  root_not_theorem: 'The node holding the main theorem (OMA.solution or OMA.disproof) must have kind "theorem".',
   duplicate_grouping: "Another handle already has this exact grouping; propose a different one or draft its claims instead.",
   bad_draft: 'A draft is Markdown starting with YAML front matter (node, level, lease, leanRefs); no raw HTML or images.',
   front_matter_mismatch: 'Front matter node, level and lease must be those of your lease.',

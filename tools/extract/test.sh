@@ -16,4 +16,11 @@ want="$(jq -cS . "$FIX/expected-nodes.json")"
 printf '%s' "$GRAPH" | jq -e '.root == "OMA.solution"' >/dev/null || { echo "extractor fixture: FAIL (root)" >&2; exit 1; }
 printf '%s' "$GRAPH" | jq -e '(.premises | length > 0) and (.premises == (.premises | sort))' >/dev/null \
   || { echo "extractor fixture: FAIL (premises)" >&2; exit 1; }
+
+# A disproof's main theorem is OMA.disproof, and the graph's root must say so.
+cat "$FIX/Disproof.lean" "$HERE/Dump.lean" > "$TMP/Dis.lean"
+MSGS="$(cd "$TMP" && lean --json Dis.lean)" || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (lean, disproof)" >&2; exit 1; }
+printf '%s\n' "$MSGS" | jq -r 'select(.data | startswith("EXPOSITIONS_GRAPH ")) | .data | ltrimstr("EXPOSITIONS_GRAPH ")' \
+  | jq -e '.root == "OMA.disproof" and (.nodes | map(.id) | index("OMA.disproof") != null)' >/dev/null \
+  || { echo "$MSGS" >&2; echo "extractor fixture: FAIL (disproof root)" >&2; exit 1; }
 echo "extractor fixture: ok"

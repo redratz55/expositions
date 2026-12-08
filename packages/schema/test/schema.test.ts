@@ -18,6 +18,10 @@ describe('Declarations', () => {
   it('accepts a valid graph', () => expect(Declarations.safeParse(ok).success).toBe(true));
   it('rejects unknown dep', () => expect(Declarations.safeParse({ ...ok, nodes: [{ ...ok.nodes[1], deps: ['X'] }] }).success).toBe(false));
   it('rejects missing root', () => expect(Declarations.safeParse({ ...ok, root: 'Nope' }).success).toBe(false));
+  it('accepts a disproof, whose root is OMA.disproof', () => {
+    const dis = { ...ok, root: 'OMA.disproof', nodes: [ok.nodes[0], { ...ok.nodes[1], id: 'OMA.disproof' }] };
+    expect(Declarations.safeParse(dis).success).toBe(true);
+  });
 });
 describe('parseDraft', () => {
   it('parses front matter', () => {
