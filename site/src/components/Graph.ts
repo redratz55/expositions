@@ -1,16 +1,18 @@
-// Client island: draws a proof's declaration graph into every [data-graph] element.
+// Client island: draws a proof's declaration graph into every [data-graph] element. drawGraph is also
+// used by the compare page, which draws a structure's graph only once that version is on screen.
 import cytoscape from 'cytoscape';
 import dagre from 'cytoscape-dagre';
 
 cytoscape.use(dagre);
 
-type GraphData = { root: string; nodes: { id: string; deps: string[]; drafted: boolean; label: string; hover?: string }[] };
+export type GraphData = { root: string; nodes: { id: string; deps: string[]; drafted: boolean; label: string; hover?: string }[] };
 
 const css = getComputedStyle(document.documentElement);
 const v = (name: string) => css.getPropertyValue(name).trim();
 
-for (const el of document.querySelectorAll<HTMLElement>('[data-graph]')) {
-  const data = JSON.parse(el.dataset.graph!) as GraphData;
+for (const el of document.querySelectorAll<HTMLElement>('[data-graph]')) drawGraph(el, JSON.parse(el.dataset.graph!) as GraphData);
+
+export function drawGraph(el: HTMLElement, data: GraphData): void {
   const elements: cytoscape.ElementDefinition[] = [
     ...data.nodes.map((n) => ({
       data: { id: n.id, label: n.label, hover: n.hover ?? '' },
@@ -32,6 +34,7 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-graph]')) {
     container: el,
     elements,
     userZoomingEnabled: false,
+    maxZoom: 1.6, // a one- or two-step graph stays node-sized instead of filling the box
     userPanningEnabled: false,
     boxSelectionEnabled: false,
     autoungrabify: true,

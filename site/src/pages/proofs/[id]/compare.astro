@@ -23,8 +23,17 @@ const pools: Record<string, string> = { [`s:${id}`]: 'How the proof is organised
 for (const key of Object.keys(proof.wordings)) pools[`t:${id}:${key}`] = `How “${titleOf(key)}” is stated`;
 for (const [key, levels] of Object.entries(proof.drafts))
   for (const level of Object.keys(levels)) pools[`d:${id}:${key}:${level}`] = `${level === 'summary' ? 'Summary of' : 'Explanation of'} “${titleOf(key)}”`;
+const KIND = (k: string) => k.charAt(0).toUpperCase() + k.slice(1);
 const structItems = live.map((sv) => ({
   id: `s:${sv.leaseId}`,
+  // This version's own graph, numbered like its list of lemmas. No author: votes are blind.
+  graph: {
+    root: sv.rootId,
+    nodes: sv.order.map((nid, i) => {
+      const n = sv.structure.nodes.find((x) => x.id === nid)!;
+      return { id: nid, deps: sv.deps[nid] ?? [], drafted: false, label: nid === sv.rootId ? 'Theorem' : String(i + 1), hover: `${nid === sv.rootId ? 'Theorem' : KIND(n.kind)} (${n.title})` };
+    }),
+  },
   nodes: sv.order.map((nid) => {
     const n = sv.structure.nodes.find((x) => x.id === nid)!;
     return { kind: n.kind, title: n.title, html: sv.statementHtml[nid], lean: sv.lean[nid] };
@@ -32,6 +41,11 @@ const structItems = live.map((sv) => ({
 }));
 const wordingItems = Object.entries(proof.wordings).flatMap(([key, w]) =>
   w.all.map((v) => ({ id: `t:${v.leaseId}:${key}`, kind: v.kind, title: v.title, html: v.statementHtml, lean: v.lean })));
+// An explanation pair opens with the claim both versions explain, and its Lean.
+const draftContexts = Object.entries(proof.drafts).flatMap(([key, levels]) => {
+  const w = proof.wordings[key]?.leading;
+  return w ? Object.keys(levels).map((level) => ({ pool: `d:${id}:${key}:${level}`, kind: w.kind, title: w.title, html: w.statementHtml, lean: w.lean })) : [];
+});
 const draftItems = Object.values(proof.drafts).flatMap((levels) =>
   Object.values(levels).flatMap((d) => d!.all.map((v) => ({ id: `d:${v.leaseId}`, html: v.html }))));
 ---
@@ -45,6 +59,7 @@ const draftItems = Object.values(proof.drafts).flatMap((levels) =>
   <div class="wrap" style="padding-top:24px;padding-bottom:48px" data-compare data-desk={DESK_URL} data-proof={id} data-pools={JSON.stringify(pools)}>
     <p class="ui" data-status style="font-size:15px;color:var(--muted)">Loading…</p>
     <h2 class="eyebrow" data-pool hidden></h2>
+    <div data-context-slot hidden style="margin:0 0 20px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--card)"></div>
     <div data-pair hidden style="display:flex;flex-wrap:wrap;gap:28px">
       <article data-side="0" style="flex:1 1 380px;min-width:0;padding:20px 22px;background:var(--panel)"></article>
       <article data-side="1" style="flex:1 1 380px;min-width:0;padding:20px 22px;background:var(--panel)"></article>
@@ -58,15 +73,24 @@ const draftItems = Object.values(proof.drafts).flatMap((levels) =>
 
   {structItems.map((it) => (
     <div data-item={it.id} hidden>
+      <div data-graph-src={JSON.stringify(it.graph)} style="width:100%;height:260px;margin-bottom:16px;border-bottom:1px solid var(--rule)" role="img" aria-label={`Structure with ${it.graph.nodes.length} steps`}></div>
       <ol class="prose" style="margin:0;padding-left:22px">
         {it.nodes.map((n) => (
-          <li style="margin-bottom:10px"><strong style="text-transform:capitalize">{n.kind}</strong> <strong>({n.title}).</strong><div set:html={n.html} /><LeanBlock decls={n.lean} /></li>
+          <li style="margin-bottom:10px"><strong style="text-transform:capitalize">{n.kind}</strong> <strong>({n.title}).</strong><div set:html={n.html} /><LeanBlock decls={n.lean} open /></li>
         ))}
       </ol>
     </div>
   ))}
   {wordingItems.map((it) => (
-    <div data-item={it.id} hidden><div><div class="prose"><strong style="text-transform:capitalize">{it.kind}</strong> <strong>({it.title}).</strong></div><div class="prose" set:html={it.html} /><LeanBlock decls={it.lean} /></div></div>
+    <div data-item={it.id} hidden><div><div class="prose"><strong style="text-transform:capitalize">{it.kind}</strong> <strong>({it.title}).</strong></div><div class="prose" set:html={it.html} /><LeanBlock decls={it.lean} open /></div></div>
+  ))}
+  {draftContexts.map((c) => (
+    <section data-context={c.pool} hidden>
+      <p class="eyebrow" style="margin:0 0 6px">The claim both versions explain</p>
+      <div class="prose"><strong style="text-transform:capitalize">{c.kind}</strong> <strong>({c.title}).</strong></div>
+      <div class="prose" set:html={c.html} />
+      <LeanBlock decls={c.lean} open />
+    </section>
   ))}
   {draftItems.map((it) => <div data-item={it.id} hidden><div class="prose" set:html={it.html} /></div>)}
   <script>import '../../../components/Compare.ts';</script>

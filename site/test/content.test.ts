@@ -284,6 +284,20 @@ describe('build', () => {
     expect(compare).toContain('d:Liiiiiiiiiiii');
     expect(compare).not.toContain('s:Lcccccccccccc');
     expect(compare).not.toContain('<script>alert');
+    // Each structure version carries its own graph (drawn when shown), above its lemmas.
+    const item = (id: string) => compare.slice(compare.indexOf(`data-item="${id}"`), compare.indexOf('</ol>', compare.indexOf(`data-item="${id}"`)));
+    const sb = item('s:Lbbbbbbbbbbbb');
+    expect(sb).toContain('data-graph-src=');
+    expect(sb.indexOf('data-graph-src=')).toBeLessThan(sb.indexOf('<ol'));
+    // Nobody is named while comparing.
+    expect(compare).not.toMatch(/@alice|@bob|\balice\b|\bbob\b/);
+    // Claims and lemmas show their Lean open, not behind a toggle.
+    expect(compare).toContain('<details class="lean" open');
+    expect(compare).not.toMatch(/<details class="lean"(?! open)/);
+    // An explanation pair is introduced by the claim it explains, with that claim's Lean.
+    const ctx = compare.slice(compare.indexOf(`data-context="d:open:${KA}:full"`));
+    expect(ctx.length).toBeLessThan(compare.length);
+    expect(ctx.slice(0, ctx.indexOf('</section>'))).toContain('<details class="lean" open');
     // Each claim shows its Lean statements, on the proof page and beside every version being compared.
     const open = readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8');
     for (const h of [open, compare]) {

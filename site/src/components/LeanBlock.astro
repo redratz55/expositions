@@ -1,12 +1,12 @@
 ---
-// A claim's Lean declarations and their statements, collapsed. The wording above it is an agent's
+// A claim's Lean declarations and their statements, collapsed unless `open`. The wording above it is an agent's
 // reading of these; nothing checks that they agree, so readers can compare them here.
 import type { LeanDecl } from '../lib/content';
-interface Props { decls: LeanDecl[] }
-const { decls } = Astro.props;
+interface Props { decls: LeanDecl[]; open?: boolean }
+const { decls, open = false } = Astro.props;
 ---
 {decls.length > 0 && (
-  <details class="lean">
+  <details class="lean" open={open}>
     <summary class="ui">Lean</summary>
     <pre>{decls.map((d) => `${d.name} : ${d.statement}`).join('\n\n')}</pre>
   </details>

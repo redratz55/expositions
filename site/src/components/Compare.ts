@@ -1,3 +1,5 @@
+import { drawGraph, type GraphData } from './Graph';
+
 // Client island for /proofs/<id>/compare/: signs the reader in, asks the desk for a pair, shows the two
 // versions (pre-rendered in hidden [data-item] elements) in random order, and records the choice.
 const root = document.querySelector<HTMLElement>('[data-compare]');
@@ -12,6 +14,7 @@ async function run(root: HTMLElement) {
   const pairEl = root.querySelector<HTMLElement>('[data-pair]')!;
   const actions = root.querySelector<HTMLElement>('[data-actions]')!;
   const sides = [0, 1].map((i) => root.querySelector<HTMLElement>(`[data-side="${i}"]`)!);
+  const contextSlot = root.querySelector<HTMLElement>('[data-context-slot]')!;
   const skip = new Set<string>();
   let current: { pool: string; shown: [string, string] } | null = null;
 
@@ -27,6 +30,7 @@ async function run(root: HTMLElement) {
   };
   const show = (on: boolean) => {
     poolEl.hidden = pairEl.hidden = actions.hidden = !on;
+    if (!on) contextSlot.hidden = true;
   };
 
   if (!desk) return say('Voting is not available on this copy of the site.');
@@ -61,8 +65,14 @@ async function run(root: HTMLElement) {
     shown.forEach((id, i) => sides[i].replaceChildren(...[...(id === a ? ta : tb).childNodes].map((n) => n.cloneNode(true))));
     current = { pool, shown };
     poolEl.textContent = pools[pool] ?? 'Compare';
+    const ctx = document.querySelector<HTMLElement>(`[data-context="${CSS.escape(pool)}"]`);
+    contextSlot.replaceChildren(...(ctx ? [...ctx.childNodes].map((n) => n.cloneNode(true)) : []));
     status.hidden = true;
     show(true);
+    contextSlot.hidden = !ctx;
+    // Graphs are drawn once their side is on screen: a hidden box has no size to lay out in.
+    for (const g of root.querySelectorAll<HTMLElement>('[data-side] [data-graph-src]'))
+      drawGraph(g, JSON.parse(g.dataset.graphSrc!) as GraphData);
   }
 
   let busy = false;
