@@ -41,6 +41,8 @@ const graphData = lead && rootId && {
     deps: lead.deps[n.id] ?? [],
     drafted: !!draftsFor(n.id)?.full,
     label: n.id === rootId ? 'Theorem' : String(stepNo.get(n.id) ?? ''),
+    // Shown on hover: "Lemma (The Perron root of A is 1)".
+    hover: `${n.id === rootId ? 'Theorem' : n.kind.charAt(0).toUpperCase() + n.kind.slice(1)} (${wordingFor(n.id)?.title ?? n.title})`,
   })),
 };
 const reviewed = new Date(source.verdict.reviewed + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

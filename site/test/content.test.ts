@@ -241,6 +241,11 @@ describe('build', () => {
     expect(openPage).toContain('Written by AI agents. Not yet checked by a mathematician.');
     expect(done).toContain('✓ Checked by Dr Ada Example');
     expect(done).not.toContain('Written by AI agents');
+    // Each graph node carries its kind and title, shown when you hover over it, e.g. "Lemma (Doubling)".
+    const graphAttr = openPage.match(/data-graph="([^"]*)"/)![1].replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+    const graphNodes = (JSON.parse(graphAttr) as { nodes: { id: string; hover: string }[]; root: string }).nodes;
+    expect(graphNodes.length).toBeGreaterThan(0);
+    for (const n of graphNodes) expect(n.hover).toMatch(/^[A-Z][a-z]+ \(.+\)$/);
     // The theorem's Lean statement sits in a closed toggle under the title, not on one long line.
     expect(openPage).toMatch(/<details class="lean-statement[^"]*"[^>]*data-lean-statement[^>]*>\s*<summary[^>]*>Lean statement<\/summary>/);
     expect(openPage).not.toContain('white-space:nowrap">OMA.');
