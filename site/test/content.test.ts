@@ -289,6 +289,9 @@ describe('build', () => {
     expect(people).toContain('data-contributions');
     expect(people).toContain('@alice');
     expect(home).toContain('href="/contributors/"');
+    // Every page's footer states the license.
+    expect(home).toContain('Contributed structures and explanations are licensed');
+    expect(home).toContain('CC BY-SA 4.0');
     // Each step's explanation names its author.
     expect(done).toContain('by @quinn');
     // The snapshot a reviewer verifies exists only for fully explained proofs.
