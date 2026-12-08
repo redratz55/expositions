@@ -1,0 +1,4538 @@
+{
+  "proofId": "itp-entropy-region",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "N0.d24",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype X] [Fintype Y]\n  [inst_3 : DecidableEq X] [inst_4 : DecidableEq Y] (f : Ω → X) (g : X → Y) (y : Y),\n  (∑ x, if g x = y then N0.mass f x else 0) = N0.mass (g ∘ f) y",
+      "deps": [
+        "N0.mass"
+      ]
+    },
+    {
+      "id": "N0.d83",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [Fintype X] [inst_2 : DecidableEq X] (f : Ω → X) (S : Finset X)\n  (F : ℕ),\n  Fintype.card Ω = S.card * F →\n    0 < F →\n      (∀ (x : X), {a | f a = x}.card = if x ∈ S then F else 0) →\n        ∀ (x : X), N0.mass f x = if x ∈ S then (↑S.card)⁻¹ else 0",
+      "deps": [
+        "N0.mass"
+      ]
+    },
+    {
+      "id": "N0.mass",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → {X : Type u_2} → [Fintype Ω] → [DecidableEq X] → (Ω → X) → X → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.mass.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] {inst_1 : DecidableEq X} [inst_2 : DecidableEq X] (f f_1 : Ω → X),\n  f = f_1 → ∀ (x x_1 : X), x = x_1 → N0.mass f x = N0.mass f_1 x_1",
+      "deps": [
+        "N0.mass"
+      ]
+    },
+    {
+      "id": "N1.J",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → (Fin 16 → R) → R",
+      "deps": []
+    },
+    {
+      "id": "N1.P",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → (Fin 16 → R) → R",
+      "deps": []
+    },
+    {
+      "id": "N1.V",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → (Fin 16 → R) → R",
+      "deps": [
+        "N1.J"
+      ]
+    },
+    {
+      "id": "N1.cell",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [Field R] → R → R → N1.d117 R",
+      "deps": [
+        "N1.d117"
+      ]
+    },
+    {
+      "id": "N1.d117",
+      "kind": "def",
+      "statement": "Type u_1 → Type u_1",
+      "deps": []
+    },
+    {
+      "id": "N1.d118",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)},\n  N1.d63 E → ∀ {w : N1.d117 ℝ}, w ∈ E → ∀ {x : ℝ}, 0 < w 4 → 4 * w 3 = x * w 4 → ∃ y, 0 < y ∧ N1.cell x y ∈ E",
+      "deps": [
+        "N1.cell",
+        "N1.d117",
+        "N1.d51",
+        "N1.d63",
+        "N1.d63.add",
+        "N1.d63.scale"
+      ]
+    },
+    {
+      "id": "N1.d119",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)},\n  N1.d63 E →\n    ∀ {x : ℝ},\n      0 < x →\n        ∀ {u v : N1.d117 ℝ},\n          u ∈ E → v ∈ E → 0 < u 3 → 0 < v 3 → 4 * u 3 < x * u 4 → x * v 4 < 4 * v 3 → ∃ y, 0 < y ∧ N1.cell x y ∈ E",
+      "deps": [
+        "N1.cell",
+        "N1.d117",
+        "N1.d118",
+        "N1.d63",
+        "N1.d63.add",
+        "N1.d63.scale"
+      ]
+    },
+    {
+      "id": "N1.d33",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (w : N1.d117 R),\n  N1.J (N1.profile w) = 2 * w 0 - 3 * w 3 - w 4 ∧ N1.V (N1.profile w) = w 4 ∧ N1.P (N1.profile w) = 4 * w 3",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N1.d117",
+        "N1.profile"
+      ]
+    },
+    {
+      "id": "N1.d51",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)}, N1.d63 E → ∀ {a b m : ℝ}, 0 ≤ a → 0 ≤ b → 0 ≤ m → ![a, b, m, 0, 0] ∈ E",
+      "deps": [
+        "N1.d117",
+        "N1.d63",
+        "N1.d63.add",
+        "N1.d63.parity",
+        "N1.d63.privateBits",
+        "N1.d63.scale",
+        "N1.d63.shared"
+      ]
+    },
+    {
+      "id": "N1.d63",
+      "kind": "other",
+      "statement": "Set (N1.d117 ℝ) → Prop",
+      "deps": [
+        "N1.d117",
+        "N1.d63.mk"
+      ]
+    },
+    {
+      "id": "N1.d63.add",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)}, N1.d63 E → ∀ a ∈ E, ∀ b ∈ E, a + b ∈ E",
+      "deps": [
+        "N1.d117",
+        "N1.d63"
+      ]
+    },
+    {
+      "id": "N1.d63.mk",
+      "kind": "other",
+      "statement": "∀ {E : Set (N1.d117 ℝ)},\n  (∀ a ∈ E, ∀ b ∈ E, a + b ∈ E) →\n    (∀ a ∈ E, ∀ (c : ℝ), 0 ≤ c → c • a ∈ E) →\n      ![1, 0, 0, 0, 0] ∈ E → ![0, 1, 0, 0, 0] ∈ E → ![0, 0, 1, 0, 0] ∈ E → N1.d63 E",
+      "deps": [
+        "N1.d117",
+        "N1.d63"
+      ]
+    },
+    {
+      "id": "N1.d63.parity",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)}, N1.d63 E → ![0, 0, 1, 0, 0] ∈ E",
+      "deps": [
+        "N1.d117",
+        "N1.d63"
+      ]
+    },
+    {
+      "id": "N1.d63.privateBits",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)}, N1.d63 E → ![0, 1, 0, 0, 0] ∈ E",
+      "deps": [
+        "N1.d117",
+        "N1.d63"
+      ]
+    },
+    {
+      "id": "N1.d63.scale",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)}, N1.d63 E → ∀ a ∈ E, ∀ (c : ℝ), 0 ≤ c → c • a ∈ E",
+      "deps": [
+        "N1.d117",
+        "N1.d63"
+      ]
+    },
+    {
+      "id": "N1.d63.shared",
+      "kind": "theorem",
+      "statement": "∀ {E : Set (N1.d117 ℝ)}, N1.d63 E → ![1, 0, 0, 0, 0] ∈ E",
+      "deps": [
+        "N1.d117",
+        "N1.d63"
+      ]
+    },
+    {
+      "id": "N1.d64",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (y : ℝ),\n  0 ≤ y →\n    have s := 2 ^ n;\n    have T := 2 ^ s;\n    have x := (1 / 2) ^ (n + 3);\n    have h := N1.profile (N1.cell x y);\n    (2 * T - 1) * N1.V h ≤ N1.J h + ((↑s - 1) * T + 1) * N1.P h → y ≤ (1 / 2) ^ s",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N1.cell",
+        "N1.d33",
+        "N1.profile"
+      ]
+    },
+    {
+      "id": "N1.profile",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → N1.d117 R → Fin 16 → R",
+      "deps": [
+        "N1.d117"
+      ]
+    },
+    {
+      "id": "N1.profile.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : ℕ → Sort u_1) →\n  (x : ℕ) →\n    (Unit → motive 0) →\n      (Unit → motive 1) →\n        (Unit → motive 2) →\n          (Unit → motive 3) →\n            (Unit → motive 4) →\n              (Unit → motive 8) →\n                (Unit → motive 5) →\n                  (Unit → motive 6) →\n                    (Unit → motive 9) →\n                      (Unit → motive 10) →\n                        (Unit → motive 12) →\n                          (Unit → motive 13) →\n                            (Unit → motive 14) →\n                              ((x : ℕ) →\n                                  (x = 0 → False) →\n                                    (x = 1 → False) →\n                                      (x = 2 → False) →\n                                        (x = 3 → False) →\n                                          (x = 4 → False) →\n                                            (x = 8 → False) →\n                                              (x = 5 → False) →\n                                                (x = 6 → False) →\n                                                  (x = 9 → False) →\n                                                    (x = 10 → False) →\n                                                      (x = 12 → False) →\n                                                        (x = 13 → False) → (x = 14 → False) → motive x) →\n                                motive x",
+      "deps": []
+    },
+    {
+      "id": "N10.copy",
+      "kind": "def",
+      "statement": "{I : Type u_3} → {C : Type u_4} → {D : Type u_5} → [Fintype C] → [Fintype D] → (I → C × D → ℝ) → I → C × D → C → ℝ",
+      "deps": [
+        "N10.glue",
+        "N10.marginal"
+      ]
+    },
+    {
+      "id": "N10.d105",
+      "kind": "theorem",
+      "statement": "∀ {Y : Type u_3} [inst : Fintype Y] (p : Y → ℝ), (∀ (y : Y), 0 ≤ p y) → ∑ y, p y = 0 → ∀ (y : Y), p y = 0",
+      "deps": []
+    },
+    {
+      "id": "N10.d16",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {R : Type u_2} [inst : Fintype X] [inst_1 : Fintype R] (p : X → ℝ) (c : R → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (r : R), 0 ≤ c r) →\n      ∑ r, c r = ∑ x, p x →\n        ∑ x, ∑ r, (N10.glue p c x r).negMulLog + (∑ x, p x).negMulLog = ∑ x, (p x).negMulLog + ∑ r, (c r).negMulLog",
+      "deps": [
+        "N10.d105",
+        "N10.glue"
+      ]
+    },
+    {
+      "id": "N10.d28",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {R : Type u_2} [inst : Fintype X] [inst_1 : Fintype R] (p : X → ℝ) (c : R → ℝ),\n  (∀ (r : R), 0 ≤ c r) → ∑ r, c r = ∑ x, p x → ∀ (r : R), ∑ x, N10.glue p c x r = c r",
+      "deps": [
+        "N10.d105",
+        "N10.glue"
+      ]
+    },
+    {
+      "id": "N10.d36",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {R : Type u_2} [inst : Fintype X] [inst_1 : Fintype R] (p : X → ℝ) (c : R → ℝ),\n  (∀ (x : X), 0 ≤ p x) → ∑ r, c r = ∑ x, p x → ∀ (x : X), ∑ r, N10.glue p c x r = p x",
+      "deps": [
+        "N10.d105",
+        "N10.glue"
+      ]
+    },
+    {
+      "id": "N10.d37",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_3} {C : Type u_4} {D : Type u_5} [Fintype I] [inst : Fintype C] [inst_1 : Fintype D] (p : I → C × D → ℝ),\n  (∀ (i : I) (x : C × D), 0 ≤ p i x) →\n    ∀ (i : I), (∀ (x : C × D), ∑ r, N10.copy p i x r = p i x) ∧ ∀ (r : C), ∑ x, N10.copy p i x r = N10.marginal p i r",
+      "deps": [
+        "N10.copy",
+        "N10.d28",
+        "N10.d36",
+        "N10.d43",
+        "N10.marginal"
+      ]
+    },
+    {
+      "id": "N10.d43",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_3} {C : Type u_4} {D : Type u_5} [Fintype I] [inst : Fintype C] [inst_1 : Fintype D] (p : I → C × D → ℝ)\n  (i : I), ∑ c, N10.marginal p i c = ∑ x, p i x",
+      "deps": [
+        "N10.marginal"
+      ]
+    },
+    {
+      "id": "N10.d44",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_3} {C : Type u_4} {D : Type u_5} [inst : Fintype I] [inst_1 : Fintype C] [inst_2 : Fintype D]\n  (p : I → C × D → ℝ),\n  (∀ (i : I) (x : C × D), 0 ≤ p i x) →\n    ((N7.ent fun z => N10.copy p z.1 z.2.1 z.2.2) + N7.ent fun i => ∑ x, p i x) =\n      (N7.ent fun z => p z.1 z.2) + N7.ent fun z => N10.marginal p z.1 z.2",
+      "deps": [
+        "N10.copy",
+        "N10.d16",
+        "N10.d43",
+        "N10.glue",
+        "N10.marginal",
+        "N7.ent"
+      ]
+    },
+    {
+      "id": "N10.d59",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_3} {C : Type u_4} {D : Type u_5} [Fintype I] [inst : Fintype C] [inst_1 : Fintype D] (p : I → C × D → ℝ),\n  (∀ (i : I) (x : C × D), 0 ≤ p i x) → ∀ (i : I) (x : C × D) (r : C), 0 ≤ N10.copy p i x r",
+      "deps": [
+        "N10.copy",
+        "N10.marginal"
+      ]
+    },
+    {
+      "id": "N10.glue",
+      "kind": "def",
+      "statement": "{X : Type u_1} → {R : Type u_2} → [Fintype X] → (X → ℝ) → (R → ℝ) → X → R → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N10.marginal",
+      "kind": "def",
+      "statement": "{I : Type u_3} → {C : Type u_4} → {D : Type u_5} → [Fintype D] → (I → C × D → ℝ) → I → C → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N11.Idx",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N11.add_mem",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {h k : N11.Idx n → ℝ},\n  h ∈ OMA.S_itp_entropy_region.entropicVectors n →\n    k ∈ OMA.S_itp_entropy_region.entropicVectors n → h + k ∈ OMA.S_itp_entropy_region.entropicVectors n",
+      "deps": [
+        "N11.Idx",
+        "N11.d128",
+        "N11.realize",
+        "N11.restr",
+        "N11.vec",
+        "N7.d103",
+        "N7.d121",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N11.d106",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {h : N11.Idx n → ℝ},\n  h ∈ OMA.S_itp_entropy_region.entropicVectors n →\n    ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 → (fun S => t * h S + N7.tag t) ∈ OMA.S_itp_entropy_region.entropicVectors n",
+      "deps": [
+        "N11.Idx",
+        "N11.d128",
+        "N11.realize",
+        "N11.restr",
+        "N11.vec",
+        "N7.d121",
+        "N7.d56",
+        "N7.d57",
+        "N7.flagged",
+        "N7.obs",
+        "N7.tag"
+      ]
+    },
+    {
+      "id": "N11.d11",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {Ω : Type u_1} [inst : Fintype Ω] (f : Ω → Fin n → Fin k) (S : N11.Idx n) (support : Finset (↥↑S → Fin k))\n  (F : ℕ),\n  0 < support.card →\n    0 < F →\n      Fintype.card Ω = support.card * F →\n        (∀ (y : ↥↑S → Fin k), {a | N11.restr S (f a) = y}.card = if y ∈ support then F else 0) →\n          OMA.S_itp_entropy_region.subsetEntropy (N0.mass f) ↑S = N5.bits support.card",
+      "deps": [
+        "N0.d24",
+        "N0.d83",
+        "N0.mass",
+        "N11.Idx",
+        "N11.d128",
+        "N11.restr",
+        "N3.push",
+        "N5.bits",
+        "N5.d41",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N11.d128",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} (p : (Fin n → Fin k) → ℝ) (S : N11.Idx n),\n  OMA.S_itp_entropy_region.subsetEntropy p ↑S = N7.obs p (N11.restr S)",
+      "deps": [
+        "N11.Idx",
+        "N11.restr",
+        "N3.push",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N11.realize",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype X] (p : Ω → ℝ) (r : Ω → Fin n → X),\n  (∀ (a : Ω), 0 ≤ p a) → ∑ a, p a = 1 → N11.vec p r ∈ OMA.S_itp_entropy_region.entropicVectors n",
+      "deps": [
+        "N11.Idx",
+        "N11.d128",
+        "N11.restr",
+        "N11.vec",
+        "N3.d53",
+        "N3.d84",
+        "N3.d99",
+        "N3.push",
+        "N7.d121",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N11.restr",
+      "kind": "def",
+      "statement": "{n : ℕ} → {X : Type u_1} → (S : N11.Idx n) → (Fin n → X) → ↥↑S → X",
+      "deps": [
+        "N11.Idx"
+      ]
+    },
+    {
+      "id": "N11.vec",
+      "kind": "def",
+      "statement": "{n : ℕ} → {Ω : Type u_1} → {X : Type u_2} → [Fintype Ω] → [Fintype X] → (Ω → ℝ) → (Ω → Fin n → X) → N11.Idx n → ℝ",
+      "deps": [
+        "N11.Idx",
+        "N11.restr",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N12.Bound",
+      "kind": "def",
+      "statement": "ℕ → (Fin 16 → ℝ) → Prop",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V"
+      ]
+    },
+    {
+      "id": "N12.coords",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → (ι → Fin 16) → N1.d117 ℝ → ι → ℝ",
+      "deps": [
+        "N1.d117",
+        "N1.profile"
+      ]
+    },
+    {
+      "id": "N12.d107",
+      "kind": "theorem",
+      "statement": "∀ (x : ℝ), Continuous (N1.cell x)",
+      "deps": [
+        "N1.cell",
+        "N1.d117"
+      ]
+    },
+    {
+      "id": "N12.d17",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ) {D : Set (Fin 16 → ℝ)}, (∀ h ∈ D, N12.Bound s h) → ∀ h ∈ closure D, N12.Bound s h",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N12.Bound",
+        "N12.d45"
+      ]
+    },
+    {
+      "id": "N12.d45",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), IsClosed {h | N12.Bound s h}",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N12.Bound"
+      ]
+    },
+    {
+      "id": "N12.d7",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (mask : ι → Fin 16) (A : Set (ι → ℝ)),\n  IsClosed A →\n    N1.d63 {w | N12.coords mask w ∈ A} →\n      (∀ (z : ℝ), 0 < z → ∃ w, N12.coords mask w ∈ A ∧ 0 < w 3 ∧ z * (4 * w 3) < w 4) →\n        (∃ w, N12.coords mask w ∈ A ∧ 0 < w 3 ∧ w 4 ≤ 0) →\n          (∀ (w : N1.d117 ℝ), N12.coords mask w ∈ A → 0 ≤ w 3 → ∀ (s : ℕ), 0 < s → N12.Bound s (N1.profile w)) →\n            ¬N8.d15 A",
+      "deps": [
+        "N1.cell",
+        "N1.d117",
+        "N1.d119",
+        "N1.d63",
+        "N1.d64",
+        "N1.profile",
+        "N12.Bound",
+        "N12.coords",
+        "N12.d107",
+        "N12.d86",
+        "N4.d1",
+        "N4.d9",
+        "N8.d15",
+        "N8.d27"
+      ]
+    },
+    {
+      "id": "N12.d86",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 16), Continuous fun w => N1.profile w k",
+      "deps": [
+        "N1.d117",
+        "N1.profile"
+      ]
+    },
+    {
+      "id": "N13.E",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N13.S",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N13.col",
+      "kind": "def",
+      "statement": "{b d : ℕ} → N13.S b d → N13.E b d",
+      "deps": [
+        "N13.E",
+        "N13.S",
+        "N13.energy"
+      ]
+    },
+    {
+      "id": "N13.d108",
+      "kind": "theorem",
+      "statement": "∀ {b d : ℕ} (x y z t : N13.S b d),\n  N13.col x + N13.col y = N13.col z + N13.col t → ∀ (j : Fin d), ↑(x j) + ↑(y j) = ↑(z j) + ↑(t j)",
+      "deps": [
+        "N13.E",
+        "N13.S",
+        "N13.col",
+        "N13.unwrap"
+      ]
+    },
+    {
+      "id": "N13.d122",
+      "kind": "theorem",
+      "statement": "∀ {b d : ℕ}, Function.Injective N13.col",
+      "deps": [
+        "N13.E",
+        "N13.S",
+        "N13.col",
+        "N13.no_ap"
+      ]
+    },
+    {
+      "id": "N13.d87",
+      "kind": "theorem",
+      "statement": "∀ {b d : ℕ} (s : N13.S b d), N13.energy s ≤ d * b ^ 2",
+      "deps": [
+        "N13.S",
+        "N13.energy"
+      ]
+    },
+    {
+      "id": "N13.edge",
+      "kind": "theorem",
+      "statement": "∀ {b d : ℕ}, Function.Injective fun x => (x.1 + -N13.col x.2, x.1 + N13.col x.2)",
+      "deps": [
+        "N13.E",
+        "N13.S",
+        "N13.col",
+        "N13.d108"
+      ]
+    },
+    {
+      "id": "N13.energy",
+      "kind": "def",
+      "statement": "{b d : ℕ} → N13.S b d → ℕ",
+      "deps": [
+        "N13.S"
+      ]
+    },
+    {
+      "id": "N13.no_ap",
+      "kind": "theorem",
+      "statement": "∀ {b d : ℕ} (x y z : N13.S b d), N13.col x + N13.col y = N13.col z + N13.col z → x = z",
+      "deps": [
+        "N13.E",
+        "N13.S",
+        "N13.col",
+        "N13.d108",
+        "N13.d87",
+        "N13.energy",
+        "N13.unwrap"
+      ]
+    },
+    {
+      "id": "N13.sizes",
+      "kind": "theorem",
+      "statement": "∀ (b d : ℕ), Nat.card (N13.S b d) = (b + 1) ^ d ∧ Nat.card (N13.E b d) = (2 * b + 1) ^ d * (2 * d * b ^ 2 + 1)",
+      "deps": [
+        "N13.E",
+        "N13.S"
+      ]
+    },
+    {
+      "id": "N13.unwrap",
+      "kind": "theorem",
+      "statement": "∀ {m a b : ℕ}, a < m → b < m → ↑a = ↑b → a = b",
+      "deps": []
+    },
+    {
+      "id": "N14.conditional",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {I : Type u_3} [inst_2 : Fintype I]\n  (p : I → X → Y → ℝ),\n  (∀ (i : I) (x : X) (y : Y), 0 ≤ p i x y) →\n    ((N7.ent fun z => p z.1 z.2.1 z.2.2) + N7.ent fun i => ∑ x, ∑ y, p i x y) ≤\n      (N7.ent fun z => ∑ y, p z.1 z.2 y) + N7.ent fun z => ∑ x, p z.1 x z.2",
+      "deps": [
+        "N14.d70",
+        "N7.ent"
+      ]
+    },
+    {
+      "id": "N14.d69",
+      "kind": "theorem",
+      "statement": "∀ {p q : ℝ}, 0 ≤ p → 0 ≤ q → (0 < p → 0 < q) → p.negMulLog + p * Real.log q ≤ q - p",
+      "deps": []
+    },
+    {
+      "id": "N14.d70",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → Y → ℝ),\n  (∀ (x : X) (y : Y), 0 ≤ p x y) →\n    ∑ x, ∑ y, (p x y).negMulLog + (∑ x, ∑ y, p x y).negMulLog ≤\n      ∑ x, (∑ y, p x y).negMulLog + ∑ y, (∑ x, p x y).negMulLog",
+      "deps": [
+        "N10.d105",
+        "N10.d36",
+        "N10.glue",
+        "N14.d69",
+        "N14.en"
+      ]
+    },
+    {
+      "id": "N14.en",
+      "kind": "theorem",
+      "statement": "∀ {Z : Type u_3} [inst : Fintype Z] (v : Z → ℝ), ∑ z, (v z).negMulLog = -∑ z, v z * Real.log (v z)",
+      "deps": []
+    },
+    {
+      "id": "N15.cone",
+      "kind": "def",
+      "statement": "(n : ℕ) → Set (OMA.S_itp_entropy_region.NonemptySubset n → ℝ)",
+      "deps": []
+    },
+    {
+      "id": "N15.copies",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {h : N11.Idx n → ℝ},\n  h ∈ OMA.S_itp_entropy_region.entropicVectors n → ∀ (j : ℕ), (↑j + 1) • h ∈ OMA.S_itp_entropy_region.entropicVectors n",
+      "deps": [
+        "N11.Idx",
+        "N11.add_mem"
+      ]
+    },
+    {
+      "id": "N15.d46",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {h : N11.Idx n → ℝ}, h ∈ OMA.S_itp_entropy_region.entropicVectors n → ∀ {c : ℝ}, 0 ≤ c → c • h ∈ N15.cone n",
+      "deps": [
+        "N11.Idx",
+        "N11.d106",
+        "N15.cone",
+        "N15.copies",
+        "N7.tag"
+      ]
+    },
+    {
+      "id": "N15.d47",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {h : N11.Idx n → ℝ}, h ∈ N15.cone n → ∀ {c : ℝ}, 0 ≤ c → c • h ∈ N15.cone n",
+      "deps": [
+        "N11.Idx",
+        "N15.cone",
+        "N15.d46"
+      ]
+    },
+    {
+      "id": "N15.d71",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {h k : N11.Idx n → ℝ}, h ∈ N15.cone n → k ∈ N15.cone n → h + k ∈ N15.cone n",
+      "deps": [
+        "N11.Idx",
+        "N11.add_mem",
+        "N15.cone"
+      ]
+    },
+    {
+      "id": "N15.normalize",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {h : N11.Idx n → ℝ},\n  h ∈ N15.cone n → ∀ (i : N11.Idx n), 0 < h i → (h i)⁻¹ • h ∈ N15.cone n ∧ ((h i)⁻¹ • h) i = 1",
+      "deps": [
+        "N11.Idx",
+        "N15.cone",
+        "N15.d47"
+      ]
+    },
+    {
+      "id": "N16.CErr",
+      "kind": "def",
+      "statement": "(Fin 16 → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N16.DErr",
+      "kind": "def",
+      "statement": "(Fin 16 → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N16.Icd",
+      "kind": "def",
+      "statement": "(Fin 16 → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N16.U",
+      "kind": "def",
+      "statement": "(Fin 16 → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N16.W",
+      "kind": "def",
+      "statement": "(Fin 16 → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N16.d109",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {w : N1.d117 ℝ}, 0 ≤ w 3 → N16.d89 s (N1.profile w) → N12.Bound s (N1.profile w)",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N1.d117",
+        "N1.profile",
+        "N12.Bound",
+        "N16.Icd",
+        "N16.U",
+        "N16.W",
+        "N16.d89"
+      ]
+    },
+    {
+      "id": "N16.d29",
+      "kind": "theorem",
+      "statement": "∀ (w : N1.d117 ℝ), N16.inflate (N12.coords N16.maskOf w) = N1.profile w",
+      "deps": [
+        "N1.d117",
+        "N1.profile",
+        "N12.coords",
+        "N16.inflate",
+        "N16.maskOf",
+        "N6.code",
+        "N6.d55",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N16.d72",
+      "kind": "theorem",
+      "statement": "∀ {D : Set ({ S // S.Nonempty } → ℝ)} (s : ℕ),\n  (∀ h ∈ D,\n      have H := N16.inflate h;\n      N16.d88 s (N1.J H) (N16.U H) (N16.W H) (N16.Icd H) (N16.CErr H) (N16.DErr H) ∧\n        N16.d88 s (N1.J H) (N16.W H) (N16.U H) (N16.Icd H) (N16.DErr H) (N16.CErr H)) →\n    ∀ {w : N1.d117 ℝ}, N12.coords N16.maskOf w ∈ closure D → 0 ≤ w 3 → N12.Bound s (N1.profile w)",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N1.d117",
+        "N1.profile",
+        "N12.Bound",
+        "N12.coords",
+        "N16.CErr",
+        "N16.DErr",
+        "N16.Icd",
+        "N16.U",
+        "N16.W",
+        "N16.d109",
+        "N16.d29",
+        "N16.d88",
+        "N16.d89",
+        "N16.inflate",
+        "N16.maskOf",
+        "N16.symmetrize",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N16.d88",
+      "kind": "def",
+      "statement": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop",
+      "deps": []
+    },
+    {
+      "id": "N16.d89",
+      "kind": "def",
+      "statement": "ℕ → (Fin 16 → ℝ) → Prop",
+      "deps": [
+        "N1.P",
+        "N1.V",
+        "N16.U",
+        "N16.W"
+      ]
+    },
+    {
+      "id": "N16.inflate",
+      "kind": "def",
+      "statement": "({ S // S.Nonempty } → ℝ) → Fin 16 → ℝ",
+      "deps": [
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N16.maskOf",
+      "kind": "def",
+      "statement": "{ S // S.Nonempty } → Fin 16",
+      "deps": [
+        "N6.code"
+      ]
+    },
+    {
+      "id": "N16.symmetrize",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ) (h : Fin 16 → ℝ),\n  N16.d88 s (N1.J h) (N16.U h) (N16.W h) (N16.Icd h) (N16.CErr h) (N16.DErr h) →\n    N16.d88 s (N1.J h) (N16.W h) (N16.U h) (N16.Icd h) (N16.DErr h) (N16.CErr h) → N16.d89 s h",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N16.CErr",
+        "N16.DErr",
+        "N16.Icd",
+        "N16.U",
+        "N16.W",
+        "N16.d88",
+        "N16.d89"
+      ]
+    },
+    {
+      "id": "N17.d18",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {Ω : Type u_1} [inst : Fintype Ω] [Nonempty Ω] (f : Ω → Fin n → Fin k),\n  (fun S => OMA.S_itp_entropy_region.subsetEntropy (N0.mass f) ↑S) ∈ OMA.S_itp_entropy_region.entropicVectors n",
+      "deps": [
+        "N0.mass",
+        "N11.Idx",
+        "N3.d99",
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N17.d60",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 4), N12.coords N16.maskOf (N6.wt t) ∈ OMA.S_itp_entropy_region.entropicVectors 4",
+      "deps": [
+        "N0.mass",
+        "N1.profile",
+        "N11.Idx",
+        "N11.d11",
+        "N11.restr",
+        "N12.coords",
+        "N16.maskOf",
+        "N17.d18",
+        "N5.bits",
+        "N6.code",
+        "N6.counts",
+        "N6.d42",
+        "N6.rank",
+        "N6.row",
+        "N6.view",
+        "N6.wt"
+      ]
+    },
+    {
+      "id": "N18.d12",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), N18.d73 k) →\n  ∀ (z : ℝ),\n    0 < z → ∃ w, N12.coords N16.maskOf w ∈ OMA.S_itp_entropy_region.entropicVectors 4 ∧ 0 < w 3 ∧ z * (4 * w 3) < w 4",
+      "deps": [
+        "N0.mass",
+        "N1.d117",
+        "N11.Idx",
+        "N11.d11",
+        "N11.restr",
+        "N12.coords",
+        "N16.maskOf",
+        "N17.d18",
+        "N18.d30",
+        "N18.d73",
+        "N5.bits",
+        "N5.d21",
+        "N5.supportCard",
+        "N5.weights",
+        "N9.d104",
+        "N9.d22",
+        "N9.modulus",
+        "N9.size",
+        "N9.thresholds"
+      ]
+    },
+    {
+      "id": "N18.d30",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N18.d48",
+      "kind": "theorem",
+      "statement": "∀ (a : N1.d117 ℝ) (c : ℝ), N12.coords N16.maskOf (c • a) = c • N12.coords N16.maskOf a",
+      "deps": [
+        "N1.d117",
+        "N1.profile",
+        "N12.coords",
+        "N16.maskOf"
+      ]
+    },
+    {
+      "id": "N18.d61",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), N18.d73 k) → ∀ (z : ℝ), 0 < z → ∃ w, N12.coords N16.maskOf w ∈ N15.cone 4 ∧ 0 < w 3 ∧ z * (4 * w 3) < w 4",
+      "deps": [
+        "N1.d117",
+        "N12.coords",
+        "N15.cone",
+        "N16.maskOf",
+        "N18.d12",
+        "N18.d73"
+      ]
+    },
+    {
+      "id": "N18.d62",
+      "kind": "theorem",
+      "statement": "N1.d63 {w | N12.coords N16.maskOf w ∈ N15.cone 4}",
+      "deps": [
+        "N1.d117",
+        "N1.d63",
+        "N1.d63.mk",
+        "N12.coords",
+        "N15.cone",
+        "N15.d47",
+        "N15.d71",
+        "N16.maskOf",
+        "N17.d60",
+        "N18.d48",
+        "N18.d74",
+        "N6.wt"
+      ]
+    },
+    {
+      "id": "N18.d73",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "N11.Idx",
+        "N11.restr",
+        "N16.maskOf",
+        "N18.d30",
+        "N5.supportCard",
+        "N9.modulus",
+        "N9.size"
+      ]
+    },
+    {
+      "id": "N18.d74",
+      "kind": "theorem",
+      "statement": "∀ (a b : N1.d117 ℝ), N12.coords N16.maskOf (a + b) = N12.coords N16.maskOf a + N12.coords N16.maskOf b",
+      "deps": [
+        "N1.d117",
+        "N1.profile",
+        "N12.coords",
+        "N16.maskOf"
+      ]
+    },
+    {
+      "id": "N18.d8",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), N18.d73 k) →\n  N18.d90 → ¬OMA.S_itp_entropy_region.IsSemialgebraic (closure (OMA.S_itp_entropy_region.entropicVectors 4))",
+      "deps": [
+        "N1.d117",
+        "N12.coords",
+        "N12.d7",
+        "N16.d72",
+        "N16.maskOf",
+        "N17.d60",
+        "N18.d61",
+        "N18.d62",
+        "N18.d73",
+        "N18.d90",
+        "N6.wt"
+      ]
+    },
+    {
+      "id": "N18.d90",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": [
+        "N1.J",
+        "N16.CErr",
+        "N16.DErr",
+        "N16.Icd",
+        "N16.U",
+        "N16.W",
+        "N16.d88",
+        "N16.inflate"
+      ]
+    },
+    {
+      "id": "N19.arrayOf",
+      "kind": "def",
+      "statement": "(N11.Idx 4 → ℝ) → N19.d129",
+      "deps": [
+        "N11.Idx",
+        "N16.inflate",
+        "N19.d129"
+      ]
+    },
+    {
+      "id": "N19.cert0",
+      "kind": "def",
+      "statement": "N19.d129 → ℝ",
+      "deps": [
+        "N19.d129",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.cert1",
+      "kind": "def",
+      "statement": "N19.d129 → ℝ",
+      "deps": [
+        "N19.d129",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.cert2",
+      "kind": "def",
+      "statement": "N19.d129 → ℝ",
+      "deps": [
+        "N19.d129",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.coefficients",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), N19.u (s + 1) = 2 * N19.u s + 1 ∧ N19.d (s + 1) = 2 * N19.d s + N19.u s",
+      "deps": [
+        "N19.d",
+        "N19.u"
+      ]
+    },
+    {
+      "id": "N19.copyLaw",
+      "kind": "def",
+      "statement": "N19.d129 → Prop",
+      "deps": [
+        "N19.d129",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.d",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N19.d10",
+      "kind": "theorem",
+      "statement": "∀ {D : Set N19.d129}, N19.d75 D → ∀ (s : ℕ), ∀ h ∈ D, 0 ≤ N19.gap h 1 2 4 8 (N19.u s) (N19.d s) 1",
+      "deps": [
+        "N19.coefficients",
+        "N19.copyLaw",
+        "N19.d",
+        "N19.d129",
+        "N19.d6",
+        "N19.d75",
+        "N19.d75.base",
+        "N19.d75.extendCopy",
+        "N19.d91",
+        "N19.elemental",
+        "N19.err",
+        "N19.gap",
+        "N19.groupH",
+        "N19.mi",
+        "N19.step",
+        "N19.u"
+      ]
+    },
+    {
+      "id": "N19.d129",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "N19.d130",
+      "kind": "def",
+      "statement": "Set N19.d129",
+      "deps": [
+        "N19.arrayOf",
+        "N19.d129",
+        "N19.groupH"
+      ]
+    },
+    {
+      "id": "N19.d38",
+      "kind": "theorem",
+      "statement": "∀ (H : N19.d129),\n  N19.copyLaw H →\n    ∀ (u d : ℝ),\n      N19.gap H 1 2 4 8 (2 * u + 1) (2 * d + u) 1 =\n        N19.gap H 17 18 24 4 u d 1 + N19.gap H 17 18 20 8 u d 1 + u * N19.cert0 H + d * N19.cert1 H + N19.cert2 H",
+      "deps": [
+        "N19.cert0",
+        "N19.cert1",
+        "N19.cert2",
+        "N19.copyLaw",
+        "N19.d129",
+        "N19.gap",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.d39",
+      "kind": "theorem",
+      "statement": "∀ (H : Fin 16 → ℝ),\n  H 0 = 0 →\n    ∀ (s : ℕ) (sw : Bool),\n      have h := fun i => H (Fin.ofNat 16 i);\n      have c := if sw = true then 8 else 4;\n      have e := if sw = true then 4 else 8;\n      0 ≤ N19.gap h 1 2 c e (N19.u s) (N19.d s) 1 ↔\n        N16.d88 s (N1.J H) (if sw = true then N16.W H else N16.U H) (if sw = true then N16.U H else N16.W H) (N16.Icd H)\n          (if sw = true then N16.DErr H else N16.CErr H) (if sw = true then N16.CErr H else N16.DErr H)",
+      "deps": [
+        "N1.J",
+        "N16.CErr",
+        "N16.DErr",
+        "N16.Icd",
+        "N16.U",
+        "N16.W",
+        "N16.d88",
+        "N19.d",
+        "N19.d129",
+        "N19.err",
+        "N19.gap",
+        "N19.mi",
+        "N19.u"
+      ]
+    },
+    {
+      "id": "N19.d6",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), 0 ≤ N19.u s ∧ 0 ≤ N19.d s",
+      "deps": [
+        "N19.coefficients",
+        "N19.d",
+        "N19.u"
+      ]
+    },
+    {
+      "id": "N19.d75",
+      "kind": "other",
+      "statement": "Set N19.d129 → Prop",
+      "deps": [
+        "N19.d129",
+        "N19.d75.mk"
+      ]
+    },
+    {
+      "id": "N19.d75.base",
+      "kind": "theorem",
+      "statement": "∀ {D : Set N19.d129}, N19.d75 D → ∀ h ∈ D, 0 ≤ N19.mi h 1 2 4",
+      "deps": [
+        "N19.d129",
+        "N19.d75",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.d75.extendCopy",
+      "kind": "theorem",
+      "statement": "∀ {D : Set N19.d129},\n  N19.d75 D →\n    ∀ h ∈ D,\n      ∃ H,\n        N19.copyLaw H ∧\n          N19.elemental H ∧ (∀ i < 16, H i = h i) ∧ N19.groupH H 17 18 24 4 ∈ D ∧ N19.groupH H 17 18 20 8 ∈ D",
+      "deps": [
+        "N19.copyLaw",
+        "N19.d129",
+        "N19.d75",
+        "N19.elemental",
+        "N19.groupH"
+      ]
+    },
+    {
+      "id": "N19.d75.mk",
+      "kind": "other",
+      "statement": "∀ {D : Set N19.d129},\n  (∀ h ∈ D, 0 ≤ N19.mi h 1 2 4) →\n    (∀ h ∈ D,\n        ∃ H,\n          N19.copyLaw H ∧\n            N19.elemental H ∧ (∀ i < 16, H i = h i) ∧ N19.groupH H 17 18 24 4 ∈ D ∧ N19.groupH H 17 18 20 8 ∈ D) →\n      N19.d75 D",
+      "deps": [
+        "N19.copyLaw",
+        "N19.d129",
+        "N19.d75",
+        "N19.elemental",
+        "N19.groupH",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.d91",
+      "kind": "theorem",
+      "statement": "∀ (H : N19.d129) (a b c e : ℕ) (v w : ℝ), N19.gap (N19.groupH H a b c e) 1 2 4 8 v w 1 = N19.gap H a b c e v w 1",
+      "deps": [
+        "N19.d129",
+        "N19.err",
+        "N19.gap",
+        "N19.groupH",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.elemental",
+      "kind": "def",
+      "statement": "N19.d129 → Prop",
+      "deps": [
+        "N19.d129",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.err",
+      "kind": "def",
+      "statement": "N19.d129 → ℕ → ℕ → ℕ → ℝ",
+      "deps": [
+        "N19.d129",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.finiteDFZ",
+      "kind": "theorem",
+      "statement": "N19.d75 N19.d130 → N18.d90",
+      "deps": [
+        "N1.J",
+        "N16.CErr",
+        "N16.DErr",
+        "N16.Icd",
+        "N16.U",
+        "N16.W",
+        "N16.d88",
+        "N16.inflate",
+        "N18.d90",
+        "N19.arrayOf",
+        "N19.d",
+        "N19.d10",
+        "N19.d129",
+        "N19.d130",
+        "N19.d39",
+        "N19.d75",
+        "N19.d91",
+        "N19.gap",
+        "N19.groupH",
+        "N19.u",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N19.gap",
+      "kind": "def",
+      "statement": "N19.d129 → ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → ℝ",
+      "deps": [
+        "N19.d129",
+        "N19.err",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.groupH",
+      "kind": "def",
+      "statement": "N19.d129 → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ",
+      "deps": [
+        "N19.d129"
+      ]
+    },
+    {
+      "id": "N19.mi",
+      "kind": "def",
+      "statement": "N19.d129 → ℕ → ℕ → ℕ → ℝ",
+      "deps": [
+        "N19.d129"
+      ]
+    },
+    {
+      "id": "N19.step",
+      "kind": "theorem",
+      "statement": "∀ (H : N19.d129),\n  N19.copyLaw H →\n    N19.elemental H →\n      ∀ (u d : ℝ),\n        0 ≤ u →\n          0 ≤ d →\n            0 ≤ N19.gap H 17 18 24 4 u d 1 →\n              0 ≤ N19.gap H 17 18 20 8 u d 1 → 0 ≤ N19.gap H 1 2 4 8 (2 * u + 1) (2 * d + u) 1",
+      "deps": [
+        "N19.cert0",
+        "N19.cert1",
+        "N19.cert2",
+        "N19.copyLaw",
+        "N19.d129",
+        "N19.d38",
+        "N19.elemental",
+        "N19.gap",
+        "N19.mi"
+      ]
+    },
+    {
+      "id": "N19.u",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N2.d127",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), (2 ^ (4 * h)) ^ (4 * h) = 2 ^ (16 * h ^ 2)",
+      "deps": []
+    },
+    {
+      "id": "N2.d14",
+      "kind": "theorem",
+      "statement": "∀ (k q : ℕ),\n  2 ≤ q →\n    have h := 4 * k + 3;\n    have d := 4 * h;\n    have b := 2 ^ d;\n    have r := b ^ d;\n    have m := (2 * b - 1) ^ d * (2 * d * (b - 1) ^ 2 + 1);\n    q * m ^ (4 * k + 2) < (q - 1) * r ^ (4 * k + 3)",
+      "deps": [
+        "N2.d127",
+        "N2.d34",
+        "N2.d52",
+        "N2.overhead",
+        "N2.regroup"
+      ]
+    },
+    {
+      "id": "N2.d34",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), 2 ^ (2 * h) * (2 ^ (4 * h) * (2 ^ (4 * h)) ^ 2) = 2 ^ (14 * h)",
+      "deps": []
+    },
+    {
+      "id": "N2.d52",
+      "kind": "theorem",
+      "statement": "∀ (a b n : ℕ), 2 * (2 ^ a * 2 ^ b) ^ n = 2 ^ ((a + b) * n + 1)",
+      "deps": []
+    },
+    {
+      "id": "N2.overhead",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), 8 * (j + 3) + 1 ≤ 2 ^ (2 * (j + 3))",
+      "deps": []
+    },
+    {
+      "id": "N2.regroup",
+      "kind": "theorem",
+      "statement": "∀ (b d a : ℕ), (2 * b) ^ d * (a * b ^ 2) = b ^ d * (a * (2 ^ d * b ^ 2))",
+      "deps": []
+    },
+    {
+      "id": "N20.chart",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {Ω' : Type u_2} {X : Type u_3} (e : Ω ≃ Ω') (f : Ω' → X) {n : ℕ}, N20.d123 f n → N20.d123 (f ∘ ⇑e) n",
+      "deps": [
+        "N20.d123"
+      ]
+    },
+    {
+      "id": "N20.const",
+      "kind": "theorem",
+      "statement": "∀ (Ω : Type u_1), N20.d123 (fun x => ()) (Nat.card Ω)",
+      "deps": [
+        "N20.d123"
+      ]
+    },
+    {
+      "id": "N20.d123",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → {X : Type u_2} → (Ω → X) → ℕ → Prop",
+      "deps": [
+        "N20.mult"
+      ]
+    },
+    {
+      "id": "N20.d124",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} {f : Ω → X}, Function.Injective f → N20.d123 f 1",
+      "deps": [
+        "N20.d123",
+        "N20.ident",
+        "N20.same"
+      ]
+    },
+    {
+      "id": "N20.histogram",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [Nonempty Ω] [inst_2 : DecidableEq X] (f : Ω → X) (n : ℕ),\n  N20.d123 f n →\n    have s := Finset.image f Finset.univ;\n    0 < s.card ∧ 0 < n ∧ Fintype.card Ω = s.card * n ∧ ∀ (y : X), {x | f x = y}.card = if y ∈ s then n else 0",
+      "deps": [
+        "N20.d123",
+        "N20.mult"
+      ]
+    },
+    {
+      "id": "N20.ident",
+      "kind": "theorem",
+      "statement": "∀ (Ω : Type u_1), N20.d123 id 1",
+      "deps": [
+        "N20.d123",
+        "N20.mult"
+      ]
+    },
+    {
+      "id": "N20.ignoreLeft",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {Ξ : Type u_2} {Y : Type u_3} {g : Ξ → Y} {n : ℕ},\n  N20.d123 g n → N20.d123 (fun x => g x.2) (Nat.card Ω * n)",
+      "deps": [
+        "N20.const",
+        "N20.d123",
+        "N20.product",
+        "N20.same"
+      ]
+    },
+    {
+      "id": "N20.ignoreRight",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {Ξ : Type u_2} {X : Type u_3} {f : Ω → X} {n : ℕ},\n  N20.d123 f n → N20.d123 (fun x => f x.1) (n * Nat.card Ξ)",
+      "deps": [
+        "N20.const",
+        "N20.d123",
+        "N20.product",
+        "N20.same"
+      ]
+    },
+    {
+      "id": "N20.mult",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → {X : Type u_2} → (Ω → X) → Ω → ℕ",
+      "deps": []
+    },
+    {
+      "id": "N20.product",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {Ξ : Type u_2} {X : Type u_3} {Y : Type u_4} {f : Ω → X} {g : Ξ → Y} {m n : ℕ},\n  N20.d123 f m → N20.d123 g n → N20.d123 (Prod.map f g) (m * n)",
+      "deps": [
+        "N20.d123",
+        "N20.mult"
+      ]
+    },
+    {
+      "id": "N20.same",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} {Y : Type u_3} {f : Ω → X} {g : Ω → Y} {n : ℕ},\n  (∀ (x y : Ω), f x = f y ↔ g x = g y) → N20.d123 g n → N20.d123 f n",
+      "deps": [
+        "N20.d123"
+      ]
+    },
+    {
+      "id": "N20.tagged",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_1} {Ω : Type u_2} {X : Type u_3} (f : I → Ω → X) {n : ℕ},\n  (∀ (i : I), N20.d123 (f i) n) → N20.d123 (fun x => (x.1, f x.1 x.2)) n",
+      "deps": [
+        "N20.d123",
+        "N20.mult"
+      ]
+    },
+    {
+      "id": "N21.H",
+      "kind": "def",
+      "statement": "{Ω X : Type} → [Fintype Ω] → [Fintype X] → {n : ℕ} → (Ω → ℝ) → (Ω → Fin n → X) → ℕ → ℝ",
+      "deps": [
+        "N21.mask",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N21.d110",
+      "kind": "theorem",
+      "statement": "∀ {Ω X Y : Type} [inst : Fintype Ω] [inst_1 : Fintype X] [inst_2 : Fintype Y] (p : Ω → ℝ) (f : Ω → X) (g : Ω → Y),\n  (∀ (a b : Ω), f a = f b ↔ g a = g b) → N7.obs p f = N7.obs p g",
+      "deps": [
+        "N7.d121",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N21.d111",
+      "kind": "theorem",
+      "statement": "∀ {Ω X Y : Type} [inst : Fintype Ω] [inst_1 : Fintype X] [inst_2 : Fintype Y] (p : Ω → ℝ) (f : Ω → X) (g : X → Y),\n  N7.obs (N3.push p f) g = N7.obs p (g ∘ f)",
+      "deps": [
+        "N3.d84",
+        "N3.push",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N21.d112",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [Fintype Ω] [Fintype X] {n : ℕ} (r : Ω → Fin n → X) (a b : ℕ) (x y : Ω),\n  N21.mask r (a ||| b) x = N21.mask r (a ||| b) y ↔ N21.mask r a x = N21.mask r a y ∧ N21.mask r b x = N21.mask r b y",
+      "deps": [
+        "N21.d125",
+        "N21.mask"
+      ]
+    },
+    {
+      "id": "N21.d125",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [Fintype Ω] [Fintype X] {n : ℕ} (r : Ω → Fin n → X) (m : ℕ) (x y : Ω),\n  N21.mask r m x = N21.mask r m y ↔ ∀ (j : Fin n), m.testBit ↑j = true → r x j = r y j",
+      "deps": [
+        "N21.mask"
+      ]
+    },
+    {
+      "id": "N21.d76",
+      "kind": "theorem",
+      "statement": "∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (p : X × Y → ℝ), N3.push p Prod.snd = fun y => ∑ x, p (x, y)",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N21.d92",
+      "kind": "theorem",
+      "statement": "∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (p : X × Y → ℝ), N3.push p Prod.fst = fun x => ∑ y, p (x, y)",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N21.d93",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [inst : Fintype Ω] [inst_1 : Fintype X] {n : ℕ} (p : Ω → ℝ),\n  (∀ (x : Ω), 0 ≤ p x) → ∀ (r : Ω → Fin n → X) (a b k : ℕ), 0 ≤ N19.mi (N21.H p r) a b k",
+      "deps": [
+        "N14.conditional",
+        "N19.mi",
+        "N21.H",
+        "N21.d110",
+        "N21.d111",
+        "N21.d112",
+        "N21.d92",
+        "N21.mask",
+        "N21.proj12",
+        "N21.proj13",
+        "N3.d53",
+        "N3.push",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N21.mask",
+      "kind": "def",
+      "statement": "{Ω X : Type} → {n : ℕ} → (Ω → Fin n → X) → ℕ → Ω → Fin n → Option X",
+      "deps": []
+    },
+    {
+      "id": "N21.proj12",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype Z] (p : X × Y × Z → ℝ),\n  (N3.push p fun t => (t.1, t.2.1)) = fun v => ∑ z, p (v.1, v.2, z)",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N21.proj13",
+      "kind": "theorem",
+      "statement": "∀ {X Y Z : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype Z] (p : X × Y × Z → ℝ),\n  (N3.push p fun t => (t.1, t.2.2)) = fun v => ∑ y, p (v.1, y, v.2)",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N22.Row",
+      "kind": "def",
+      "statement": "Type u_5 → Type u_6 → Type u_7 → Type u_8 → Type (max (max u_7 u_6) u_8 u_5)",
+      "deps": []
+    },
+    {
+      "id": "N22.cos",
+      "kind": "def",
+      "statement": "{W : Type u_1} → [inst : AddCommGroup W] → AddSubgroup W → W → Set W",
+      "deps": []
+    },
+    {
+      "id": "N22.d113",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} {E : Type u_2} {S : Type u_3} {T : Type u_4} [inst : AddCommGroup W] [inst_1 : AddCommGroup E]\n  (p : S → E) (L : E → AddSubgroup W) (l : ℕ),\n  (∀ (i : E), Nat.card ↥(L i) = l) → N20.d123 (N22.side p L) (l * (Nat.card S * Nat.card T))",
+      "deps": [
+        "N20.chart",
+        "N20.d123",
+        "N20.ignoreRight",
+        "N20.tagged",
+        "N22.Row",
+        "N22.cos",
+        "N22.point",
+        "N22.side",
+        "N22.sideChart",
+        "N22.single",
+        "N22.tag"
+      ]
+    },
+    {
+      "id": "N22.d131",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} [inst : AddCommGroup W] (K : AddSubgroup W) (x y : W), N22.cos K x = N22.cos K y ↔ x - y ∈ K",
+      "deps": [
+        "N22.cos"
+      ]
+    },
+    {
+      "id": "N22.d31",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} {E : Type u_2} {S : Type u_3} {T : Type u_4} [inst : AddCommGroup W] [inst_1 : AddCommGroup E]\n  (shift : E → T → W) (p : S → E) (L : E → AddSubgroup W),\n  (Function.Injective fun z => shift z.1 z.2) →\n    Function.Injective p → Function.Injective fun x => (x.2.1, N22.point shift x, N22.side p L x)",
+      "deps": [
+        "N22.Row",
+        "N22.point",
+        "N22.side"
+      ]
+    },
+    {
+      "id": "N22.d40",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} {E : Type u_2} {S : Type u_3} {T : Type u_4} [inst : AddCommGroup W] [inst_1 : AddCommGroup E]\n  (shift : E → T → W) (p r : S → E) (L R : E → AddSubgroup W),\n  (Function.Injective fun v => (v.1 + p v.2, v.1 + r v.2)) →\n    (∀ (e : E) (s : S) (t : T), shift e t ∈ L (e + p s)) →\n      (∀ (e : E) (s : S) (t : T), shift e t ∈ R (e + r s)) →\n        N20.d123 (fun x => (N22.point shift x, N22.side p L x, N22.side r R x)) (Nat.card T)",
+      "deps": [
+        "N20.chart",
+        "N20.d123",
+        "N20.ident",
+        "N20.ignoreRight",
+        "N20.same",
+        "N22.Row",
+        "N22.cos",
+        "N22.d131",
+        "N22.point",
+        "N22.side",
+        "N22.tag"
+      ]
+    },
+    {
+      "id": "N22.d77",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} [inst : AddCommGroup W] (K : AddSubgroup W) (a : W), Nat.card { b // b - a ∈ K } = Nat.card ↥K",
+      "deps": []
+    },
+    {
+      "id": "N22.d78",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} {E : Type u_2} {S : Type u_3} {T : Type u_4} [inst : AddCommGroup W] [inst_1 : AddCommGroup E]\n  (shift : E → T → W) (p : S → E) (L : E → AddSubgroup W),\n  (∀ (e : E) (s : S) (t : T), shift e t ∈ L (e + p s)) →\n    N20.d123 (fun x => (N22.point shift x, N22.side p L x)) (Nat.card S * Nat.card T)",
+      "deps": [
+        "N20.chart",
+        "N20.d123",
+        "N20.ident",
+        "N20.ignoreRight",
+        "N20.same",
+        "N20.tagged",
+        "N22.Row",
+        "N22.cos",
+        "N22.d131",
+        "N22.point",
+        "N22.side",
+        "N22.sideChart",
+        "N22.tag"
+      ]
+    },
+    {
+      "id": "N22.d94",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} {E : Type u_2} {S : Type u_3} {T : Type u_4} [inst : AddCommGroup W] [AddCommGroup E]\n  (shift : E → T → W), N20.d123 (N22.point shift) (Nat.card E * (Nat.card S * Nat.card T))",
+      "deps": [
+        "N20.chart",
+        "N20.d123",
+        "N20.ident",
+        "N20.ignoreLeft",
+        "N20.ignoreRight",
+        "N22.Row",
+        "N22.point",
+        "N22.sideChart",
+        "N22.tag"
+      ]
+    },
+    {
+      "id": "N22.d95",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} {E : Type u_2} {S : Type u_3} {T : Type u_4} [inst : AddCommGroup W] [inst_1 : AddCommGroup E]\n  (p r : S → E) (L R : E → AddSubgroup W),\n  (Function.Injective fun v => (v.1 + p v.2, v.1 + r v.2)) →\n    ∀ (l : ℕ),\n      (∀ (e : E) (s : S), Nat.card ↥(L (e + p s) ⊓ R (e + r s)) = l) →\n        N20.d123 (fun x => (N22.side p L x, N22.side r R x)) (l * Nat.card T)",
+      "deps": [
+        "N20.d123",
+        "N20.ignoreRight",
+        "N20.same",
+        "N20.tagged",
+        "N22.Row",
+        "N22.cos",
+        "N22.joint",
+        "N22.side"
+      ]
+    },
+    {
+      "id": "N22.endpoints",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} {E : Type u_2} {S : Type u_3} {T : Type u_4} [inst : AddCommGroup W] [AddCommGroup E]\n  (shift : E → T → W),\n  (Function.Injective fun z => shift z.1 z.2) → N20.d123 (fun x => (x.2.1, N22.point shift x)) (Nat.card S)",
+      "deps": [
+        "N20.chart",
+        "N20.d123",
+        "N20.ident",
+        "N20.ignoreRight",
+        "N20.same",
+        "N22.Row",
+        "N22.point"
+      ]
+    },
+    {
+      "id": "N22.joint",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} [inst : AddCommGroup W] (L R : AddSubgroup W),\n  N20.d123 (fun a => (N22.cos L a, N22.cos R a)) (Nat.card ↥(L ⊓ R))",
+      "deps": [
+        "N20.d123",
+        "N20.mult",
+        "N22.cos",
+        "N22.d131",
+        "N22.d77"
+      ]
+    },
+    {
+      "id": "N22.point",
+      "kind": "def",
+      "statement": "{W : Type u_1} → {E : Type u_2} → {S : Type u_3} → {T : Type u_4} → [AddCommGroup W] → (E → T → W) → N22.Row W E S T → W",
+      "deps": [
+        "N22.Row"
+      ]
+    },
+    {
+      "id": "N22.side",
+      "kind": "def",
+      "statement": "{W : Type u_1} →\n  {E : Type u_2} →\n    {S : Type u_3} →\n      {T : Type u_4} →\n        [inst : AddCommGroup W] → [AddCommGroup E] → (S → E) → (E → AddSubgroup W) → N22.Row W E S T → E × Set W",
+      "deps": [
+        "N22.Row",
+        "N22.cos",
+        "N22.tag"
+      ]
+    },
+    {
+      "id": "N22.sideChart",
+      "kind": "def",
+      "statement": "{W : Type u_1} →\n  {E : Type u_2} →\n    {S : Type u_3} →\n      {T : Type u_4} → [AddCommGroup W] → [AddCommGroup E] → (E → T → W) → (S → E) → N22.Row W E S T ≃ E × W × S × T",
+      "deps": [
+        "N22.Row",
+        "N22.point",
+        "N22.tag"
+      ]
+    },
+    {
+      "id": "N22.single",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} [inst : AddCommGroup W] (K : AddSubgroup W), N20.d123 (N22.cos K) (Nat.card ↥K)",
+      "deps": [
+        "N20.d123",
+        "N22.cos",
+        "N22.d131",
+        "N22.d77"
+      ]
+    },
+    {
+      "id": "N22.tag",
+      "kind": "def",
+      "statement": "{W : Type u_1} → {E : Type u_2} → {S : Type u_3} → {T : Type u_4} → [AddCommGroup E] → (S → E) → N22.Row W E S T → E",
+      "deps": [
+        "N22.Row"
+      ]
+    },
+    {
+      "id": "N23.actual",
+      "kind": "theorem",
+      "statement": "∀ {h : N11.Idx 4 → ℝ},\n  h ∈ OMA.S_itp_entropy_region.entropicVectors 4 →\n    ∃ Ω X x x_1 p r, (∀ (x : Ω), 0 ≤ p x) ∧ ∑ x, p x = 1 ∧ ∀ i < 16, N19.arrayOf h i = N21.H p r i",
+      "deps": [
+        "N11.Idx",
+        "N11.d128",
+        "N11.vec",
+        "N19.arrayOf",
+        "N21.H",
+        "N23.coordinates"
+      ]
+    },
+    {
+      "id": "N23.coordinates",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [inst : Fintype Ω] [inst_1 : Fintype X] (p : Ω → ℝ),\n  ∑ x, p x = 1 → ∀ (r : Ω → Fin 4 → X), ∀ i < 16, N19.arrayOf (N11.vec p r) i = N21.H p r i",
+      "deps": [
+        "N11.restr",
+        "N11.vec",
+        "N19.arrayOf",
+        "N21.H",
+        "N21.d110",
+        "N21.d125",
+        "N21.mask",
+        "N23.d96",
+        "N6.code",
+        "N6.d55",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N23.d114",
+      "kind": "def",
+      "statement": "Set N19.d129",
+      "deps": [
+        "N19.d129",
+        "N21.H"
+      ]
+    },
+    {
+      "id": "N23.d19",
+      "kind": "theorem",
+      "statement": "∀ {g h : N19.d129}, g ∈ N23.d114 → (∀ i < 16, h i = g i) → h ∈ N23.d114",
+      "deps": [
+        "N19.d129",
+        "N21.H",
+        "N23.d114"
+      ]
+    },
+    {
+      "id": "N23.d23",
+      "kind": "theorem",
+      "statement": "N23.d114 = N19.d130",
+      "deps": [
+        "N19.arrayOf",
+        "N19.d129",
+        "N19.d130",
+        "N19.groupH",
+        "N21.H",
+        "N23.actual",
+        "N23.d114",
+        "N23.d19",
+        "N23.d79",
+        "N23.d97"
+      ]
+    },
+    {
+      "id": "N23.d79",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [inst : Fintype Ω] [inst_1 : Fintype X] {n : ℕ} (p : Ω → ℝ) (r : Ω → Fin n → X) (a b c d : ℕ),\n  (∀ (x : Ω), 0 ≤ p x) → ∑ x, p x = 1 → N19.groupH (N21.H p r) a b c d ∈ N23.d114",
+      "deps": [
+        "N19.d129",
+        "N19.groupH",
+        "N21.H",
+        "N21.d110",
+        "N21.d112",
+        "N21.d125",
+        "N21.mask",
+        "N23.d114",
+        "N23.eq4"
+      ]
+    },
+    {
+      "id": "N23.d96",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [inst : Fintype Ω] [inst_1 : Fintype X] (p : Ω → ℝ),\n  ∑ x, p x = 1 → ∀ {n : ℕ} (r : Ω → Fin n → X), N21.H p r 0 = 0",
+      "deps": [
+        "N21.H",
+        "N21.d110",
+        "N21.d125",
+        "N21.mask",
+        "N3.push",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N23.d97",
+      "kind": "theorem",
+      "statement": "∀ {h : N19.d129}, h ∈ N23.d114 → h ∈ N19.d130",
+      "deps": [
+        "N11.realize",
+        "N11.vec",
+        "N19.arrayOf",
+        "N19.d129",
+        "N19.d130",
+        "N19.groupH",
+        "N21.H",
+        "N23.coordinates",
+        "N23.d114"
+      ]
+    },
+    {
+      "id": "N23.eq4",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [Fintype Ω] [Fintype X] (r : Ω → Fin 4 → X) (m : ℕ) (x y : Ω),\n  N21.mask r m x = N21.mask r m y ↔\n    (m.testBit 0 = true → r x 0 = r y 0) ∧\n      (m.testBit 1 = true → r x 1 = r y 1) ∧ (m.testBit 2 = true → r x 2 = r y 2) ∧ (m.testBit 3 = true → r x 3 = r y 3)",
+      "deps": [
+        "N21.d125",
+        "N21.mask"
+      ]
+    },
+    {
+      "id": "N23.eq5",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [Fintype Ω] [Fintype X] (r : Ω → Fin 5 → X) (m : ℕ) (x y : Ω),\n  N21.mask r m x = N21.mask r m y ↔\n    (m.testBit 0 = true → r x 0 = r y 0) ∧\n      (m.testBit 1 = true → r x 1 = r y 1) ∧\n        (m.testBit 2 = true → r x 2 = r y 2) ∧\n          (m.testBit 3 = true → r x 3 = r y 3) ∧ (m.testBit 4 = true → r x 4 = r y 4)",
+      "deps": [
+        "N21.d125",
+        "N21.mask"
+      ]
+    },
+    {
+      "id": "N24.d115",
+      "kind": "other",
+      "statement": "(W E : Type) → Type → Type → [AddCommGroup W] → [AddCommGroup E] → ℕ → ℕ → ℕ → Type",
+      "deps": [
+        "N24.d115.mk"
+      ]
+    },
+    {
+      "id": "N24.d115.L",
+      "kind": "def",
+      "statement": "{W E S T : Type} →\n  [inst : AddCommGroup W] → [inst_1 : AddCommGroup E] → {d q m : ℕ} → N24.d115 W E S T d q m → E → AddSubgroup W",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.R",
+      "kind": "def",
+      "statement": "{W E S T : Type} →\n  [inst : AddCommGroup W] → [inst_1 : AddCommGroup E] → {d q m : ℕ} → N24.d115 W E S T d q m → E → AddSubgroup W",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.colour",
+      "kind": "def",
+      "statement": "{W E S T : Type} → [inst : AddCommGroup W] → [inst_1 : AddCommGroup E] → {d q m : ℕ} → N24.d115 W E S T d q m → S → E",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.colours",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m),\n  Nat.card S = d + 1",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.edge",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m),\n  Function.Injective fun x => (x.1 + -self.colour x.2, x.1 + self.colour x.2)",
+      "deps": [
+        "N24.d115",
+        "N24.d115.colour"
+      ]
+    },
+    {
+      "id": "N24.d115.jump",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m),\n  Function.Injective fun x => self.shift x.1 x.2",
+      "deps": [
+        "N24.d115",
+        "N24.d115.shift"
+      ]
+    },
+    {
+      "id": "N24.d115.labels",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m),\n  Nat.card E = m",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.left_mem",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m) (e : E)\n  (s : S) (t : T), self.shift e t ∈ self.L (e + -self.colour s)",
+      "deps": [
+        "N24.d115",
+        "N24.d115.L",
+        "N24.d115.colour",
+        "N24.d115.shift"
+      ]
+    },
+    {
+      "id": "N24.d115.left_size",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m)\n  (i : E), Nat.card ↥(self.L i) = q ^ (d + 1)",
+      "deps": [
+        "N24.d115",
+        "N24.d115.L"
+      ]
+    },
+    {
+      "id": "N24.d115.mk",
+      "kind": "other",
+      "statement": "{W E S T : Type} →\n  [inst : AddCommGroup W] →\n    [inst_1 : AddCommGroup E] →\n      {d q m : ℕ} →\n        (colour : S → E) →\n          (shift : E → T → W) →\n            (L R : E → AddSubgroup W) →\n              (Function.Injective fun x => (x.1 + -colour x.2, x.1 + colour x.2)) →\n                (Function.Injective fun x => shift x.1 x.2) →\n                  (∀ (e : E) (s : S) (t : T), shift e t ∈ L (e + -colour s)) →\n                    (∀ (e : E) (s : S) (t : T), shift e t ∈ R (e + colour s)) →\n                      (∀ (i : E), Nat.card ↥(L i) = q ^ (d + 1)) →\n                        (∀ (j : E), Nat.card ↥(R j) = q ^ (d + 1)) →\n                          (∀ (e : E) (s : S), Nat.card ↥(L (e + -colour s) ⊓ R (e + colour s)) = q) →\n                            Nat.card W = q ^ (2 * d + 1) →\n                              Nat.card E = m → Nat.card S = d + 1 → Nat.card T = q - 1 → N24.d115 W E S T d q m",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.overlap",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m) (e : E)\n  (s : S), Nat.card ↥(self.L (e + -self.colour s) ⊓ self.R (e + self.colour s)) = q",
+      "deps": [
+        "N24.d115",
+        "N24.d115.L",
+        "N24.d115.R",
+        "N24.d115.colour"
+      ]
+    },
+    {
+      "id": "N24.d115.points",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m),\n  Nat.card W = q ^ (2 * d + 1)",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.right_mem",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m) (e : E)\n  (s : S) (t : T), self.shift e t ∈ self.R (e + self.colour s)",
+      "deps": [
+        "N24.d115",
+        "N24.d115.R",
+        "N24.d115.colour",
+        "N24.d115.shift"
+      ]
+    },
+    {
+      "id": "N24.d115.right_size",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m)\n  (j : E), Nat.card ↥(self.R j) = q ^ (d + 1)",
+      "deps": [
+        "N24.d115",
+        "N24.d115.R"
+      ]
+    },
+    {
+      "id": "N24.d115.scalars",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (self : N24.d115 W E S T d q m),\n  Nat.card T = q - 1",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d115.shift",
+      "kind": "def",
+      "statement": "{W E S T : Type} →\n  [inst : AddCommGroup W] → [inst_1 : AddCommGroup E] → {d q m : ℕ} → N24.d115 W E S T d q m → E → T → W",
+      "deps": [
+        "N24.d115"
+      ]
+    },
+    {
+      "id": "N24.d116",
+      "kind": "def",
+      "statement": "Type → Type → Type",
+      "deps": []
+    },
+    {
+      "id": "N24.d126",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} (f : Ω → Fin 4 → X) (i : Fin 16) (a b : Ω),\n  N24.view f i a = N24.view f i b ↔\n    ((↑i).testBit 0 = true → f a 0 = f b 0) ∧\n      ((↑i).testBit 1 = true → f a 1 = f b 1) ∧\n        ((↑i).testBit 2 = true → f a 2 = f b 2) ∧ ((↑i).testBit 3 = true → f a 3 = f b 3)",
+      "deps": [
+        "N24.view",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N24.fibre",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Fin 16 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "N24.regular",
+      "kind": "theorem",
+      "statement": "∀ {W E S T : Type} [inst : AddCommGroup W] [inst_1 : AddCommGroup E] {d q m : ℕ} (g : N24.d115 W E S T d q m)\n  (i : Fin 16), N20.d123 (N24.view (N24.row g) i) (N24.fibre d q m i)",
+      "deps": [
+        "N20.const",
+        "N20.d123",
+        "N20.d124",
+        "N20.same",
+        "N22.Row",
+        "N22.d113",
+        "N22.d31",
+        "N22.d40",
+        "N22.d78",
+        "N22.d94",
+        "N22.d95",
+        "N22.endpoints",
+        "N22.point",
+        "N22.side",
+        "N24.d115",
+        "N24.d115.L",
+        "N24.d115.R",
+        "N24.d115.colour",
+        "N24.d115.colours",
+        "N24.d115.edge",
+        "N24.d115.jump",
+        "N24.d115.labels",
+        "N24.d115.left_mem",
+        "N24.d115.left_size",
+        "N24.d115.overlap",
+        "N24.d115.points",
+        "N24.d115.right_mem",
+        "N24.d115.right_size",
+        "N24.d115.scalars",
+        "N24.d115.shift",
+        "N24.d116",
+        "N24.d126",
+        "N24.fibre",
+        "N24.row",
+        "N24.view",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N24.row",
+      "kind": "def",
+      "statement": "{W E S T : Type} →\n  [inst : AddCommGroup W] →\n    [inst_1 : AddCommGroup E] → {d q m : ℕ} → N24.d115 W E S T d q m → N22.Row W E S T → Fin 4 → N24.d116 W E",
+      "deps": [
+        "N22.Row",
+        "N22.point",
+        "N22.side",
+        "N24.d115",
+        "N24.d115.L",
+        "N24.d115.R",
+        "N24.d115.colour",
+        "N24.d115.shift",
+        "N24.d116"
+      ]
+    },
+    {
+      "id": "N24.total",
+      "kind": "theorem",
+      "statement": "∀ (d q m : ℕ) (i : Fin 16), N5.supportCard d q m i * N24.fibre d q m i = q ^ (2 * d + 1) * m * (d + 1) * (q - 1)",
+      "deps": [
+        "N24.fibre",
+        "N5.supportCard"
+      ]
+    },
+    {
+      "id": "N24.view",
+      "kind": "def",
+      "statement": "{Ω X : Type} → (Ω → Fin 4 → X) → (i : Fin 16) → Ω → ↥(N6.decode i) → X",
+      "deps": [
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N25.d32",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "N24.d115",
+        "N9.modulus",
+        "N9.size"
+      ]
+    },
+    {
+      "id": "N25.disproof",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), N25.d32 k) →\n  N19.d75 N19.d130 → ¬OMA.S_itp_entropy_region.IsSemialgebraic (closure (OMA.S_itp_entropy_region.entropicVectors 4))",
+      "deps": [
+        "N18.d8",
+        "N19.d130",
+        "N19.d75",
+        "N19.finiteDFZ",
+        "N25.d32",
+        "N25.largeTable"
+      ]
+    },
+    {
+      "id": "N25.largeTable",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), N25.d32 k → N18.d73 k",
+      "deps": [
+        "N11.Idx",
+        "N11.restr",
+        "N16.maskOf",
+        "N18.d30",
+        "N18.d73",
+        "N20.chart",
+        "N20.d123",
+        "N20.histogram",
+        "N20.same",
+        "N22.Row",
+        "N24.d115",
+        "N24.d115.colours",
+        "N24.d115.labels",
+        "N24.d115.points",
+        "N24.d115.scalars",
+        "N24.d116",
+        "N24.fibre",
+        "N24.regular",
+        "N24.row",
+        "N24.total",
+        "N24.view",
+        "N25.d32",
+        "N5.supportCard",
+        "N6.d54",
+        "N6.decode",
+        "N9.d104",
+        "N9.d22",
+        "N9.modulus",
+        "N9.size"
+      ]
+    },
+    {
+      "id": "N26.block",
+      "kind": "def",
+      "statement": "{E K : Type} → [inst : Field K] → (n : ℕ) → (E → K) → Finset E → Submodule K (Fin n → K)",
+      "deps": [
+        "N26.v"
+      ]
+    },
+    {
+      "id": "N26.common",
+      "kind": "theorem",
+      "statement": "∀ {E S : Type} [inst : AddCommGroup E] [Fintype E] [inst_2 : Fintype S] (col : S → E),\n  (∀ (x y z : S), col x + col y = col z + col z → x = z) →\n    ∀ (e : E) (s : S) [inst_3 : DecidableEq E], N26.left col (e + -col s) ∩ N26.right col (e + col s) = {e}",
+      "deps": [
+        "N26.left",
+        "N26.right"
+      ]
+    },
+    {
+      "id": "N26.d80",
+      "kind": "theorem",
+      "statement": "∀ {E K : Type} [inst : Field K] [AddCommGroup E] [Fintype E] [Fintype K] {n : ℕ} (lab : E ↪ K) (F : Finset E),\n  F.card ≤ n → Module.finrank K ↥(N26.block n (⇑lab) F) = F.card",
+      "deps": [
+        "N26.block",
+        "N26.independent",
+        "N26.v"
+      ]
+    },
+    {
+      "id": "N26.d81",
+      "kind": "theorem",
+      "statement": "∀ {E S : Type} [inst : AddCommGroup E] [Fintype E] [inst_2 : Fintype S] (col : S → E) [inst_3 : DecidableEq E],\n  Function.Injective col → ∀ (i : E), (N26.right col i).card = Fintype.card S",
+      "deps": [
+        "N26.right"
+      ]
+    },
+    {
+      "id": "N26.d82",
+      "kind": "theorem",
+      "statement": "∀ {K : Type} [inst : Field K] [Fintype K] {n : ℕ} (V : Submodule K (Fin n → K)),\n  Nat.card ↥V = Nat.card K ^ Module.finrank K ↥V",
+      "deps": []
+    },
+    {
+      "id": "N26.d98",
+      "kind": "theorem",
+      "statement": "∀ {E S : Type} [inst : AddCommGroup E] [Fintype E] [inst_2 : Fintype S] (col : S → E) [inst_3 : DecidableEq E],\n  Function.Injective col → ∀ (i : E), (N26.left col i).card = Fintype.card S",
+      "deps": [
+        "N26.left"
+      ]
+    },
+    {
+      "id": "N26.geometry",
+      "kind": "theorem",
+      "statement": "∀ {E S K : Type} [inst : Field K] [inst_1 : AddCommGroup E] [Fintype E] [inst_3 : Fintype S] [Fintype K] (col : S → E)\n  (d : ℕ),\n  1 ≤ d →\n    ∀ (lab : E ↪ K),\n      Function.Injective col →\n        Fintype.card S = d + 1 →\n          (∀ (x y z : S), col x + col y = col z + col z → x = z) →\n            (Function.Injective fun x => (x.1 + -col x.2, x.1 + col x.2)) →\n              Nonempty (N24.d115 (Fin (2 * d + 1) → K) E S Kˣ d (Nat.card K) (Nat.card E))",
+      "deps": [
+        "N24.d115",
+        "N24.d115.mk",
+        "N26.block",
+        "N26.common",
+        "N26.d80",
+        "N26.d81",
+        "N26.d82",
+        "N26.d98",
+        "N26.left",
+        "N26.right",
+        "N26.v"
+      ]
+    },
+    {
+      "id": "N26.independent",
+      "kind": "theorem",
+      "statement": "∀ {E K : Type} [inst : Field K] [AddCommGroup E] [Fintype E] [Fintype K] {n : ℕ} (lab : E ↪ K) (F : Finset E),\n  F.card ≤ n → LinearIndependent K fun e => N26.v n ⇑lab ↑e",
+      "deps": [
+        "N26.v"
+      ]
+    },
+    {
+      "id": "N26.left",
+      "kind": "def",
+      "statement": "{E S : Type} → [AddCommGroup E] → [Fintype S] → (S → E) → [DecidableEq E] → E → Finset E",
+      "deps": []
+    },
+    {
+      "id": "N26.right",
+      "kind": "def",
+      "statement": "{E S : Type} → [AddCommGroup E] → [Fintype S] → (S → E) → [DecidableEq E] → E → Finset E",
+      "deps": []
+    },
+    {
+      "id": "N26.v",
+      "kind": "def",
+      "statement": "{E K : Type} → [Field K] → (n : ℕ) → (E → K) → E → Fin n → K",
+      "deps": []
+    },
+    {
+      "id": "N27.Five",
+      "kind": "def",
+      "statement": "Type → Type",
+      "deps": []
+    },
+    {
+      "id": "N27.Four",
+      "kind": "def",
+      "statement": "Type → Type",
+      "deps": []
+    },
+    {
+      "id": "N27.clone",
+      "kind": "def",
+      "statement": "{X : Type} → N27.Five X → (X × X) × X",
+      "deps": [
+        "N27.Five"
+      ]
+    },
+    {
+      "id": "N27.d20",
+      "kind": "theorem",
+      "statement": "N19.d75 N23.d114",
+      "deps": [
+        "N19.copyLaw",
+        "N19.d129",
+        "N19.d75",
+        "N19.d75.mk",
+        "N19.elemental",
+        "N19.groupH",
+        "N19.mi",
+        "N21.H",
+        "N21.d93",
+        "N23.d114",
+        "N27.extend"
+      ]
+    },
+    {
+      "id": "N27.disproof",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), N25.d32 k) →\n  ¬OMA.S_itp_entropy_region.IsSemialgebraic (closure (OMA.S_itp_entropy_region.entropicVectors 4))",
+      "deps": [
+        "N18.d8",
+        "N25.d32",
+        "N25.largeTable",
+        "N27.verified"
+      ]
+    },
+    {
+      "id": "N27.extend",
+      "kind": "theorem",
+      "statement": "∀ {Ω X : Type} [inst : Fintype Ω] [inst_1 : Fintype X] (p : Ω → ℝ) (r : Ω → Fin 4 → X),\n  (∀ (x : Ω), 0 ≤ p x) →\n    ∑ x, p x = 1 →\n      ∃ G,\n        N19.copyLaw G ∧\n          N19.elemental G ∧\n            (∀ i < 16, G i = N21.H p r i) ∧ N19.groupH G 17 18 24 4 ∈ N23.d114 ∧ N19.groupH G 17 18 20 8 ∈ N23.d114",
+      "deps": [
+        "N10.copy",
+        "N10.d37",
+        "N10.d44",
+        "N10.d59",
+        "N10.marginal",
+        "N19.copyLaw",
+        "N19.d129",
+        "N19.elemental",
+        "N19.groupH",
+        "N19.mi",
+        "N21.H",
+        "N21.d110",
+        "N21.d111",
+        "N21.d92",
+        "N21.d93",
+        "N21.mask",
+        "N21.proj12",
+        "N21.proj13",
+        "N23.d114",
+        "N23.d79",
+        "N23.eq4",
+        "N23.eq5",
+        "N27.Five",
+        "N27.Four",
+        "N27.clone",
+        "N27.firstC",
+        "N27.five",
+        "N27.orig",
+        "N27.pack",
+        "N3.d25",
+        "N3.d53",
+        "N3.d84",
+        "N3.d99",
+        "N3.push",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N27.firstC",
+      "kind": "def",
+      "statement": "{X : Type} → N27.Four X → (X × X) × X",
+      "deps": [
+        "N27.Four"
+      ]
+    },
+    {
+      "id": "N27.five",
+      "kind": "def",
+      "statement": "{X : Type} → N27.Five X → Fin 5 → X",
+      "deps": [
+        "N27.Five"
+      ]
+    },
+    {
+      "id": "N27.orig",
+      "kind": "def",
+      "statement": "{X : Type} → N27.Five X → N27.Four X",
+      "deps": [
+        "N27.Five",
+        "N27.Four"
+      ]
+    },
+    {
+      "id": "N27.pack",
+      "kind": "def",
+      "statement": "{Ω X : Type} → (Ω → Fin 4 → X) → Ω → N27.Four X",
+      "deps": [
+        "N27.Four"
+      ]
+    },
+    {
+      "id": "N27.verified",
+      "kind": "theorem",
+      "statement": "N18.d90",
+      "deps": [
+        "N18.d90",
+        "N19.d129",
+        "N19.d130",
+        "N19.d75",
+        "N19.finiteDFZ",
+        "N23.d114",
+        "N23.d23",
+        "N27.d20"
+      ]
+    },
+    {
+      "id": "N28.d13",
+      "kind": "theorem",
+      "statement": "¬OMA.S_itp_entropy_region.IsSemialgebraic (closure (OMA.S_itp_entropy_region.entropicVectors 4))",
+      "deps": [
+        "N27.disproof",
+        "N28.d49"
+      ]
+    },
+    {
+      "id": "N28.d49",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), N25.d32 k",
+      "deps": [
+        "N13.E",
+        "N13.S",
+        "N13.col",
+        "N13.d122",
+        "N13.edge",
+        "N13.no_ap",
+        "N13.sizes",
+        "N24.d115",
+        "N25.d32",
+        "N26.geometry",
+        "N9.alphabet",
+        "N9.d104",
+        "N9.digits",
+        "N9.modulus",
+        "N9.size"
+      ]
+    },
+    {
+      "id": "N28.d50",
+      "kind": "theorem",
+      "statement": "∀ (z : ℝ),\n  0 < z →\n    ∃ h ∈ OMA.S_itp_entropy_region.entropicVectors 4,\n      0 < N1.P (N16.inflate h) ∧ z * N1.P (N16.inflate h) < N1.V (N16.inflate h)",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N1.d117",
+        "N1.d33",
+        "N1.profile",
+        "N12.coords",
+        "N16.d29",
+        "N16.inflate",
+        "N16.maskOf",
+        "N18.d12",
+        "N25.largeTable",
+        "N28.d49"
+      ]
+    },
+    {
+      "id": "N3.d25",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] (p : X → ℝ) (f : X → Y),\n  Function.Injective f → ∀ (a : X), N3.push p f (f a) = p a",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N3.d26",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] (p : X → ℝ) (f : X → Y), ∀ y ∉ Set.range f, N3.push p f y = 0",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N3.d53",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] (p : Ω → ℝ),\n  (∀ (a : Ω), 0 ≤ p a) → ∀ (f : Ω → X) (x : X), 0 ≤ N3.push p f x",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N3.d84",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype X] (p : Ω → ℝ) (f : Ω → X)\n  (g : X → Y), N3.push (N3.push p f) g = N3.push p (g ∘ f)",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N3.d85",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {Ξ : Type u_2} {X : Type u_3} {Y : Type u_4} [inst : Fintype Ω] [inst_1 : Fintype Ξ] (p : Ω → ℝ)\n  (q : Ξ → ℝ) (f : Ω → X) (g : Ξ → Y) (x : X) (y : Y),\n  N3.push (fun a => p a.1 * q a.2) (Prod.map f g) (x, y) = N3.push p f x * N3.push q g y",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N3.d99",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype X] (p : Ω → ℝ) (f : Ω → X),\n  ∑ x, N3.push p f x = ∑ a, p a",
+      "deps": [
+        "N3.push"
+      ]
+    },
+    {
+      "id": "N3.push",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → {X : Type u_2} → [Fintype Ω] → (Ω → ℝ) → (Ω → X) → X → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N4.boundedOne",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] (p : Polynomial K),\n  ∃ M, 0 ≤ M ∧ ∀ (x : K), 0 ≤ x → x ≤ 1 → |Polynomial.eval x p| ≤ M",
+      "deps": []
+    },
+    {
+      "id": "N4.boundedTwo",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] (p : Polynomial (Polynomial K)),\n  ∃ M, 0 ≤ M ∧ ∀ (x y : K), 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → |N4.value p x y| ≤ M",
+      "deps": [
+        "N4.boundedOne",
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d0",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {S : Set (K × K)},\n  (∀ (n : ℕ), ∃ y, ((1 / 2) ^ (n + 3), y) ∈ S ∧ 0 < y ∧ y ≤ (1 / 2) ^ 2 ^ n) →\n    ∀ {p : Polynomial (Polynomial K)}, p ≠ 0 → ∃ x y, (x, y) ∈ S ∧ N4.value p x y ≠ 0",
+      "deps": [
+        "N4.d3",
+        "N4.d4",
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d1",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {S : Set (K × K)},\n  (∀ (n : ℕ),\n      have x := (1 / 2) ^ (n + 3);\n      ∃ y, (x, y) ∈ S ∧ 0 < y ∧ y ≤ (1 / 2) ^ 2 ^ n ∧ ∀ (t : K), (x, t) ∈ S → t ≤ y) →\n    ¬N4.d9 S",
+      "deps": [
+        "N4.d0",
+        "N4.d101",
+        "N4.d65",
+        "N4.d9",
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d100",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] (p : Polynomial (Polynomial K))\n  {x y : K}, 0 ≤ x → x ≤ 1 → 0 < N4.value p x y → ∃ e, 0 < e ∧ ∀ (δ : K), 0 < δ → δ < e → 0 < N4.value p x (y + δ)",
+      "deps": [
+        "N4.boundedTwo",
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d101",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K]\n  (qs : List (Polynomial (Polynomial K))) {x y : K},\n  0 ≤ x →\n    x ≤ 1 → (∀ p ∈ qs, 0 < N4.value p x y) → ∃ e, 0 < e ∧ ∀ (δ : K), 0 < δ → δ < e → ∀ p ∈ qs, 0 < N4.value p x (y + δ)",
+      "deps": [
+        "N4.d100",
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d2",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {S : Set (K × K)},\n  (∀ (x y z : K), (x, y) ∈ S → (x, z) ∈ S → y = z) →\n    (∀ (n : ℕ), ∃ y, ((1 / 2) ^ (n + 3), y) ∈ S ∧ 0 < y ∧ y ≤ (1 / 2) ^ 2 ^ n) → ¬N4.d9 S",
+      "deps": [
+        "N4.d0",
+        "N4.d101",
+        "N4.d65",
+        "N4.d9",
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d3",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] {S : Set (K × K)},\n  N4.d35 S → ∀ {p : Polynomial (Polynomial K)}, p ≠ 0 → ∃ x y, (x, y) ∈ S ∧ N4.value p x y ≠ 0",
+      "deps": [
+        "N4.boundedOne",
+        "N4.boundedTwo",
+        "N4.d35",
+        "N4.stripLow",
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d35",
+      "kind": "def",
+      "statement": "{K : Type u_1} → [Field K] → [LinearOrder K] → Set (K × K) → Prop",
+      "deps": []
+    },
+    {
+      "id": "N4.d4",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {S : Set (K × K)},\n  (∀ (n : ℕ), ∃ y, ((1 / 2) ^ (n + 3), y) ∈ S ∧ 0 < y ∧ y ≤ (1 / 2) ^ 2 ^ n) → N4.d35 S",
+      "deps": [
+        "N4.d35"
+      ]
+    },
+    {
+      "id": "N4.d65",
+      "kind": "theorem",
+      "statement": "∀ {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K]\n  (ps : List (Polynomial (Polynomial K))),\n  ∃ p, p ≠ 0 ∧ ∀ (x y : K), N4.value p x y ≠ 0 → ∀ q ∈ ps, q ≠ 0 → N4.value q x y ≠ 0",
+      "deps": [
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.d9",
+      "kind": "def",
+      "statement": "{K : Type u_1} → [Field K] → [LinearOrder K] → Set (K × K) → Prop",
+      "deps": [
+        "N4.value"
+      ]
+    },
+    {
+      "id": "N4.stripLow",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {p : Polynomial R},\n  p ≠ 0 → ∃ d a t, a ≠ 0 ∧ p = Polynomial.X ^ d * (Polynomial.C a + Polynomial.X * t)",
+      "deps": []
+    },
+    {
+      "id": "N4.value",
+      "kind": "def",
+      "statement": "{K : Type u_1} → [inst : Field K] → Polynomial (Polynomial K) → K → K → K",
+      "deps": []
+    },
+    {
+      "id": "N5.bits",
+      "kind": "def",
+      "statement": "ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N5.d21",
+      "kind": "theorem",
+      "statement": "∀ (d q m : ℕ), 2 ≤ q → 0 < m → ∀ (i : Fin 16), N5.bits (N5.supportCard d q m i) = N1.profile (N5.weights d q m) i",
+      "deps": [
+        "N1.profile",
+        "N5.bits",
+        "N5.supportCard",
+        "N5.weights"
+      ]
+    },
+    {
+      "id": "N5.d41",
+      "kind": "theorem",
+      "statement": "∀ {Y : Type u_1} [inst : Fintype Y] [inst_1 : DecidableEq Y] (S : Finset Y),\n  0 < S.card →\n    (∑ y,\n          have p := if y ∈ S then (↑S.card)⁻¹ else 0;\n          -p * Real.log p) /\n        Real.log 2 =\n      N5.bits S.card",
+      "deps": [
+        "N5.bits"
+      ]
+    },
+    {
+      "id": "N5.d5",
+      "kind": "theorem",
+      "statement": "∀ (d q m : ℕ),\n  2 ≤ q →\n    0 < m →\n      ∀ (h : Fin 16 → ℝ),\n        (∀ (i : Fin 16), h i = N5.bits (N5.supportCard d q m i)) →\n          N1.V h = N5.bits (q - 1) - N5.bits q + 3 * N5.bits (d + 1) - 2 * N5.bits m ∧\n            N1.P h = 4 * (N5.bits m - N5.bits (d + 1))",
+      "deps": [
+        "N1.J",
+        "N1.P",
+        "N1.V",
+        "N1.d33",
+        "N1.profile",
+        "N5.bits",
+        "N5.d21",
+        "N5.supportCard",
+        "N5.weights"
+      ]
+    },
+    {
+      "id": "N5.supportCard",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Fin 16 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "N5.weights",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → N1.d117 ℝ",
+      "deps": [
+        "N1.d117",
+        "N5.bits"
+      ]
+    },
+    {
+      "id": "N6.code",
+      "kind": "def",
+      "statement": "Finset (Fin 4) → Fin 16",
+      "deps": []
+    },
+    {
+      "id": "N6.counts",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 4) (S : Finset (Fin 4)),\n  (Finset.image (N6.view t S) Finset.univ).card = 2 ^ N6.rank t (N6.code S) ∧\n    ∀ (a : Fin (if t = 3 then 32 else 8)),\n      {b | N6.view t S b = N6.view t S a}.card * 2 ^ N6.rank t (N6.code S) = if t = 3 then 32 else 8",
+      "deps": [
+        "N6.code",
+        "N6.rank",
+        "N6.view"
+      ]
+    },
+    {
+      "id": "N6.d42",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 4) (i : Fin 16), ↑(N6.rank t i) = N1.profile (N6.wt t) i",
+      "deps": [
+        "N1.profile",
+        "N6.rank",
+        "N6.wt"
+      ]
+    },
+    {
+      "id": "N6.d54",
+      "kind": "theorem",
+      "statement": "∀ (S : Finset (Fin 4)), N6.decode (N6.code S) = S",
+      "deps": [
+        "N6.code",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N6.d55",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 16), N6.code (N6.decode i) = i",
+      "deps": [
+        "N6.code",
+        "N6.decode"
+      ]
+    },
+    {
+      "id": "N6.decode",
+      "kind": "def",
+      "statement": "Fin 16 → Finset (Fin 4)",
+      "deps": []
+    },
+    {
+      "id": "N6.rank",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 16 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "N6.row",
+      "kind": "def",
+      "statement": "(t : Fin 4) → Fin (if t = 3 then 32 else 8) → Fin 4 → Fin 32",
+      "deps": []
+    },
+    {
+      "id": "N6.row.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : ℕ → Sort u_1) →\n  (x : ℕ) →\n    (Unit → motive 0) →\n      (Unit → motive 1) →\n        (Unit → motive 2) → ((x : ℕ) → (x = 0 → False) → (x = 1 → False) → (x = 2 → False) → motive x) → motive x",
+      "deps": []
+    },
+    {
+      "id": "N6.view",
+      "kind": "def",
+      "statement": "(t : Fin 4) → (S : Finset (Fin 4)) → Fin (if t = 3 then 32 else 8) → ↥S → Fin 32",
+      "deps": [
+        "N6.row"
+      ]
+    },
+    {
+      "id": "N6.wt",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 5 → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N6.wt.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : ℕ → ℕ → Sort u_1) →\n  (x x_1 : ℕ) →\n    (Unit → motive 0 0) →\n      (Unit → motive 1 1) →\n        (Unit → motive 2 2) →\n          (Unit → motive 3 0) →\n            (Unit → motive 3 3) →\n              (Unit → motive 3 1) →\n                (Unit → motive 3 2) →\n                  (Unit → motive 3 4) →\n                    ((x x_2 : ℕ) →\n                        (x = 0 → x_2 = 0 → False) →\n                          (x = 1 → x_2 = 1 → False) →\n                            (x = 2 → x_2 = 2 → False) →\n                              (x = 3 → x_2 = 0 → False) →\n                                (x = 3 → x_2 = 3 → False) →\n                                  (x = 3 → x_2 = 1 → False) →\n                                    (x = 3 → x_2 = 2 → False) → (x = 3 → x_2 = 4 → False) → motive x x_2) →\n                      motive x x_1",
+      "deps": []
+    },
+    {
+      "id": "N7.d102",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (q : Y → ℝ),\n  ∑ x, p x = 1 → ∑ y, q y = 1 → (N7.ent fun a => p a.1 * q a.2) = N7.ent p + N7.ent q",
+      "deps": [
+        "N7.ent"
+      ]
+    },
+    {
+      "id": "N7.d103",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {Ξ : Type u_2} {X : Type u_3} {Y : Type u_4} [inst : Fintype Ω] [inst_1 : Fintype Ξ]\n  [inst_2 : Fintype X] [inst_3 : Fintype Y] (p : Ω → ℝ) (q : Ξ → ℝ),\n  ∑ a, p a = 1 →\n    ∑ b, q b = 1 → ∀ (f : Ω → X) (g : Ξ → Y), N7.obs (fun a => p a.1 * q a.2) (Prod.map f g) = N7.obs p f + N7.obs q g",
+      "deps": [
+        "N3.d85",
+        "N3.d99",
+        "N3.push",
+        "N7.d102",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N7.d120",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (p : X → ℝ) (f : X → Y),\n  Function.Injective f → N7.ent (N3.push p f) = N7.ent p",
+      "deps": [
+        "N3.d25",
+        "N3.d26",
+        "N3.push",
+        "N7.ent"
+      ]
+    },
+    {
+      "id": "N7.d121",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype X] [inst_2 : Fintype Y] (p : Ω → ℝ)\n  (f : Ω → X) (g : X → Y), Function.Injective g → N7.obs p (g ∘ f) = N7.obs p f",
+      "deps": [
+        "N3.d84",
+        "N3.push",
+        "N7.d120",
+        "N7.ent",
+        "N7.obs"
+      ]
+    },
+    {
+      "id": "N7.d56",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] (t : ℝ) (p : Ω → ℝ), ∑ a, p a = 1 → ∑ a, N7.flagged t p a = 1",
+      "deps": [
+        "N7.flagged"
+      ]
+    },
+    {
+      "id": "N7.d57",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype X] (p : Ω → ℝ),\n  ∑ a, p a = 1 → ∀ (f : Ω → X) (t : ℝ), N7.obs (N7.flagged t p) (Sum.map f id) = t * N7.obs p f + N7.tag t",
+      "deps": [
+        "N3.d99",
+        "N3.push",
+        "N7.ent",
+        "N7.flagged",
+        "N7.obs",
+        "N7.tag"
+      ]
+    },
+    {
+      "id": "N7.ent",
+      "kind": "def",
+      "statement": "{X : Type u_1} → [Fintype X] → (X → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N7.flagged",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → ℝ → (Ω → ℝ) → Ω ⊕ Unit → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N7.obs",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → {X : Type u_2} → [Fintype Ω] → [Fintype X] → (Ω → ℝ) → (Ω → X) → ℝ",
+      "deps": [
+        "N3.push",
+        "N7.ent"
+      ]
+    },
+    {
+      "id": "N7.tag",
+      "kind": "def",
+      "statement": "ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N8.Bi",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "N8.atPoint",
+      "kind": "def",
+      "statement": "ℝ → ℝ → N8.Bi →+* ℝ",
+      "deps": [
+        "N8.Bi"
+      ]
+    },
+    {
+      "id": "N8.constants",
+      "kind": "def",
+      "statement": "ℝ →+* N8.Bi",
+      "deps": [
+        "N8.Bi"
+      ]
+    },
+    {
+      "id": "N8.d15",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → Set (ι → ℝ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "N8.d27",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (mask : ι → Fin 16) (A : Set (ι → ℝ)),\n  N8.d15 A → N4.d9 {u | (fun i => N1.profile (N1.cell u.1 u.2) (mask i)) ∈ A}",
+      "deps": [
+        "N1.cell",
+        "N1.profile",
+        "N4.d9",
+        "N4.value",
+        "N8.Bi",
+        "N8.d15",
+        "N8.d68",
+        "N8.polyWeights",
+        "N8.preimage"
+      ]
+    },
+    {
+      "id": "N8.d66",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℝ) (p : N8.Bi), (N8.atPoint x y) p = N4.value p x y",
+      "deps": [
+        "N4.value",
+        "N8.Bi",
+        "N8.atPoint"
+      ]
+    },
+    {
+      "id": "N8.d67",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℝ) (j : Fin 5), (N8.atPoint x y) (N8.polyWeights j) = N1.cell x y j",
+      "deps": [
+        "N1.cell",
+        "N8.Bi",
+        "N8.atPoint",
+        "N8.constants",
+        "N8.polyWeights"
+      ]
+    },
+    {
+      "id": "N8.d68",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℝ) (k : Fin 16), N4.value (N1.profile N8.polyWeights k) x y = N1.profile (N1.cell x y) k",
+      "deps": [
+        "N1.cell",
+        "N1.profile",
+        "N4.value",
+        "N8.Bi",
+        "N8.atPoint",
+        "N8.d67",
+        "N8.polyWeights"
+      ]
+    },
+    {
+      "id": "N8.polyWeights",
+      "kind": "def",
+      "statement": "N1.d117 N8.Bi",
+      "deps": [
+        "N1.d117",
+        "N8.Bi",
+        "N8.constants"
+      ]
+    },
+    {
+      "id": "N8.preimage",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (A : Set (ι → ℝ)) (φ : ι → N8.Bi), N8.d15 A → N4.d9 {u | (fun i => N4.value (φ i) u.1 u.2) ∈ A}",
+      "deps": [
+        "N4.d9",
+        "N4.value",
+        "N8.Bi",
+        "N8.atPoint",
+        "N8.constants",
+        "N8.d15"
+      ]
+    },
+    {
+      "id": "N9.alphabet",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "N9.d104",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 0 < N9.size k",
+      "deps": [
+        "N9.alphabet",
+        "N9.digits",
+        "N9.size"
+      ]
+    },
+    {
+      "id": "N9.d22",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), N9.size k < N9.modulus k",
+      "deps": [
+        "N9.alphabet",
+        "N9.digits",
+        "N9.modulus",
+        "N9.size"
+      ]
+    },
+    {
+      "id": "N9.d58",
+      "kind": "theorem",
+      "statement": "∀ (k q m d : ℕ),\n  2 ≤ q →\n    d + 1 < m →\n      q * m ^ (4 * k + 2) < (q - 1) * (d + 1) ^ (4 * k + 3) →\n        0 < N5.weights d q m 3 ∧ ↑k * (4 * N5.weights d q m 3) < N5.weights d q m 4",
+      "deps": [
+        "N5.bits",
+        "N5.weights"
+      ]
+    },
+    {
+      "id": "N9.digits",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "N9.modulus",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "N9.alphabet",
+        "N9.digits"
+      ]
+    },
+    {
+      "id": "N9.size",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "N9.alphabet",
+        "N9.digits"
+      ]
+    },
+    {
+      "id": "N9.thresholds",
+      "kind": "theorem",
+      "statement": "∀ (k q : ℕ),\n  2 ≤ q →\n    0 < N5.weights (N9.size k - 1) q (N9.modulus k) 3 ∧\n      ↑k * (4 * N5.weights (N9.size k - 1) q (N9.modulus k) 3) < N5.weights (N9.size k - 1) q (N9.modulus k) 4",
+      "deps": [
+        "N2.d14",
+        "N5.weights",
+        "N9.d104",
+        "N9.d22",
+        "N9.d58",
+        "N9.modulus",
+        "N9.size"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬OMA.S_itp_entropy_region.IsSemialgebraic (closure (OMA.S_itp_entropy_region.entropicVectors 4))",
+      "deps": [
+        "N28.d13"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidAlgebra.nonAssocSemiring",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddSubgroup",
+    "AddSubgroup.add_mem",
+    "AddSubgroup.instAddSubgroupClass",
+    "AddSubgroup.instMin",
+    "AddSubgroup.instSetLike",
+    "AddSubgroup.sub_mem",
+    "AddSubgroup.toAddSubmonoid",
+    "AddSubgroup.zero_mem",
+    "AddSubgroupClass.toAddSubmonoidClass",
+    "AddSubmonoid",
+    "AddSubmonoid.instSetLike",
+    "AddSubmonoidClass.toZeroMemClass",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "Algebra.toModule",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Archimedean",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.rec",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.choice",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "CompleteLattice.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "ConditionallyCompletePartialOrderSup.toSupSet",
+    "Continuous",
+    "Continuous.add",
+    "Continuous.comp",
+    "Continuous.comp'",
+    "Continuous.const_mul",
+    "Continuous.div_const",
+    "Continuous.fun_sub",
+    "Continuous.prodMk",
+    "Continuous.tendsto",
+    "ContinuousConstSMul.continuous_const_smul",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "DecidableEq",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toNNRatAlgebra",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.mk.congr_simp",
+    "Equiv.subtypeEquiv",
+    "Equiv.subtypeEquivRight",
+    "Equiv.subtypeUnivEquiv",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "Fact.mk",
+    "False",
+    "False.elim",
+    "Field",
+    "Field.henselian",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Tendsto",
+    "Filter.Tendsto.add",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.eventually_lt_const",
+    "Filter.Tendsto.mul",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.mp_mem",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.ofNat",
+    "Fin.ofNat.congr_simp",
+    "Fin.val",
+    "Finite.Set.finite_range",
+    "Finite.of_fintype",
+    "FiniteDimensional.finiteDimensional_pi'",
+    "FiniteDimensional.finiteDimensional_submodule",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_eq_sum_card_image",
+    "Finset.card_eq_zero",
+    "Finset.card_filter",
+    "Finset.card_image_of_injective",
+    "Finset.card_pos",
+    "Finset.card_singleton",
+    "Finset.card_union_add_card_inter",
+    "Finset.card_univ",
+    "Finset.coe_union",
+    "Finset.decidableEq",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInter",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_inter",
+    "Finset.mem_singleton",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.single_le_sum",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_apply",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_div",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_eq_zero_iff_of_nonneg",
+    "Finset.sum_image",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_ite_irrel",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_mul",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_nonneg",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_subset",
+    "Finset.univ",
+    "Finset.univ_inter",
+    "Finset.univ_unique",
+    "Finsupp",
+    "Finsupp.instAddZeroClass",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.card_pi",
+    "Fintype.card_pos",
+    "Fintype.card_prod",
+    "Fintype.card_subtype",
+    "Fintype.card_unique",
+    "Fintype.complete",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.equivFin",
+    "Fintype.linearIndependent_iff",
+    "Fintype.ofFinite",
+    "Fintype.subtypeEq",
+    "Fintype.sum_prod_type",
+    "Fintype.sum_sum_type",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Embedding",
+    "Function.Embedding.injective",
+    "Function.Embedding.nonempty_of_card_le",
+    "Function.Injective",
+    "Function.Injective.comp",
+    "Function.Injective.eq_iff",
+    "Function.LeftInverse",
+    "Function.RightInverse",
+    "Function.algebra",
+    "Function.comp",
+    "Function.hasSMul",
+    "Function.injective_id",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HDiv",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasSolidNorm.orderClosedTopology",
+    "HenselianLocalRing.toIsLocalRing",
+    "IdemSemiring.toSemilatticeSup",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.mul",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsClosed",
+    "IsClosed.csSup_mem",
+    "IsClosed.preimage",
+    "IsDomain.of_isSimpleRing",
+    "IsDomain.toIsCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsFormallyReal.instIsReduced",
+    "IsFormallyReal.instOfIsStrictOrderedRing",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsLocalRing.toNontrivial",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toIsOrderedAddMonoid",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsPrincipalIdealRing.of_isSimpleRing",
+    "IsRegularLocalRing.instOfIsLocalRingOfIsDomainOfIsPrincipalIdealRing",
+    "IsRegularLocalRing.toIsLocalRing",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower.nnrat",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toCharZero",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "IsUnit",
+    "IsUnit.mul_div_cancel_right",
+    "LE",
+    "LE.le",
+    "LE.le.eq_or_lt",
+    "LE.le.lt_of_ne",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearIndependent",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearOrder",
+    "LinearOrder.toDecidableEq",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.flatMap",
+    "List.instMembership",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_flatMap",
+    "List.mem_ofFn",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.ofFn",
+    "List.rec",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_le_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_div",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.add_cons",
+    "Matrix.empty_add_empty",
+    "Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero",
+    "Matrix.smul_cons",
+    "Matrix.smul_empty",
+    "Matrix.tail_cons",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Matrix.vecHead",
+    "Matrix.vecTail",
+    "Max.max",
+    "Membership",
+    "Membership.mem",
+    "Min.min",
+    "Module.Invertible.inst",
+    "Module.Invertible.instFinite",
+    "Module.card_eq_pow_finrank",
+    "Module.finrank",
+    "Module.toDistribMulAction",
+    "Monoid.toMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPolynomial",
+    "MvPolynomial.eval",
+    "MvPolynomial.eval₂Hom",
+    "MvPolynomial.map_eval₂Hom",
+    "NNRat",
+    "NNRat.instContinuousSMulOfIsScalarTowerOfRat",
+    "NNRat.instContinuousSMulRatReal",
+    "NNRat.instSemifield",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Internal.elimOffset",
+    "Nat.Prime",
+    "Nat.Prime.one_lt'",
+    "Nat.Prime.two_le",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add",
+    "Nat.and_self",
+    "Nat.and_zero",
+    "Nat.ble",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_prod",
+    "Nat.card_units",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_eq_zero._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_ite",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_succ",
+    "Nat.cast_sum",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_zero",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.eq_of_mul_eq_mul_right",
+    "Nat.exists_infinite_primes",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAndOp",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instTransLe",
+    "Nat.instTransLeLt",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_lt",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_two_pow_self",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_self",
+    "Nat.mod_succ",
+    "Nat.mul",
+    "Nat.mul_assoc",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_lt_mul_of_pos_left",
+    "Nat.mul_pos",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_and_eq_mod_two",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.one_mod",
+    "Nat.or_assoc",
+    "Nat.or_comm",
+    "Nat.or_self",
+    "Nat.or_zero",
+    "Nat.pow",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_lt_pow_right",
+    "Nat.pow_pos",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le",
+    "Nat.sub_pos_of_lt",
+    "Nat.succ",
+    "Nat.succ_pos",
+    "Nat.testBit",
+    "Nat.testBit_lt_two_pow",
+    "Nat.testBit_or",
+    "Nat.testBit_zero",
+    "Nat.zero_or",
+    "Nat.zero_shiftRight",
+    "Nat.zero_testBit",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.mk",
+    "NeZero.of_gt'",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedAlgebra.toNormedSpace",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toDivisionRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedDivisionRing",
+    "NormedSpace.toModule",
+    "Not",
+    "Not.intro",
+    "OMA.S_itp_entropy_region.IsSemialgebraic",
+    "OMA.S_itp_entropy_region.NonemptySubset",
+    "OMA.S_itp_entropy_region.entropicVectors",
+    "OMA.S_itp_entropy_region.marginalMass",
+    "OMA.S_itp_entropy_region.subsetEntropy",
+    "OMA.S_itp_entropy_region.subsetEntropy._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Order.add_one_le_iff._simp_1",
+    "PUnit.fintype",
+    "PUnit.instUnique",
+    "PUnit.unit",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.Function.module",
+    "Pi.addCommGroup",
+    "Pi.addCommMonoid",
+    "Pi.addGroup",
+    "Pi.addZeroClass",
+    "Pi.continuousAdd'",
+    "Pi.finite",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instIsRightCancelAdd",
+    "Pi.instNeg",
+    "Pi.instSMul",
+    "Pi.instSubsingleton",
+    "Pi.instZero",
+    "Pi.mulAction",
+    "Pi.semiring",
+    "Pi.subtractionMonoid",
+    "Pi.topologicalSpace",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.C_0",
+    "Polynomial.X",
+    "Polynomial.X_mul_divX_add",
+    "Polynomial.charZero",
+    "Polynomial.coeff",
+    "Polynomial.commRing",
+    "Polynomial.commSemiring",
+    "Polynomial.comp",
+    "Polynomial.divX",
+    "Polynomial.eval",
+    "Polynomial.evalEvalRingHom_apply",
+    "Polynomial.evalRingHom",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_comp",
+    "Polynomial.eval_monomial",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_one",
+    "Polynomial.eval_pow",
+    "Polynomial.eval_zero",
+    "Polynomial.induction_on'",
+    "Polynomial.instAdd",
+    "Polynomial.instDecidableEq",
+    "Polynomial.instMul",
+    "Polynomial.instNoZeroDivisors",
+    "Polynomial.instOne",
+    "Polynomial.instZero",
+    "Polynomial.module",
+    "Polynomial.monomial",
+    "Polynomial.recOnHorner",
+    "Polynomial.ring",
+    "Polynomial.semiring",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.ext_iff",
+    "Prod.fst",
+    "Prod.instAdd",
+    "Prod.instAddCommGroup",
+    "Prod.instAddGroup",
+    "Prod.instAddZeroClass",
+    "Prod.instIsRightCancelAdd",
+    "Prod.instNeg",
+    "Prod.instSubtractionMonoid",
+    "Prod.instZero",
+    "Prod.map",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "PseudoMetricSpace.toUniformSpace",
+    "RCLike.toNormedAlgebra",
+    "Rat",
+    "Rat.instCharZero",
+    "Rat.instField",
+    "Rat.instNormedField",
+    "Rat.monoid",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "Real",
+    "Real.commRing",
+    "Real.continuous_negMulLog",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInv",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRCLike",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instSub",
+    "Real.instSupSet",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.le",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_div",
+    "Real.log_inv",
+    "Real.log_le_sub_one_of_pos",
+    "Real.log_lt_log",
+    "Real.log_mul",
+    "Real.log_ne_zero_of_pos_of_ne_one",
+    "Real.log_nonneg",
+    "Real.log_one",
+    "Real.log_pos",
+    "Real.log_pow",
+    "Real.log_zero",
+    "Real.negMulLog",
+    "Real.negMulLog_eq_neg",
+    "Real.negMulLog_mul",
+    "Real.negMulLog_one",
+    "Real.negMulLog_zero",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.ringHom_apply",
+    "Real.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.comp",
+    "RingHom.ext",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "SeminormedAddCommGroup.toAddCommGroup",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedCommRing.toSeminormedRing",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SeparatelyContinuousMul.to_continuousSMul",
+    "Set",
+    "Set.Elem",
+    "Set.Nonempty",
+    "Set.ext",
+    "Set.fintype",
+    "Set.iUnion",
+    "Set.image",
+    "Set.image_union",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instUnion",
+    "Set.mem_iUnion",
+    "Set.mem_image._simp_1",
+    "Set.mem_range._simp_1",
+    "Set.mem_setOf_eq",
+    "Set.ofPred",
+    "Set.range",
+    "Set.rangeFactorization",
+    "SetLike.coe",
+    "SetLike.coe_mem._simp_1",
+    "SetLike.instMembership",
+    "SetLike.mem_coe._simp_1",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Submodule",
+    "Submodule.addCommGroup",
+    "Submodule.addCommMonoid",
+    "Submodule.completeLattice",
+    "Submodule.finrank_sup_add_finrank_inf_eq",
+    "Submodule.idemSemiring",
+    "Submodule.instMin",
+    "Submodule.module",
+    "Submodule.setLike",
+    "Submodule.smul_mem",
+    "Submodule.span",
+    "Submodule.span_union",
+    "Submodule.subset_span",
+    "Submodule.toAddSubgroup",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toInvolutiveNeg",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.exists._simp_1",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Subtype.val_injective",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inl.inj",
+    "Sum.inl.injEq",
+    "Sum.inl_ne_inr",
+    "Sum.inr",
+    "Sum.inr.injEq",
+    "Sum.inr_ne_inl",
+    "Sum.map",
+    "SupSet.sSup",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "UniformSpace.toTopologicalSpace",
+    "Union.union",
+    "Unique.subtypeEq",
+    "Unit",
+    "Unit.unit",
+    "Units",
+    "Units.ext",
+    "Units.ne_zero",
+    "Units.val",
+    "ZMod",
+    "ZMod.card",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.val",
+    "ZMod.val_natCast_of_lt",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "ZeroMemClass.zero_mem._simp_1",
+    "abs",
+    "abs_add_le",
+    "abs_le",
+    "abs_mul",
+    "abs_neg",
+    "abs_nonneg",
+    "abs_of_nonneg",
+    "abs_of_pos",
+    "abs_pos",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_div",
+    "add_le_add",
+    "add_left_cancel",
+    "add_nonneg",
+    "add_pos",
+    "add_right_cancel",
+    "add_smul",
+    "add_sub_cancel",
+    "add_sub_cancel_left",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_assoc",
+    "and_congr",
+    "and_false",
+    "and_self",
+    "and_true",
+    "bne",
+    "bne_self_eq_false",
+    "cast",
+    "closure",
+    "closure_minimal",
+    "commRing_strongRankCondition",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "continuous_add",
+    "continuous_apply",
+    "continuous_const",
+    "continuous_id",
+    "continuous_id'",
+    "continuous_pi",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "div_eq_mul_inv",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_lt_div_iff_of_pos_right",
+    "div_lt_iff₀",
+    "div_mul_cancel₀",
+    "div_ne_zero",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_zero",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "exists_and_left._simp_1",
+    "exists_exists_eq_and",
+    "exists_nat_gt",
+    "exists_pow_lt_of_lt_one",
+    "exists_prop._simp_1",
+    "exists_prop_congr",
+    "false_and",
+    "false_or",
+    "finrank_span_eq_card",
+    "forall_apply_eq_imp_iff",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_exists_index",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "imp_false._simp_1",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instArchimedeanNat",
+    "instBEqOfDecidableEq",
+    "instClosedIciTopology",
+    "instCommSemiringNNRat",
+    "instContinuousConstSMulForall",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instFintypeUnitsOfDecidableEq",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instInhabitedTrue",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTopologicalSpaceProd",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "instTransLELT",
+    "inv_eq_zero._simp_1",
+    "inv_mul_cancel₀",
+    "inv_nonneg",
+    "inv_pow",
+    "isClosed_closure",
+    "isClosed_le",
+    "isUnit_iff_ne_zero._simp_1",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "ite_self",
+    "le_abs_self",
+    "le_csSup",
+    "le_div_iff₀",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_ge",
+    "le_of_not_gt",
+    "le_trans",
+    "left_ne_zero_of_mul",
+    "lt_div_iff₀",
+    "lt_min",
+    "lt_min_iff",
+    "lt_of_le_of_lt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_trans",
+    "map_add",
+    "map_mul",
+    "map_ofNat",
+    "map_sub",
+    "map_zero",
+    "mem_closure_of_tendsto",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_eq_zero",
+    "mul_eq_zero._simp_1",
+    "mul_inv_cancel_left₀",
+    "mul_inv_cancel₀",
+    "mul_ite",
+    "mul_le_mul",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_le_of_le_one_right",
+    "mul_left_cancel₀",
+    "mul_left_comm",
+    "mul_lt_mul_of_pos_right",
+    "mul_ne_zero",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_nonpos_of_nonneg_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "mul_right_cancel₀",
+    "mul_self_nonneg",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_add_cancel",
+    "neg_add_cancel_right",
+    "neg_div_self",
+    "neg_eq_zero",
+    "neg_inj",
+    "neg_mul",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_zero",
+    "nhds",
+    "noConfusion_of_Nat",
+    "normedAlgebraRat",
+    "not_exists._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "not_not_intro",
+    "not_or._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_div_mul_eq_div",
+    "one_le_pow₀",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "one_smul",
+    "or_self",
+    "or_true",
+    "outParam",
+    "pow_add",
+    "pow_eq_zero_iff'._simp_1",
+    "pow_eq_zero_iff._simp_1",
+    "pow_le_one₀",
+    "pow_le_pow_of_le_one",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_nonneg",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "right_ne_zero_of_mul",
+    "sq_nonneg",
+    "sub_add_cancel",
+    "sub_add_sub_cancel",
+    "sub_div",
+    "sub_eq_zero_of_eq",
+    "sub_ne_zero",
+    "sub_nonneg",
+    "sub_pos",
+    "sub_right_inj",
+    "sub_self",
+    "sub_sub_sub_cancel_right",
+    "sub_zero",
+    "subset_closure",
+    "tendsto_const_nhds",
+    "tendsto_one_div_add_atTop_nhds_zero_nat",
+    "tendsto_pi_nhds",
+    "true_and",
+    "true_or",
+    "two_mul",
+    "upperBounds",
+    "zero_add",
+    "zero_div",
+    "zero_le",
+    "zero_lt_one",
+    "zero_sub"
+  ]
+}

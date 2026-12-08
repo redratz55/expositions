@@ -1,0 +1,2929 @@
+{
+  "proofId": "gillibert-equal-halves",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "EH.F",
+      "kind": "def",
+      "statement": "EH.Test → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "EH.Test",
+        "EH.boolOps",
+        "EH.predV",
+        "EH.toBits"
+      ]
+    },
+    {
+      "id": "EH.IsHom",
+      "kind": "other",
+      "statement": "{W W' : Type} → EH.Ops W → EH.Ops W' → (W → W') → Prop",
+      "deps": [
+        "EH.IsHom.mk",
+        "EH.Ops"
+      ]
+    },
+    {
+      "id": "EH.IsHom.andAll'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (xs : List W), f (EH.andAll o xs) = EH.andAll o' (List.map f xs)",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.band",
+        "EH.IsHom.one",
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.one",
+        "EH.andAll",
+        "EH.foldl_hom"
+      ]
+    },
+    {
+      "id": "EH.IsHom.band",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (a b : W), f (o.band a b) = o'.band (f a) (f b)",
+      "deps": [
+        "EH.IsHom",
+        "EH.Ops",
+        "EH.Ops.band"
+      ]
+    },
+    {
+      "id": "EH.IsHom.bnot'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (a : W), f (EH.bnot o a) = EH.bnot o' (f a)",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.bxor",
+        "EH.IsHom.one",
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.Ops.one",
+        "EH.bnot"
+      ]
+    },
+    {
+      "id": "EH.IsHom.bor",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (a b : W), f (o.bor a b) = o'.bor (f a) (f b)",
+      "deps": [
+        "EH.IsHom",
+        "EH.Ops",
+        "EH.Ops.bor"
+      ]
+    },
+    {
+      "id": "EH.IsHom.bxor",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (a b : W), f (o.bxor a b) = o'.bxor (f a) (f b)",
+      "deps": [
+        "EH.IsHom",
+        "EH.Ops",
+        "EH.Ops.bxor"
+      ]
+    },
+    {
+      "id": "EH.IsHom.circuit'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (tests : List EH.Test) (x : List W), f (EH.circuit o tests x) = EH.circuit o' tests (List.map f x)",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.andAll'",
+        "EH.IsHom.bnot'",
+        "EH.IsHom.bor",
+        "EH.IsHom.cnt'",
+        "EH.IsHom.orAll'",
+        "EH.IsHom.stats'",
+        "EH.IsHom.testBit''",
+        "EH.IsHom.zero",
+        "EH.Ops",
+        "EH.Ops.bor",
+        "EH.Ops.zero",
+        "EH.Test",
+        "EH.andAll",
+        "EH.bnot",
+        "EH.circuit",
+        "EH.cnt",
+        "EH.orAll",
+        "EH.stats",
+        "EH.testBit'"
+      ]
+    },
+    {
+      "id": "EH.IsHom.cnt'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (k : ℕ) (xs : List W), List.map f (EH.cnt o k xs) = EH.cnt o' k (List.map f xs)",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.inc'",
+        "EH.IsHom.zero",
+        "EH.Ops",
+        "EH.Ops.zero",
+        "EH.cnt",
+        "EH.inc"
+      ]
+    },
+    {
+      "id": "EH.IsHom.getS'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (x : List W) (v : ℕ), f (EH.getS o x v) = EH.getS o' (List.map f x) v",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.zero",
+        "EH.Ops",
+        "EH.Ops.zero",
+        "EH.getS"
+      ]
+    },
+    {
+      "id": "EH.IsHom.inc'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (bs : List W) (x : W), List.map f (EH.inc o bs x) = EH.inc o' (List.map f bs) (f x)",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.band",
+        "EH.IsHom.bxor",
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.bxor",
+        "EH.inc"
+      ]
+    },
+    {
+      "id": "EH.IsHom.litV'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (st : List (List W)) (l : EH.Lit), f (EH.litV o st l) = EH.litV o' (List.map (List.map f) st) l",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.bnot'",
+        "EH.IsHom.zero",
+        "EH.Lit",
+        "EH.Lit.b",
+        "EH.Lit.pol",
+        "EH.Lit.s",
+        "EH.Ops",
+        "EH.Ops.zero",
+        "EH.bnot",
+        "EH.litV"
+      ]
+    },
+    {
+      "id": "EH.IsHom.mk",
+      "kind": "other",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  (∀ (a b : W), f (o.band a b) = o'.band (f a) (f b)) →\n    (∀ (a b : W), f (o.bor a b) = o'.bor (f a) (f b)) →\n      (∀ (a b : W), f (o.bxor a b) = o'.bxor (f a) (f b)) → f o.one = o'.one → f o.zero = o'.zero → EH.IsHom o o' f",
+      "deps": [
+        "EH.IsHom",
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.bor",
+        "EH.Ops.bxor",
+        "EH.Ops.one",
+        "EH.Ops.zero"
+      ]
+    },
+    {
+      "id": "EH.IsHom.one",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'}, EH.IsHom o o' f → f o.one = o'.one",
+      "deps": [
+        "EH.IsHom",
+        "EH.Ops",
+        "EH.Ops.one"
+      ]
+    },
+    {
+      "id": "EH.IsHom.orAll'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (xs : List W), f (EH.orAll o xs) = EH.orAll o' (List.map f xs)",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.bor",
+        "EH.IsHom.zero",
+        "EH.Ops",
+        "EH.Ops.bor",
+        "EH.Ops.zero",
+        "EH.foldl_hom",
+        "EH.orAll"
+      ]
+    },
+    {
+      "id": "EH.IsHom.predV'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (st : List (List W)) (t : EH.Test), f (EH.predV o st t) = EH.predV o' (List.map (List.map f) st) t",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.andAll'",
+        "EH.IsHom.litV'",
+        "EH.Lit",
+        "EH.Ops",
+        "EH.Test",
+        "EH.Test.lits",
+        "EH.andAll",
+        "EH.litV",
+        "EH.predV"
+      ]
+    },
+    {
+      "id": "EH.IsHom.psL'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f →\n    ∀ (sts : List (List (List W))) (t : EH.Test),\n      List.map f (EH.psL o sts t) = EH.psL o' (List.map (List.map (List.map f)) sts) t",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.predV'",
+        "EH.Ops",
+        "EH.Test",
+        "EH.predV",
+        "EH.psL"
+      ]
+    },
+    {
+      "id": "EH.IsHom.same'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (x : List W) (v u : ℕ), f (EH.same o x v u) = EH.same o' (List.map f x) v u",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.bnot'",
+        "EH.IsHom.bxor",
+        "EH.IsHom.getS'",
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.bnot",
+        "EH.getS",
+        "EH.same"
+      ]
+    },
+    {
+      "id": "EH.IsHom.sideL'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f →\n    ∀ (x ps : List W) (pos : Bool), List.map f (EH.sideL o x ps pos) = EH.sideL o' (List.map f x) (List.map f ps) pos",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.band",
+        "EH.IsHom.bnot'",
+        "EH.IsHom.getS'",
+        "EH.IsHom.zero",
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.zero",
+        "EH.bnot",
+        "EH.getS",
+        "EH.sideL"
+      ]
+    },
+    {
+      "id": "EH.IsHom.stats'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (x : List W) (v : ℕ), List.map (List.map f) (EH.stats o x v) = EH.stats o' (List.map f x) v",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.band",
+        "EH.IsHom.cnt'",
+        "EH.IsHom.orAll'",
+        "EH.IsHom.same'",
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.cnt",
+        "EH.d2L",
+        "EH.nb",
+        "EH.orAll",
+        "EH.same",
+        "EH.stats",
+        "EH.triL"
+      ]
+    },
+    {
+      "id": "EH.IsHom.testBit''",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f →\n    ∀ (x : List W) (sts : List (List (List W))) (t : EH.Test),\n      f (EH.testBit' o x sts t) = EH.testBit' o' (List.map f x) (List.map (List.map (List.map f)) sts) t",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.bxor",
+        "EH.IsHom.cnt'",
+        "EH.IsHom.orAll'",
+        "EH.IsHom.psL'",
+        "EH.IsHom.sideL'",
+        "EH.IsHom.xorAll'",
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.Test",
+        "EH.Test.mode",
+        "EH.cnt",
+        "EH.orAll",
+        "EH.psL",
+        "EH.sideL",
+        "EH.testBit'",
+        "EH.xorAll",
+        "EH.zipWith_hom"
+      ]
+    },
+    {
+      "id": "EH.IsHom.xorAll'",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'},\n  EH.IsHom o o' f → ∀ (xs : List W), f (EH.xorAll o xs) = EH.xorAll o' (List.map f xs)",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.bxor",
+        "EH.IsHom.zero",
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.Ops.zero",
+        "EH.foldl_hom",
+        "EH.xorAll"
+      ]
+    },
+    {
+      "id": "EH.IsHom.zero",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {o : EH.Ops W} {o' : EH.Ops W'} {f : W → W'}, EH.IsHom o o' f → f o.zero = o'.zero",
+      "deps": [
+        "EH.IsHom",
+        "EH.Ops",
+        "EH.Ops.zero"
+      ]
+    },
+    {
+      "id": "EH.Lit",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "EH.Lit.mk"
+      ]
+    },
+    {
+      "id": "EH.Lit.b",
+      "kind": "def",
+      "statement": "EH.Lit → ℕ",
+      "deps": [
+        "EH.Lit"
+      ]
+    },
+    {
+      "id": "EH.Lit.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → Bool → EH.Lit",
+      "deps": [
+        "EH.Lit"
+      ]
+    },
+    {
+      "id": "EH.Lit.pol",
+      "kind": "def",
+      "statement": "EH.Lit → Bool",
+      "deps": [
+        "EH.Lit"
+      ]
+    },
+    {
+      "id": "EH.Lit.s",
+      "kind": "def",
+      "statement": "EH.Lit → ℕ",
+      "deps": [
+        "EH.Lit"
+      ]
+    },
+    {
+      "id": "EH.Ops",
+      "kind": "other",
+      "statement": "Type → Type",
+      "deps": [
+        "EH.Ops.mk"
+      ]
+    },
+    {
+      "id": "EH.Ops.band",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → W → W → W",
+      "deps": [
+        "EH.Ops"
+      ]
+    },
+    {
+      "id": "EH.Ops.bor",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → W → W → W",
+      "deps": [
+        "EH.Ops"
+      ]
+    },
+    {
+      "id": "EH.Ops.bxor",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → W → W → W",
+      "deps": [
+        "EH.Ops"
+      ]
+    },
+    {
+      "id": "EH.Ops.mk",
+      "kind": "other",
+      "statement": "{W : Type} → (W → W → W) → (W → W → W) → (W → W → W) → W → W → EH.Ops W",
+      "deps": [
+        "EH.Ops"
+      ]
+    },
+    {
+      "id": "EH.Ops.one",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → W",
+      "deps": [
+        "EH.Ops"
+      ]
+    },
+    {
+      "id": "EH.Ops.zero",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → W",
+      "deps": [
+        "EH.Ops"
+      ]
+    },
+    {
+      "id": "EH.R3",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → Fin 28 → Fin 28 → Fin 28 → Prop",
+      "deps": [
+        "EH.W"
+      ]
+    },
+    {
+      "id": "EH.Test",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "EH.Test.mk"
+      ]
+    },
+    {
+      "id": "EH.Test.lits",
+      "kind": "def",
+      "statement": "EH.Test → List EH.Lit",
+      "deps": [
+        "EH.Lit",
+        "EH.Test"
+      ]
+    },
+    {
+      "id": "EH.Test.mk",
+      "kind": "other",
+      "statement": "List EH.Lit → ℕ → EH.Test",
+      "deps": [
+        "EH.Lit",
+        "EH.Test"
+      ]
+    },
+    {
+      "id": "EH.Test.mode",
+      "kind": "def",
+      "statement": "EH.Test → ℕ",
+      "deps": [
+        "EH.Test"
+      ]
+    },
+    {
+      "id": "EH.W",
+      "kind": "def",
+      "statement": "SimpleGraph (Fin 28)",
+      "deps": [
+        "EH.nb",
+        "EH.nb_irrefl",
+        "EH.nb_symm"
+      ]
+    },
+    {
+      "id": "EH.W_connected",
+      "kind": "theorem",
+      "statement": "EH.W.Connected",
+      "deps": [
+        "EH.W",
+        "EH.W_near"
+      ]
+    },
+    {
+      "id": "EH.W_near",
+      "kind": "theorem",
+      "statement": "∀ (v : Fin 28), v = 0 ∨ EH.W.Adj 0 v ∨ ∃ w, EH.W.Adj 0 w ∧ EH.W.Adj w v",
+      "deps": [
+        "EH.W",
+        "EH.instDecidableRelFinOfNatNatAdjW"
+      ]
+    },
+    {
+      "id": "EH.W_vt",
+      "kind": "theorem",
+      "statement": "∀ (u v : Fin 28), ∃ φ, φ u = v",
+      "deps": [
+        "EH.W",
+        "EH.applyWord",
+        "EH.autWord",
+        "EH.autWord_val",
+        "EH.wordsD",
+        "EH.words_ok"
+      ]
+    },
+    {
+      "id": "EH.allChunks",
+      "kind": "theorem",
+      "statement": "∀ r ∈ EH.repsD, EH.checkChunk EH.tests r = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.chunk_0",
+        "EH.chunk_1",
+        "EH.chunk_103",
+        "EH.chunk_107",
+        "EH.chunk_108",
+        "EH.chunk_109",
+        "EH.chunk_11",
+        "EH.chunk_110",
+        "EH.chunk_111",
+        "EH.chunk_12",
+        "EH.chunk_120",
+        "EH.chunk_121",
+        "EH.chunk_122",
+        "EH.chunk_123",
+        "EH.chunk_126",
+        "EH.chunk_127",
+        "EH.chunk_13",
+        "EH.chunk_14",
+        "EH.chunk_15",
+        "EH.chunk_167",
+        "EH.chunk_175",
+        "EH.chunk_183",
+        "EH.chunk_191",
+        "EH.chunk_237",
+        "EH.chunk_239",
+        "EH.chunk_247",
+        "EH.chunk_255",
+        "EH.chunk_27",
+        "EH.chunk_3",
+        "EH.chunk_30",
+        "EH.chunk_31",
+        "EH.chunk_35",
+        "EH.chunk_38",
+        "EH.chunk_39",
+        "EH.chunk_43",
+        "EH.chunk_46",
+        "EH.chunk_47",
+        "EH.chunk_51",
+        "EH.chunk_511",
+        "EH.chunk_55",
+        "EH.chunk_6",
+        "EH.chunk_63",
+        "EH.chunk_7",
+        "EH.chunk_9",
+        "EH.chunk_97",
+        "EH.chunk_99",
+        "EH.repsD",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.all_bool",
+      "kind": "theorem",
+      "statement": "∀ (reps : List ℕ) (tests : List EH.Test),\n  (∀ r ∈ reps, EH.checkChunk tests r = true) →\n    ∀ (χ : ℕ → Bool), χ 0 = true → EH.pattern χ ∈ reps → EH.circuit EH.boolOps tests (List.map χ (List.range 28)) = true",
+      "deps": [
+        "EH.IsHom.circuit'",
+        "EH.Ops",
+        "EH.Test",
+        "EH.bitsToNat",
+        "EH.bitsToNat_lt",
+        "EH.bitsToNat_testBit",
+        "EH.boolOps",
+        "EH.checkChunk",
+        "EH.chunkInputs",
+        "EH.chunkInputs_length",
+        "EH.chunk_bit",
+        "EH.circuit",
+        "EH.natHom",
+        "EH.natOps",
+        "EH.pattern"
+      ]
+    },
+    {
+      "id": "EH.andAll",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.one"
+      ]
+    },
+    {
+      "id": "EH.andAll_bool",
+      "kind": "theorem",
+      "statement": "∀ (xs : List Bool), EH.andAll EH.boolOps xs = xs.all id",
+      "deps": [
+        "EH.Ops.band",
+        "EH.Ops.one",
+        "EH.andAll",
+        "EH.boolOps"
+      ]
+    },
+    {
+      "id": "EH.applyGen",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "EH.gensD"
+      ]
+    },
+    {
+      "id": "EH.applyWord",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ",
+      "deps": [
+        "EH.applyGen"
+      ]
+    },
+    {
+      "id": "EH.applyWord.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : List ℕ → ℕ → Sort u_1) →\n  (x : List ℕ) →\n    (x_1 : ℕ) → ((x : ℕ) → motive [] x) → ((i : ℕ) → (w : List ℕ) → (x : ℕ) → motive (i :: w) x) → motive x x_1",
+      "deps": []
+    },
+    {
+      "id": "EH.autGen",
+      "kind": "def",
+      "statement": "ℕ → EH.W ≃g EH.W",
+      "deps": [
+        "EH.W",
+        "EH.autOf",
+        "EH.gensD",
+        "EH.gens_good"
+      ]
+    },
+    {
+      "id": "EH.autGen_val",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ) (x : Fin 28), ↑((EH.autGen i) x) = EH.applyGen i ↑x",
+      "deps": [
+        "EH.W",
+        "EH.applyGen",
+        "EH.autGen",
+        "EH.autOf",
+        "EH.gensD",
+        "EH.gens_good"
+      ]
+    },
+    {
+      "id": "EH.autOf",
+      "kind": "def",
+      "statement": "(p q : List ℕ) → EH.goodPerm p q = true → EH.W ≃g EH.W",
+      "deps": [
+        "EH.W",
+        "EH.goodPerm",
+        "EH.goodPerm_spec",
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.autOf.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (p p_1 : List ℕ) (e_p : p = p_1) (q q_1 : List ℕ) (e_q : q = q_1) (h : EH.goodPerm p q = true),\n  EH.autOf p q h = EH.autOf p_1 q_1 ⋯",
+      "deps": [
+        "EH.W",
+        "EH.autOf",
+        "EH.goodPerm"
+      ]
+    },
+    {
+      "id": "EH.autWord",
+      "kind": "def",
+      "statement": "List ℕ → EH.W ≃g EH.W",
+      "deps": [
+        "EH.W",
+        "EH.autGen"
+      ]
+    },
+    {
+      "id": "EH.autWord.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : List ℕ → Sort u_1) → (x : List ℕ) → (Unit → motive []) → ((i : ℕ) → (w : List ℕ) → motive (i :: w)) → motive x",
+      "deps": []
+    },
+    {
+      "id": "EH.autWord_val",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ) (x : Fin 28), ↑((EH.autWord w) x) = EH.applyWord w ↑x",
+      "deps": [
+        "EH.W",
+        "EH.applyGen",
+        "EH.applyWord",
+        "EH.autGen",
+        "EH.autGen_val",
+        "EH.autWord"
+      ]
+    },
+    {
+      "id": "EH.bitsToNat",
+      "kind": "def",
+      "statement": "List Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "EH.bitsToNat.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : List Bool → Sort u_1) →\n  (x : List Bool) → (Unit → motive []) → ((b : Bool) → (bs : List Bool) → motive (b :: bs)) → motive x",
+      "deps": []
+    },
+    {
+      "id": "EH.bitsToNat_lt",
+      "kind": "theorem",
+      "statement": "∀ (l : List Bool), EH.bitsToNat l < 2 ^ l.length",
+      "deps": [
+        "EH.bitsToNat"
+      ]
+    },
+    {
+      "id": "EH.bitsToNat_testBit",
+      "kind": "theorem",
+      "statement": "∀ (l : List Bool) (i : ℕ), (EH.bitsToNat l).testBit i = l.getD i false",
+      "deps": [
+        "EH.bitsToNat"
+      ]
+    },
+    {
+      "id": "EH.bnot",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → W → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.Ops.one"
+      ]
+    },
+    {
+      "id": "EH.boolOps",
+      "kind": "def",
+      "statement": "EH.Ops Bool",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.mk"
+      ]
+    },
+    {
+      "id": "EH.checkChunk",
+      "kind": "def",
+      "statement": "List EH.Test → ℕ → Bool",
+      "deps": [
+        "EH.Test",
+        "EH.chunkInputs",
+        "EH.circuit",
+        "EH.natOps"
+      ]
+    },
+    {
+      "id": "EH.chunkInputs",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "EH.planes"
+      ]
+    },
+    {
+      "id": "EH.chunkInputs_length",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), (EH.chunkInputs r).length = 28",
+      "deps": [
+        "EH.chunkInputs",
+        "EH.planes",
+        "EH.planes_length"
+      ]
+    },
+    {
+      "id": "EH.chunk_0",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 0 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_1",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 1 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_103",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 103 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_107",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 107 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_108",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 108 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_109",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 109 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_11",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 11 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_110",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 110 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_111",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 111 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_12",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 12 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_120",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 120 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_121",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 121 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_122",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 122 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_123",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 123 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_126",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 126 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_127",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 127 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_13",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 13 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_14",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 14 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_15",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 15 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_167",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 167 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_175",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 175 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_183",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 183 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_191",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 191 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_237",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 237 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_239",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 239 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_247",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 247 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_255",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 255 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_27",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 27 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_3",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 3 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_30",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 30 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_31",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 31 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_35",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 35 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_38",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 38 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_39",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 39 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_43",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 43 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_46",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 46 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_47",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 47 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_51",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 51 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_511",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 511 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_55",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 55 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_6",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 6 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_63",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 63 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_7",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 7 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_9",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 9 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_97",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 97 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_99",
+      "kind": "theorem",
+      "statement": "EH.checkChunk EH.tests 99 = true",
+      "deps": [
+        "EH.checkChunk",
+        "EH.tests"
+      ]
+    },
+    {
+      "id": "EH.chunk_bit",
+      "kind": "theorem",
+      "statement": "∀ (r v : ℕ),\n  v < 28 →\n    ∀ j < 2 ^ 18,\n      ((EH.chunkInputs r).getD v 0).testBit j =\n        if v = 0 then true else if v ≤ 9 then r.testBit (v - 1) else j.testBit (v - 10)",
+      "deps": [
+        "EH.chunkInputs",
+        "EH.planes",
+        "EH.planes_bit"
+      ]
+    },
+    {
+      "id": "EH.circuit",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List EH.Test → List W → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.bor",
+        "EH.Ops.zero",
+        "EH.Test",
+        "EH.andAll",
+        "EH.bnot",
+        "EH.cnt",
+        "EH.orAll",
+        "EH.stats",
+        "EH.testBit'"
+      ]
+    },
+    {
+      "id": "EH.circuit_false",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) →\n    (∀ (u w : Fin 28), c ↑u = c ↑w → (EH.W.Adj (τ u) (τ w) ↔ EH.W.Adj u w)) →\n      ∀ (tests : List EH.Test), EH.circuit EH.boolOps tests (List.map c (List.range 28)) = false",
+      "deps": [
+        "EH.Ops.bor",
+        "EH.Ops.bxor",
+        "EH.Ops.mk",
+        "EH.Ops.zero",
+        "EH.Test",
+        "EH.W",
+        "EH.andAll",
+        "EH.bnot",
+        "EH.boolOps",
+        "EH.circuit",
+        "EH.cnt",
+        "EH.cnt_bool",
+        "EH.count14",
+        "EH.orAll",
+        "EH.orAll_bool",
+        "EH.stats",
+        "EH.testBit'",
+        "EH.test_false",
+        "EH.toBits"
+      ]
+    },
+    {
+      "id": "EH.cnt",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → ℕ → List W → List W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.zero",
+        "EH.inc"
+      ]
+    },
+    {
+      "id": "EH.cnt_bool",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (xs : List Bool), EH.cnt EH.boolOps k xs = EH.toBits k (List.count true xs)",
+      "deps": [
+        "EH.Ops.zero",
+        "EH.boolOps",
+        "EH.cnt",
+        "EH.inc",
+        "EH.inc_toBits",
+        "EH.replicate_false",
+        "EH.toBits"
+      ]
+    },
+    {
+      "id": "EH.count14",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) → List.count true (List.map c (List.range 28)) = 14",
+      "deps": [
+        "EH.count_range",
+        "EH.sides_eq"
+      ]
+    },
+    {
+      "id": "EH.count_map_card",
+      "kind": "theorem",
+      "statement": "∀ {α β : Type} [inst : Fintype α] [inst_1 : DecidableEq β] (e : α → β),\n  Function.Injective e →\n    ∀ (l : List β),\n      l.Nodup →\n        (∀ b ∈ l, ∃ a, e a = b) → ∀ (p : β → Bool), List.count true (List.map p l) = {a | e a ∈ l ∧ p (e a) = true}.card",
+      "deps": []
+    },
+    {
+      "id": "EH.count_range",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ → Bool), List.count true (List.map p (List.range 28)) = {v | p ↑v = true}.card",
+      "deps": [
+        "EH.count_map_card"
+      ]
+    },
+    {
+      "id": "EH.covD",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "EH.coverage",
+      "kind": "theorem",
+      "statement": "∀ P < 512, ∃ w ∈ EH.stabWordsD, EH.permPat w P ∈ EH.repsD",
+      "deps": [
+        "EH.covD",
+        "EH.coverage_data",
+        "EH.permPat",
+        "EH.repsD",
+        "EH.stabWordsD"
+      ]
+    },
+    {
+      "id": "EH.coverage_data",
+      "kind": "theorem",
+      "statement": "∀ P < 512, EH.covD.getD P 0 < 18 ∧ EH.permPat (EH.stabWordsD.getD (EH.covD.getD P 0) []) P ∈ EH.repsD",
+      "deps": [
+        "EH.covD",
+        "EH.permPat",
+        "EH.repsD",
+        "EH.stabWordsD"
+      ]
+    },
+    {
+      "id": "EH.d2C",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ",
+      "deps": [
+        "EH.d2L"
+      ]
+    },
+    {
+      "id": "EH.d2C_card",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (v : Fin 28),\n  EH.d2C c ↑v =\n    {w |\n        (w ≠ v ∧ ¬EH.W.Adj v w ∧ ∃ u, EH.W.Adj v u ∧ EH.W.Adj w u) ∧\n          c ↑v = c ↑w ∧ ∃ u, EH.W.Adj v u ∧ EH.W.Adj w u ∧ c ↑v = c ↑u}.card",
+      "deps": [
+        "EH.W",
+        "EH.count_map_card",
+        "EH.d2C",
+        "EH.d2L",
+        "EH.d2_common",
+        "EH.d2_lt",
+        "EH.d2_mem",
+        "EH.d2_nodup",
+        "EH.instDecidableRelFinOfNatNatAdjW",
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.d2C_card'",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (v : Fin 28),\n  EH.d2C c ↑v = {w | w ≠ v ∧ ¬EH.W.Adj v w ∧ c ↑v = c ↑w ∧ ∃ u, EH.W.Adj v u ∧ EH.W.Adj w u ∧ c ↑v = c ↑u}.card",
+      "deps": [
+        "EH.W",
+        "EH.d2C",
+        "EH.d2C_card",
+        "EH.instDecidableRelFinOfNatNatAdjW"
+      ]
+    },
+    {
+      "id": "EH.d2C_inv",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) →\n    (∀ (u w : Fin 28), c ↑u = c ↑w → (EH.W.Adj (τ u) (τ w) ↔ EH.W.Adj u w)) →\n      ∀ (v : Fin 28), EH.d2C c ↑(τ v) = EH.d2C c ↑v",
+      "deps": [
+        "EH.W",
+        "EH.d2C",
+        "EH.d2C_card'",
+        "EH.instDecidableRelFinOfNatNatAdjW",
+        "EH.same_iff"
+      ]
+    },
+    {
+      "id": "EH.d2D",
+      "kind": "def",
+      "statement": "List (List (ℕ × List ℕ))",
+      "deps": []
+    },
+    {
+      "id": "EH.d2L",
+      "kind": "def",
+      "statement": "ℕ → List (ℕ × List ℕ)",
+      "deps": [
+        "EH.d2D"
+      ]
+    },
+    {
+      "id": "EH.d2L_eq",
+      "kind": "theorem",
+      "statement": "∀ v < 28, List.map Prod.fst (EH.d2L v) = EH.d2Lc v",
+      "deps": [
+        "EH.d2L",
+        "EH.d2Lc"
+      ]
+    },
+    {
+      "id": "EH.d2L_snd",
+      "kind": "theorem",
+      "statement": "∀ v < 28, ∀ q ∈ EH.d2L v, q.2 = List.filter (fun u => decide (q.1 ∈ EH.nb u)) (EH.nb v)",
+      "deps": [
+        "EH.d2L",
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.d2Lc",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.d2_common",
+      "kind": "theorem",
+      "statement": "∀ v < 28, ∀ q ∈ EH.d2L v, ∀ u < 28, u ∈ q.2 ↔ u ∈ EH.nb v ∧ u ∈ EH.nb q.1",
+      "deps": [
+        "EH.d2L",
+        "EH.d2L_eq",
+        "EH.d2L_snd",
+        "EH.d2Lc",
+        "EH.nb",
+        "EH.nb_symm"
+      ]
+    },
+    {
+      "id": "EH.d2_lt",
+      "kind": "theorem",
+      "statement": "∀ v < 28, ∀ q ∈ EH.d2L v, q.1 < 28 ∧ ∀ u ∈ q.2, u < 28",
+      "deps": [
+        "EH.d2L"
+      ]
+    },
+    {
+      "id": "EH.d2_mem",
+      "kind": "theorem",
+      "statement": "∀ (v w : Fin 28), ↑w ∈ List.map Prod.fst (EH.d2L ↑v) ↔ w ≠ v ∧ ¬EH.W.Adj v w ∧ ∃ u, EH.W.Adj v u ∧ EH.W.Adj w u",
+      "deps": [
+        "EH.W",
+        "EH.d2L",
+        "EH.d2L_eq",
+        "EH.d2Lc",
+        "EH.nb",
+        "EH.nb_lt",
+        "EH.nb_symm"
+      ]
+    },
+    {
+      "id": "EH.d2_nodup",
+      "kind": "theorem",
+      "statement": "∀ v < 28, (List.map Prod.fst (EH.d2L v)).Nodup",
+      "deps": [
+        "EH.d2L"
+      ]
+    },
+    {
+      "id": "EH.degC",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.degC_card",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (v : Fin 28), EH.degC c ↑v = {u | EH.W.Adj v u ∧ c ↑v = c ↑u}.card",
+      "deps": [
+        "EH.W",
+        "EH.count_map_card",
+        "EH.degC",
+        "EH.instDecidableRelFinOfNatNatAdjW",
+        "EH.nb",
+        "EH.nb_lt",
+        "EH.nb_nodup"
+      ]
+    },
+    {
+      "id": "EH.degC_inv",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) →\n    (∀ (u w : Fin 28), c ↑u = c ↑w → (EH.W.Adj (τ u) (τ w) ↔ EH.W.Adj u w)) →\n      ∀ (v : Fin 28), EH.degC c ↑(τ v) = EH.degC c ↑v",
+      "deps": [
+        "EH.W",
+        "EH.degC",
+        "EH.degC_card",
+        "EH.instDecidableRelFinOfNatNatAdjW",
+        "EH.same_iff"
+      ]
+    },
+    {
+      "id": "EH.foldl_hom",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {f : W → W'} (g : W → W → W) (g' : W' → W' → W'),\n  (∀ (a b : W), f (g a b) = g' (f a) (f b)) →\n    ∀ (xs : List W) (acc : W), f (List.foldl g acc xs) = List.foldl g' (f acc) (List.map f xs)",
+      "deps": []
+    },
+    {
+      "id": "EH.gT",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → EH.Test → ℕ → Bool",
+      "deps": [
+        "EH.F",
+        "EH.Test",
+        "EH.d2C",
+        "EH.degC",
+        "EH.triC"
+      ]
+    },
+    {
+      "id": "EH.gT_inv",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) →\n    (∀ (u w : Fin 28), c ↑u = c ↑w → (EH.W.Adj (τ u) (τ w) ↔ EH.W.Adj u w)) →\n      ∀ (t : EH.Test) (v : Fin 28), EH.gT c t ↑(τ v) = EH.gT c t ↑v",
+      "deps": [
+        "EH.F",
+        "EH.Test",
+        "EH.W",
+        "EH.d2C",
+        "EH.d2C_inv",
+        "EH.degC",
+        "EH.degC_inv",
+        "EH.gT",
+        "EH.triC",
+        "EH.triC_inv"
+      ]
+    },
+    {
+      "id": "EH.gensD",
+      "kind": "def",
+      "statement": "List (List ℕ × List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "EH.gens_good",
+      "kind": "theorem",
+      "statement": "∀ i < 3, EH.goodPerm (EH.gensD.getD i ([], [])).1 (EH.gensD.getD i ([], [])).2 = true",
+      "deps": [
+        "EH.gensD",
+        "EH.goodPerm"
+      ]
+    },
+    {
+      "id": "EH.getS",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → ℕ → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.zero"
+      ]
+    },
+    {
+      "id": "EH.getS_bool",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool), ∀ v < 28, EH.getS EH.boolOps (List.map c (List.range 28)) v = c v",
+      "deps": [
+        "EH.boolOps",
+        "EH.getS"
+      ]
+    },
+    {
+      "id": "EH.goodPerm",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ → Bool",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.goodPerm_spec",
+      "kind": "theorem",
+      "statement": "∀ {p q : List ℕ},\n  EH.goodPerm p q = true →\n    (∀ i < 28, p.getD i 0 < 28 ∧ q.getD i 0 < 28 ∧ q.getD (p.getD i 0) 0 = i ∧ p.getD (q.getD i 0) 0 = i) ∧\n      ∀ a < 28, ∀ b < 28, b ∈ EH.nb a ↔ p.getD b 0 ∈ EH.nb (p.getD a 0)",
+      "deps": [
+        "EH.goodPerm",
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.inc",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → W → List W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.bxor"
+      ]
+    },
+    {
+      "id": "EH.inc.match_1.splitter",
+      "kind": "def",
+      "statement": "{W : Type} →\n  (motive : List W → W → Sort u_1) →\n    (x : List W) →\n      (x_1 : W) → ((x : W) → motive [] x) → ((b : W) → (bs : List W) → (x : W) → motive (b :: bs) x) → motive x x_1",
+      "deps": []
+    },
+    {
+      "id": "EH.inc_toBits",
+      "kind": "theorem",
+      "statement": "∀ (k n : ℕ) (x : Bool), EH.inc EH.boolOps (EH.toBits k n) x = EH.toBits k (n + x.toNat)",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.bxor",
+        "EH.Ops.mk",
+        "EH.boolOps",
+        "EH.inc",
+        "EH.toBits"
+      ]
+    },
+    {
+      "id": "EH.instDecidableRelFinOfNatNatAdjW",
+      "kind": "def",
+      "statement": "DecidableRel EH.W.Adj",
+      "deps": [
+        "EH.W",
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.litV",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List (List W) → EH.Lit → W",
+      "deps": [
+        "EH.Lit",
+        "EH.Lit.b",
+        "EH.Lit.pol",
+        "EH.Lit.s",
+        "EH.Ops",
+        "EH.Ops.zero",
+        "EH.bnot"
+      ]
+    },
+    {
+      "id": "EH.natHom",
+      "kind": "theorem",
+      "statement": "∀ (N j : ℕ), j < N → EH.IsHom (EH.natOps N) EH.boolOps fun a => a.testBit j",
+      "deps": [
+        "EH.IsHom",
+        "EH.IsHom.mk",
+        "EH.Ops.one",
+        "EH.Ops.zero",
+        "EH.boolOps",
+        "EH.natOps"
+      ]
+    },
+    {
+      "id": "EH.natOps",
+      "kind": "def",
+      "statement": "ℕ → EH.Ops ℕ",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.mk"
+      ]
+    },
+    {
+      "id": "EH.nb",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "EH.nbL"
+      ]
+    },
+    {
+      "id": "EH.nbL",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "EH.nb_irrefl",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 28), ↑u ∉ EH.nb ↑u",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.nb_lt",
+      "kind": "theorem",
+      "statement": "∀ v < 28, ∀ u ∈ EH.nb v, u < 28",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.nb_nodup",
+      "kind": "theorem",
+      "statement": "∀ v < 28, (EH.nb v).Nodup",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.nb_symm",
+      "kind": "theorem",
+      "statement": "∀ (u v : Fin 28), ↑v ∈ EH.nb ↑u → ↑u ∈ EH.nb ↑v",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.no_split",
+      "kind": "theorem",
+      "statement": "∀ (tests : List EH.Test),\n  (∀ r ∈ EH.repsD, EH.checkChunk tests r = true) →\n    ∀ (A : Set (Fin 28)) (φ : SimpleGraph.induce A EH.W ≃g SimpleGraph.induce Aᶜ EH.W), False",
+      "deps": [
+        "EH.Test",
+        "EH.W",
+        "EH.all_bool",
+        "EH.applyWord",
+        "EH.autWord",
+        "EH.autWord_val",
+        "EH.bitsToNat",
+        "EH.bitsToNat_lt",
+        "EH.bitsToNat_testBit",
+        "EH.boolOps",
+        "EH.checkChunk",
+        "EH.circuit",
+        "EH.circuit_false",
+        "EH.coverage",
+        "EH.pattern",
+        "EH.permPat",
+        "EH.repsD",
+        "EH.stabWordsD",
+        "EH.stab_ok",
+        "EH.swapFun",
+        "EH.swapFun_adj",
+        "EH.swapFun_invol",
+        "EH.swapFun_mem"
+      ]
+    },
+    {
+      "id": "EH.orAll",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.bor",
+        "EH.Ops.zero"
+      ]
+    },
+    {
+      "id": "EH.orAll_bool",
+      "kind": "theorem",
+      "statement": "∀ (xs : List Bool), EH.orAll EH.boolOps xs = xs.any id",
+      "deps": [
+        "EH.Ops.bor",
+        "EH.Ops.zero",
+        "EH.boolOps",
+        "EH.orAll"
+      ]
+    },
+    {
+      "id": "EH.orAll_zip_self",
+      "kind": "theorem",
+      "statement": "∀ (l : List Bool), EH.orAll EH.boolOps (List.zipWith EH.boolOps.bxor l l) = false",
+      "deps": [
+        "EH.Ops.bxor",
+        "EH.boolOps",
+        "EH.orAll",
+        "EH.orAll_bool"
+      ]
+    },
+    {
+      "id": "EH.pattern",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ",
+      "deps": [
+        "EH.bitsToNat"
+      ]
+    },
+    {
+      "id": "EH.permPat",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ",
+      "deps": [
+        "EH.applyWord",
+        "EH.bitsToNat"
+      ]
+    },
+    {
+      "id": "EH.planes",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "EH.planes.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : ℕ → Sort u_1) → (x : ℕ) → (Unit → motive 0) → ((K : ℕ) → motive K.succ) → motive x",
+      "deps": []
+    },
+    {
+      "id": "EH.planes_bit",
+      "kind": "theorem",
+      "statement": "∀ (K i : ℕ), i < K → ∀ (j : ℕ), ((EH.planes K).getD i 0).testBit j = (decide (j < 2 ^ K) && j.testBit i)",
+      "deps": [
+        "EH.planes",
+        "EH.planes_length",
+        "EH.testBit_low"
+      ]
+    },
+    {
+      "id": "EH.planes_length",
+      "kind": "theorem",
+      "statement": "∀ (K : ℕ), (EH.planes K).length = K",
+      "deps": [
+        "EH.planes"
+      ]
+    },
+    {
+      "id": "EH.predV",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List (List W) → EH.Test → W",
+      "deps": [
+        "EH.Lit",
+        "EH.Ops",
+        "EH.Test",
+        "EH.Test.lits",
+        "EH.andAll",
+        "EH.litV"
+      ]
+    },
+    {
+      "id": "EH.psL",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List (List (List W)) → EH.Test → List W",
+      "deps": [
+        "EH.Ops",
+        "EH.Test",
+        "EH.predV"
+      ]
+    },
+    {
+      "id": "EH.psL_bool",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (t : EH.Test),\n  EH.psL EH.boolOps (List.map (EH.stats EH.boolOps (List.map c (List.range 28))) (List.range 28)) t =\n    List.map (EH.gT c t) (List.range 28)",
+      "deps": [
+        "EH.Test",
+        "EH.boolOps",
+        "EH.d2C",
+        "EH.degC",
+        "EH.gT",
+        "EH.predV",
+        "EH.psL",
+        "EH.stats",
+        "EH.stats_bool",
+        "EH.toBits",
+        "EH.triC"
+      ]
+    },
+    {
+      "id": "EH.replicate_false",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), List.replicate k false = EH.toBits k 0",
+      "deps": [
+        "EH.toBits"
+      ]
+    },
+    {
+      "id": "EH.repsD",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "EH.same",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → ℕ → ℕ → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.bnot",
+        "EH.getS"
+      ]
+    },
+    {
+      "id": "EH.same_bool",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (v u : ℕ), v < 28 → u < 28 → EH.same EH.boolOps (List.map c (List.range 28)) v u = decide (c v = c u)",
+      "deps": [
+        "EH.Ops.bxor",
+        "EH.Ops.one",
+        "EH.boolOps",
+        "EH.getS",
+        "EH.getS_bool",
+        "EH.same"
+      ]
+    },
+    {
+      "id": "EH.same_iff",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) → ∀ (u w : Fin 28), c ↑(τ u) = c ↑(τ w) ↔ c ↑u = c ↑w",
+      "deps": []
+    },
+    {
+      "id": "EH.sideL",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → List W → Bool → List W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.Ops.zero",
+        "EH.bnot",
+        "EH.getS"
+      ]
+    },
+    {
+      "id": "EH.sideL_bool",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (ps : List Bool),\n  ps.length = 28 →\n    ∀ (pos : Bool),\n      EH.sideL EH.boolOps (List.map c (List.range 28)) ps pos =\n        List.map (fun v => (if pos = true then c v else !c v) && ps.getD v false) (List.range 28)",
+      "deps": [
+        "EH.Ops.band",
+        "EH.Ops.mk",
+        "EH.Ops.zero",
+        "EH.bnot",
+        "EH.boolOps",
+        "EH.getS",
+        "EH.getS_bool",
+        "EH.sideL"
+      ]
+    },
+    {
+      "id": "EH.sides_eq",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) →\n    ∀ (g : Fin 28 → Bool),\n      (∀ (v : Fin 28), g (τ v) = g v) → {v | c ↑v = true ∧ g v = true}.card = {v | c ↑v = false ∧ g v = true}.card",
+      "deps": []
+    },
+    {
+      "id": "EH.stabWordsD",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "EH.stab_ok",
+      "kind": "theorem",
+      "statement": "∀ w ∈ EH.stabWordsD, EH.applyWord w 0 = 0 ∧ ∀ i < 9, 1 ≤ EH.applyWord w (i + 1) ∧ EH.applyWord w (i + 1) ≤ 9",
+      "deps": [
+        "EH.applyWord",
+        "EH.stabWordsD"
+      ]
+    },
+    {
+      "id": "EH.stats",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → ℕ → List (List W)",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.band",
+        "EH.cnt",
+        "EH.d2L",
+        "EH.nb",
+        "EH.orAll",
+        "EH.same",
+        "EH.triL"
+      ]
+    },
+    {
+      "id": "EH.stats_bool",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool),\n  ∀ v < 28,\n    EH.stats EH.boolOps (List.map c (List.range 28)) v =\n      [EH.toBits 4 (EH.degC c v), EH.toBits 4 (EH.triC c v), EH.toBits 4 (EH.d2C c v)]",
+      "deps": [
+        "EH.Ops.band",
+        "EH.boolOps",
+        "EH.cnt",
+        "EH.cnt_bool",
+        "EH.d2C",
+        "EH.d2L",
+        "EH.d2_lt",
+        "EH.degC",
+        "EH.nb",
+        "EH.nb_lt",
+        "EH.orAll",
+        "EH.orAll_bool",
+        "EH.same",
+        "EH.same_bool",
+        "EH.stats",
+        "EH.toBits",
+        "EH.triC",
+        "EH.triL",
+        "EH.tri_lt"
+      ]
+    },
+    {
+      "id": "EH.swapFun",
+      "kind": "def",
+      "statement": "(A : Set (Fin 28)) → SimpleGraph.induce A EH.W ≃g SimpleGraph.induce Aᶜ EH.W → Fin 28 → Fin 28",
+      "deps": [
+        "EH.W"
+      ]
+    },
+    {
+      "id": "EH.swapFun_adj",
+      "kind": "theorem",
+      "statement": "∀ (A : Set (Fin 28)) (φ : SimpleGraph.induce A EH.W ≃g SimpleGraph.induce Aᶜ EH.W) (u w : Fin 28),\n  (u ∈ A ↔ w ∈ A) → (EH.W.Adj (EH.swapFun A φ u) (EH.swapFun A φ w) ↔ EH.W.Adj u w)",
+      "deps": [
+        "EH.W",
+        "EH.swapFun"
+      ]
+    },
+    {
+      "id": "EH.swapFun_invol",
+      "kind": "theorem",
+      "statement": "∀ (A : Set (Fin 28)) (φ : SimpleGraph.induce A EH.W ≃g SimpleGraph.induce Aᶜ EH.W), Function.Involutive (EH.swapFun A φ)",
+      "deps": [
+        "EH.W",
+        "EH.swapFun",
+        "EH.swapFun_mem"
+      ]
+    },
+    {
+      "id": "EH.swapFun_mem",
+      "kind": "theorem",
+      "statement": "∀ (A : Set (Fin 28)) (φ : SimpleGraph.induce A EH.W ≃g SimpleGraph.induce Aᶜ EH.W) (v : Fin 28),\n  EH.swapFun A φ v ∈ A ↔ v ∉ A",
+      "deps": [
+        "EH.W",
+        "EH.swapFun"
+      ]
+    },
+    {
+      "id": "EH.testBit'",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → List (List (List W)) → EH.Test → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.Test",
+        "EH.Test.mode",
+        "EH.cnt",
+        "EH.orAll",
+        "EH.psL",
+        "EH.sideL",
+        "EH.xorAll"
+      ]
+    },
+    {
+      "id": "EH.testBit_low",
+      "kind": "theorem",
+      "statement": "∀ (K r i : ℕ), i < K → r < 2 ^ K → (2 ^ K + r).testBit i = r.testBit i",
+      "deps": []
+    },
+    {
+      "id": "EH.test_false",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) →\n    (∀ (u w : Fin 28), c ↑u = c ↑w → (EH.W.Adj (τ u) (τ w) ↔ EH.W.Adj u w)) →\n      ∀ (t : EH.Test),\n        EH.testBit' EH.boolOps (List.map c (List.range 28))\n            (List.map (EH.stats EH.boolOps (List.map c (List.range 28))) (List.range 28)) t =\n          false",
+      "deps": [
+        "EH.Ops.bxor",
+        "EH.Test",
+        "EH.Test.mode",
+        "EH.W",
+        "EH.boolOps",
+        "EH.cnt",
+        "EH.cnt_bool",
+        "EH.count_range",
+        "EH.gT",
+        "EH.gT_inv",
+        "EH.orAll",
+        "EH.orAll_zip_self",
+        "EH.psL",
+        "EH.psL_bool",
+        "EH.sideL",
+        "EH.sideL_bool",
+        "EH.sides_eq",
+        "EH.stats",
+        "EH.testBit'",
+        "EH.toBits",
+        "EH.total_split",
+        "EH.xorAll",
+        "EH.xorAll_bool"
+      ]
+    },
+    {
+      "id": "EH.tests",
+      "kind": "def",
+      "statement": "List EH.Test",
+      "deps": [
+        "EH.Lit",
+        "EH.Lit.mk",
+        "EH.Test",
+        "EH.Test.mk"
+      ]
+    },
+    {
+      "id": "EH.toBits",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List Bool",
+      "deps": []
+    },
+    {
+      "id": "EH.toBits.match_1.splitter",
+      "kind": "def",
+      "statement": "(motive : ℕ → ℕ → Sort u_1) → (x x_1 : ℕ) → ((x : ℕ) → motive 0 x) → ((k n : ℕ) → motive k.succ n) → motive x x_1",
+      "deps": []
+    },
+    {
+      "id": "EH.total_split",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (g : Fin 28 → Bool),\n  {v | g v = true}.card = {v | c ↑v = true ∧ g v = true}.card + {v | c ↑v = false ∧ g v = true}.card",
+      "deps": []
+    },
+    {
+      "id": "EH.triC",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ",
+      "deps": [
+        "EH.triL"
+      ]
+    },
+    {
+      "id": "EH.triC_card",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (v : Fin 28),\n  EH.triC c ↑v =\n    {p | p.1 < p.2 ∧ EH.W.Adj v p.1 ∧ EH.W.Adj v p.2 ∧ EH.W.Adj p.1 p.2 ∧ c ↑v = c ↑p.1 ∧ c ↑v = c ↑p.2}.card",
+      "deps": [
+        "EH.W",
+        "EH.count_map_card",
+        "EH.instDecidableRelFinOfNatNatAdjW",
+        "EH.triC",
+        "EH.triL",
+        "EH.tri_lt",
+        "EH.tri_mem",
+        "EH.tri_nodup"
+      ]
+    },
+    {
+      "id": "EH.triC_eq",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (v : Fin 28), 2 * EH.triC c ↑v = {p | EH.R3 c v p.1 p.2}.card",
+      "deps": [
+        "EH.R3",
+        "EH.W",
+        "EH.instDecidableRelFinOfNatNatAdjW",
+        "EH.triC",
+        "EH.triC_card",
+        "EH.two_mul_card_lt"
+      ]
+    },
+    {
+      "id": "EH.triC_inv",
+      "kind": "theorem",
+      "statement": "∀ (c : ℕ → Bool) (τ : Equiv.Perm (Fin 28)),\n  (∀ (v : Fin 28), c ↑(τ v) = !c ↑v) →\n    (∀ (u w : Fin 28), c ↑u = c ↑w → (EH.W.Adj (τ u) (τ w) ↔ EH.W.Adj u w)) →\n      ∀ (v : Fin 28), EH.triC c ↑(τ v) = EH.triC c ↑v",
+      "deps": [
+        "EH.R3",
+        "EH.W",
+        "EH.instDecidableRelFinOfNatNatAdjW",
+        "EH.same_iff",
+        "EH.triC",
+        "EH.triC_eq"
+      ]
+    },
+    {
+      "id": "EH.triD",
+      "kind": "def",
+      "statement": "List (List (ℕ × ℕ))",
+      "deps": []
+    },
+    {
+      "id": "EH.triL",
+      "kind": "def",
+      "statement": "ℕ → List (ℕ × ℕ)",
+      "deps": [
+        "EH.triD"
+      ]
+    },
+    {
+      "id": "EH.triL_eq",
+      "kind": "theorem",
+      "statement": "∀ v < 28, EH.triL v = EH.triLc v",
+      "deps": [
+        "EH.triL",
+        "EH.triLc"
+      ]
+    },
+    {
+      "id": "EH.triLc",
+      "kind": "def",
+      "statement": "ℕ → List (ℕ × ℕ)",
+      "deps": [
+        "EH.nb"
+      ]
+    },
+    {
+      "id": "EH.tri_lt",
+      "kind": "theorem",
+      "statement": "∀ v < 28, ∀ p ∈ EH.triL v, p.1 < 28 ∧ p.2 < 28",
+      "deps": [
+        "EH.triL"
+      ]
+    },
+    {
+      "id": "EH.tri_mem",
+      "kind": "theorem",
+      "statement": "∀ (v u w : Fin 28), (↑u, ↑w) ∈ EH.triL ↑v ↔ u < w ∧ EH.W.Adj v u ∧ EH.W.Adj v w ∧ EH.W.Adj u w",
+      "deps": [
+        "EH.W",
+        "EH.nb",
+        "EH.triL",
+        "EH.triL_eq",
+        "EH.triLc"
+      ]
+    },
+    {
+      "id": "EH.tri_nodup",
+      "kind": "theorem",
+      "statement": "∀ v < 28, (EH.triL v).Nodup",
+      "deps": [
+        "EH.triL"
+      ]
+    },
+    {
+      "id": "EH.two_mul_card_lt",
+      "kind": "theorem",
+      "statement": "∀ (R : Fin 28 → Fin 28 → Prop) [inst : DecidableRel R],\n  (∀ (a b : Fin 28), R a b → R b a) →\n    (∀ (a : Fin 28), ¬R a a) → {p | R p.1 p.2}.card = 2 * {p | p.1 < p.2 ∧ R p.1 p.2}.card",
+      "deps": []
+    },
+    {
+      "id": "EH.wordsD",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "EH.words_ok",
+      "kind": "theorem",
+      "statement": "∀ v < 28, EH.applyWord (EH.wordsD.getD v []) 0 = v",
+      "deps": [
+        "EH.applyWord",
+        "EH.wordsD"
+      ]
+    },
+    {
+      "id": "EH.xorAll",
+      "kind": "def",
+      "statement": "{W : Type} → EH.Ops W → List W → W",
+      "deps": [
+        "EH.Ops",
+        "EH.Ops.bxor",
+        "EH.Ops.zero"
+      ]
+    },
+    {
+      "id": "EH.xorAll_bool",
+      "kind": "theorem",
+      "statement": "∀ (xs : List Bool), EH.xorAll EH.boolOps xs = decide (List.count true xs % 2 = 1)",
+      "deps": [
+        "EH.Ops.bxor",
+        "EH.Ops.zero",
+        "EH.boolOps",
+        "EH.xorAll"
+      ]
+    },
+    {
+      "id": "EH.zipWith_hom",
+      "kind": "theorem",
+      "statement": "∀ {W W' : Type} {f : W → W'} (g : W → W → W) (g' : W' → W' → W'),\n  (∀ (a b : W), f (g a b) = g' (f a) (f b)) →\n    ∀ (a b : List W), List.map f (List.zipWith g a b) = List.zipWith g' (List.map f a) (List.map f b)",
+      "deps": []
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V),\n    G.Connected →\n      OMA.S_gillibert_equal_halves.IsVertexTransitive G →\n        Even (Fintype.card V) →\n          ∃ A,\n            A.Nonempty ∧\n              Aᶜ.Nonempty ∧\n                (SimpleGraph.induce A G).Connected ∧\n                  (SimpleGraph.induce Aᶜ G).Connected ∧ Nonempty (SimpleGraph.induce A G ≃g SimpleGraph.induce Aᶜ G)",
+      "deps": [
+        "EH.W",
+        "EH.W_connected",
+        "EH.W_vt",
+        "EH.allChunks",
+        "EH.no_split",
+        "EH.tests"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.bne_false",
+    "Bool.bne_true",
+    "Bool.casesOn",
+    "Bool.decide_eq_true",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.instTransOrd",
+    "Bool.linearOrder",
+    "Bool.noConfusion",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_eq_true",
+    "Bool.not_eq_true'",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.toNat",
+    "Bool.toNat_eq_one._simp_1",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_bne",
+    "Bool.true_eq_false",
+    "Bool.true_or",
+    "Bool.xor",
+    "Classical.propDecidable",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidableEq",
+    "DecidablePred",
+    "DecidableRel",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_not",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.prodComm",
+    "Equiv.prodCongr",
+    "Equiv.prodCongr_apply",
+    "Equiv.surjective",
+    "Equiv.trans",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.lt_def",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_injective",
+    "Finset",
+    "Finset.card",
+    "Finset.card_equiv",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_map",
+    "Finset.card_union_of_disjoint",
+    "Finset.disjoint_filter",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instUnion",
+    "Finset.map",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_map",
+    "Finset.mem_union",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.Injective",
+    "Function.Involutive",
+    "Function.Involutive.toPerm",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HShiftLeft.hShiftLeft",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Nodup",
+    "List.Nodup.filter",
+    "List.all",
+    "List.all_eq_true",
+    "List.any",
+    "List.any_eq_true",
+    "List.any_eq_true._simp_1",
+    "List.any_map",
+    "List.any_replicate",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.count",
+    "List.countP",
+    "List.countP_eq_length_filter",
+    "List.countP_map",
+    "List.count_cons",
+    "List.count_eq_countP",
+    "List.decidableBAll",
+    "List.ext_getElem",
+    "List.filter",
+    "List.filter_congr",
+    "List.flatMap",
+    "List.foldl",
+    "List.foldl.eq_2",
+    "List.foldl_cons",
+    "List.getD",
+    "List.getD_append",
+    "List.getD_append_right",
+    "List.getD_cons_succ",
+    "List.getD_eq_getElem",
+    "List.getD_eq_getElem?_getD",
+    "List.getD_map",
+    "List.getElem?_eq_getElem",
+    "List.getElem?_map",
+    "List.getElem?_range",
+    "List.getElem_map",
+    "List.getElem_mem",
+    "List.getElem_range",
+    "List.instAppend",
+    "List.instDecidableEqNil",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_map",
+    "List.length_range",
+    "List.map",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_const'",
+    "List.map_map",
+    "List.map_nil",
+    "List.map_replicate",
+    "List.mem_cons",
+    "List.mem_filter",
+    "List.mem_filter._simp_1",
+    "List.mem_flatMap",
+    "List.mem_map",
+    "List.mem_map_of_mem",
+    "List.mem_range",
+    "List.mem_range._simp_1",
+    "List.mem_toFinset",
+    "List.nil",
+    "List.nodupDecidable",
+    "List.nodup_range",
+    "List.not_mem_nil",
+    "List.range",
+    "List.rec",
+    "List.replicate",
+    "List.toFinset",
+    "List.toFinset_card_of_nodup",
+    "List.zipWith",
+    "List.zipWith_map",
+    "List.zipWith_self",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_one_ne_zero",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.beq",
+    "Nat.bit",
+    "Nat.bit_mod_two",
+    "Nat.bit_val",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.eq_of_beq_eq_true",
+    "Nat.eq_zero_or_pos",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.land",
+    "Nat.le_of_not_lt",
+    "Nat.lor",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff_lt_or_eq",
+    "Nat.mod_succ",
+    "Nat.mod_two_eq_zero_or_one",
+    "Nat.mod_two_not_eq_one._simp_1",
+    "Nat.not_lt_zero",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.pow_succ",
+    "Nat.rawCast",
+    "Nat.shiftLeft",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.testBit_and",
+    "Nat.testBit_bit_succ",
+    "Nat.testBit_lt_two_pow",
+    "Nat.testBit_or",
+    "Nat.testBit_shiftLeft",
+    "Nat.testBit_two_pow_add_eq",
+    "Nat.testBit_two_pow_add_gt",
+    "Nat.testBit_two_pow_sub_one",
+    "Nat.testBit_xor",
+    "Nat.testBit_zero",
+    "Nat.xor",
+    "Nat.zero",
+    "Nat.zero_div",
+    "Nat.zero_testBit",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Not",
+    "OMA.S_gillibert_equal_halves.IsVertexTransitive",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.instLawfulBEq",
+    "Prod.map",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Prod.swap",
+    "RelIso",
+    "RelIso.apply_symm_apply",
+    "RelIso.instFunLike",
+    "RelIso.mk",
+    "RelIso.refl",
+    "RelIso.symm",
+    "RelIso.symm_apply_apply",
+    "RelIso.toEquiv",
+    "RelIso.trans",
+    "RelIso.trans_apply",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.Nonempty",
+    "Set.instCompl",
+    "Set.instMembership",
+    "SetLike.instMembership",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Connected.mk",
+    "SimpleGraph.Iso",
+    "SimpleGraph.Iso.map_adj_iff",
+    "SimpleGraph.Iso.symm",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.refl",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.induce",
+    "SimpleGraph.loopless",
+    "SimpleGraph.mk",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Irrefl",
+    "Std.Irrefl.irrefl",
+    "Std.Irrefl.mk",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.Symm",
+    "Std.Symm.mk",
+    "Std.le_refl._simp_1",
+    "Subtype",
+    "Subtype.coe_eta",
+    "Subtype.mk",
+    "Subtype.mk.congr_simp",
+    "Subtype.property",
+    "Subtype.val",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_zero",
+    "and_assoc",
+    "and_true",
+    "beq_false",
+    "beq_iff_eq",
+    "beq_true",
+    "bne",
+    "bne_self_eq_false",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_decide",
+    "decide_eq_decide._simp_1",
+    "decide_eq_false_iff_not",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_not",
+    "decide_true",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "false_and",
+    "false_eq_decide_iff._simp_1",
+    "false_or",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_neg",
+    "getElem?_pos",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_false",
+    "iff_self",
+    "iff_true",
+    "implies_congr",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHShiftLeftOfShiftLeft",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEq",
+    "instLawfulBEqBool",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatNat",
+    "instOrdBool",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_of_le_of_eq",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_asymm",
+    "lt_trichotomy",
+    "not_false",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "or_false",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "true_and",
+    "true_eq_decide_iff._simp_1",
+    "tsub_self",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}
