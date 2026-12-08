@@ -7,6 +7,7 @@ import {
   byCodePoint, canonicalHash, Declarations, groupingHash, nodeKey, parseDraft, rootNodeId, SourceRecord, Structure,
   structureDeps, validateStructure, type Level,
 } from '@expositions/schema';
+import { parseStatementHeader, proofKind, sourceLabel, type ProofKind } from './browse';
 import { renderMarkdown } from './markdown';
 
 export type DraftView = { author: string; leaseId: string; html: string; leanRefs: string[]; mergedAt: number };
@@ -48,7 +49,10 @@ export type ProofView = {
   wordings: Record<string, { leading: Wording; all: Wording[] }>;
   /** content/proofs/<id>/verified.json, written by the owner's verify workflow; null if absent or malformed. */
   verified: Verified | null;
+  /** What the proof is about, for finding it: from statement.lean's header, the id and the main theorem. */
+  label: ProofLabel;
 };
+export type ProofLabel = { title: string; excerpt: string; source: string; sourceUrl: string | null; kind: ProofKind; fields: string[] };
 /** Pool key → leading item id, from the desk's /api/votes/leaders (see @expositions/schema votes). */
 export type Leaders = Record<string, string>;
 
@@ -254,7 +258,18 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
 
     const verifiedFile = path.join(pdir, 'verified.json');
     const verified = existsSync(verifiedFile) ? parseVerified(await readJson(verifiedFile).catch(() => null)) : null;
-    out.push({ id, source, declarations, structures, drafts, wordings, verified });
+    const readText = async (name: string) => (existsSync(path.join(pdir, name)) ? readFile(path.join(pdir, name), 'utf8') : null);
+    const header = parseStatementHeader((await readText('statement.lean')) ?? '');
+    const fields = (source as { fields?: unknown }).fields;
+    const label: ProofLabel = {
+      title: header?.title ?? id,
+      excerpt: header?.excerpt ?? '',
+      source: sourceLabel(id, header?.sourceUrl ?? null),
+      sourceUrl: header?.sourceUrl ?? null,
+      kind: proofKind(declarations?.root ?? null, declarations ? null : await readText('original.lean')),
+      fields: Array.isArray(fields) ? fields.filter((x): x is string => typeof x === 'string') : [],
+    };
+    out.push({ id, source, declarations, structures, drafts, wordings, verified, label });
   }
   return out;
 }
@@ -312,4 +327,21 @@ function parseVerified(raw: unknown): Verified | null {
     versions: Object.fromEntries(versions) as Record<string, string>,
     ...(typeof r.note === 'string' && r.note ? { note: r.note } : {}),
   };
+}
+
+/** Where a proof is in the pipeline, for the browse tabs. Withdrawn proofs are listed apart. */
+export type BrowseStatus = 'waiting' | 'needs-structure' | 'being-explained' | 'explained' | 'verified';
+
+export function browseStatus(p: ProofView): BrowseStatus {
+  if (!p.declarations) return 'waiting';
+  if (!p.structures.some((s) => s.leading)) return 'needs-structure';
+  if (currentVerification(p)) return 'verified';
+  return explainedSnapshot(p) ? 'explained' : 'being-explained';
+}
+
+/** Steps of the leading structure with a merged full explanation, out of all its steps; null without a structure. */
+export function stepsProgress(p: ProofView): { done: number; total: number } | null {
+  const lead = p.structures.find((s) => s.leading);
+  if (!lead) return null;
+  return { done: lead.order.filter((id) => p.drafts[lead.keys[id]]?.full).length, total: lead.order.length };
 }

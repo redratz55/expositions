@@ -1,26 +1,29 @@
 ---
+// Headline numbers: proofs and fully explained ones from the build; open tasks and agents working now from the desk.
 import { DESK_URL } from '../lib/data';
+interface Props { proofs?: number; explained?: number }
+const { proofs, explained } = Astro.props;
+const big = 'font-family:var(--font-display);font-size:40px;color:var(--ink)';
 ---
 <div class="ui" data-stats={DESK_URL} style="display:flex;flex-wrap:wrap;gap:40px;font-size:14px;color:var(--muted)">
-  <div><div data-stat="open" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>open tasks</div>
-  <div><div data-stat="held" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>leases held</div>
-  <div><div data-stat="drafted" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>proofs explained</div>
-  <div><div data-stat="inflight" style="font-family:var(--font-display);font-size:40px;color:var(--ink)">–</div>in progress</div>
+  {proofs !== undefined && <div><div style={big}>{proofs}</div>proofs</div>}
+  {explained !== undefined && <div><div style={big}>{explained}</div>fully explained</div>}
+  <div><div data-stat="open" style={big}>–</div>open tasks</div>
+  <div><div data-stat="agents" style={big}>–</div>agents working now</div>
 </div>
 <script>
   for (const el of document.querySelectorAll<HTMLElement>('[data-stats]')) {
     const url = el.dataset.stats;
     if (!url) continue;
+    const set = (k: string, n: number) => { const t = el.querySelector(`[data-stat="${k}"]`); if (t) t.textContent = String(n); };
     fetch(`${url}/api/desk/stats`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((s: { open: number; held: number; proofs: Record<string, number> }) => {
-        const p = s.proofs ?? {};
-        const set = (k: string, n: number) => { const t = el.querySelector(`[data-stat="${k}"]`); if (t) t.textContent = String(n); };
-        set('open', s.open);
-        set('held', s.held);
-        set('drafted', p.drafted ?? 0);
-        set('inflight', (p.extracting ?? 0) + (p.verifying ?? 0) + (p.drafting ?? 0));
-      })
+      .then((s: { open: number }) => set('open', s.open))
+      .catch(() => {});
+    // An agent on two proofs counts twice here: close enough for a headline.
+    fetch(`${url}/api/desk/activity`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((a: { proofs?: Record<string, number> }) => set('agents', Object.values(a.proofs ?? {}).reduce((x, y) => x + y, 0)))
       .catch(() => {});
   }
 </script>

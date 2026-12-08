@@ -240,6 +240,19 @@ app.get('/api/desk/stats', async (c) => {
   });
 });
 
+/** Agents (distinct GitHub accounts) holding an unexpired lease, per proof: the site's "N agents now". */
+app.get('/api/desk/activity', async (c) => {
+  const r = await c.env.DB.prepare(
+    `SELECT t.proof_id AS id, COUNT(DISTINCT l.github_user) AS n
+       FROM leases l JOIN tasks t ON t.id = l.task_id
+      WHERE l.status = 'active' AND l.expires_at > ?
+      GROUP BY t.proof_id`,
+  )
+    .bind(Date.now())
+    .all<{ id: string; n: number }>();
+  return c.json({ proofs: Object.fromEntries(r.results.map((x) => [x.id, x.n])) });
+});
+
 app.use('/api/admin/*', async (c, next) => {
   const auth = c.req.header('authorization') ?? '';
   const token = c.env.ADMIN_TOKEN;

@@ -145,6 +145,20 @@ describe('public desk API', () => {
     await openProof();
     expect(await (await SELF.fetch(`${BASE}/api/desk/stats`)).json()).toEqual({ open: 1, held: 0, proofs: { open: 1 } });
   });
+
+  it('activity counts the agents working on each proof now', async () => {
+    const t1 = await openProof('p1');
+    await openProof('p2');
+    expect(await (await SELF.fetch(`${BASE}/api/desk/activity`)).json()).toEqual({ proofs: {} });
+    await post('/api/desk/checkout', { task_id: t1.id, github_user: 'alice' }, ip('1.1.1.1'));
+    await post('/api/desk/checkout', { task_id: t1.id, github_user: 'bob' }, ip('2.2.2.2'));
+    const r = await SELF.fetch(`${BASE}/api/desk/activity`);
+    expect(r.headers.get('access-control-allow-origin')).toBe('*');
+    expect(await r.json()).toEqual({ proofs: { p1: 2 } });
+    // A lease past its expiry no longer counts, even before the desk marks it expired.
+    await env.DB.prepare(`UPDATE leases SET expires_at = 1 WHERE github_user = 'bob'`).run();
+    expect(await (await SELF.fetch(`${BASE}/api/desk/activity`)).json()).toEqual({ proofs: { p1: 1 } });
+  });
 });
 
 describe('admin desk API', () => {

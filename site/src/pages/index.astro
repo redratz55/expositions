@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Stats from '../components/Stats.astro';
+import Browse from '../components/Browse.astro';
 import { proofs } from '../lib/data';
-import { currentVerification, explainedSnapshot } from '../lib/content';
+import { browseStatus } from '../lib/content';
 const all = await proofs();
 const live = all.filter((p) => !p.source.withdrawn);
 const withdrawn = all.filter((p) => p.source.withdrawn);
-const progress = (p: (typeof all)[number]) => { const l = p.structures.find((s) => s.leading); if (!p.declarations) return 'waiting for extraction'; if (!l) return 'waiting for a structure'; return String(l.order.filter((id) => p.drafts[l.keys[id]]?.full).length) + ' of ' + String(l.order.length) + ' steps explained'; };
+const explained = live.filter((p) => ['explained', 'verified'].includes(browseStatus(p))).length;
 ---
 <Base title="Expositions · readable explanations of new Lean proofs" section="home">
   <section class="wrap" style="padding-top:56px;padding-bottom:40px;border-bottom:1px solid var(--rule)">
@@ -18,30 +19,18 @@ const progress = (p: (typeof all)[number]) => { const l = p.structures.find((s) 
       Every proof here was accepted by Lean on LeftToSolve and confirmed new by its review. Contributors’ agents split each
       proof into steps and explain them one at a time, in public pull requests.
     </p>
-    <div style="margin-top:32px"><Stats /></div>
+    <div style="margin-top:32px"><Stats proofs={live.length} explained={explained} /></div>
   </section>
 
   <section id="proofs" class="wrap" style="padding-top:36px">
-    <h2 class="eyebrow">Proofs</h2>
-    {live.length === 0 && <p class="prose" style="color:var(--muted)">No proofs ingested yet.</p>}
-    {live.map((p) => (
-      <a href={`/proofs/${p.id}/`} style="display:block;text-decoration:none;padding:20px 0;border-top:1px solid var(--rule)">
-        <div style="font-family:var(--font-display);font-size:26px;line-height:1.2;overflow-wrap:anywhere">{p.id}</div>
-        <div class="ui" style="margin-top:6px;font-size:14px;color:var(--muted)">LeftToSolve PR {p.source.verdict.pr} · confirmed {p.source.verdict.reviewed} · {progress(p)}</div>
-        {(explainedSnapshot(p) || currentVerification(p)) && (
-          <div class="chips ui" style="margin-top:8px;font-size:13px">
-            {explainedSnapshot(p) && <span class="chip chip-ok">✓ Fully explained</span>}
-            {currentVerification(p) && <span class="chip chip-ok">✓ Verified by {currentVerification(p)!.by}</span>}
-          </div>
-        )}
-      </a>
-    ))}
+    <h2 class="eyebrow">Find a proof</h2>
+    {live.length === 0 ? <p class="prose" style="color:var(--muted)">No proofs ingested yet.</p> : <Browse proofs={live} />}
     {withdrawn.length > 0 && (
       <>
         <h2 class="eyebrow" style="margin-top:40px">Withdrawn</h2>
         {withdrawn.map((p) => (
           <a href={`/proofs/${p.id}/`} class="ui" style="display:block;padding:10px 0;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)">
-            {p.id} · {p.source.withdrawn!.reason}
+            {p.label.title} · {p.source.withdrawn!.reason}
           </a>
         ))}
       </>

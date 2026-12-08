@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Structure } from '@expositions/schema';
 import { STATUS_VECTORS } from '@expositions/schema/status-vectors';
-import { currentVerification, explainedSnapshot, loadProofs, orderNodes, structureStatuses, type ProofView } from '../src/lib/content';
+import { browseStatus, currentVerification, explainedSnapshot, loadProofs, stepsProgress, orderNodes, structureStatuses, type ProofView } from '../src/lib/content';
 import { renderMarkdown } from '../src/lib/markdown';
 
 const SITE = path.resolve(__dirname, '..');
@@ -176,6 +176,22 @@ describe('badges', () => {
   });
 });
 
+describe('browse', () => {
+  it('each proof has a status and a progress count', async () => {
+    const all = await loadProofs(FIXTURE, mergedAt);
+    const by = Object.fromEntries(all.map((p) => [p.id, { s: browseStatus(p), n: stepsProgress(p) }]));
+    expect(by.done).toEqual({ s: 'verified', n: { done: 3, total: 3 } });
+    expect(by.open).toEqual({ s: 'being-explained', n: { done: 1, total: 3 } });
+    const noDecl = { ...all[0], declarations: null };
+    expect(browseStatus(noDecl)).toBe('waiting');
+    expect(browseStatus({ ...all[0], structures: [] })).toBe('needs-structure');
+  });
+  it('without a statement header, the label falls back to the id', async () => {
+    const open = (await loadProofs(FIXTURE, mergedAt)).find((p) => p.id === 'open')!;
+    expect(open.label).toEqual({ title: 'open', excerpt: '', source: 'Other', sourceUrl: null, kind: 'proof', fields: [] });
+  });
+});
+
 describe('build', () => {
   it('builds the proof page from the leading structure', () => {
     execFileSync(process.execPath, [path.join(SITE, 'node_modules', 'astro', 'astro.js'), 'build'], {
@@ -207,8 +223,13 @@ describe('build', () => {
     expect(openPage).not.toContain('Fully explained');
     expect(openPage).not.toContain('Verified by');
     const home = readFileSync(path.join(SITE, 'dist', 'index.html'), 'utf8');
-    expect(home).toContain('Fully explained');
-    expect(home).toContain('Verified by Dr Ada Example');
+    // The home page lists proofs to browse: one row per live proof, with its status, and tabs with counts.
+    expect(home).toContain('data-status="verified"');
+    expect(home).toContain('data-status="being-explained"');
+    expect(home).toMatch(/data-tab="verified"[^>]*>Verified · 1</);
+    expect(home).toMatch(/data-tab="all"[^>]*>All · 2</);
+    expect(home).toContain('data-id="done"');
+    expect(home).not.toContain('data-id="demo"'); // withdrawn: listed apart, not browsed
     // The snapshot a reviewer verifies exists only for fully explained proofs.
     const snap = JSON.parse(readFileSync(path.join(SITE, 'dist', 'proofs', 'done', 'snapshot.json'), 'utf8'));
     expect(snap).toMatchObject({ proofId: 'done', structure: 'Laaaaaaaaaaaa' });
