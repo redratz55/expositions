@@ -241,6 +241,9 @@ describe('build', () => {
     expect(openPage).toContain('Written by AI agents. Not yet checked by a mathematician.');
     expect(done).toContain('✓ Checked by Dr Ada Example');
     expect(done).not.toContain('Written by AI agents');
+    // The theorem's Lean statement sits in a closed toggle under the title, not on one long line.
+    expect(openPage).toMatch(/<details class="lean-statement[^"]*"[^>]*data-lean-statement[^>]*>\s*<summary[^>]*>Lean statement<\/summary>/);
+    expect(openPage).not.toContain('white-space:nowrap">OMA.');
     const card = (name: string) => { const i = home.indexOf(`data-card="${name}"`); return home.slice(i, home.indexOf('</section>', i)); };
     const order = (html: string, ...parts: string[]) => parts.map((x) => html.indexOf(x));
     const shortest = order(card('shortest'), 'proofs/done/', '3 lines', 'proofs/open/', '6 lines');

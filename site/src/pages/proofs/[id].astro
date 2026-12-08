@@ -67,7 +67,6 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
   <section class="wrap" style="padding-top:40px;padding-bottom:28px;border-bottom:1px solid var(--rule)">
     <p class="eyebrow">Solved on LeftToSolve · reviewed {reviewed}</p>
     <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.1;max-width:1000px;overflow-wrap:anywhere">{rootId && wordingFor(rootId) ? wordingFor(rootId)!.title : source.id}</h1>
-    {rootDecl && <div class="mono" style="margin-top:14px;font-size:14px;color:var(--muted);overflow-x:auto;white-space:nowrap">{rootDecl.id} : {rootDecl.statement}</div>}
     <div class="chips" style="margin-top:22px">
       <span class="chip chip-ok">✓ Lean-checked</span>
       <span class="chip chip-ok">✓ Confirmed new by LeftToSolve review · PR {source.verdict.pr}</span>
@@ -76,6 +75,12 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
       {verification && <span class="chip chip-ok" title={verification.note}>✓ Verified by {verification.by} · {verification.date}</span>}
       {lead && !source.withdrawn && <a class="chip chip-line ui" href={compareUrl}>Compare versions</a>}
     </div>
+    {rootDecl && (
+      <details class="lean-statement" data-lean-statement>
+        <summary class="ui">Lean statement</summary>
+        <pre class="mono">{rootDecl.id} : {rootDecl.statement}</pre>
+      </details>
+    )}
     {lead && unchecked && <p class="ui ai-notice">Written by AI agents. Not yet checked by a mathematician. Each part below is marked.</p>}
   </section>
 
@@ -184,6 +189,9 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
 </Base>
 
 <style>
+  .lean-statement { margin-top: 14px; max-width: 1000px; }
+  .lean-statement summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+  .lean-statement pre { margin: 8px 0 0; padding: 12px 14px; background: var(--panel); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
   .ai-notice { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
   .ai-badge { display: inline-block; padding: 1px 7px; font-family: var(--font-ui); font-size: 11px; line-height: 1.6; background: var(--chip); color: var(--muted); border: 1px solid var(--rule); white-space: nowrap; }
   .ai-badge.is-checked { background: var(--success-tint); color: var(--success); border-color: transparent; }
