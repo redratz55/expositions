@@ -1,0 +1,1106 @@
+{
+  "proofId": "mo-202165",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_mo_202165.Blend",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OMA.S_mo_202165.Blend.mk"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.a",
+      "kind": "def",
+      "statement": "OMA.S_mo_202165.Blend → ℝ",
+      "deps": [
+        "OMA.S_mo_202165.Blend"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.b",
+      "kind": "def",
+      "statement": "OMA.S_mo_202165.Blend → ℝ",
+      "deps": [
+        "OMA.S_mo_202165.Blend"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.bounds",
+      "kind": "theorem",
+      "statement": "∀ (w : OMA.S_mo_202165.Blend) {x y z : ℝ},\n  0 ≤ x ∧ x ≤ 1 → 0 ≤ y ∧ y ≤ 1 → 0 ≤ z ∧ z ≤ 1 → 0 ≤ w.mix x y z ∧ w.mix x y z ≤ 1",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d",
+        "OMA.S_mo_202165.Blend.ha",
+        "OMA.S_mo_202165.Blend.hb",
+        "OMA.S_mo_202165.Blend.hd",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.Blend.total"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.d",
+      "kind": "def",
+      "statement": "OMA.S_mo_202165.Blend → ℝ",
+      "deps": [
+        "OMA.S_mo_202165.Blend"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.ha",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.S_mo_202165.Blend), 0 ≤ self.a",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.hb",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.S_mo_202165.Blend), 0 ≤ self.b",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.b"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.hd",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.S_mo_202165.Blend), 0 ≤ self.d",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.d"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.mix",
+      "kind": "def",
+      "statement": "OMA.S_mo_202165.Blend → ℝ → ℝ → ℝ → ℝ",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.mk",
+      "kind": "other",
+      "statement": "(a b d : ℝ) → 0 ≤ a → 0 ≤ b → 0 ≤ d → a + b + d = 1 → OMA.S_mo_202165.Blend",
+      "deps": [
+        "OMA.S_mo_202165.Blend"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Blend.total",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.S_mo_202165.Blend), self.a + self.b + self.d = 1",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q0",
+      "kind": "theorem",
+      "statement": "∀ (l u a b : ℤ) (f : OMA.S_mo_202165.Profile),\n  (∀ (x : ℤ), 0 ≤ f x) →\n    (∀ (x : ℤ), f x ≠ 0 → a ≤ x ∧ x ≤ b) →\n      0 ≤ OMA.S_mo_202165.tally l u false f ∧\n        ↑a * OMA.S_mo_202165.tally l u false f ≤ OMA.S_mo_202165.tally l u true f ∧\n          OMA.S_mo_202165.tally l u true f ≤ ↑b * OMA.S_mo_202165.tally l u false f",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.Q1",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (w : OMA.S_mo_202165.Blend) (side : Bool)\n  {c h x : ℤ}, 0 < h → r < h → c + 6 * h ≤ x → OMA.S_mo_202165.pick P (OMA.S_mo_202165.mask w side c h) x = 0",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q14",
+        "OMA.S_mo_202165.Q2",
+        "OMA.S_mo_202165.mask",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q10",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) {t x : ℤ},\n  x ≤ t → OMA.S_mo_202165.pref P t x = p x",
+      "deps": [
+        "OMA.S_mo_202165.Q18",
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.pref"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q11",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (t x : ℤ),\n  0 ≤ OMA.S_mo_202165.pref P t x ∧ OMA.S_mo_202165.pref P t x ≤ p x",
+      "deps": [
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.pick",
+        "OMA.S_mo_202165.pref"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q12",
+      "kind": "theorem",
+      "statement": "∀ (w : OMA.S_mo_202165.Blend) (side : Bool) (c h i : ℤ),\n  0 ≤ OMA.S_mo_202165.mask w side c h i ∧ OMA.S_mo_202165.mask w side c h i ≤ 1",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.bounds",
+        "OMA.S_mo_202165.Q3",
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.mask"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q13",
+      "kind": "theorem",
+      "statement": "∀ (l u : ℤ) (j : Bool) (f : OMA.S_mo_202165.Profile) (v : ℝ),\n  (OMA.S_mo_202165.tally l u j fun x => f x / v) = OMA.S_mo_202165.tally l u j f / v",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.Q14",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (f : ℤ → ℝ) (x : ℤ),\n  (∀ i ∈ Finset.Icc (x - r) x, f i = 0) → OMA.S_mo_202165.pick P f x = 0",
+      "deps": [
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q15",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (l v u : ℤ) (q : Bool) (f : ℤ → ℝ),\n  (∀ (i : ℤ), f i ≠ 0 → l ≤ i ∧ i ≤ v) →\n    v + r ≤ u →\n      OMA.S_mo_202165.tally l u q (OMA.S_mo_202165.pick P f) =\n        ∑ i ∈ Finset.Icc l v, f i * OMA.S_mo_202165.tally i (i + r) q (P.val i)",
+      "deps": [
+        "OMA.S_mo_202165.Q28",
+        "OMA.S_mo_202165.Q9",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q16",
+      "kind": "theorem",
+      "statement": "∀ {m n k v w z a b c d e f : ℝ},\n  0 ≤ m →\n    0 ≤ n →\n      0 ≤ k →\n        a * m ≤ v ∧ v ≤ b * m →\n          c * n ≤ w ∧ w ≤ d * n →\n            e * k ≤ z ∧ z ≤ f * k → b < c → d < e → b < e → ∃ W, W.mix m (-n) k = 0 ∧ W.mix v (-w) z = 0",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.Blend.mk",
+        "OMA.S_mo_202165.Q22"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q17",
+      "kind": "theorem",
+      "statement": "∀ (a b d : ℤ) (f : ℤ → ℝ), ∑ k ∈ Finset.Icc a b, f (k + d) = ∑ k ∈ Finset.Icc (a + d) (b + d), f k",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.Q18",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (f : ℤ → ℝ) (x : ℤ),\n  (∀ i ∈ Finset.Icc (x - r) x, f i = 1) → OMA.S_mo_202165.pick P f x = p x",
+      "deps": [
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q19",
+      "kind": "theorem",
+      "statement": "∀ (l u : ℤ) (q : Bool) (f g : OMA.S_mo_202165.Profile),\n  (OMA.S_mo_202165.tally l u q fun x => f x - g x) = OMA.S_mo_202165.tally l u q f - OMA.S_mo_202165.tally l u q g",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.Q2",
+      "kind": "theorem",
+      "statement": "∀ (w : OMA.S_mo_202165.Blend) (side : Bool) {c h i : ℤ}, 0 < h → c + 5 * h < i → OMA.S_mo_202165.mask w side c h i = 0",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.mask"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q20",
+      "kind": "theorem",
+      "statement": "∀ (a b d : ℤ) (f : ℤ → ℝ),\n  a ≤ b → b ≤ d → ∑ k ∈ Finset.Icc a d, f k = ∑ k ∈ Finset.Icc a b, f k + ∑ k ∈ Finset.Icc (b + 1) d, f k",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.Q21",
+      "kind": "theorem",
+      "statement": "∀ (W : ℤ → OMA.S_mo_202165.Blend) (side : Bool) {c h : ℤ},\n  0 < h → ∀ (i : ℤ), OMA.S_mo_202165.delta W side c h i ≠ 0 → c ≤ i ∧ i ≤ c + 11 * h",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q2",
+        "OMA.S_mo_202165.Q7",
+        "OMA.S_mo_202165.delta",
+        "OMA.S_mo_202165.mask"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q22",
+      "kind": "theorem",
+      "statement": "∀ {m n a b v w : ℝ}, 0 < m → 0 < n → v ≤ a * m → b * n ≤ w → a < b → 0 < m * w - n * v",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.Q23",
+      "kind": "theorem",
+      "statement": "∀ {r s : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (Q : OMA.S_mo_202165.Rows s p) {t h : ℤ},\n  s < h → ∀ (x : ℤ), 0 ≤ OMA.S_mo_202165.gap P Q t h x",
+      "deps": [
+        "OMA.S_mo_202165.Q10",
+        "OMA.S_mo_202165.Q11",
+        "OMA.S_mo_202165.Q8",
+        "OMA.S_mo_202165.gap",
+        "OMA.S_mo_202165.pref"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q24",
+      "kind": "theorem",
+      "statement": "∀ {r s : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (Q : OMA.S_mo_202165.Rows s p) {t h : ℤ},\n  0 < h → r < h → s < h → ∀ (x : ℤ), OMA.S_mo_202165.gap P Q t h x ≠ 0 → t + 1 ≤ x ∧ x ≤ t + 2 * h - 1",
+      "deps": [
+        "OMA.S_mo_202165.Q10",
+        "OMA.S_mo_202165.Q8",
+        "OMA.S_mo_202165.gap",
+        "OMA.S_mo_202165.pref"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q25",
+      "kind": "theorem",
+      "statement": "∀ (x L : ℤ),\n  0 < L →\n    ∀ (m : ℝ) (f : ℤ → ℝ),\n      (∀ c ≤ x - L, f c = 0) → (∀ (c : ℤ), x ≤ c → f c = m) → ∑ c ∈ Finset.Icc (x - 2 * L) x, (f (c + L) - f c) = ↑L * m",
+      "deps": [
+        "OMA.S_mo_202165.Q17",
+        "OMA.S_mo_202165.Q20"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q26",
+      "kind": "theorem",
+      "statement": "∀ {r s : ℤ} {p : OMA.S_mo_202165.Profile} (B : OMA.S_mo_202165.Rows r p) (C : OMA.S_mo_202165.Rows s p)\n  (W : ℤ → OMA.S_mo_202165.Blend) (h : ℤ),\n  0 < h →\n    r < h →\n      s < h →\n        (∀ (c : ℤ) (j : Bool), OMA.S_mo_202165.tally c (c + 6 * h) j (OMA.S_mo_202165.border B C (W c) c h) = 0) →\n          ∀ (c : ℤ) (j : Bool),\n            OMA.S_mo_202165.tally c (c + 12 * h) j (OMA.S_mo_202165.layer B W true c h) =\n              OMA.S_mo_202165.tally c (c + 12 * h) j (OMA.S_mo_202165.layer C W false c h)",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q19",
+        "OMA.S_mo_202165.Q31",
+        "OMA.S_mo_202165.Q5",
+        "OMA.S_mo_202165.Q9",
+        "OMA.S_mo_202165.border",
+        "OMA.S_mo_202165.layer",
+        "OMA.S_mo_202165.mask",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q27",
+      "kind": "theorem",
+      "statement": "∀ {p q s : OMA.S_mo_202165.Profile} {r t : ℤ},\n  0 ≤ r →\n    0 ≤ t →\n      ∀ (A : OMA.S_mo_202165.Rows r p) (B : OMA.S_mo_202165.Rows r q) (C : OMA.S_mo_202165.Rows t q)\n        (D : OMA.S_mo_202165.Rows t s),\n        (∀ (i : ℤ) (j : Bool),\n            OMA.S_mo_202165.tally i (i + r) j (A.val i) = OMA.S_mo_202165.tally i (i + r) j (B.val i)) →\n          (∀ (i : ℤ) (j : Bool),\n              OMA.S_mo_202165.tally i (i + t) j (C.val i) = OMA.S_mo_202165.tally i (i + t) j (D.val i)) →\n            ∃ U V,\n              ∀ (i : ℤ) (j : Bool),\n                OMA.S_mo_202165.tally i (i + 12 * (max r t + 1)) j (U.val i) =\n                  OMA.S_mo_202165.tally i (i + 12 * (max r t + 1)) j (V.val i)",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q13",
+        "OMA.S_mo_202165.Q26",
+        "OMA.S_mo_202165.Q32",
+        "OMA.S_mo_202165.Q6",
+        "OMA.S_mo_202165.border",
+        "OMA.S_mo_202165.layer",
+        "OMA.S_mo_202165.packets"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q28",
+      "kind": "theorem",
+      "statement": "∀ (S T : Finset ℤ) (f : ℤ → ℝ), (∀ x ∈ S, x ∉ T → f x = 0) → (∀ x ∈ T, x ∉ S → f x = 0) → ∑ x ∈ S, f x = ∑ x ∈ T, f x",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.Q29",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (w : OMA.S_mo_202165.Blend) (f g k : ℤ → ℝ)\n  (x : ℤ),\n  OMA.S_mo_202165.pick P (fun i => w.mix (f i) (g i) (k i)) x =\n    w.mix (OMA.S_mo_202165.pick P f x) (OMA.S_mo_202165.pick P g x) (OMA.S_mo_202165.pick P k x)",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q3",
+      "kind": "theorem",
+      "statement": "∀ (t i : ℤ), 0 ≤ OMA.S_mo_202165.gate t i ∧ OMA.S_mo_202165.gate t i ≤ 1",
+      "deps": [
+        "OMA.S_mo_202165.gate"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q30",
+      "kind": "theorem",
+      "statement": "∀ {r s : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (Q : OMA.S_mo_202165.Rows s p)\n  (w : OMA.S_mo_202165.Blend) (c h : ℤ),\n  OMA.S_mo_202165.border P Q w c h = fun x =>\n    w.mix (OMA.S_mo_202165.gap P Q c h x) (-OMA.S_mo_202165.gap Q P (c + 2 * h) h x)\n      (OMA.S_mo_202165.gap P Q (c + 4 * h) h x)",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.Q29",
+        "OMA.S_mo_202165.border",
+        "OMA.S_mo_202165.gap",
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q31",
+      "kind": "theorem",
+      "statement": "∀ {r s : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (Q : OMA.S_mo_202165.Rows s p)\n  (w : OMA.S_mo_202165.Blend) {c h : ℤ},\n  0 < h → r < h → s < h → ∀ (x : ℤ), OMA.S_mo_202165.border P Q w c h x ≠ 0 → c ≤ x ∧ x ≤ c + 6 * h",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q1",
+        "OMA.S_mo_202165.Q4",
+        "OMA.S_mo_202165.border",
+        "OMA.S_mo_202165.mask",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q32",
+      "kind": "theorem",
+      "statement": "∀ {r s : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (Q : OMA.S_mo_202165.Rows s p) (c h : ℤ),\n  0 < h →\n    r < h → s < h → ∃ w, ∀ (q : Bool), OMA.S_mo_202165.tally c (c + 6 * h) q (OMA.S_mo_202165.border P Q w c h) = 0",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.Q0",
+        "OMA.S_mo_202165.Q16",
+        "OMA.S_mo_202165.Q23",
+        "OMA.S_mo_202165.Q24",
+        "OMA.S_mo_202165.Q30",
+        "OMA.S_mo_202165.Q33",
+        "OMA.S_mo_202165.border",
+        "OMA.S_mo_202165.gap"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q33",
+      "kind": "theorem",
+      "statement": "∀ (l u : ℤ) (q : Bool) (w : OMA.S_mo_202165.Blend) (f g k : OMA.S_mo_202165.Profile),\n  (OMA.S_mo_202165.tally l u q fun x => w.mix (f x) (-g x) (k x)) =\n    w.mix (OMA.S_mo_202165.tally l u q f) (-OMA.S_mo_202165.tally l u q g) (OMA.S_mo_202165.tally l u q k)",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d",
+        "OMA.S_mo_202165.Blend.mix"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q34",
+      "kind": "theorem",
+      "statement": "∀ (W : ℤ → OMA.S_mo_202165.Blend) (side : Bool) {c h : ℤ}, 0 < h → ∀ (i : ℤ), 0 ≤ OMA.S_mo_202165.delta W side c h i",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q12",
+        "OMA.S_mo_202165.Q2",
+        "OMA.S_mo_202165.Q7",
+        "OMA.S_mo_202165.delta",
+        "OMA.S_mo_202165.mask"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q35",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (f g : ℤ → ℝ) (x : ℤ),\n  OMA.S_mo_202165.pick P (fun i => f i - g i) x = OMA.S_mo_202165.pick P f x - OMA.S_mo_202165.pick P g x",
+      "deps": [
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q36",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) {f g : ℤ → ℝ},\n  (∀ (i : ℤ), f i ≤ g i) → ∀ (x : ℤ), OMA.S_mo_202165.pick P f x ≤ OMA.S_mo_202165.pick P g x",
+      "deps": [
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q4",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (w : OMA.S_mo_202165.Blend) (side : Bool)\n  {c h x : ℤ}, 0 < h → x ≤ c → OMA.S_mo_202165.pick P (OMA.S_mo_202165.mask w side c h) x = p x",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q18",
+        "OMA.S_mo_202165.Q7",
+        "OMA.S_mo_202165.mask",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q5",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) (W : ℤ → OMA.S_mo_202165.Blend) (side : Bool)\n  (c h x : ℤ),\n  OMA.S_mo_202165.layer P W side c h x =\n    OMA.S_mo_202165.pick P (OMA.S_mo_202165.mask (W (c + 6 * h)) side (c + 6 * h) h) x -\n      OMA.S_mo_202165.pick P (OMA.S_mo_202165.mask (W c) side c h) x",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q35",
+        "OMA.S_mo_202165.layer",
+        "OMA.S_mo_202165.mask",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q6",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p q : OMA.S_mo_202165.Profile} (A : OMA.S_mo_202165.Rows r p) (B : OMA.S_mo_202165.Rows r q),\n  (∀ (i : ℤ) (j : Bool), OMA.S_mo_202165.tally i (i + r) j (A.val i) = OMA.S_mo_202165.tally i (i + r) j (B.val i)) →\n    ∀ (W : ℤ → OMA.S_mo_202165.Blend) (side : Bool) (c h : ℤ) (j : Bool),\n      0 < h →\n        r < h →\n          OMA.S_mo_202165.tally c (c + 12 * h) j (OMA.S_mo_202165.layer A W side c h) =\n            OMA.S_mo_202165.tally c (c + 12 * h) j (OMA.S_mo_202165.layer B W side c h)",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q15",
+        "OMA.S_mo_202165.Q21",
+        "OMA.S_mo_202165.delta",
+        "OMA.S_mo_202165.layer",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q7",
+      "kind": "theorem",
+      "statement": "∀ (w : OMA.S_mo_202165.Blend) (side : Bool) {c h i : ℤ}, 0 < h → i ≤ c → OMA.S_mo_202165.mask w side c h i = 1",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.a",
+        "OMA.S_mo_202165.Blend.b",
+        "OMA.S_mo_202165.Blend.d",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.Blend.total",
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.mask"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q8",
+      "kind": "theorem",
+      "statement": "∀ {r : ℤ} {p : OMA.S_mo_202165.Profile} (P : OMA.S_mo_202165.Rows r p) {t x : ℤ},\n  t + r < x → OMA.S_mo_202165.pref P t x = 0",
+      "deps": [
+        "OMA.S_mo_202165.Q14",
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.pref"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.Q9",
+      "kind": "theorem",
+      "statement": "∀ (l u l' u' : ℤ) (q : Bool) (f : OMA.S_mo_202165.Profile),\n  l' ≤ l →\n    u ≤ u' → (∀ (x : ℤ), f x ≠ 0 → l ≤ x ∧ x ≤ u) → OMA.S_mo_202165.tally l' u' q f = OMA.S_mo_202165.tally l u q f",
+      "deps": [
+        "OMA.S_mo_202165.Q28"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.border",
+      "kind": "def",
+      "statement": "{r s : ℤ} →\n  {p : OMA.S_mo_202165.Profile} →\n    OMA.S_mo_202165.Rows r p → OMA.S_mo_202165.Rows s p → OMA.S_mo_202165.Blend → ℤ → ℤ → OMA.S_mo_202165.Profile",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.mask",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.delta",
+      "kind": "def",
+      "statement": "(ℤ → OMA.S_mo_202165.Blend) → Bool → ℤ → ℤ → ℤ → ℝ",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.mask"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.gap",
+      "kind": "def",
+      "statement": "{r s : ℤ} →\n  {p : OMA.S_mo_202165.Profile} → OMA.S_mo_202165.Rows r p → OMA.S_mo_202165.Rows s p → ℤ → ℤ → OMA.S_mo_202165.Profile",
+      "deps": [
+        "OMA.S_mo_202165.pref"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.gate",
+      "kind": "def",
+      "statement": "ℤ → ℤ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.layer",
+      "kind": "def",
+      "statement": "{r : ℤ} →\n  {p : OMA.S_mo_202165.Profile} →\n    OMA.S_mo_202165.Rows r p → (ℤ → OMA.S_mo_202165.Blend) → Bool → ℤ → ℤ → OMA.S_mo_202165.Profile",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.delta",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.mask",
+      "kind": "def",
+      "statement": "OMA.S_mo_202165.Blend → Bool → ℤ → ℤ → ℤ → ℝ",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Blend.mix",
+        "OMA.S_mo_202165.gate"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.packets",
+      "kind": "def",
+      "statement": "{r : ℤ} →\n  {p : OMA.S_mo_202165.Profile} →\n    OMA.S_mo_202165.Rows r p →\n      (ℤ → OMA.S_mo_202165.Blend) → Bool → (h : ℤ) → 0 < h → r < h → OMA.S_mo_202165.Rows (12 * h) p",
+      "deps": [
+        "OMA.S_mo_202165.Blend",
+        "OMA.S_mo_202165.Q1",
+        "OMA.S_mo_202165.Q25",
+        "OMA.S_mo_202165.Q34",
+        "OMA.S_mo_202165.Q4",
+        "OMA.S_mo_202165.Q5",
+        "OMA.S_mo_202165.delta",
+        "OMA.S_mo_202165.layer",
+        "OMA.S_mo_202165.mask",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_202165.pick",
+      "kind": "def",
+      "statement": "{r : ℤ} → {p : OMA.S_mo_202165.Profile} → OMA.S_mo_202165.Rows r p → (ℤ → ℝ) → ℤ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_202165.pref",
+      "kind": "def",
+      "statement": "{r : ℤ} → {p : OMA.S_mo_202165.Profile} → OMA.S_mo_202165.Rows r p → ℤ → OMA.S_mo_202165.Profile",
+      "deps": [
+        "OMA.S_mo_202165.gate",
+        "OMA.S_mo_202165.pick"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (p q s : OMA.S_mo_202165.Profile),\n  OMA.S_mo_202165.Balanced p q → OMA.S_mo_202165.Balanced q s → OMA.S_mo_202165.Balanced p s",
+      "deps": [
+        "OMA.S_mo_202165.Q27"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "DecidableEq",
+    "Disjoint",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Finset",
+    "Finset.Icc",
+    "Finset.card",
+    "Finset.disjoint_left",
+    "Finset.ext",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instUnion",
+    "Finset.inter_subset_left",
+    "Finset.inter_subset_right",
+    "Finset.mem_Icc",
+    "Finset.mem_inter",
+    "Finset.mem_union",
+    "Finset.mul_sum",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_bij'",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_eq_zero",
+    "Finset.sum_le_sum",
+    "Finset.sum_mul",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_nonneg",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_subset",
+    "Finset.sum_union",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toMulDivCancelClass",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.card_Icc",
+    "Int.cast",
+    "Int.cast_inj._simp_1",
+    "Int.cast_le._simp_1",
+    "Int.cast_lt._simp_1",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_zero",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLocallyFiniteOrder",
+    "Int.instMax",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsStrictOrderedRing.toCharZero",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.cast",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommSemiring",
+    "Nat.instNeZeroSucc",
+    "Nat.rawCast",
+    "Ne",
+    "Ne.symm",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_mo_202165.Balanced",
+    "OMA.S_mo_202165.Profile",
+    "OMA.S_mo_202165.Rows",
+    "OMA.S_mo_202165.Rows.col",
+    "OMA.S_mo_202165.Rows.loc",
+    "OMA.S_mo_202165.Rows.mk",
+    "OMA.S_mo_202165.Rows.pos",
+    "OMA.S_mo_202165.Rows.val",
+    "OMA.S_mo_202165.moment",
+    "OMA.S_mo_202165.tally",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Real",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddMonoid",
+    "Real.instCommMonoidWithZero",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instField",
+    "Real.instIntCast",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_div",
+    "add_mul",
+    "add_nonneg",
+    "add_pos",
+    "add_zero",
+    "and_self",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "div_eq_mul_inv",
+    "div_le_iff₀",
+    "div_lt_div_iff₀",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_self",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "funext",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "inferInstance",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsCancelMulZero",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLatticeInt",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_trans",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "mul_add",
+    "mul_assoc",
+    "mul_div_cancel_left₀",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_one",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_zero",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_mul",
+    "sub_nonneg",
+    "sub_self",
+    "sub_zero",
+    "zero_add",
+    "zero_div"
+  ]
+}
