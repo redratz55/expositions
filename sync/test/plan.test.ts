@@ -37,6 +37,17 @@ describe('planSync', () => {
     expect(planSync({ ...base, only: 'oeis-a000001' }).ingest.map((s) => s.id)).toEqual(['oeis-a000001']);
     expect(planSync({ ...base, ingested: { 'oeis-a000001': rec('oeis-a000001') }, only: 'oeis-a000001' }).ingest).toEqual([]);
   });
+  it("keeps the reviewer's note, and refreshes it on proofs already ingested", () => {
+    const withNote = { ...review, confirmed: { ...review.confirmed, 'oeis-a000001': { ...review.confirmed['oeis-a000001'], note: 'Why it is new.' } } } as OpenReview;
+    const r = planSync({ ...base, review: withNote, only: 'oeis-a000001' });
+    expect(r.ingest[0].verdict.note).toBe('Why it is new.');
+    const old = planSync({ ...base, review: withNote, ingested: { 'oeis-a000001': rec('oeis-a000001') } });
+    expect(old.refresh.map((x) => [x.id, x.verdict.note])).toEqual([['oeis-a000001', 'Why it is new.']]);
+    // Nothing to refresh once the note matches, or when upstream has none.
+    const same = { ...rec('oeis-a000001'), verdict: { ...rec('oeis-a000001').verdict, note: 'Why it is new.' } };
+    expect(planSync({ ...base, review: withNote, ingested: { 'oeis-a000001': same } }).refresh).toEqual([]);
+    expect(planSync({ ...base, ingested: { 'oeis-a000001': rec('oeis-a000001') } }).refresh).toEqual([]);
+  });
   it('counts the proofs still waiting after this run, so the workflow can start the next one', () => {
     expect(planSync({ ...base, max: 1 }).waiting).toBe(1);
     expect(planSync(base).waiting).toBe(0);

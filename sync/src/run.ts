@@ -98,7 +98,7 @@ async function main() {
       console.log(JSON.stringify(plan, null, 2));
       return;
     }
-    if (!plan.ingest.length && !plan.withdraw.length) console.log('sync: no content changes');
+    if (!plan.ingest.length && !plan.withdraw.length && !plan.refresh.length) console.log('sync: no content changes');
     else await writeAndPush();
     // More proofs are waiting: tell the workflow to start the next run now. Only when this run took
     // some, so a run that cannot make progress (max 0, a push that never lands) does not loop.
@@ -114,6 +114,8 @@ async function main() {
       writeFileSync(path.join(dir, 'statement.lean'), git(oma, 'show', `HEAD:${rec.statementPath}`));
       writeFileSync(path.join(dir, 'source.json'), JSON.stringify(SourceRecord.parse(rec), null, 2) + '\n');
     }
+    for (const rec of plan.refresh)
+      writeFileSync(path.join(contentDir, 'proofs', rec.id, 'source.json'), JSON.stringify(SourceRecord.parse(rec), null, 2) + '\n');
     for (const w of plan.withdraw) {
       const f = path.join(contentDir, 'proofs', w.id, 'source.json');
       const rec = SourceRecord.parse(JSON.parse(readFileSync(f, 'utf8')));
@@ -122,7 +124,7 @@ async function main() {
     }
 
     git(repo, 'add', '--', 'content/proofs');
-    const msg = `sync: ingest ${plan.ingest.length}, withdraw ${plan.withdraw.length} (upstream ${commit.slice(0, 7)})`;
+    const msg = `sync: ingest ${plan.ingest.length}, withdraw ${plan.withdraw.length}, refresh ${plan.refresh.length} (upstream ${commit.slice(0, 7)})`;
     git(repo, '-c', `user.name=${BOT.name}`, '-c', `user.email=${BOT.email}`, 'commit', '--quiet', '-m', msg);
     if (!values['no-push']) pushRebasing(repo, 'main');
     console.log(msg);

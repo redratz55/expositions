@@ -1,7 +1,7 @@
 import { LICENSE, PARTIAL_PROOF_RE, SourceRecord, UPSTREAM_REPO } from '@expositions/schema';
 
 export type OpenReview = {
-  confirmed: Record<string, { pr: number; date: string; evidence: string[] }>;
+  confirmed: Record<string, { pr: number; date: string; evidence: string[]; note?: unknown }>;
   known: Record<string, unknown>;
   flagged: Record<string, unknown>;
 };
@@ -11,6 +11,8 @@ export type SyncPlan = {
   withdraw: { id: string; reason: string }[];
   /** Upstream records that do not fit the schema; logged and retried on later runs. */
   skipped: { id: string; error: string }[];
+  /** Ingested proofs whose reviewer note changed upstream (or was never copied): rewritten source.json. */
+  refresh: SourceRecord[];
   /** New proofs left for later runs because of max. */
   waiting: number;
 };
@@ -30,6 +32,10 @@ export function planSync(i: {
   const inScope = (id: string) => i.only === undefined || id === i.only;
 
   const skipped: SyncPlan['skipped'] = [];
+  const noteOf = (id: string) => {
+    const n = confirmed[id]?.note;
+    return typeof n === 'string' && n.trim() ? n.trim().slice(0, 20000) : undefined;
+  };
   const build = (id: string): SourceRecord | null => {
     const v = confirmed[id];
     const r = SourceRecord.safeParse({
@@ -37,7 +43,7 @@ export function planSync(i: {
       upstream: { repo: UPSTREAM_REPO, commit: i.commit },
       proofPath: `proofs/${id}.lean`,
       statementPath: `statements/${id}.lean`,
-      verdict: { status: 'confirmed', pr: v?.pr, reviewed: v?.date, evidence: Array.isArray(v?.evidence) ? [...new Set(v.evidence)] : v?.evidence },
+      verdict: { status: 'confirmed', pr: v?.pr, reviewed: v?.date, evidence: Array.isArray(v?.evidence) ? [...new Set(v.evidence)] : v?.evidence, note: noteOf(id) },
       license: LICENSE,
     });
     if (r.success) return r.data;
@@ -73,7 +79,16 @@ export function planSync(i: {
           : 'no longer confirmed',
     }));
 
-  return { ingest, withdraw, skipped, waiting };
+  const refresh = Object.keys(i.ingested)
+    .filter((id) => inScope(id) && !i.ingested[id].withdrawn && id in confirmed)
+    .sort()
+    .flatMap((id) => {
+      const note = noteOf(id);
+      const rec = i.ingested[id];
+      return note && note !== rec.verdict.note ? [{ ...rec, verdict: { ...rec.verdict, note } }] : [];
+    });
+
+  return { ingest, withdraw, skipped, refresh, waiting };
 }
 
 /**

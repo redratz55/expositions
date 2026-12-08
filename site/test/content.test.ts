@@ -222,6 +222,13 @@ describe('build', () => {
       expect(dec(o)).toContain(`/api/desk/next?user=<your-github-username>&proof=open&node=${KA}&level=full`);
       expect(dec(o)).toContain(`&proof=open&node=${KR}&level=summary`);
       expect(o).toMatch(/data-copy=/);
+      // "Why this is new" leads with the reviewer's note (as text, never markup), then the links;
+      // file paths from the reviewer's machine are not shown.
+      const why = o.slice(o.indexOf('Why this is new'), o.indexOf('From LeftToSolve'));
+      expect(why).toContain('The reviewer explains why this is new');
+      expect(why).toContain('&lt;b&gt;here&lt;/b&gt;');
+      expect(why.indexOf('The reviewer explains')).toBeLessThan(why.indexOf('arxiv.org/abs/1308.0675'));
+      expect(why).not.toContain('/home/user/');
     }
     // An open proof tells you how to point your agent at it; a withdrawn one doesn't.
     expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8')).toContain('working only on proof open');

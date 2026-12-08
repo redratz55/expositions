@@ -31,6 +31,8 @@ export const SourceRecord = z.object({
     pr: z.number().int().positive(),
     reviewed: isoDate,
     evidence: z.array(z.string()),
+    /** The LeftToSolve reviewer's note: why the result is new (plain text). */
+    note: z.string().max(20000).optional(),
   }),
   license: z.literal(LICENSE),
   withdrawn: z.object({ reason: z.string().min(1), date: isoDate }).optional(),
