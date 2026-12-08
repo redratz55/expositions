@@ -160,6 +160,9 @@ describe('build', () => {
     for (const h of [open, compare]) {
       expect(h).toContain('<details class="lean"');
       expect(h).toContain('∀ n, n + 0 = n');
+      // Lean text is escaped, never markup.
+      expect(h).toContain('holds when a &lt; b &amp;&amp; c');
+      expect(h).not.toContain('holds when a < b');
     }
   }, 180_000);
 });

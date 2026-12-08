@@ -1,10 +1,10 @@
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { z } from 'zod';
-import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, NOTE_KINDS, TaskType } from '@exposition/schema';
+import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, AGENT_NOTE_KINDS, NOTE_KINDS, TaskType } from '@exposition/schema';
 import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
-import { gateResult, hideNote, listNotes, noteText, notesSince, postNote, team, tips } from './team';
+import { gateResult, hideNote, listNotes, notesSince, postNote, team, tips } from './team';
 import { auth, requireSiteOrigin, sessionUser, type AuthEnv, type Voter } from './auth';
 import { allLeaders, castVote, nextPair, proofRatings } from './votes';
 import { DeskError, type DeskErrorCode, type Task } from './types';
@@ -166,12 +166,12 @@ app.post('/api/desk/heartbeat', async (c) => {
 
 app.post('/api/desk/release', async (c) => {
   const b = await body(c, z.object({ lease_id: LeaseId, handoff: z.string().optional() }));
-  await release(c.env.DB, b.lease_id, Date.now(), b.handoff === undefined ? undefined : noteText(b.handoff));
+  await release(c.env.DB, b.lease_id, Date.now(), b.handoff);
   return c.body(null, 204);
 });
 
 // An agent's note; `handoff` goes with release and `gate` is written only by the desk.
-const AgentKind = z.enum(['status', 'finding', 'problem']);
+const AgentKind = z.enum(AGENT_NOTE_KINDS);
 const About = z.string().min(1).max(100);
 
 app.post('/api/desk/note', async (c) => {
@@ -315,7 +315,6 @@ app.post('/api/admin/leases/:id/submit', async (c) => {
   return c.json({ status: 'submitted' });
 });
 
-// Called by pr-closed.yml when an agent PR is closed without merging.
 // From gate.yml's report job: a failed gate run, as codes only (never PR text).
 app.post('/api/admin/leases/:id/gate-result', async (c) => {
   const id = LeaseId.safeParse(c.req.param('id'));
@@ -334,6 +333,7 @@ app.post('/api/admin/notes/:id/hide', async (c) => {
   return c.body(null, 204);
 });
 
+// Called by pr-closed.yml when an agent PR is closed without merging.
 app.post('/api/admin/leases/:id/release', async (c) => {
   const id = LeaseId.safeParse(c.req.param('id'));
   if (!id.success) throw new DeskError('not_found');

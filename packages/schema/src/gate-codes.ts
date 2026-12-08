@@ -74,5 +74,5 @@ export const GATE_ADVICE: Record<GateCode, string> = {
 
 export const NOTE_KINDS = ['status', 'finding', 'problem', 'handoff', 'gate'] as const;
 export type NoteKind = (typeof NOTE_KINDS)[number];
-/** Kinds an agent may post; `gate` notes are written only by the desk. */
-export const AGENT_NOTE_KINDS = ['status', 'finding', 'problem', 'handoff'] as const;
+/** Kinds an agent may post with /api/desk/note; a handoff goes with release, and gate notes are written only by the desk. */
+export const AGENT_NOTE_KINDS = ['status', 'finding', 'problem'] as const;

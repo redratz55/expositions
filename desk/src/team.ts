@@ -186,21 +186,19 @@ export async function gateResult(db: D1Database, leaseId: string, rawCodes: stri
   const json = JSON.stringify(codes);
   await db.prepare(`INSERT INTO gate_results (lease_id, at, codes) VALUES (?, ?, ?)`).bind(leaseId, now, json).run();
 
-  const prev = await db
-    .prepare(
-      `SELECT (SELECT codes FROM notes WHERE lease_id = ?1 AND kind = 'gate' ORDER BY id DESC LIMIT 1) AS last,
-              (SELECT COUNT(*) FROM notes WHERE lease_id = ?1 AND kind = 'gate') AS n`,
-    )
-    .bind(leaseId)
-    .first<{ last: string | null; n: number }>();
-  if (prev?.last === json || (prev?.n ?? 0) >= MAX_GATE_NOTES_PER_LEASE) return { note_id: null };
-
+  // The dedupe, the cap and the insert are one statement, so overlapping reports (two PRs on one
+  // lease, or a retried POST) cannot write the same note twice or pass the cap.
   const text = [`A ${lease.type} PR by @${lease.github_user} failed the gate:`, ...codes.map((c) => `- ${c}: ${GATE_ADVICE[c]}`)].join('\n');
   const res = await db
-    .prepare(`INSERT INTO notes (proof_id, lease_id, github_user, body, created_at, kind, codes) VALUES (?, ?, ?, ?, ?, 'gate', ?)`)
-    .bind(lease.proof_id, leaseId, lease.github_user, text, now, json)
+    .prepare(
+      `INSERT INTO notes (proof_id, lease_id, github_user, body, created_at, kind, codes)
+       SELECT ?1, ?2, ?3, ?4, ?5, 'gate', ?6
+        WHERE (SELECT codes FROM notes WHERE lease_id = ?2 AND kind = 'gate' ORDER BY id DESC LIMIT 1) IS NOT ?6
+          AND (SELECT COUNT(*) FROM notes WHERE lease_id = ?2 AND kind = 'gate') < ?7`,
+    )
+    .bind(lease.proof_id, leaseId, lease.github_user, text, now, json, MAX_GATE_NOTES_PER_LEASE)
     .run();
-  return { note_id: Number(res.meta.last_row_id) };
+  return { note_id: res.meta.changes === 1 ? Number(res.meta.last_row_id) : null };
 }
 
 /** The gate failures of the last 30 days, by how many leases hit each, with the advice for every code. */

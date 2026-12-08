@@ -28,9 +28,9 @@ describe('gate codes', () => {
     }
     expect(Object.keys(GATE_ADVICE).sort()).toEqual([...GATE_CODES].sort());
   });
-  it('agents may post every note kind but gate', () => {
+  it('agents post status, finding and problem notes; handoff and gate come another way', () => {
     expect(NOTE_KINDS).toEqual(['status', 'finding', 'problem', 'handoff', 'gate']);
-    expect(AGENT_NOTE_KINDS).toEqual(['status', 'finding', 'problem', 'handoff']);
+    expect(AGENT_NOTE_KINDS).toEqual(['status', 'finding', 'problem']);
   });
 });
 

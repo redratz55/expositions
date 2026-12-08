@@ -4,7 +4,7 @@ import { env, SELF } from 'cloudflare:test';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { GATE_ADVICE } from '@exposition/schema';
 import { checkout, createTask } from '../src/leases';
-import { gateResult, hideNote, notesSince, postNote, tips } from '../src/team';
+import { gateResult, handoffStatement, hideNote, notesSince, postNote, tips } from '../src/team';
 import { seedDraft, seedProof, seedStructure } from './helpers';
 import { resetDb } from './reset';
 
@@ -74,6 +74,21 @@ describe('handoff', () => {
     expect(r.status).toBe(410);
     expect((await notesSince(env.DB, 'p', 0)).notes).toEqual([]);
   });
+  it('the handoff statement writes nothing for a released lease, and only once', async () => {
+    const a = await lease('alice');
+    await handoffStatement(env.DB, a.id, 'HANDOFF: first one lands here.', 1).run();
+    await handoffStatement(env.DB, a.id, 'HANDOFF: second one must not land.', 2).run();
+    const b = await lease('bob');
+    await env.DB.prepare(`UPDATE leases SET status = 'released' WHERE id = ?`).bind(b.id).run();
+    await handoffStatement(env.DB, b.id, 'HANDOFF: released lease, no note.', 3).run();
+    const { notes } = await notesSince(env.DB, 'p', 0);
+    expect(notes.map((n) => n.note)).toEqual(['HANDOFF: first one lands here.']);
+  });
+  it('a released lease answers 410 even with a short handoff', async () => {
+    const a = await lease('alice');
+    await post('/api/desk/release', { lease_id: a.id });
+    expect((await post('/api/desk/release', { lease_id: a.id, handoff: 'short' })).status).toBe(410);
+  });
   it('a short handoff is refused and the lease stays', async () => {
     const a = await lease('alice');
     const r = await post('/api/desk/release', { lease_id: a.id, handoff: 'too short' });
@@ -103,6 +118,17 @@ describe('gate notes', () => {
     for (const c of codes) ids.push((await gateResult(env.DB, a.id, [c], 3)).note_id);
     expect(ids.filter((x) => x !== null)).toHaveLength(4);
   });
+  it('two reports of the same failure at once write one note', async () => {
+    const a = await lease('alice');
+    const r = await Promise.all([1, 2, 3].map(() => gateResult(env.DB, a.id, ['cycle'], 1)));
+    expect(r.filter((x) => x.note_id !== null)).toHaveLength(1);
+  });
+  it('gate notes and a handoff leave the 12 agent notes untouched', async () => {
+    const a = await lease('alice');
+    await gateResult(env.DB, a.id, ['cycle'], 1);
+    for (let i = 0; i < 12; i++) await postNote(env.DB, a.id, `${NOTE} #${i}`, i);
+    await expect(postNote(env.DB, a.id, NOTE, 13)).rejects.toMatchObject({ code: 'too_many_notes' });
+  });
   it('writes nothing when no code is known', async () => {
     const a = await lease('alice');
     expect((await gateResult(env.DB, a.id, ['zzz'], 1)).note_id).toBeNull();
@@ -126,6 +152,7 @@ describe('tips', () => {
     await gateResult(env.DB, a.id, ['cycle'], now - 31 * day);
     await gateResult(env.DB, a.id, ['empty_node'], now - day);
     await gateResult(env.DB, b.id, ['empty_node', 'schema'], now);
+    await gateResult(env.DB, b.id, ['empty_node'], now);
     const t = await tips(env.DB, now);
     expect(t.recent).toEqual([
       { code: 'empty_node', count: 2, advice: GATE_ADVICE.empty_node },
@@ -140,8 +167,12 @@ describe('reading and hiding', () => {
   it('the public route filters by kind and about and pages at 50', async () => {
     const leases = await Promise.all(['a1', 'a2', 'a3', 'a4', 'a5', 'a6'].map((u) => lease(u)));
     for (let i = 0; i < 60; i++) await postNote(env.DB, leases[i % 6].id, `${NOTE} #${i}`, i, i === 7 ? { kind: 'problem', about: `s:${S_P}` } : {});
-    const all = (await (await SELF.fetch(`${BASE}/api/desk/proofs/p/notes`)).json()) as { notes: unknown[]; last_note: number };
+    const all = (await (await SELF.fetch(`${BASE}/api/desk/proofs/p/notes`)).json()) as { notes: { id: number }[]; next: number | null };
     expect(all.notes).toHaveLength(50);
+    expect(all.next).toBe(all.notes[49].id);
+    const rest = (await (await SELF.fetch(`${BASE}/api/desk/proofs/p/notes?since=${all.next}`)).json()) as { notes: unknown[]; next: number | null };
+    expect(rest.notes).toHaveLength(10);
+    expect(rest.next).toBeNull();
     const probs = (await (await SELF.fetch(`${BASE}/api/desk/proofs/p/notes?kind=problem`)).json()) as { notes: { about: string }[] };
     expect(probs.notes).toHaveLength(1);
     const about = (await (await SELF.fetch(`${BASE}/api/desk/proofs/p/notes?about=s:${S_P}`)).json()) as { notes: unknown[] };
@@ -155,6 +186,8 @@ describe('reading and hiding', () => {
     expect((await post(`/api/admin/notes/${id}/hide`, {})).status).toBe(401);
     expect((await post(`/api/admin/notes/${id}/hide`, {}, admin)).status).toBe(204);
     expect((await notesSince(env.DB, 'p', 0)).notes.map((n) => n.note)).toEqual([NOTE]);
+    const co = (await (await post('/api/desk/checkout', { task_id: (await createTask(env.DB, { proofId: 'p', type: 'structure' }, 0)).id, github_user: 'zed' }, { 'cf-connecting-ip': 'z' })).json()) as { notes: { note: string }[] };
+    expect(co.notes.map((n) => n.note)).toEqual([NOTE]);
     const beat = (await (await post('/api/desk/heartbeat', { lease_id: a.id })).json()) as { notes: { note: string }[] };
     expect(beat.notes.map((n) => n.note)).toEqual([NOTE]);
     const pub = (await (await SELF.fetch(`${BASE}/api/desk/proofs/p/notes`)).json()) as { notes: { note: string }[] };
