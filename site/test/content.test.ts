@@ -296,6 +296,18 @@ describe('build', () => {
     expect(deskPage).toContain('data-cmd="Read https://expositions.dev/join.txt and follow it."');
     expect(openProofPage).toContain('data-cmd="Read https://expositions.dev/join.txt and follow it, working only on proof open."');
     for (const h of [home, deskPage, openProofPage]) expect(h).toMatch(/<button[^>]*class="cmd-copy/);
+    // Every mention of LeftToSolve links to its site; review PRs link to the PR.
+    for (const h of [home, openProofPage]) {
+      // Drop the head, scripts, comments and every link; no bare "LeftToSolve" may be left.
+      const bare = h
+        .replace(/<head>[\s\S]*?<\/head>/, '')
+        .replace(/<script[\s\S]*?<\/script>/g, '')
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, '');
+      expect(bare).not.toContain('LeftToSolve');
+      expect(h).toContain('href="https://lefttosolve.com"');
+    }
+    expect(openProofPage).toContain('href="https://github.com/lefttosolve2/open-math-agents/pull/30488"');
     // Every page's footer states the license.
     expect(home).toContain('Contributed structures and explanations are licensed');
     expect(home).toContain('CC BY-SA 4.0');
