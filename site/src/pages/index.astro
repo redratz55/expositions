@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Stats from '../components/Stats.astro';
 import { proofs } from '../lib/data';
+import { currentVerification, explainedSnapshot } from '../lib/content';
 const all = await proofs();
 const live = all.filter((p) => !p.source.withdrawn);
 const withdrawn = all.filter((p) => p.source.withdrawn);
@@ -27,6 +28,12 @@ const progress = (p: (typeof all)[number]) => { const l = p.structures.find((s) 
       <a href={`/proofs/${p.id}/`} style="display:block;text-decoration:none;padding:20px 0;border-top:1px solid var(--rule)">
         <div style="font-family:var(--font-display);font-size:26px;line-height:1.2;overflow-wrap:anywhere">{p.id}</div>
         <div class="ui" style="margin-top:6px;font-size:14px;color:var(--muted)">LeftToSolve PR {p.source.verdict.pr} · confirmed {p.source.verdict.reviewed} · {progress(p)}</div>
+        {(explainedSnapshot(p) || currentVerification(p)) && (
+          <div class="chips ui" style="margin-top:8px;font-size:13px">
+            {explainedSnapshot(p) && <span class="chip chip-ok">✓ Fully explained</span>}
+            {currentVerification(p) && <span class="chip chip-ok">✓ Verified by {currentVerification(p)!.by}</span>}
+          </div>
+        )}
       </a>
     ))}
     {withdrawn.length > 0 && (

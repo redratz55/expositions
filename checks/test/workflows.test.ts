@@ -97,6 +97,18 @@ describe('workflows', () => {
     expect(again).not.toContain('checkout');
   });
 
+  it('verify records a reviewer against the published snapshot, run by hand only', () => {
+    const v = wf('verify.yml');
+    expect(v).toMatch(/^on:\s*\n\s*workflow_dispatch:/m);
+    expect(v).not.toMatch(/pull_request|schedule|push:/);
+    expect(v).toContain('/snapshot.json');
+    expect(v).toContain('verified.json');
+    // Inputs reach the script only as environment variables, never pasted into it.
+    const run = v.split('run: |')[1];
+    expect(run).not.toContain('${{');
+    expect(v).toContain('steps.app.outputs.token');
+  });
+
   it('the default token only reads where the bot app pushes', () => {
     expect(wf('sync.yml')).not.toContain('contents: write');
     expect(wf('extract.yml')).not.toContain('contents: write');

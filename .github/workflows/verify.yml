@@ -1,0 +1,64 @@
+# Record that a human expert checked a fully explained proof. Run by hand only (repository writers):
+#
+#   gh workflow run verify.yml -f proof=<id> -f by="Name (ORCID 0000-...)" [-f note="..."]
+#
+# It copies the proof's published snapshot (the exact structure, wordings and explanations the site
+# shows, from <site>/proofs/<id>/snapshot.json) into content/proofs/<id>/verified.json with the
+# reviewer's name and today's date. The site shows "Verified by …" only while it still shows exactly
+# those versions; if any is replaced, the badge disappears until someone verifies again.
+name: verify
+on:
+  workflow_dispatch:
+    inputs:
+      proof:
+        description: 'Proof id, as in its page address'
+        required: true
+      by:
+        description: 'Who checked it, e.g. "Ada Lovelace (ORCID 0000-0002-1825-0097)"'
+        required: true
+      note:
+        description: 'Optional note shown on the badge'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: verify
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+      - name: Record the verification
+        env:
+          PROOF: ${{ inputs.proof }}
+          BY: ${{ inputs.by }}
+          NOTE: ${{ inputs.note }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          [[ "$PROOF" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad proof id"; exit 1; }
+          [ -d "content/proofs/$PROOF" ] || { echo "no proof $PROOF"; exit 1; }
+          [ "${#BY}" -ge 1 ] && [ "${#BY}" -le 200 ] || { echo "by must be 1 to 200 characters"; exit 1; }
+          [ "${#NOTE}" -le 1000 ] || { echo "note must be at most 1000 characters"; exit 1; }
+          curl -fsS "${SITE_URL%/}/proofs/$PROOF/snapshot.json" -o snap.json \
+            || { echo "no snapshot: the proof is not fully explained on the live site (every step and a summary)"; exit 1; }
+          jq -e --arg id "$PROOF" '.proofId == $id and (.structure | type == "string") and (.versions | type == "object")' snap.json > /dev/null \
+            || { echo "unexpected snapshot"; exit 1; }
+          jq --arg by "$BY" --arg note "$NOTE" --arg date "$(date -u +%F)" \
+            '{by: $by, date: $date} + (if $note == "" then {} else {note: $note} end) + {structure: .structure, versions: .versions}' \
+            snap.json > "content/proofs/$PROOF/verified.json"
+          rm snap.json
+          git add "content/proofs/$PROOF/verified.json"
+          git -c user.name=expositions-bot -c user.email=expositions-bot@users.noreply.github.com \
+            commit --quiet -m "verify: $PROOF by $BY"
+          git push --quiet origin HEAD:main

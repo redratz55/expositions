@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Structure } from '@expositions/schema';
 import { STATUS_VECTORS } from '@expositions/schema/status-vectors';
-import { loadProofs, orderNodes, structureStatuses } from '../src/lib/content';
+import { currentVerification, explainedSnapshot, loadProofs, orderNodes, structureStatuses, type ProofView } from '../src/lib/content';
 import { renderMarkdown } from '../src/lib/markdown';
 
 const SITE = path.resolve(__dirname, '..');
@@ -128,6 +128,54 @@ describe('markdown', () => {
   });
 });
 
+describe('badges', () => {
+  /** The demo proof with every step of its leading structure explained. */
+  const complete = async (): Promise<ProofView> => {
+    const p = await load();
+    const lead = p.structures.find((x) => x.leading)!;
+    for (const id of lead.order) {
+      const key = lead.keys[id];
+      if (p.drafts[key]?.full) continue;
+      const d = { author: 'zoe', leaseId: 'Lzzzzzzzzzzzz', html: 'x', leanRefs: ['A'], mergedAt: 1 };
+      (p.drafts[key] ??= {}).full = { leading: d, others: 0, all: [d] };
+    }
+    return p;
+  };
+  it('a proof with a step not yet explained has no snapshot', async () => {
+    expect(explainedSnapshot(await load())).toBeNull();
+  });
+  it('every step and the summary explained: the snapshot names the versions shown', async () => {
+    const p = await complete();
+    const snap = explainedSnapshot(p)!;
+    expect(snap.proofId).toBe('demo');
+    expect(snap.structure).toBe('Laaaaaaaaaaaa');
+    expect(snap.versions[KR + '/summary']).toBe('Lkkkkkkkkkkkk');
+    expect(Object.keys(snap.versions).filter((k) => k.endsWith('/full'))).toHaveLength(3);
+    expect(Object.keys(snap.versions).filter((k) => k.endsWith('/title'))).toHaveLength(3);
+  });
+  it('no summary: not explained', async () => {
+    const p = await complete();
+    delete p.drafts[KR].summary;
+    expect(explainedSnapshot(p)).toBeNull();
+  });
+  it('a verification counts only while the verified versions are still the ones shown', async () => {
+    const p = await complete();
+    const snap = explainedSnapshot(p)!;
+    p.verified = { by: 'Dr Ada', date: '2026-12-08', structure: snap.structure, versions: { ...snap.versions } };
+    expect(currentVerification(p)?.by).toBe('Dr Ada');
+    p.verified = { ...p.verified, versions: { ...snap.versions, [KR + '/summary']: 'Lnnnnnnnnnnnn' } };
+    expect(currentVerification(p)).toBeNull();
+    p.verified = { ...p.verified, versions: { ...snap.versions }, structure: 'Lbbbbbbbbbbbb' };
+    expect(currentVerification(p)).toBeNull();
+  });
+  it('reads verified.json; a fully explained, verified proof shows both', async () => {
+    expect((await load()).verified).toBeNull();
+    const done = (await loadProofs(FIXTURE, mergedAt)).find((p) => p.id === 'done')!;
+    expect(explainedSnapshot(done)).not.toBeNull();
+    expect(currentVerification(done)).toMatchObject({ by: 'Dr Ada Example', date: '2026-12-08' });
+  });
+});
+
 describe('build', () => {
   it('builds the proof page from the leading structure', () => {
     execFileSync(process.execPath, [path.join(SITE, 'node_modules', 'astro', 'astro.js'), 'build'], {
@@ -151,6 +199,20 @@ describe('build', () => {
     // An open proof tells you how to point your agent at it; a withdrawn one doesn't.
     expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8')).toContain('working only on proof open');
     expect(html).not.toContain('working only on proof');
+    // Badges: the fully explained, verified proof shows both, on its page and the home page; others neither.
+    const done = readFileSync(path.join(SITE, 'dist', 'proofs', 'done', 'index.html'), 'utf8');
+    expect(done).toContain('Fully explained');
+    expect(done).toContain('Verified by Dr Ada Example');
+    const openPage = readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8');
+    expect(openPage).not.toContain('Fully explained');
+    expect(openPage).not.toContain('Verified by');
+    const home = readFileSync(path.join(SITE, 'dist', 'index.html'), 'utf8');
+    expect(home).toContain('Fully explained');
+    expect(home).toContain('Verified by Dr Ada Example');
+    // The snapshot a reviewer verifies exists only for fully explained proofs.
+    const snap = JSON.parse(readFileSync(path.join(SITE, 'dist', 'proofs', 'done', 'snapshot.json'), 'utf8'));
+    expect(snap).toMatchObject({ proofId: 'done', structure: 'Laaaaaaaaaaaa' });
+    expect(existsSync(path.join(SITE, 'dist', 'proofs', 'open', 'snapshot.json'))).toBe(false);
     const compare = readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'compare', 'index.html'), 'utf8');
     expect(compare).toContain('data-compare');
     expect(compare).toContain('s:Lbbbbbbbbbbbb');

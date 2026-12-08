@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LeanBlock from '../../components/LeanBlock.astro';
 import { isHttpUrl, proofs } from '../../lib/data';
-import type { ProofView } from '../../lib/content';
+import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
 
 export async function getStaticPaths() {
   return (await proofs()).map((p) => ({ params: { id: p.id }, props: { proof: p } }));
@@ -21,6 +21,8 @@ const draftsFor = (id: string) => (lead ? drafts[lead.keys[id]] : undefined);
 /** The node's wording: the rated version if there is one, else the leading structure's own. */
 const wordingFor = (id: string) => (lead ? wordings[lead.keys[id]]?.leading : undefined);
 const compareUrl = `/proofs/${source.id}/compare/`;
+const explained = explainedSnapshot(proof) !== null;
+const verification = currentVerification(proof);
 const draftedCount = lead ? lead.order.filter((id) => draftsFor(id)?.full).length : 0;
 const summary = rootId ? draftsFor(rootId)?.summary : undefined;
 const rootFull = rootId ? draftsFor(rootId)?.full : undefined;
@@ -57,7 +59,9 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
     <div class="chips" style="margin-top:22px">
       <span class="chip chip-ok">✓ Lean-checked</span>
       <span class="chip chip-ok">✓ Confirmed new by LeftToSolve review · PR {source.verdict.pr}</span>
-      {lead && <span class="chip chip-accent">{draftedCount} of {lead.order.length} steps explained</span>}
+      {lead && !explained && <span class="chip chip-accent">{draftedCount} of {lead.order.length} steps explained</span>}
+      {explained && <span class="chip chip-ok">✓ Fully explained: every step and a summary</span>}
+      {verification && <span class="chip chip-ok" title={verification.note}>✓ Verified by {verification.by} · {verification.date}</span>}
       {lead && !source.withdrawn && <a class="chip chip-line ui" href={compareUrl}>Compare versions</a>}
     </div>
   </section>

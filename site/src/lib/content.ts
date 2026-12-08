@@ -46,6 +46,8 @@ export type ProofView = {
   drafts: Record<string, Partial<Record<Level, { leading: DraftView; others: number; all: DraftView[] }>>>;
   /** node key → the wording shown (rated leader, else the leading structure's) and every live version. */
   wordings: Record<string, { leading: Wording; all: Wording[] }>;
+  /** content/proofs/<id>/verified.json, written by the owner's verify workflow; null if absent or malformed. */
+  verified: Verified | null;
 };
 /** Pool key → leading item id, from the desk's /api/votes/leaders (see @expositions/schema votes). */
 export type Leaders = Record<string, string>;
@@ -250,7 +252,64 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
       w.leading = w.all.find((x) => `t:${x.leaseId}:${key}` === leaders[`t:${id}:${key}`]) ?? fromLead ?? w.all[0];
     }
 
-    out.push({ id, source, declarations, structures, drafts, wordings });
+    const verifiedFile = path.join(pdir, 'verified.json');
+    const verified = existsSync(verifiedFile) ? parseVerified(await readJson(verifiedFile).catch(() => null)) : null;
+    out.push({ id, source, declarations, structures, drafts, wordings, verified });
   }
   return out;
+}
+
+/**
+ * The versions a fully explained proof shows: the leading structure, and for each of its nodes the
+ * wording (`<key>/title`) and the leading full explanation (`<key>/full`), plus the summary
+ * (`<rootKey>/summary`). Null while any step or the summary is unexplained.
+ */
+export type Snapshot = { proofId: string; structure: string; versions: Record<string, string> };
+
+/** A human expert's check of a snapshot: who, when, and exactly which versions they read. */
+export type Verified = { by: string; date: string; note?: string; structure: string; versions: Record<string, string> };
+
+export function explainedSnapshot(p: ProofView): Snapshot | null {
+  const lead = p.structures.find((s) => s.leading);
+  if (!lead) return null;
+  const versions: Record<string, string> = {};
+  for (const id of lead.order) {
+    const key = lead.keys[id];
+    const full = p.drafts[key]?.full;
+    const words = p.wordings[key]?.leading;
+    if (!full || !words) return null;
+    versions[`${key}/title`] = words.leaseId;
+    versions[`${key}/full`] = full.leading.leaseId;
+  }
+  const rootKey = lead.keys[lead.rootId];
+  const summary = p.drafts[rootKey]?.summary;
+  if (!summary) return null;
+  versions[`${rootKey}/summary`] = summary.leading.leaseId;
+  return { proofId: p.id, structure: lead.leaseId, versions };
+}
+
+/** The verification, only while the page still shows exactly the versions that were verified. */
+export function currentVerification(p: ProofView): Verified | null {
+  const v = p.verified;
+  const snap = explainedSnapshot(p);
+  if (!v || !snap || v.structure !== snap.structure) return null;
+  const shown = Object.entries(snap.versions);
+  if (shown.length !== Object.keys(v.versions).length) return null;
+  return shown.every(([k, lease]) => v.versions[k] === lease) ? v : null;
+}
+
+function parseVerified(raw: unknown): Verified | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const str = (x: unknown, max: number) => typeof x === 'string' && x.length > 0 && x.length <= max;
+  if (!str(r.by, 200) || !(typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date)) || !str(r.structure, 64)) return null;
+  if (r.note !== undefined && !(typeof r.note === 'string' && r.note.length <= 1000)) return null;
+  if (!r.versions || typeof r.versions !== 'object') return null;
+  const versions = Object.entries(r.versions as Record<string, unknown>);
+  if (!versions.every(([, x]) => str(x, 64))) return null;
+  return {
+    by: r.by as string, date: r.date as string, structure: r.structure as string,
+    versions: Object.fromEntries(versions) as Record<string, string>,
+    ...(typeof r.note === 'string' && r.note ? { note: r.note } : {}),
+  };
 }

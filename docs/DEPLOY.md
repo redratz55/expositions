@@ -336,3 +336,16 @@ A `SYNC_MAX` of 25 keeps it supplied; a higher one just lists more proofs as wai
   `https://expositions.dev`, and the site must be served from that address.
 - **Bot pushes are rejected:** the bot app must be on the ruleset's bypass list (step 9) and installed on the
   repository (step 4a).
+
+## Recording a human expert's check
+
+When a proof shows **Fully explained** (every step and a summary), a human expert can read it. If they confirm it,
+record it (only people with write access to the repository can run this):
+
+```powershell
+gh workflow run verify.yml --repo redratz55/expositions -f proof=<proof-id> -f by="Their name (ORCID 0000-...)"
+```
+
+Add `-f note="..."` for a short note. The proof then shows **Verified by …**. The record names the exact versions
+the expert read: if voters later promote a different structure or explanation, the badge disappears until someone
+checks the new version.
