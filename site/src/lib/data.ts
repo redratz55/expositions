@@ -31,6 +31,8 @@ export type Board = {
   people: Record<'structures' | 'steps', BoardRow[]>;
   models: Record<'structures' | 'steps', BoardRow[]>;
   versions: Record<string, { rating: number; votes: number }>;
+  /** The model each version's lease declared (lease id → model); absent from an older desk. */
+  leaseModels?: Record<string, string>;
 };
 
 let boardCache: Promise<Board | null> | null = null;

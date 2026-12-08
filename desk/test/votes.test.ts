@@ -179,6 +179,13 @@ describe('board: ratings of people and models', () => {
     expect(b.versions[`s:${L('b')}`].votes).toBe(3);
     expect(b.versions[`s:${L('b')}`].rating).toBeGreaterThan(1500);
   });
+
+  it('names the model each version was written with, even before any vote', async () => {
+    await setModel(L('d'), 'model-x');
+    const b = (await (await call('/api/votes/board')).json()) as BoardJson & { leaseModels: Record<string, string> };
+    expect(b.leaseModels[L('d')]).toBe('model-x');
+    expect(b.leaseModels[L('a')]).toBeUndefined(); // no model declared
+  });
 });
 
 describe('checkout records the declared model', () => {

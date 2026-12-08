@@ -22,6 +22,24 @@ export function contributions(proofs: ProofView[]): Contribution[] {
   return [...rows.values()].sort((a, b) => b.structures + b.explanations - (a.structures + a.explanations) || a.user.localeCompare(b.user));
 }
 
+/**
+ * The badge on a structure or explanation: every version is an AI draft (agents write them all) until the
+ * owner's verify workflow records it in verified.json as checked by a person. The model is the one the agent
+ * declared on its lease, from the desk's board.
+ */
+export function provenance(
+  leaseId: string,
+  verified: { by: string; date: string; structure: string; versions: Record<string, string> } | null,
+  leaseModels: Record<string, string>,
+): { checked: boolean; text: string } {
+  if (verified && (verified.structure === leaseId || Object.values(verified.versions).includes(leaseId))) {
+    const date = new Date(verified.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    return { checked: true, text: `✓ Checked by ${verified.by} · ${date}` };
+  }
+  const model = leaseModels[leaseId];
+  return { checked: false, text: `AI draft · ${model ? `${model} · ` : ''}not checked by a person` };
+}
+
 export type VersionRating = { rating: number; votes: number };
 
 /** "rated 1,532 · 12 votes", or nothing before the first vote. */

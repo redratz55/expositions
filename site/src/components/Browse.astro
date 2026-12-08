@@ -15,16 +15,16 @@ const TABS: [BrowseStatus | 'all', string][] = [
   ['all', 'All'],
   ['needs-structure', 'Needs a structure'],
   ['being-explained', 'Being explained'],
-  ['explained', 'Fully explained'],
-  ['verified', 'Verified'],
+  ['explained', 'Explained by AI'],
+  ['verified', 'Checked by a person'],
   ['waiting', 'Waiting for extraction'],
 ];
 const STATUS_LABEL: Record<BrowseStatus, string> = {
   waiting: 'Waiting for extraction',
   'needs-structure': 'Needs a structure',
   'being-explained': 'Being explained',
-  explained: 'Fully explained',
-  verified: 'Verified',
+  explained: 'Explained by AI',
+  verified: 'Checked by a person',
 };
 const rows = proofs
   .map((p) => ({ p, status: browseStatus(p), progress: stepsProgress(p) }))
@@ -38,9 +38,11 @@ const unclassified = rows.some((r) => r.p.label.fields.length === 0);
 const isDone = (s: BrowseStatus) => s === 'explained' || s === 'verified';
 const done = rows.filter((r) => isDone(r.status)).length;
 
-// The progress strip: one bar, a segment per stage.
+// The progress strip: one bar, a segment per stage. Explanations a person has checked (the verify
+// workflow) are kept apart from those only AI agents have written.
 const SEGMENTS: [string, string, number][] = [
-  ['done', 'fully explained', done],
+  ['verified', 'checked by a person', count('verified')],
+  ['explained', 'explained by AI, not yet checked', count('explained')],
   ['being-explained', 'being explained', count('being-explained')],
   ['needs-structure', 'need a structure', count('needs-structure')],
   ['waiting', 'waiting for extraction', count('waiting')],
@@ -201,7 +203,8 @@ const bySource = sources
   .overview-head span { font-family: var(--font-display); font-size: 26px; }
   .bar { display: flex; height: 10px; background: var(--chip); overflow: hidden; }
   .seg { display: block; height: 100%; }
-  .seg-done { background: var(--success); }
+  .seg-verified { background: var(--success); }
+  .seg-explained { background: #7FB38E; }
   .seg-being-explained { background: var(--accent); }
   .seg-needs-structure { background: #9AA8D6; }
   .seg-waiting { background: var(--chip); border: 1px solid var(--rule); box-sizing: border-box; }

@@ -140,7 +140,7 @@ export async function allLeaders(db: D1Database, now: number): Promise<Record<st
 }
 
 export const BOARD_TTL_MS = 5 * 60_000;
-export type DeskBoard = Board & { versions: Record<string, Rating> };
+export type DeskBoard = Board & { versions: Record<string, Rating>; leaseModels: Record<string, string> };
 
 /**
  * Ratings of people and models per track (docs/superpowers/specs/2026-12-08-ratings-design.md), and of
@@ -163,7 +163,10 @@ export async function deskBoard(db: D1Database, now: number): Promise<DeskBoard>
   const of = (item: string) => byLease.get(item.split(':')[1] ?? '') ?? null;
   const versions: Record<string, Rating> = {};
   for (const pool of Object.values(ratings(votes))) Object.assign(versions, pool);
-  const value: DeskBoard = { ...board(votes, of), versions };
+  // The model each version's lease declared, for the "AI draft" badge, whether or not it has votes.
+  const leaseModels: Record<string, string> = {};
+  for (const r of rows.results) if (r.model) leaseModels[r.id] = r.model;
+  const value: DeskBoard = { ...board(votes, of), versions, leaseModels };
   await db
     .prepare(`INSERT INTO cached (key, value, at) VALUES ('board', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, at = excluded.at`)
     .bind(JSON.stringify(value), now)

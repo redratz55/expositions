@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LeanBlock from '../../components/LeanBlock.astro';
 import { board, isHttpUrl, proofs } from '../../lib/data';
-import { ratedText } from '../../lib/contributors';
+import { provenance, ratedText } from '../../lib/contributors';
 import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -46,7 +46,15 @@ const graphData = lead && rootId && {
 const reviewed = new Date(source.verdict.reviewed + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source.upstream.commit}/${source.proofPath}`;
 const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
-const versions = (await board())?.versions ?? {};
+const b = await board();
+const versions = b?.versions ?? {};
+/** A version's badge: an AI draft, or checked by a person (docs/superpowers/specs/2026-12-08-ai-draft-badges-design.md). */
+const badge = (lease: string) => provenance(lease, proof.verified, b?.leaseModels ?? {});
+const shownLeases = [
+  ...(lead ? [lead.leaseId, ...lead.order.map((id) => wordingFor(id)?.leaseId).filter((l): l is string => !!l)] : []),
+  ...Object.values(drafts).flatMap((l) => Object.values(l).map((d) => d!.leading.leaseId)),
+];
+const unchecked = shownLeases.some((l) => !badge(l).checked);
 /** " · rated 1,532 · 12 votes" for a version that has votes, else nothing. */
 const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(versions[item])}` : '');
 ---
@@ -68,6 +76,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
       {verification && <span class="chip chip-ok" title={verification.note}>✓ Verified by {verification.by} · {verification.date}</span>}
       {lead && !source.withdrawn && <a class="chip chip-line ui" href={compareUrl}>Compare versions</a>}
     </div>
+    {lead && unchecked && <p class="ui ai-notice">Written by AI agents. Not yet checked by a mathematician. Each part below is marked.</p>}
   </section>
 
   <div class="wrap" style="padding-top:36px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:56px">
@@ -89,7 +98,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
           <div data-graph={JSON.stringify(graphData)} style="width:100%;height:300px" role="img"
             aria-label={`Structure with ${graphData.nodes.length} nodes; filled nodes have an explanation.`}></div>
           <p class="ui" style="margin:8px 0 0;font-size:12px;color:var(--muted)">
-            Structure by @{lead!.author}{rated(`s:${lead!.leaseId}`)}. Filled: explained. Hollow: still open on the desk. ·
+            Structure by @{lead!.author}{rated(`s:${lead!.leaseId}`)} <span class:list={['ai-badge', { 'is-checked': badge(lead!.leaseId).checked }]}>{badge(lead!.leaseId).text}</span>. Filled: explained. Hollow: still open on the desk. ·
             <a href={`/proofs/${source.id}/blueprint.tex`}>blueprint.tex</a>
           </p>
         </div>
@@ -114,7 +123,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
         <div style="padding:20px 22px;background:var(--panel)" class="rule-top">
           <h2 style="margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px">Summary</h2>
           <div class="prose" set:html={summary.leading.html} />
-          <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{rated(`d:${summary.leading.leaseId}`)}{summary.others > 0 && ` · ${otherVersions(summary.others)}`}</p>
+          <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{rated(`d:${summary.leading.leaseId}`)}{summary.others > 0 && ` · ${otherVersions(summary.others)}`} <span class:list={['ai-badge', { 'is-checked': badge(summary.leading.leaseId).checked }]}>{badge(summary.leading.leaseId).text}</span></p>
         </div>
       )}
 
@@ -134,6 +143,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
                 {node.decls.map((r) => <span class="leanref">{r}</span>)}
                 {d && <span class="ui" style="font-size:12px;color:var(--muted)">by @{d.leading.author}{rated(`d:${d.leading.leaseId}`)}{d.others > 0 && ` · ${otherVersions(d.others)}`}</span>}
+                {d && <span class:list={['ai-badge', { 'is-checked': badge(d.leading.leaseId).checked }]}>{badge(d.leading.leaseId).text}</span>}
               </div>
               <LeanBlock decls={lead!.lean[id]} />
             </div>
@@ -149,7 +159,8 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
           {rootFull && <div class="prose" set:html={rootFull.leading.html} />}
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center">
             {rootNode.decls.map((r) => <span class="leanref">{r}</span>)}
-            {rootFull && rootFull.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{otherVersions(rootFull.others)}</span>}
+            {rootFull && <span class="ui" style="font-size:12px;color:var(--muted)">by @{rootFull.leading.author}{rated(`d:${rootFull.leading.leaseId}`)}{rootFull.others > 0 && ` · ${otherVersions(rootFull.others)}`}</span>}
+            {rootFull && <span class:list={['ai-badge', { 'is-checked': badge(rootFull.leading.leaseId).checked }]}>{badge(rootFull.leading.leaseId).text}</span>}
           </div>
           <LeanBlock decls={lead!.lean[rootId!]} />
         </div>
@@ -171,3 +182,9 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
   </div>
   <script>import '../../components/Graph.ts';</script>
 </Base>
+
+<style>
+  .ai-notice { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .ai-badge { display: inline-block; padding: 1px 7px; font-family: var(--font-ui); font-size: 11px; line-height: 1.6; background: var(--chip); color: var(--muted); border: 1px solid var(--rule); white-space: nowrap; }
+  .ai-badge.is-checked { background: var(--success-tint); color: var(--success); border-color: transparent; }
+</style>

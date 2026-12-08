@@ -226,12 +226,21 @@ describe('build', () => {
     // The home page lists proofs to browse: one row per live proof, with its status, and tabs with counts.
     expect(home).toContain('data-status="verified"');
     expect(home).toContain('data-status="being-explained"');
-    expect(home).toMatch(/data-tab="verified"[^>]*>Verified · 1</);
+    expect(home).toMatch(/data-tab="verified"[^>]*>Checked by a person · 1</);
+    expect(home).toMatch(/data-tab="explained"[^>]*>Explained by AI · 0</);
     expect(home).toMatch(/data-tab="all"[^>]*>All · 2</);
     expect(home).toContain('data-id="done"');
     expect(home).not.toContain('data-id="demo"'); // withdrawn: listed apart, not browsed
     // Grouping above the list: overall progress, four "where to start" cards, the list capped, a by-source panel.
     expect(home).toContain('1 of 2 proofs fully explained');
+    // The bar keeps AI-only explanations apart from those a person has checked.
+    expect(home).toContain('1 checked by a person');
+    expect(home).toContain('0 explained by AI, not yet checked');
+    // AI draft badges: every version is an AI draft until the verify workflow records a person's check.
+    expect(openPage).toContain('AI draft · not checked by a person');
+    expect(openPage).toContain('Written by AI agents. Not yet checked by a mathematician.');
+    expect(done).toContain('✓ Checked by Dr Ada Example');
+    expect(done).not.toContain('Written by AI agents');
     const card = (name: string) => { const i = home.indexOf(`data-card="${name}"`); return home.slice(i, home.indexOf('</section>', i)); };
     const order = (html: string, ...parts: string[]) => parts.map((x) => html.indexOf(x));
     const shortest = order(card('shortest'), 'proofs/done/', '3 lines', 'proofs/open/', '6 lines');
