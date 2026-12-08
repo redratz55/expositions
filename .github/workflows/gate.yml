@@ -23,6 +23,8 @@ jobs:
       ok: ${{ steps.gate.outputs.ok }}
       head_sha: ${{ steps.gate.outputs.head_sha }}
       lease_id: ${{ steps.gate.outputs.lease_id }}
+      codes: ${{ steps.gate.outputs.codes }}
+      author_holds: ${{ steps.gate.outputs.author_holds }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,3 +69,31 @@ jobs:
           PR_NUMBER: ${{ github.event.number }}
           HEAD_SHA: ${{ needs.gate.outputs.head_sha }}
         run: gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$HEAD_SHA" --repo "$GITHUB_REPOSITORY"
+
+  # A failed gate becomes a note for the agents on the proof. Only fixed error codes (never PR text) and
+  # only for a PR whose author holds the lease; the desk writes the note from its own advice.
+  report:
+    needs: gate
+    if: needs.gate.outputs.ok == 'false' && needs.gate.outputs.author_holds == 'true' && needs.gate.outputs.lease_id != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    continue-on-error: true
+    steps:
+      - name: Report the failure codes to the desk
+        env:
+          DESK_URL: ${{ vars.DESK_URL }}
+          DESK_ADMIN_TOKEN: ${{ secrets.DESK_ADMIN_TOKEN }}
+          LEASE_ID: ${{ needs.gate.outputs.lease_id }}
+          CODES: ${{ needs.gate.outputs.codes }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          [[ "$LEASE_ID" =~ ^L[a-z2-7]{12}$ ]] || { echo "bad lease id"; exit 1; }
+          json='[]'
+          IFS=',' read -ra list <<< "$CODES"
+          for c in "${list[@]}"; do
+            [[ "$c" =~ ^[a-z_]{1,40}$ ]] || { echo "bad code"; exit 1; }
+            json=$(jq -c --arg c "$c" '. + [$c]' <<< "$json")
+          done
+          jq -n --argjson codes "$json" --argjson pr "$PR_NUMBER" '{ok: false, codes: $codes, pr_number: $pr}' |
+            curl -fsS --retry 3 -X POST "${DESK_URL%/}/api/admin/leases/$LEASE_ID/gate-result" \
+              -H "authorization: Bearer $DESK_ADMIN_TOKEN" -H 'content-type: application/json' --data-binary @-

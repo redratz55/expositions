@@ -1,6 +1,6 @@
 import {
-  allowedPath, byCodePoint, groupingHash, parseDraft, Structure, validateStructure,
-  type Declarations, type Level, type ProofStatus, type TaskType,
+  allowedPath, byCodePoint, groupingHash, parseDraft, Structure, validateStructureIssues,
+  type Declarations, type GateCode, type GateIssue, type Level, type ProofStatus, type TaskType,
 } from '@exposition/schema';
 
 export type LeaseInfo = {
@@ -18,7 +18,9 @@ export type LeaseInfo = {
 };
 
 export type PrFile = { path: string; status: 'added' | 'modified' | 'removed' | 'renamed'; content: string | null };
-export type GateResult = { ok: boolean; errors: string[] };
+/** `errors` are the messages of `issues`; only the codes ever leave the gate job (gate.yml's report job). */
+export type GateResult = { ok: boolean; errors: string[]; issues: GateIssue[] };
+const issue = (code: GateCode, message: string): GateIssue => ({ code, message });
 
 export type GateDeps = {
   fetchLease: (id: string) => Promise<LeaseInfo | null>;
@@ -64,39 +66,39 @@ export function fetchLiveGroupingsFromDesk(deskUrl: string): GateDeps['fetchLive
   };
 }
 
-async function checkStructure(lease: LeaseInfo, file: PrFile, deps: GateDeps): Promise<string[]> {
+async function checkStructure(lease: LeaseInfo, file: PrFile, deps: GateDeps): Promise<GateIssue[]> {
   let json: unknown;
   try {
     json = JSON.parse(file.content!);
   } catch (e) {
-    return [`${file.path}: not valid JSON (${(e as Error).message})`];
+    return [issue('bad_json', `${file.path}: not valid JSON (${(e as Error).message})`)];
   }
   const decl = await deps.fetchDeclarations(lease.proofId);
-  if (!decl) return [`proof ${lease.proofId} has no declarations.json on main`];
-  const errors = validateStructure(decl.d, decl.sha, json, lease.proofId);
+  if (!decl) return [issue('no_declarations', `proof ${lease.proofId} has no declarations.json on main`)];
+  const errors = validateStructureIssues(decl.d, decl.sha, json, lease.proofId);
   if (errors.length) return errors;
   // Another handle's live grouping may not be repeated; your own may be resubmitted with better text.
   const mine = await groupingHash(Structure.parse(json));
   const dup = (await deps.fetchLiveGroupings(lease.proofId)).find(
     (g) => g.grouping_hash === mine && g.github_user.toLowerCase() !== lease.githubUser.toLowerCase(),
   );
-  return dup ? [`this grouping duplicates ${dup.github_user}'s live structure`] : [];
+  return dup ? [issue('duplicate_grouping', `this grouping duplicates ${dup.github_user}'s live structure`)] : [];
 }
 
-function checkDraft(lease: LeaseInfo, file: PrFile): string[] {
+function checkDraft(lease: LeaseInfo, file: PrFile): GateIssue[] {
   let fm;
   try {
     fm = parseDraft(file.content!).frontmatter;
   } catch (e) {
-    return [`${file.path}: ${(e as Error).message}`];
+    return [issue('bad_draft', `${file.path}: ${(e as Error).message}`)];
   }
-  const errors: string[] = [];
-  if (fm.lease !== lease.id) errors.push(`front matter lease ${fm.lease} does not match ${lease.id}`);
-  if (fm.node !== lease.nodeKey) errors.push(`front matter node ${fm.node} does not match ${lease.nodeKey}`);
-  if (fm.level !== lease.level) errors.push(`front matter level ${fm.level} does not match ${lease.level}`);
+  const errors: GateIssue[] = [];
+  if (fm.lease !== lease.id) errors.push(issue('front_matter_mismatch', `front matter lease ${fm.lease} does not match ${lease.id}`));
+  if (fm.node !== lease.nodeKey) errors.push(issue('front_matter_mismatch', `front matter node ${fm.node} does not match ${lease.nodeKey}`));
+  if (fm.level !== lease.level) errors.push(issue('front_matter_mismatch', `front matter level ${fm.level} does not match ${lease.level}`));
   const want = [...new Set(lease.decls ?? [])].sort(byCodePoint);
   const have = [...new Set(fm.leanRefs)].sort(byCodePoint);
-  if (want.join('\n') !== have.join('\n')) errors.push(`leanRefs must be exactly the node declarations: ${want.join(', ')}`);
+  if (want.join('\n') !== have.join('\n')) errors.push(issue('lean_refs_mismatch', `leanRefs must be exactly the node declarations: ${want.join(', ')}`));
   return errors;
 }
 
@@ -105,29 +107,30 @@ function checkDraft(lease: LeaseInfo, file: PrFile): string[] {
  * GitHub API, never by checking out PR code) and the lookups.
  */
 export async function evaluatePr(i: { prBody: string; author: string; files: PrFile[] }, deps: GateDeps): Promise<GateResult> {
-  const errors: string[] = [];
+  const errors: GateIssue[] = [];
+  const err = (code: GateCode, message: string) => void errors.push(issue(code, message));
 
   // 1. Lease line and lease.
   const leaseId = parseLeaseId(i.prBody);
   let lease: LeaseInfo | null = null;
-  if (!leaseId) errors.push('PR body has no "lease: <id>" line');
+  if (!leaseId) err('no_lease_line', 'PR body has no "lease: <id>" line');
   else {
     lease = await deps.fetchLease(leaseId);
-    if (!lease) errors.push(`lease ${leaseId} not found`);
+    if (!lease) err('lease_not_found', `lease ${leaseId} not found`);
   }
 
   if (lease) {
     // 2. Author holds the lease.
-    if (i.author.toLowerCase() !== lease.githubUser.toLowerCase()) errors.push(`author ${i.author} does not hold lease ${lease.id}`);
+    if (i.author.toLowerCase() !== lease.githubUser.toLowerCase()) err('author_not_holder', `author ${i.author} does not hold lease ${lease.id}`);
     // 3. The lease still belongs to its holder (a lapsed one is revived by the desk at submit).
-    if (!['active', 'expired', 'submitted'].includes(lease.status)) errors.push(`lease ${lease.id} is ${lease.status}`);
-    if (lease.proofStatus !== 'open') errors.push(`proof ${lease.proofId} is ${lease.proofStatus ?? 'unknown'}`);
+    if (!['active', 'expired', 'submitted'].includes(lease.status)) err('lease_not_open', `lease ${lease.id} is ${lease.status}`);
+    if (lease.proofStatus !== 'open') err('proof_not_open', `proof ${lease.proofId} is ${lease.proofStatus ?? 'unknown'}`);
     // A done draft task still takes alternative versions; a structure task never completes.
-    if (lease.taskStatus === 'cancelled') errors.push(`task for lease ${lease.id} is cancelled`);
+    if (lease.taskStatus === 'cancelled') err('task_cancelled', `task for lease ${lease.id} is cancelled`);
   }
 
   // 4. Exactly one file.
-  if (i.files.length !== 1) errors.push(`PR must change exactly one file (found ${i.files.length})`);
+  if (i.files.length !== 1) err('not_one_file', `PR must change exactly one file (found ${i.files.length})`);
 
   let expected: string | null = null;
   if (lease) {
@@ -137,23 +140,33 @@ export async function evaluatePr(i: { prBody: string; author: string; files: PrF
         { id: lease.id, githubUser: lease.githubUser },
       );
     } catch (e) {
-      errors.push(`lease ${lease.id}: ${(e as Error).message}`);
+      err('bad_lease_path', `lease ${lease.id}: ${(e as Error).message}`);
     }
   }
 
   for (const f of i.files) {
     // 5. Only additions.
-    if (f.status !== 'added') errors.push(`${f.path} is ${f.status}; only new files are accepted`);
+    if (f.status !== 'added') err('not_added', `${f.path} is ${f.status}; only new files are accepted`);
     // 6. The one path the lease allows (never declarations.json or extraction-failed.json: bot only).
     if (lease && expected !== null) {
-      if (f.path !== expected) errors.push(`${f.path} is not the path this lease may add (${expected})`);
+      if (f.path !== expected) err('wrong_path', `${f.path} is not the path this lease may add (${expected})`);
       // 7. Content (only for the allowed path, so nothing else is parsed).
       else if (f.status === 'added') {
-        if (f.content === null) errors.push(`${f.path}: content could not be read`);
+        if (f.content === null) err('unreadable', `${f.path}: content could not be read`);
         else errors.push(...(lease.taskType === 'structure' ? await checkStructure(lease, f, deps) : checkDraft(lease, f)));
       }
     }
   }
 
-  return { ok: errors.length === 0, errors };
+  return { ok: errors.length === 0, errors: errors.map((e) => e.message), issues: errors };
+}
+
+/**
+ * What gate.yml's report job may forward: the sorted distinct codes, and whether a lease was found and
+ * the PR author holds it (only then is a failure reported, so nobody can put notes on another's lease).
+ */
+export function gateOutputs(r: GateResult): { codes: string; authorHolds: boolean } {
+  const codes = [...new Set(r.issues.map((i) => i.code))].sort();
+  const authorHolds = !codes.some((c) => c === 'no_lease_line' || c === 'lease_not_found' || c === 'author_not_holder');
+  return { codes: codes.join(','), authorHolds };
 }

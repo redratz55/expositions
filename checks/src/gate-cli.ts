@@ -7,7 +7,7 @@
 import { appendFileSync } from 'node:fs';
 import { Octokit } from '@octokit/rest';
 import { canonicalHash, Declarations } from '@exposition/schema';
-import { evaluatePr, fetchLeaseFromDesk, fetchLiveGroupingsFromDesk, parseLeaseId, type GateDeps, type PrFile } from './gate';
+import { evaluatePr, fetchLeaseFromDesk, gateOutputs, fetchLiveGroupingsFromDesk, parseLeaseId, type GateDeps, type PrFile } from './gate';
 
 const MARKER = '<!-- exposition-gate -->';
 const MAX_BYTES = 1_000_000;
@@ -85,7 +85,11 @@ async function main() {
 
   if (process.env.GITHUB_OUTPUT) {
     const leaseId = parseLeaseId(pr.body ?? '') ?? '';
-    appendFileSync(process.env.GITHUB_OUTPUT, `ok=${result.ok}\nhead_sha=${headSha}\nlease_id=${leaseId}\n`);
+    const out = gateOutputs(result);
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      `ok=${result.ok}\nhead_sha=${headSha}\nlease_id=${leaseId}\ncodes=${out.codes}\nauthor_holds=${out.authorHolds}\n`,
+    );
   }
 }
 

@@ -16,4 +16,18 @@ describe('workflows', () => {
     expect(commit).toContain('--ids "$IDS"');
     expect(commit).toContain('IDS: ${{ needs.plan.outputs.ids }}');
   });
+  it('gate failures reach the desk only as codes, only for the lease holder', () => {
+    const g = wf('gate.yml');
+    for (const o of ['codes', 'author_holds']) expect(g).toContain(`${o}: \${{ steps.gate.outputs.${o} }}`);
+    const report = g.split(/^  report:/m)[1];
+    expect(report).toBeDefined();
+    expect(report).toContain('needs: gate');
+    expect(report).toContain("if: needs.gate.outputs.ok == 'false' && needs.gate.outputs.author_holds == 'true' && needs.gate.outputs.lease_id != ''");
+    expect(report).toContain('permissions: {}');
+    expect(report).not.toContain('actions/checkout');
+    expect(report).toContain('^L[a-z2-7]{12}$');
+    expect(report).toContain('^[a-z_]{1,40}$');
+    expect(report).toContain('/gate-result');
+    expect(report).toContain('continue-on-error: true');
+  });
 });

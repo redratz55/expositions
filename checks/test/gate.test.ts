@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { groupingHash } from '@exposition/schema';
-import { evaluatePr, parseLeaseId, type GateDeps, type LeaseInfo, type PrFile } from '../src/gate';
+import { evaluatePr, gateOutputs, parseLeaseId, type GateDeps, type LeaseInfo, type PrFile } from '../src/gate';
 import { D, draft, KEY, L, lease, sha, structure } from './fixture';
 
 const SPATH = `content/proofs/p1/structures/alice-${L}.json`;
@@ -38,7 +38,7 @@ describe('evaluatePr: leases and paths', () => {
     expect(r.errors).toContain(`author bob does not hold lease ${L}`);
   });
   it('accepts an expired lease (the desk revives it at submit)', async () => {
-    expect(await evaluatePr(await structurePr(), deps(lease('structure', { status: 'expired' })))).toEqual({ ok: true, errors: [] });
+    expect(await evaluatePr(await structurePr(), deps(lease('structure', { status: 'expired' })))).toEqual({ ok: true, errors: [], issues: [] });
   });
   it('rejects a settled lease', async () => {
     const r = await evaluatePr(await structurePr(), deps(lease('structure', { status: 'settled' })));
@@ -66,7 +66,7 @@ describe('evaluatePr: leases and paths', () => {
 
 describe('evaluatePr: structures', () => {
   it('accepts a valid structure', async () => {
-    expect(await evaluatePr(await structurePr(), deps(lease('structure')))).toEqual({ ok: true, errors: [] });
+    expect(await evaluatePr(await structurePr(), deps(lease('structure')))).toEqual({ ok: true, errors: [], issues: [] });
   });
   it('rejects a structure with a stale declarationsSha', async () => {
     const r = await evaluatePr(await structurePr({ declarationsSha: '0'.repeat(64) }), deps(lease('structure')));
@@ -85,16 +85,16 @@ describe('evaluatePr: structures', () => {
     const theirs = await evaluatePr(await structurePr(), deps(lease('structure'), [{ github_user: 'bob', grouping_hash: g }]));
     expect(theirs.errors).toContain("this grouping duplicates bob's live structure");
     const mine = await evaluatePr(await structurePr(), deps(lease('structure'), [{ github_user: 'alice', grouping_hash: g }]));
-    expect(mine).toEqual({ ok: true, errors: [] });
+    expect(mine).toEqual({ ok: true, errors: [], issues: [] });
   });
 });
 
 describe('evaluatePr: drafts', () => {
   it('accepts a draft whose leanRefs are the node', async () => {
-    expect(await evaluatePr(draftPr(), deps(lease('draft')))).toEqual({ ok: true, errors: [] });
+    expect(await evaluatePr(draftPr(), deps(lease('draft')))).toEqual({ ok: true, errors: [], issues: [] });
   });
   it('accepts a draft on a done task (an alternative version)', async () => {
-    expect(await evaluatePr(draftPr(), deps(lease('draft', { taskStatus: 'done' })))).toEqual({ ok: true, errors: [] });
+    expect(await evaluatePr(draftPr(), deps(lease('draft', { taskStatus: 'done' })))).toEqual({ ok: true, errors: [], issues: [] });
   });
   it('rejects a draft on a cancelled task', async () => {
     const r = await evaluatePr(draftPr(), deps(lease('draft', { taskStatus: 'cancelled' })));
@@ -108,5 +108,45 @@ describe('evaluatePr: drafts', () => {
     const r = await evaluatePr(draftPr(draft({ node: 'fedcba9876543210', level: 'summary' })), deps(lease('draft')));
     expect(r.errors).toContain(`front matter node fedcba9876543210 does not match ${KEY}`);
     expect(r.errors).toContain('front matter level summary does not match full');
+  });
+});
+
+describe('evaluatePr: error codes', () => {
+  const codes = async (p: Promise<{ issues: { code: string }[] }>) => (await p).issues.map((i) => i.code);
+  it('codes every failure, alongside the same messages', async () => {
+    expect(await codes(evaluatePr({ ...(await structurePr()), prBody: 'none' }, deps(lease('structure'))))).toContain('no_lease_line');
+    expect(await codes(evaluatePr(await structurePr(), deps(null)))).toContain('lease_not_found');
+    expect(await codes(evaluatePr({ ...(await structurePr()), author: 'bob' }, deps(lease('structure'))))).toContain('author_not_holder');
+    expect(await codes(evaluatePr(await structurePr(), deps(lease('structure', { status: 'settled' }))))).toContain('lease_not_open');
+    expect(await codes(evaluatePr(await structurePr(), deps(lease('structure', { proofStatus: 'frozen' }))))).toContain('proof_not_open');
+    expect(await codes(evaluatePr(draftPr(), deps(lease('draft', { taskStatus: 'cancelled' }))))).toContain('task_cancelled');
+    expect(await codes(evaluatePr(pr([{ path: 'x', status: 'added', content: '' }]), deps(lease('structure'))))).toContain('wrong_path');
+    expect(await codes(evaluatePr(pr([{ path: SPATH, status: 'added', content: '{}' }, { path: 'x', status: 'added', content: '' }]), deps(lease('structure'))))).toContain('not_one_file');
+    expect(await codes(evaluatePr(pr([{ path: SPATH, status: 'modified', content: '{}' }]), deps(lease('structure'))))).toContain('not_added');
+    expect(await codes(evaluatePr(pr([{ path: SPATH, status: 'added', content: null }]), deps(lease('structure'))))).toContain('unreadable');
+    expect(await codes(evaluatePr(pr([{ path: SPATH, status: 'added', content: '{nope' }]), deps(lease('structure'))))).toEqual(['bad_json']);
+    expect(await codes(evaluatePr(await structurePr({ declarationsSha: '0'.repeat(64) }), deps(lease('structure'))))).toEqual(['stale_declarations']);
+    expect(await codes(evaluatePr(await structurePr(), { ...deps(lease('structure')), fetchDeclarations: async () => null }))).toEqual(['no_declarations']);
+    const g = await groupingHash(await structure());
+    expect(await codes(evaluatePr(await structurePr(), deps(lease('structure'), [{ github_user: 'bob', grouping_hash: g }])))).toEqual(['duplicate_grouping']);
+    expect(await codes(evaluatePr(draftPr(draft({ refs: '[Fix.double]' })), deps(lease('draft'))))).toEqual(['lean_refs_mismatch']);
+    expect(await codes(evaluatePr(draftPr(draft({ level: 'summary' })), deps(lease('draft'))))).toEqual(['front_matter_mismatch']);
+    expect(await codes(evaluatePr(draftPr('no front matter'), deps(lease('draft'))))).toEqual(['bad_draft']);
+  });
+  it('errors are the issue messages', async () => {
+    const r = await evaluatePr({ ...(await structurePr()), author: 'bob' }, deps(lease('structure')));
+    expect(r.errors).toEqual(r.issues.map((i) => i.message));
+    expect(await evaluatePr(await structurePr(), deps(lease('structure')))).toEqual({ ok: true, errors: [], issues: [] });
+  });
+});
+
+describe('gateOutputs', () => {
+  it('gives sorted distinct codes, and whether the author holds the found lease', async () => {
+    const bad = await evaluatePr(pr([{ path: SPATH, status: 'modified', content: '{}' }, { path: 'x', status: 'removed', content: null }]), deps(lease('structure')));
+    expect(gateOutputs(bad)).toEqual({ codes: 'not_added,not_one_file,wrong_path', authorHolds: true });
+    const other = await evaluatePr({ ...(await structurePr()), author: 'bob' }, deps(lease('structure')));
+    expect(gateOutputs(other).authorHolds).toBe(false);
+    expect(gateOutputs(await evaluatePr(await structurePr(), deps(null))).authorHolds).toBe(false);
+    expect(gateOutputs(await evaluatePr({ ...(await structurePr()), prBody: '' }, deps(lease('structure')))).authorHolds).toBe(false);
   });
 });
