@@ -60,12 +60,16 @@ jobs:
           curl -fsS --retry 3 -X POST "${DESK_URL%/}/api/admin/leases/$LEASE_ID/submit" \
             -H "authorization: Bearer $DESK_ADMIN_TOKEN" -H 'content-type: application/json' \
             -d "{\"pr_number\": $PR_NUMBER}"
+      # Merges made with the default token do not trigger other workflows (on-merge.yml and site.yml would
+      # never run), so auto-merge is enabled with the bot app's token. This job reads no PR content.
+      - id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
       - name: Enable auto-merge at the evaluated commit
         env:
-          # Merges made with the default token do not trigger other workflows (on-merge.yml would never
-          # run), so auto-merge is enabled with MERGE_TOKEN: a GitHub App token (preferred) or a
-          # fine-grained token with contents + pull-requests write on this repository.
-          GH_TOKEN: ${{ secrets.MERGE_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           PR_NUMBER: ${{ github.event.number }}
           HEAD_SHA: ${{ needs.gate.outputs.head_sha }}
         run: gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$HEAD_SHA" --repo "$GITHUB_REPOSITORY"

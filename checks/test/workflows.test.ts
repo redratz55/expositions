@@ -7,7 +7,7 @@ const wf = (name: string) => readFileSync(path.join(__dirname, '..', '..', '.git
 describe('workflows', () => {
   it('trusted workflows restore no GitHub cache', () => {
     // extract.yml's untrusted job can reach the cache service token, so nothing trusted may restore from it.
-    for (const name of ['gate.yml', 'on-merge.yml', 'sync.yml', 'extract.yml']) expect(wf(name)).not.toMatch(/^\s*cache:/m);
+    for (const name of ['gate.yml', 'on-merge.yml', 'sync.yml', 'extract.yml', 'site.yml', 'desk.yml']) expect(wf(name)).not.toMatch(/^\s*cache:/m);
   });
   it('the extract commit job takes only planned artifacts and pushes on top of main', () => {
     const commit = wf('extract.yml').split(/^  commit:/m)[1];
@@ -29,5 +29,43 @@ describe('workflows', () => {
     expect(report).toContain('^[a-z_]{1,40}$');
     expect(report).toContain('/gate-result');
     expect(report).toContain('continue-on-error: true');
+  });
+  it('the bots push and merge with a GitHub App token, so their pushes start other workflows', () => {
+    const app = 'actions/create-github-app-token@v1';
+    const sync = wf('sync.yml');
+    expect(sync).toContain(app);
+    expect(sync).toContain('token: ${{ steps.app.outputs.token }}');
+    const commit = wf('extract.yml').split(/^  commit:/m)[1];
+    expect(commit).toContain(app);
+    expect(commit).toContain('token: ${{ steps.app.outputs.token }}');
+    const merge = wf('gate.yml').split(/^  merge:/m)[1].split(/^  report:/m)[0];
+    expect(merge).toContain(app);
+    expect(merge).toContain('GH_TOKEN: ${{ steps.app.outputs.token }}');
+    expect(wf('gate.yml')).not.toContain('MERGE_TOKEN');
+    for (const w of [sync, commit, merge]) {
+      expect(w).toContain('app-id: ${{ vars.BOT_APP_ID }}');
+      expect(w).toContain('private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}');
+    }
+  });
+  it('the site rebuilds on every push to main and hourly, with full history and the desk URL', () => {
+    const site = wf('site.yml');
+    expect(site).toMatch(/push:\s*\n\s*branches: \[main\]/);
+    expect(site).toMatch(/cron: '\d+ \* \* \* \*'/);
+    expect(site).toContain('fetch-depth: 0');
+    expect(site).toContain('PUBLIC_DESK_URL: ${{ vars.DESK_URL }}');
+    expect(site).toContain('SITE_URL: ${{ vars.SITE_URL }}');
+    expect(site).toContain('wrangler pages deploy');
+    expect(site).toContain('CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}');
+    expect(site).not.toContain('pull_request');
+  });
+  it('the desk deploys from main only: migrations first, then the Worker', () => {
+    const desk = wf('desk.yml');
+    expect(desk).toMatch(/push:\s*\n\s*branches: \[main\]/);
+    expect(desk).not.toContain('pull_request');
+    const m = desk.indexOf('d1 migrations apply');
+    const d = desk.indexOf('wrangler deploy');
+    expect(m).toBeGreaterThan(-1);
+    expect(d).toBeGreaterThan(m);
+    expect(desk).toContain('--remote');
   });
 });

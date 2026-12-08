@@ -1,0 +1,39 @@
+# Deploy the desk Worker when its code or the shared schema changes on main: database migrations
+# first, then the Worker. Trusted: runs only on main, never on pull requests, and restores no cache.
+name: desk
+on:
+  push:
+    branches: [main]
+    paths: ['desk/**', 'packages/schema/**', 'pnpm-lock.yaml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desk
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter desk test
+      - name: Apply database migrations
+        working-directory: desk
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler d1 migrations apply expositions-desk --remote
+      - name: Deploy the Worker
+        working-directory: desk
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy
