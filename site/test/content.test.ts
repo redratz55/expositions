@@ -68,6 +68,15 @@ describe('structures', () => {
     expect(demo.drafts[KR].full!.others).toBe(0);
     expect(demo.drafts[KR].full!.leading.html).not.toContain('<script');
   });
+  it("gives each node its declarations' Lean statements, in the node's order", async () => {
+    const demo = await load();
+    const byId = new Map(demo.declarations!.nodes.map((n) => [n.id, n.statement]));
+    for (const sv of demo.structures)
+      for (const n of sv.structure.nodes)
+        expect(sv.lean[n.id]).toEqual(n.decls.map((name) => ({ name, statement: byId.get(name) })));
+    for (const w of Object.values(demo.wordings).flatMap((x) => x.all))
+      expect(w.lean.length).toBeGreaterThan(0);
+  });
   it('renders structure statements safely', async () => {
     const leading = (await load()).structures.find((s) => s.leading)!;
     expect(leading.statementHtml.double).toContain('katex');
@@ -146,13 +155,22 @@ describe('build', () => {
     expect(compare).toContain('d:Liiiiiiiiiiii');
     expect(compare).not.toContain('s:Lcccccccccccc');
     expect(compare).not.toContain('<script>alert');
+    // Each claim shows its Lean statements, on the proof page and beside every version being compared.
+    const open = readFileSync(path.join(SITE, 'dist', 'proofs', 'open', 'index.html'), 'utf8');
+    for (const h of [open, compare]) {
+      expect(h).toContain('<details class="lean"');
+      expect(h).toContain('∀ n, n + 0 = n');
+    }
   }, 180_000);
 });
 
 describe('join.txt', () => {
   it('join.txt names every route and path', () => {
     const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
-    for (const s of ['node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions'])
+    for (const s of [
+      'node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions',
+      '(v3)', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
+    ])
       expect(txt).toContain(s);
   });
 });

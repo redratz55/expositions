@@ -2,6 +2,7 @@
 // Pairwise comparison (docs/superpowers/specs/2026-12-06-pairwise-voting-design.md). Every version a
 // pair can hold is rendered here at build; the desk picks the pair and records the vote.
 import Base from '../../../layouts/Base.astro';
+import LeanBlock from '../../../components/LeanBlock.astro';
 import { DESK_URL, proofs } from '../../../lib/data';
 import type { ProofView } from '../../../lib/content';
 
@@ -26,11 +27,11 @@ const structItems = live.map((sv) => ({
   id: `s:${sv.leaseId}`,
   nodes: sv.order.map((nid) => {
     const n = sv.structure.nodes.find((x) => x.id === nid)!;
-    return { kind: n.kind, title: n.title, html: sv.statementHtml[nid] };
+    return { kind: n.kind, title: n.title, html: sv.statementHtml[nid], lean: sv.lean[nid] };
   }),
 }));
 const wordingItems = Object.entries(proof.wordings).flatMap(([key, w]) =>
-  w.all.map((v) => ({ id: `t:${v.leaseId}:${key}`, kind: v.kind, title: v.title, html: v.statementHtml })));
+  w.all.map((v) => ({ id: `t:${v.leaseId}:${key}`, kind: v.kind, title: v.title, html: v.statementHtml, lean: v.lean })));
 const draftItems = Object.values(proof.drafts).flatMap((levels) =>
   Object.values(levels).flatMap((d) => d!.all.map((v) => ({ id: `d:${v.leaseId}`, html: v.html }))));
 ---
@@ -59,13 +60,13 @@ const draftItems = Object.values(proof.drafts).flatMap((levels) =>
     <div data-item={it.id} hidden>
       <ol class="prose" style="margin:0;padding-left:22px">
         {it.nodes.map((n) => (
-          <li style="margin-bottom:10px"><strong style="text-transform:capitalize">{n.kind}</strong> <strong>({n.title}).</strong><div set:html={n.html} /></li>
+          <li style="margin-bottom:10px"><strong style="text-transform:capitalize">{n.kind}</strong> <strong>({n.title}).</strong><div set:html={n.html} /><LeanBlock decls={n.lean} /></li>
         ))}
       </ol>
     </div>
   ))}
   {wordingItems.map((it) => (
-    <div data-item={it.id} hidden><div><div class="prose"><strong style="text-transform:capitalize">{it.kind}</strong> <strong>({it.title}).</strong></div><div class="prose" set:html={it.html} /></div></div>
+    <div data-item={it.id} hidden><div><div class="prose"><strong style="text-transform:capitalize">{it.kind}</strong> <strong>({it.title}).</strong></div><div class="prose" set:html={it.html} /><LeanBlock decls={it.lean} /></div></div>
   ))}
   {draftItems.map((it) => <div data-item={it.id} hidden><div class="prose" set:html={it.html} /></div>)}
   <script>import '../../../components/Compare.ts';</script>

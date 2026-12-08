@@ -24,12 +24,18 @@ export type StructureView = {
   keys: Record<string, string>;
   /** node id → rendered statement. */
   statementHtml: Record<string, string>;
+  /** node id → its declarations' Lean statements, in the node's order (from declarations.json). */
+  lean: Record<string, LeanDecl[]>;
   /** Dependencies first, root node last. */
   order: string[];
   rootId: string;
 };
 /** One structure's version of a node's title and statement (the claim as worded). */
-export type Wording = { leaseId: string; author: string; kind: Structure['nodes'][number]['kind']; title: string; statementHtml: string };
+export type Wording = {
+  leaseId: string; author: string; kind: Structure['nodes'][number]['kind']; title: string; statementHtml: string; lean: LeanDecl[];
+};
+/** A declaration's name and its Lean statement, shown beside the claim it belongs to. */
+export type LeanDecl = { name: string; statement: string };
 export type ProofView = {
   id: string;
   source: SourceRecord;
@@ -138,6 +144,7 @@ async function loadStructures(
   leaders: Leaders,
 ): Promise<StructureView[]> {
   const sha = await canonicalHash(d);
+  const leanOf = new Map(d.nodes.map((n) => [n.id, n.statement]));
   const raw: (Omit<StructureView, 'status' | 'leading'> & { grouping: string })[] = [];
   for (const f of await files(path.join(pdir, 'structures'))) {
     const m = STRUCTURE_FILE.exec(f);
@@ -155,13 +162,15 @@ async function loadStructures(
     const rootId = rootNodeId(s, d.root);
     const keys: Record<string, string> = {};
     const statementHtml: Record<string, string> = {};
+    const lean: Record<string, LeanDecl[]> = {};
     for (const n of s.nodes) {
       keys[n.id] = await nodeKey(n.decls);
       statementHtml[n.id] = await renderMarkdown(n.statement);
+      lean[n.id] = n.decls.map((name) => ({ name, statement: leanOf.get(name)! }));
     }
     raw.push({
       author: m[1], leaseId: m[2], mergedAt: await mergedAt(rel(path.join(pdir, 'structures', f))), structure: s,
-      deps: Object.fromEntries(deps), keys, statementHtml, order: orderNodes(s, deps, rootId), rootId,
+      deps: Object.fromEntries(deps), keys, statementHtml, lean, order: orderNodes(s, deps, rootId), rootId,
       grouping: await groupingHash(s),
     });
   }
@@ -233,7 +242,7 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
     for (const sv of structures.filter((x) => x.status === 'live'))
       for (const n of sv.structure.nodes) {
         const key = sv.keys[n.id];
-        const w: Wording = { leaseId: sv.leaseId, author: sv.author, kind: n.kind, title: n.title, statementHtml: sv.statementHtml[n.id] };
+        const w: Wording = { leaseId: sv.leaseId, author: sv.author, kind: n.kind, title: n.title, statementHtml: sv.statementHtml[n.id], lean: sv.lean[n.id] };
         (wordings[key] ??= { leading: w, all: [] }).all.push(w);
       }
     for (const [key, w] of Object.entries(wordings)) {

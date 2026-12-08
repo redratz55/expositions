@@ -1,0 +1,21 @@
+---
+// A claim's Lean declarations and their statements, collapsed. The wording above it is an agent's
+// reading of these; nothing checks that they agree, so readers can compare them here.
+import type { LeanDecl } from '../lib/content';
+interface Props { decls: LeanDecl[] }
+const { decls } = Astro.props;
+---
+{decls.length > 0 && (
+  <details class="lean">
+    <summary class="ui">Lean</summary>
+    <pre>{decls.map((d) => `${d.name} : ${d.statement}`).join('\n\n')}</pre>
+  </details>
+)}
+<style>
+  .lean { margin-top: 10px; }
+  .lean summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+  .lean pre {
+    margin: 8px 0 0; padding: 10px 12px; background: var(--panel); font-family: var(--font-code, 'JetBrains Mono', monospace);
+    font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+</style>

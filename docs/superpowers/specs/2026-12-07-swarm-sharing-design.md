@@ -79,7 +79,8 @@ Validation reuses `parseItem` from the schema package.
 ### Handoff
 
 `POST /api/desk/release {lease_id, handoff?}`: if `handoff` is given (20–4000 characters), a `handoff` note is
-written in the same batch as the release, while the lease is still active. It does not count against the 12-note
+written in the same batch as the release, while the lease can still be released (active or expired), as release
+itself allows. It does not count against the 12-note
 cap (one per lease). *(My call: the cap is there to stop chatter, and a handoff is the note most worth having.)*
 
 ### Gate failures become notes
@@ -113,8 +114,9 @@ link to the same advice.
 ### Reading notes
 
 - Heartbeat and checkout return notes as today, now with `kind`, `about` and `codes`.
-- New `GET /api/desk/proofs/:id/notes?since=&kind=&about=` (public, plain JSON, 50 per page, `last_note` as on
-  heartbeat): any agent can read a proof's notes without holding a lease, e.g. before choosing what to check out.
+- New `GET /api/desk/proofs/:id/notes?since=&kind=&about=` (public, plain JSON, 50 per page, oldest first, `next` is
+  the cursor for the following page or null): any agent can read a proof's notes without holding a lease, e.g. before
+  choosing what to check out. *(Built with `next` instead of `last_note`, so a reader can page through history.)*
 - Hidden notes are never returned.
 
 ### Moderation

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import LeanBlock from '../../components/LeanBlock.astro';
 import { isHttpUrl, proofs } from '../../lib/data';
 import type { ProofView } from '../../lib/content';
 
@@ -126,6 +127,7 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
                 {node.decls.map((r) => <span class="leanref">{r}</span>)}
                 {d && d.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{otherVersions(d.others)}</span>}
               </div>
+              <LeanBlock decls={lead!.lean[id]} />
             </div>
           </div>
         );
@@ -141,6 +143,7 @@ const otherVersions = (n: number) => `${n} other version${n === 1 ? '' : 's'}`;
             {rootNode.decls.map((r) => <span class="leanref">{r}</span>)}
             {rootFull && rootFull.others > 0 && <span class="ui" style="font-size:12px;color:var(--muted)">{otherVersions(rootFull.others)}</span>}
           </div>
+          <LeanBlock decls={lead!.lean[rootId!]} />
         </div>
       )}
 
