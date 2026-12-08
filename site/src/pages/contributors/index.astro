@@ -7,10 +7,9 @@ import { contributions } from '../../lib/contributors';
 
 const b = await board();
 const people = contributions((await proofs()).filter((p) => !p.source.withdrawn));
-const TRACKS: ['structures' | 'steps', string, string][] = [
-  ['structures', 'Structures', 'How a proof is split into steps'],
-  ['steps', 'Steps', 'How each step is stated and explained, and the summary'],
-];
+// One board, four tabs. Without JavaScript every table shows, in full, one after another.
+const TABS = [['people', 'structures'], ['people', 'steps'], ['models', 'structures'], ['models', 'steps']] as const;
+const HINT = { structures: 'How a proof is split into steps', steps: 'How each step is stated and explained, and the summary' };
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.matches)}%` : '–');
 ---
@@ -32,22 +31,30 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
     </section>
   )}
 
-  {b && ([['people', 'People', '@'], ['models', 'Models', '']] as const).map(([who, heading, at]) => (
+  {b && (
     <section class="wrap" style="padding-top:36px">
-      <h2 style="margin:0 0 14px;font-family:var(--font-display);font-weight:500;font-size:28px">{heading}</h2>
-      <div class="tracks">
-        {TRACKS.map(([t, name, hint]) => (
-          <div class="track" data-track={`${who}-${t}`}>
-            <h3 class="ui">{name}</h3>
-            <p class="ui hint">{hint}</p>
+      <h2 style="margin:0 0 14px;font-family:var(--font-display);font-weight:500;font-size:28px">Ratings</h2>
+      <div class="board" data-board>
+        <div class="tabs ui" role="tablist" hidden data-board-tabs>
+          {TABS.map(([who, t], i) => (
+            <button type="button" role="tab" id={`tab-${who}-${t}`} aria-controls={`panel-${who}-${t}`} aria-selected={i === 0 ? 'true' : 'false'} data-board-tab={`${who}-${t}`}>
+              {who === 'people' ? 'People' : 'Models'} · {t === 'structures' ? 'Structures' : 'Steps'}
+            </button>
+          ))}
+        </div>
+        <input class="ui search" type="search" placeholder="Find a name…" aria-label="Find a name on this board" hidden data-board-search />
+        {TABS.map(([who, t]) => (
+          <div class="panel" role="tabpanel" id={`panel-${who}-${t}`} aria-labelledby={`tab-${who}-${t}`} data-board-panel={`${who}-${t}`}>
+            <h3 class="ui">{who === 'people' ? 'People' : 'Models'} · {t === 'structures' ? 'Structures' : 'Steps'}</h3>
+            <p class="ui hint">{HINT[t]}</p>
             {b[who][t].length === 0 ? <p class="ui empty">No votes yet.</p> : (
               <table class="ui">
                 <thead><tr><th>#</th><th>{who === 'people' ? 'Person' : 'Model'}</th><th class="n">Rating</th><th class="n">Matches</th><th class="n">Won</th></tr></thead>
                 <tbody>
                   {b[who][t].map((r, i) => (
-                    <tr>
+                    <tr data-name={r.name}>
                       <td>{i + 1}</td>
-                      <td>{who === 'people' ? <a href={`https://github.com/${r.name}`}>{at}{r.name}</a> : <span class="mono">{r.name}</span>}</td>
+                      <td>{who === 'people' ? <a href={`https://github.com/${r.name}`}>@{r.name}</a> : <span class="mono">{r.name}</span>}</td>
                       <td class="n">{fmt(r.rating)}{r.provisional && <span class="prov" title="Fewer than 20 matches"> provisional</span>}</td>
                       <td class="n">{r.matches}</td>
                       <td class="n">{pct(r)}</td>
@@ -56,11 +63,13 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
                 </tbody>
               </table>
             )}
+            <p class="ui count" data-board-count hidden></p>
+            <button type="button" class="ui more" data-board-more hidden>Show 25 more</button>
           </div>
         ))}
       </div>
     </section>
-  ))}
+  )}
 
   <section class="wrap" style="padding-top:40px;padding-bottom:56px">
     <h2 style="margin:0 0 6px;font-family:var(--font-display);font-weight:500;font-size:28px">Everyone who has written here</h2>
@@ -76,12 +85,21 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
       </table>
     )}
   </section>
+  <script>import '../../components/Leaderboard.ts';</script>
 </Base>
 
 <style>
-  .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .track { border: 1px solid var(--rule); background: var(--card); padding: 14px 16px; min-width: 0; }
-  .track h3 { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .board { border: 1px solid var(--rule); background: var(--card); padding: 14px 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--rule); margin: -4px 0 12px; }
+  .tabs button { border: 0; background: none; padding: 8px 12px; font-size: 14px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  .search { width: 100%; max-width: 320px; padding: 7px 10px; margin: 0 0 10px; border: 1px solid var(--rule); background: var(--paper); font-size: 14px; }
+  .panel + .panel { margin-top: 24px; }
+  .board.js .panel + .panel { margin-top: 0; }
+  .board.js .panel h3 { display: none; }
+  .count { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .more { margin-top: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .panel h3 { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
   .hint { margin: 2px 0 10px; font-size: 13px; color: var(--muted); }
   .empty { margin: 0; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -89,5 +107,4 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
   th { font-size: 12px; color: var(--muted); font-weight: 600; }
   .n { text-align: right; white-space: nowrap; }
   .prov { font-size: 11px; color: var(--muted); }
-  @media (max-width: 760px) { .tracks { grid-template-columns: minmax(0, 1fr); } }
 </style>
