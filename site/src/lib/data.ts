@@ -1,3 +1,4 @@
+import type { RateRow } from '@expositions/schema';
 import path from 'node:path';
 import { loadProofs, mergedAtFromGit, type Leaders, type ProofView } from './content';
 
@@ -30,6 +31,10 @@ export type BoardRow = { name: string; rating: number; matches: number; wins: nu
 export type Board = {
   people: Record<'structures' | 'steps', BoardRow[]>;
   models: Record<'structures' | 'steps', BoardRow[]>;
+  /** Harness ratings; absent from an older desk. */
+  agents?: Record<'structures' | 'steps', BoardRow[]>;
+  /** Model and harness rates (counts); absent from an older desk. */
+  rates?: { models: Record<'structures' | 'steps', RateRow[]>; agents: Record<'structures' | 'steps', RateRow[]> };
   versions: Record<string, { rating: number; votes: number }>;
   /** The model each version's lease declared (lease id → model); absent from an older desk. */
   leaseModels?: Record<string, string>;

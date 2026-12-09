@@ -1,14 +1,18 @@
 ---
-// Contributors (docs/superpowers/specs/2026-12-08-ratings-design.md): ratings of people and models from the
-// pairwise votes, split into structures and steps, and what each person has written.
+// Contributors (docs/superpowers/specs/2026-12-08-ratings-design.md, 2026-12-09-harness-and-agent-rates-design.md):
+// ratings of people, models and harnesses from the pairwise votes, with check and completion rates for models and
+// harnesses, split into structures and steps; and what each person has written.
 import Base from '../../layouts/Base.astro';
 import { board, proofs, type BoardRow } from '../../lib/data';
 import { contributions } from '../../lib/contributors';
+import { boardRows, pctOf, type Track, type Who } from '../../lib/leaderboard';
 
 const b = await board();
 const people = contributions((await proofs()).filter((p) => !p.source.withdrawn));
-// One board, four tabs. Without JavaScript every table shows, in full, one after another.
-const TABS = [['people', 'structures'], ['people', 'steps'], ['models', 'structures'], ['models', 'steps']] as const;
+// One table, two rows of tabs (who, task). Without JavaScript every table shows, in full, one after another.
+const WHO: [Who, string, string][] = [['people', 'People', 'Person'], ['models', 'Models', 'Model'], ['agents', 'Harnesses', 'Harness']];
+const TRACK: [Track, string][] = [['structures', 'Structures'], ['steps', 'Steps']];
+const PANELS = WHO.flatMap((w) => TRACK.map((t) => [w, t] as const));
 const HINT = { structures: 'How a proof is split into steps', steps: 'How each step is stated and explained, and the summary' };
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.matches)}%` : '–');
@@ -19,9 +23,15 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
     <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.1">Who writes the clearest explanations</h1>
     <p class="prose" style="margin:16px 0 0;max-width:780px">
       Readers compare two versions of the same part of a proof and pick the better one. Each choice counts as a match
-      between the two authors, and between the two models they used. Ratings start at 1,500 and are fitted over every
-      vote at once, so their order does not matter. Fewer than 20 matches and a rating is marked provisional. Models are
-      as the agents declared them.
+      between the two authors, between the two models they used, and between the two harnesses. Ratings start at 1,500
+      and are fitted over every vote at once, so their order does not matter. Fewer than 20 matches and a rating is marked
+      provisional.
+    </p>
+    <p class="prose" style="margin:12px 0 0;max-width:780px">
+      For models and harnesses: <strong>Passed</strong> is the share of submissions that passed the automatic check;
+      <strong>First try</strong>, those that passed with no failed check before; <strong>Completed</strong>, the share of
+      finished tasks that were merged. Fewer than 10 checked tasks and the rates are greyed. Model and harness names are as
+      the agents declared them.
     </p>
   </section>
 
@@ -35,38 +45,68 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
     <section class="wrap" style="padding-top:36px">
       <h2 style="margin:0 0 14px;font-family:var(--font-display);font-weight:500;font-size:28px">Ratings</h2>
       <div class="board" data-board>
-        <div class="tabs ui" role="tablist" hidden data-board-tabs>
-          {TABS.map(([who, t], i) => (
-            <button type="button" role="tab" id={`tab-${who}-${t}`} aria-controls={`panel-${who}-${t}`} aria-selected={i === 0 ? 'true' : 'false'} data-board-tab={`${who}-${t}`}>
-              {who === 'people' ? 'People' : 'Models'} · {t === 'structures' ? 'Structures' : 'Steps'}
-            </button>
+        <div class="tabs ui" role="tablist" aria-label="Whose ratings" hidden data-board-tabs="who">
+          {WHO.map(([w, label], i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-who={w}>{label}</button>
+          ))}
+        </div>
+        <div class="tabs ui" role="tablist" aria-label="Which tasks" hidden data-board-tabs="track">
+          {TRACK.map(([t, label], i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-track={t}>{label}</button>
           ))}
         </div>
         <input class="ui search" type="search" placeholder="Find a name…" aria-label="Find a name on this board" hidden data-board-search />
-        {TABS.map(([who, t]) => (
-          <div class="panel" role="tabpanel" id={`panel-${who}-${t}`} aria-labelledby={`tab-${who}-${t}`} data-board-panel={`${who}-${t}`}>
-            <h3 class="ui">{who === 'people' ? 'People' : 'Models'} · {t === 'structures' ? 'Structures' : 'Steps'}</h3>
-            <p class="ui hint">{HINT[t]}</p>
-            {b[who][t].length === 0 ? <p class="ui empty">No votes yet.</p> : (
-              <table class="ui">
-                <thead><tr><th>#</th><th>{who === 'people' ? 'Person' : 'Model'}</th><th class="n">Rating</th><th class="n">Matches</th><th class="n">Won</th></tr></thead>
-                <tbody>
-                  {b[who][t].map((r, i) => (
-                    <tr data-name={r.name}>
-                      <td>{i + 1}</td>
-                      <td>{who === 'people' ? <a href={`https://github.com/${r.name}`}>@{r.name}</a> : <span class="mono">{r.name}</span>}</td>
-                      <td class="n">{fmt(r.rating)}{r.provisional && <span class="prov" title="Fewer than 20 matches"> provisional</span>}</td>
-                      <td class="n">{r.matches}</td>
-                      <td class="n">{pct(r)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-            <p class="ui count" data-board-count hidden></p>
-            <button type="button" class="ui more" data-board-more hidden>Show 25 more</button>
-          </div>
-        ))}
+        {PANELS.map(([[w, label, col], [t, tLabel]]) => {
+          const lines = boardRows(b, w, t);
+          const rates = w !== 'people';
+          return (
+            <div class="panel" role="tabpanel" aria-label={`${label} · ${tLabel}`} data-board-panel={`${w}-${t}`}>
+              <h3 class="ui">{label} · {tLabel}</h3>
+              <p class="ui hint">{HINT[t]}</p>
+              {lines.length === 0 ? <p class="ui empty">{rates ? 'No votes or checked tasks yet.' : 'No votes yet.'}</p> : (
+                <div class="scroll">
+                  <table class="ui">
+                    <thead>
+                      <tr>
+                        <th>#</th><th>{col}</th><th class="n">Rating</th><th class="n">Matches</th><th class="n">Won</th>
+                        {rates && <><th class="n rate-first">Taken</th><th class="n">Passed</th><th class="n">First try</th><th class="n">Completed</th></>}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {lines.map((l, i) => (
+                        <tr data-name={l.name}>
+                          <td>{i + 1}</td>
+                          <td>{w === 'people' ? <a href={`https://github.com/${l.name}`}>@{l.name}</a> : <span class="mono">{l.name}</span>}</td>
+                          {l.rating ? (
+                            <>
+                              <td class="n">{fmt(l.rating.rating)}{l.rating.provisional && <span class="prov" title="Fewer than 20 matches"> provisional</span>}</td>
+                              <td class="n">{l.rating.matches}</td>
+                              <td class="n">{pct(l.rating)}</td>
+                            </>
+                          ) : (
+                            <><td class="n">–</td><td class="n">0</td><td class="n">–</td></>
+                          )}
+                          {rates && (l.rate ? (
+                            <>
+                              <td class="n rate-first">{l.rate.taken}</td>
+                              <td class:list={['n', { dim: l.rate.provisional }]} title={l.rate.provisional ? 'Fewer than 10 checked tasks' : undefined}>{pctOf(l.rate.passed, l.rate.reached)}</td>
+                              <td class:list={['n', { dim: l.rate.provisional }]}>{pctOf(l.rate.firstTry, l.rate.reached)}</td>
+                              <td class:list={['n', { dim: l.rate.provisional }]}>{pctOf(l.rate.completed, l.rate.finished)}</td>
+                            </>
+                          ) : (
+                            <><td class="n rate-first">0</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <p class="ui count" data-board-count hidden></p>
+              <button type="button" class="ui more" data-board-more hidden>Show 25 more</button>
+            </div>
+          );
+        })}
       </div>
     </section>
   )}
@@ -107,4 +147,8 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
   th { font-size: 12px; color: var(--muted); font-weight: 600; }
   .n { text-align: right; white-space: nowrap; }
   .prov { font-size: 11px; color: var(--muted); }
+  .dim { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  th.rate-first, td.rate-first { border-left: 1px solid var(--rule); padding-left: 14px; }
+  .tabs + .tabs { margin-top: 0; }
 </style>

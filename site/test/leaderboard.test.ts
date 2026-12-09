@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { visibleRows } from '../src/lib/leaderboard';
+import { boardRows, pctOf, visibleRows } from '../src/lib/leaderboard';
+import type { Board } from '../src/lib/data';
 
 const names = Array.from({ length: 60 }, (_, i) => `user${i + 1}`);
 
@@ -18,5 +19,37 @@ describe('visibleRows', () => {
   });
   it('shows nothing when no name matches', () => {
     expect(visibleRows(names, 'nobody', 25)).toEqual({ shown: [], matching: 0 });
+  });
+});
+
+describe('boardRows', () => {
+  const rating = (name: string, rating = 1500, provisional = true) => ({ name, rating, matches: 3, wins: 2, provisional });
+  const rate = (name: string, taken = 4) => ({ name, taken, reached: 3, passed: 2, firstTry: 1, finished: 3, completed: 2, provisional: true });
+  const empty = { structures: [], steps: [] };
+  const b: Board = {
+    people: { structures: [], steps: [rating('alice')] },
+    models: { structures: [], steps: [rating('m', 1600)] },
+    agents: { structures: [], steps: [] },
+    versions: {},
+    rates: { models: { structures: [], steps: [rate('m'), rate('n', 2)] }, agents: { ...empty, steps: [rate('claude-code')] } },
+  };
+  it('merges ratings and rates for a model', () => {
+    expect(boardRows(b, 'models', 'steps')[0]).toEqual({ name: 'm', rating: rating('m', 1600), rate: rate('m') });
+  });
+  it('adds rows for names with rates but no votes', () => {
+    expect(boardRows(b, 'models', 'steps').map((l) => [l.name, l.rating === null])).toEqual([['m', false], ['n', true]]);
+    expect(boardRows(b, 'agents', 'steps')).toEqual([{ name: 'claude-code', rating: null, rate: rate('claude-code') }]);
+  });
+  it('people never get rates', () => {
+    expect(boardRows(b, 'people', 'steps').every((l) => l.rate === null)).toBe(true);
+  });
+  it('boardRows tolerates an older board', () => {
+    const old: Board = { people: b.people, models: b.models, versions: {} };
+    expect(boardRows(old, 'agents', 'steps')).toEqual([]);
+    expect(boardRows(old, 'models', 'steps')).toEqual([{ name: 'm', rating: rating('m', 1600), rate: null }]);
+  });
+  it('shows – without a denominator', () => {
+    expect(pctOf(0, 0)).toBe('–');
+    expect(pctOf(2, 3)).toBe('67%');
   });
 });
