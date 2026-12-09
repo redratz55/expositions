@@ -4,6 +4,7 @@ import LeanBlock from '../../components/LeanBlock.astro';
 import PartActions from '../../components/PartActions.astro';
 import CommandBox from '../../components/CommandBox.astro';
 import { board, DESK_URL, isHttpUrl, proofs } from '../../lib/data';
+import { noteExcerpt } from '../../lib/note';
 import { provenance, ratedText } from '../../lib/contributors';
 import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
 
@@ -52,6 +53,7 @@ const links = source.verdict.evidence.filter(isHttpUrl);
 // Plain-text evidence, minus file paths from the reviewer's machine ("/home/...").
 const notes = source.verdict.evidence.filter((e) => !isHttpUrl(e) && !/^(\/|[A-Za-z]:\\)/.test(e));
 const reviewerNote = source.verdict.note;
+const noteShort = reviewerNote ? noteExcerpt(reviewerNote) : undefined;
 const authors = [...new Set([
   ...Object.values(drafts).flatMap((l) => Object.values(l).map((d) => d!.leading.author)),
   ...(lead ? [lead.author] : []),
@@ -112,7 +114,13 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
     <aside style="flex:1 1 360px;max-width:420px;min-width:0;display:flex;flex-direction:column;gap:28px">
       <div style="padding:20px 22px;background:var(--success-tint);color:#1F2E23">
         <h2 style="margin:0 0 8px;font-family:var(--font-display);font-weight:600;font-size:22px">Why this is new</h2>
-        {reviewerNote && <p style="margin:0 0 12px;font-size:16px;line-height:1.6;overflow-wrap:anywhere">{reviewerNote}</p>}
+        {reviewerNote && !noteShort!.cut && <p class="why-note">{reviewerNote}</p>}
+        {reviewerNote && noteShort!.cut && (
+          <details class="why-full">
+            <summary><span class="why-note">{noteShort!.text}</span> <span class="ui why-more">Read the reviewer’s full note</span></summary>
+            <p class="why-note">{reviewerNote}</p>
+          </details>
+        )}
         {notes.map((n) => <p style="margin:0 0 10px;font-size:16px;line-height:1.6;overflow-wrap:anywhere">{n}</p>)}
         {links.length > 0 && (
           <div class="ui" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:14px">
@@ -218,6 +226,12 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
 </Base>
 
 <style>
+  .why-note { display: block; margin: 0 0 12px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+  .why-full > summary { list-style: none; cursor: pointer; }
+  .why-full > summary::-webkit-details-marker { display: none; }
+  .why-full > summary .why-note { margin-bottom: 6px; }
+  .why-more { display: inline-block; margin-bottom: 12px; font-size: 13px; color: #3C5743; text-decoration: underline; text-underline-offset: 2px; }
+  .why-full[open] > summary { display: none; }
   .lean-statement { margin-top: 14px; max-width: 1000px; }
   .lean-statement summary { cursor: pointer; font-size: 13px; color: var(--muted); }
   .lean-statement pre { margin: 8px 0 0; padding: 12px 14px; background: var(--panel); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }

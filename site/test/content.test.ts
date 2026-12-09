@@ -227,6 +227,9 @@ describe('build', () => {
       const why = o.slice(o.indexOf('Why this is new'), o.indexOf('From LeftToSolve'));
       expect(why).toContain('The reviewer explains why this is new');
       expect(why).toContain('&lt;b&gt;here&lt;/b&gt;');
+      // A long note shows its opening; the rest is one click away, in a <details>.
+      expect(why).toMatch(/<details class="why-full"/);
+      expect(why).toContain("Read the reviewer’s full note");
       expect(why.indexOf('The reviewer explains')).toBeLessThan(why.indexOf('arxiv.org/abs/1308.0675'));
       expect(why).not.toContain('/home/user/');
     }
