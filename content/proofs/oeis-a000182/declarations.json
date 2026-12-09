@@ -1,0 +1,2354 @@
+{
+  "proofId": "oeis-a000182",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.Periodicity ∧\n  OMA.S_oeis_a000182.UnshiftedGauss ∧\n    OMA.S_oeis_a000182.ShiftedGauss ∧\n      (OMA.S_oeis_a000182.ShiftedGauss →\n          ∀ (i : ℕ), 0 < i → ∀ (n : ℕ), ∃ z, (PowerSeries.coeff n) (OMA.S_oeis_a000182.shiftedExponential i) = ↑z) ∧\n        OMA.S_oeis_a000182.ContinuedFraction",
+      "deps": [
+        "TangentConjecture.tangent_continuedFraction",
+        "TangentConjecture.tangent_integrality",
+        "TangentConjecture.tangent_periodicity",
+        "TangentConjecture.tangent_shiftedGauss",
+        "TangentConjecture.tangent_unshiftedGauss"
+      ]
+    },
+    {
+      "id": "TangentConjecture.ClassicalTails",
+      "kind": "other",
+      "statement": "(ℕ → TangentConjecture.Series) → Prop",
+      "deps": [
+        "TangentConjecture.ClassicalTails.mk",
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.ClassicalTails.constant",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S → ∀ (h : ℕ), PowerSeries.constantCoeff (S h) = 1",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.ClassicalTails.mk",
+      "kind": "other",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  (∀ (h : ℕ), PowerSeries.constantCoeff (S h) = 1) →\n    (∀ (h : ℕ), S h = 1 - (↑h + 1) * (↑h + 2) * PowerSeries.X * (S (h + 1))⁻¹) → TangentConjecture.ClassicalTails S",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.ClassicalTails.step",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S → ∀ (h : ℕ), S h = 1 - (↑h + 1) * (↑h + 2) * PowerSeries.X * (S (h + 1))⁻¹",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.FSeries",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.GaussSequence",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.IntegerEnd",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.Series",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.alternate",
+      "kind": "def",
+      "statement": "(ℕ → TangentConjecture.Series) → ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.paired",
+        "TangentConjecture.parameter"
+      ]
+    },
+    {
+      "id": "TangentConjecture.base",
+      "kind": "def",
+      "statement": "ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.cancel_right",
+      "kind": "theorem",
+      "statement": "∀ {A B P : TangentConjecture.Series}, PowerSeries.constantCoeff P ≠ 0 → A * P = B * P → A = B",
+      "deps": [
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.cast_pow_dvd",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : Ring R] (p k i : ℕ) {d : R}, ↑p ^ k ∣ d → ↑p ^ (k * i) ∣ d ^ i",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.classical",
+      "kind": "def",
+      "statement": "ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.returns"
+      ]
+    },
+    {
+      "id": "TangentConjecture.classical_ok",
+      "kind": "theorem",
+      "statement": "TangentConjecture.ClassicalTails TangentConjecture.classical",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.ClassicalTails.mk",
+        "TangentConjecture.Series",
+        "TangentConjecture.classical",
+        "TangentConjecture.returns",
+        "TangentConjecture.returns_inverse"
+      ]
+    },
+    {
+      "id": "TangentConjecture.classical_tangent_coeff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (PowerSeries.coeff n) (PowerSeries.X * (TangentConjecture.classical 0)⁻¹) = ↑(OMA.S_oeis_a000182.tangentNumber n)",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.classical",
+        "TangentConjecture.heightWeight",
+        "TangentConjecture.returns",
+        "TangentConjecture.returns_inverse",
+        "TangentConjecture.tangentPolynomial_coeff"
+      ]
+    },
+    {
+      "id": "TangentConjecture.coeff_mul_eq_zero_of_left",
+      "kind": "theorem",
+      "statement": "∀ {P Q : TangentConjecture.FSeries} (n : ℕ), (∀ j ≤ n, (PowerSeries.coeff j) P = 0) → (PowerSeries.coeff n) (P * Q) = 0",
+      "deps": [
+        "TangentConjecture.FSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.column",
+      "kind": "def",
+      "statement": "ℕ → ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.heightWeight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.column_return",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ),\n  TangentConjecture.column h 0 =\n    1 +\n      PowerSeries.C ((↑h + 1) * ↑h) * PowerSeries.X ^ 2 * TangentConjecture.column h 0 *\n        TangentConjecture.column (h + 1) 0",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.column",
+        "TangentConjecture.column_zero",
+        "TangentConjecture.transfer"
+      ]
+    },
+    {
+      "id": "TangentConjecture.column_succ",
+      "kind": "theorem",
+      "statement": "∀ (h j : ℕ),\n  TangentConjecture.column h (j + 1) =\n    PowerSeries.C (↑h + ↑j) * (PowerSeries.X * TangentConjecture.column h j) +\n      PowerSeries.C (↑h + ↑j + 2) * (PowerSeries.X * TangentConjecture.column h (j + 2))",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.column",
+        "TangentConjecture.heightWeight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.column_zero",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), TangentConjecture.column h 0 = 1 + PowerSeries.C (↑h + 1) * (PowerSeries.X * TangentConjecture.column h 1)",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.column",
+        "TangentConjecture.heightWeight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.const_of_small_degree_derivative_zero",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (Q : Polynomial (ZMod p)),\n  Q.natDegree < p → Polynomial.derivative Q = 0 → Q = Polynomial.C (Q.coeff 0)",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.continuedFraction_of_classical",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S →\n    (∀ (n : ℕ), (PowerSeries.coeff n) (PowerSeries.X * (S 0)⁻¹) = ↑(OMA.S_oeis_a000182.tangentNumber n)) →\n      OMA.S_oeis_a000182.ContinuedFraction",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.Series",
+        "TangentConjecture.finite_close",
+        "TangentConjecture.fractionTail_constant",
+        "TangentConjecture.inverse_close",
+        "TangentConjecture.paired_head",
+        "TangentConjecture.switched",
+        "TangentConjecture.switched_constant"
+      ]
+    },
+    {
+      "id": "TangentConjecture.convert_step",
+      "kind": "theorem",
+      "statement": "∀ (m S T : TangentConjecture.Series),\n  PowerSeries.constantCoeff S ≠ 0 →\n    PowerSeries.constantCoeff T ≠ 0 →\n      S * T = T - m * (m + 1) * PowerSeries.X →\n        have R := T - (m + 1) * PowerSeries.X;\n        have V := 1 - (m ^ 2 - 1) * PowerSeries.X * R⁻¹;\n        1 - (m - 1) * PowerSeries.X - (m - 1) * m * PowerSeries.X * S⁻¹ =\n          1 + PowerSeries.X - m ^ 2 * PowerSeries.X * V⁻¹",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.cancel_right"
+      ]
+    },
+    {
+      "id": "TangentConjecture.derivative_prod",
+      "kind": "theorem",
+      "statement": "∀ (f g : TangentConjecture.FSeries),\n  (PowerSeries.derivative ℚ) (f * g) = (PowerSeries.derivative ℚ) f * g + f * (PowerSeries.derivative ℚ) g",
+      "deps": [
+        "TangentConjecture.FSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.earlier_dvd_of_not_pow",
+      "kind": "theorem",
+      "statement": "∀ (p r m n : ℕ), Nat.Prime p → m ∣ n * p ^ (r + 1) → ¬p ^ (r + 1) ∣ m → m ∣ n * p ^ r",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.end_dvd_of_polynomial_dvd",
+      "kind": "theorem",
+      "statement": "∀ {a : ℤ}, a ≠ 0 → ∀ (E : TangentConjecture.IntegerEnd), (∀ (f : Polynomial ℤ), Polynomial.C a ∣ E f) → ↑a ∣ E",
+      "deps": [
+        "TangentConjecture.IntegerEnd"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eulerExponent",
+      "kind": "def",
+      "statement": "{b : ℕ → ℤ} → TangentConjecture.GaussSequence b → ℕ → ℤ",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.residual",
+        "TangentConjecture.residual_gauss",
+        "TangentConjecture.residual_next_dvd"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eulerExponent.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {b b_1 : ℕ → ℤ} (e_b : b = b_1) (hb : TangentConjecture.GaussSequence b) (k k_1 : ℕ),\n  k = k_1 → TangentConjecture.eulerExponent hb k = TangentConjecture.eulerExponent ⋯ k_1",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.eulerExponent"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eulerExponent_mul",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ} (hb : TangentConjecture.GaussSequence b) (k : ℕ),\n  TangentConjecture.residual b k (k + 1) = ↑(k + 1) * TangentConjecture.eulerExponent hb k",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.eulerExponent",
+        "TangentConjecture.residual",
+        "TangentConjecture.residual_gauss",
+        "TangentConjecture.residual_next_dvd"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eulerFactor",
+      "kind": "def",
+      "statement": "(m : ℕ) → 0 < m → ℤ → TangentConjecture.FSeriesˣ",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.rationalEulerUnit"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eulerFactor_constant",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (hm : 0 < m) (z : ℤ), PowerSeries.constantCoeff ↑(TangentConjecture.eulerFactor m hm z) = 1",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.eulerFactor",
+        "TangentConjecture.rationalEulerUnit",
+        "TangentConjecture.rationalEulerUnit_val"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eulerFactor_logCoeffs",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (hm : 0 < m) (z : ℤ) (n : ℕ),\n  (PowerSeries.coeff n) (Multiplicative.toAdd (TangentConjecture.unitLog (TangentConjecture.eulerFactor m hm z))) =\n    if n = 0 then 0 else if m ∣ n then ↑↑m * ↑z else 0",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.eulerFactor",
+        "TangentConjecture.eulerUnit_derivative",
+        "TangentConjecture.geometric",
+        "TangentConjecture.rationalEulerUnit",
+        "TangentConjecture.rationalEulerUnit_inv",
+        "TangentConjecture.shifted_dvd_iff",
+        "TangentConjecture.unitLog",
+        "TangentConjecture.unitLog_zpow"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eulerUnit_derivative",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (hm : 0 < m),\n  PowerSeries.X * (PowerSeries.derivative ℚ) ↑(TangentConjecture.rationalEulerUnit m hm) = -↑m * PowerSeries.X ^ m",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.rationalEulerUnit",
+        "TangentConjecture.rationalEulerUnit_val"
+      ]
+    },
+    {
+      "id": "TangentConjecture.eval_end_dvd",
+      "kind": "theorem",
+      "statement": "∀ {a : ℤ} {E : TangentConjecture.IntegerEnd}, ↑a ∣ E → ∀ (f : Polynomial ℤ), a ∣ Polynomial.eval 0 (E f)",
+      "deps": [
+        "TangentConjecture.IntegerEnd"
+      ]
+    },
+    {
+      "id": "TangentConjecture.exact_polynomial",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a000182.tangentPolynomial n = (TangentConjecture.integerTangent ^ n) Polynomial.X",
+      "deps": [
+        "TangentConjecture.IntegerEnd",
+        "TangentConjecture.integerTangent",
+        "TangentConjecture.tanDerivation",
+        "TangentConjecture.tanDerivation_apply"
+      ]
+    },
+    {
+      "id": "TangentConjecture.expand_finiteEuler",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ} (hb : TangentConjecture.GaussSequence b) (k : ℕ),\n  TangentConjecture.residualExponential b =\n    TangentConjecture.rationalize (TangentConjecture.finiteEuler hb k) *\n      TangentConjecture.residualExponential (TangentConjecture.residual b k)",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.eulerExponent",
+        "TangentConjecture.eulerFactor",
+        "TangentConjecture.finiteEuler",
+        "TangentConjecture.oneMinusUnit",
+        "TangentConjecture.rationalize",
+        "TangentConjecture.rationalize_factor",
+        "TangentConjecture.residual",
+        "TangentConjecture.residualExponential",
+        "TangentConjecture.residual_exponential_step"
+      ]
+    },
+    {
+      "id": "TangentConjecture.expand_returns",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), (PowerSeries.expand 2 ⋯) (TangentConjecture.returns h) = TangentConjecture.column h 0",
+      "deps": [
+        "TangentConjecture.column",
+        "TangentConjecture.heightWeight",
+        "TangentConjecture.heightWeight_parity",
+        "TangentConjecture.returns"
+      ]
+    },
+    {
+      "id": "TangentConjecture.finiteEuler",
+      "kind": "def",
+      "statement": "{b : ℕ → ℤ} → TangentConjecture.GaussSequence b → ℕ → PowerSeries ℤ",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.eulerExponent",
+        "TangentConjecture.oneMinusUnit"
+      ]
+    },
+    {
+      "id": "TangentConjecture.finiteEuler.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {b b_1 : ℕ → ℤ} (e_b : b = b_1) (hb : TangentConjecture.GaussSequence b) (a a_1 : ℕ),\n  a = a_1 →\n    ∀ (a_2 a_3 : Unit →₀ ℕ),\n      a_2 = a_3 → TangentConjecture.finiteEuler hb a a_2 = TangentConjecture.finiteEuler ⋯ a_1 a_3",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.finiteEuler"
+      ]
+    },
+    {
+      "id": "TangentConjecture.finite_close",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S →\n    ∀ (d j : ℕ), PowerSeries.X ^ (d + 1) ∣ OMA.S_oeis_a000182.fractionTail d j - TangentConjecture.switched S j",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.Series",
+        "TangentConjecture.base",
+        "TangentConjecture.fractionTail_constant",
+        "TangentConjecture.inverse_close",
+        "TangentConjecture.switched",
+        "TangentConjecture.switched_constant",
+        "TangentConjecture.switched_step",
+        "TangentConjecture.weight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.fractionTail_constant",
+      "kind": "theorem",
+      "statement": "∀ (d j : ℕ), PowerSeries.constantCoeff (OMA.S_oeis_a000182.fractionTail d j) = 1",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.gauss_odd",
+      "kind": "theorem",
+      "statement": "∀ (p r n i : ℕ) [Fact (Nat.Prime p)],\n  p ≠ 2 →\n    0 < n →\n      OMA.S_oeis_a000182.tangentNumber (n * p ^ (r + 1) + i) ≡ OMA.S_oeis_a000182.tangentNumber (n * p ^ r + i) [ZMOD\n        ↑p ^ (r + 1)]",
+      "deps": [
+        "TangentConjecture.odd_prime_step"
+      ]
+    },
+    {
+      "id": "TangentConjecture.gauss_two",
+      "kind": "theorem",
+      "statement": "∀ (r n i : ℕ),\n  0 < n →\n    ¬(n = 1 ∧ (r = 0 ∨ r = 1) ∧ i = 0) →\n      OMA.S_oeis_a000182.tangentNumber (n * 2 ^ (r + 1) + i) ≡ OMA.S_oeis_a000182.tangentNumber (n * 2 ^ r + i) [ZMOD\n        2 ^ (r + 1)]",
+      "deps": [
+        "TangentConjecture.two_power_lower",
+        "TangentConjecture.two_power_modEq"
+      ]
+    },
+    {
+      "id": "TangentConjecture.geometric",
+      "kind": "def",
+      "statement": "ℕ → TangentConjecture.FSeries",
+      "deps": [
+        "TangentConjecture.FSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.geometric_inverse",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, 0 < m → (1 - PowerSeries.X ^ m) * TangentConjecture.geometric m = 1",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.geometric",
+        "TangentConjecture.shifted_dvd_iff"
+      ]
+    },
+    {
+      "id": "TangentConjecture.heightWeight",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.heightWeight_parity",
+      "kind": "theorem",
+      "statement": "∀ (h n j : ℕ), n % 2 ≠ j % 2 → TangentConjecture.heightWeight h n j = 0",
+      "deps": [
+        "TangentConjecture.heightWeight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.integerTangent",
+      "kind": "def",
+      "statement": "TangentConjecture.IntegerEnd",
+      "deps": [
+        "TangentConjecture.IntegerEnd",
+        "TangentConjecture.tanDerivation"
+      ]
+    },
+    {
+      "id": "TangentConjecture.integer_tangent_base_dvd",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)],\n  p ≠ 2 → ∀ (s : ℕ), ↑p ∣ TangentConjecture.integerTangent ^ (1 + 2 * (p - 1) * s) - TangentConjecture.integerTangent",
+      "deps": [
+        "TangentConjecture.IntegerEnd",
+        "TangentConjecture.end_dvd_of_polynomial_dvd",
+        "TangentConjecture.integerTangent",
+        "TangentConjecture.iterate_tan_map",
+        "TangentConjecture.prime_iterate_stepping",
+        "TangentConjecture.tanDerivation"
+      ]
+    },
+    {
+      "id": "TangentConjecture.inverse_close",
+      "kind": "theorem",
+      "statement": "∀ {A B : TangentConjecture.Series},\n  PowerSeries.constantCoeff A ≠ 0 →\n    PowerSeries.constantCoeff B ≠ 0 → ∀ (n : ℕ), PowerSeries.X ^ n ∣ A - B → PowerSeries.X ^ n ∣ A⁻¹ - B⁻¹",
+      "deps": [
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.iterate_leibniz",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (D : Derivation R (Polynomial R) (Polynomial R)) {n : ℕ} (a b : Polynomial R),\n  (⇑D)^[n] (a * b) = ∑ k ∈ Finset.range (n + 1), n.choose k • ((⇑D)^[n - k] a * (⇑D)^[k] b)",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.iterate_tan_X",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (n : ℕ),\n  (⇑(TangentConjecture.tanDerivation R))^[n + 1] Polynomial.X =\n    (1 + Polynomial.X ^ 2) * TangentConjecture.tanQuotient R n",
+      "deps": [
+        "TangentConjecture.tanDerivation",
+        "TangentConjecture.tanDerivation_apply",
+        "TangentConjecture.tanQuotient"
+      ]
+    },
+    {
+      "id": "TangentConjecture.iterate_tan_map",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] (g : R →+* S) (n : ℕ) (f : Polynomial R),\n  Polynomial.map g ((⇑(TangentConjecture.tanDerivation R))^[n] f) =\n    (⇑(TangentConjecture.tanDerivation S))^[n] (Polynomial.map g f)",
+      "deps": [
+        "TangentConjecture.tanDerivation",
+        "TangentConjecture.tanDerivation_apply"
+      ]
+    },
+    {
+      "id": "TangentConjecture.lift_iterated_prime",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : Ring R] (p : ℕ),\n  Nat.Prime p → ∀ {a b : R}, Commute a b → ↑p ∣ a - b → ∀ (r : ℕ), ↑p ^ (r + 1) ∣ a ^ p ^ r - b ^ p ^ r",
+      "deps": [
+        "TangentConjecture.lift_prime_power"
+      ]
+    },
+    {
+      "id": "TangentConjecture.lift_prime_power",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : Ring R] (p k : ℕ),\n  Nat.Prime p → 0 < k → ∀ {a b : R}, Commute a b → ↑p ^ k ∣ a - b → ↑p ^ (k + 1) ∣ a ^ p - b ^ p",
+      "deps": [
+        "TangentConjecture.cast_pow_dvd"
+      ]
+    },
+    {
+      "id": "TangentConjecture.logSeries",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → TangentConjecture.FSeries",
+      "deps": [
+        "TangentConjecture.FSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.logSeries_constant",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℤ), PowerSeries.constantCoeff (TangentConjecture.logSeries b) = 0",
+      "deps": [
+        "TangentConjecture.logSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.logSeries_derivative",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℤ),\n  PowerSeries.X * (PowerSeries.derivative ℚ) (TangentConjecture.logSeries b) = TangentConjecture.logarithmicCoeffs b",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.logSeries",
+        "TangentConjecture.logarithmicCoeffs"
+      ]
+    },
+    {
+      "id": "TangentConjecture.log_equation_unique",
+      "kind": "theorem",
+      "statement": "∀ {B F G : TangentConjecture.FSeries},\n  PowerSeries.constantCoeff F = 1 →\n    PowerSeries.constantCoeff G = 1 →\n      PowerSeries.X * (PowerSeries.derivative ℚ) F = B * F →\n        PowerSeries.X * (PowerSeries.derivative ℚ) G = B * G → F = G",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.derivative_prod"
+      ]
+    },
+    {
+      "id": "TangentConjecture.logarithmicCoeffs",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → TangentConjecture.FSeries",
+      "deps": [
+        "TangentConjecture.FSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.odd_prime_step",
+      "kind": "theorem",
+      "statement": "∀ (p r m s : ℕ) [Fact (Nat.Prime p)],\n  p ≠ 2 →\n    p ^ r ≤ 2 * m - 1 →\n      OMA.S_oeis_a000182.tangentNumber (m + (p - 1) * p ^ r * s) ≡ OMA.S_oeis_a000182.tangentNumber m [ZMOD\n        ↑p ^ (r + 1)]",
+      "deps": [
+        "TangentConjecture.IntegerEnd",
+        "TangentConjecture.eval_end_dvd",
+        "TangentConjecture.exact_polynomial",
+        "TangentConjecture.integerTangent",
+        "TangentConjecture.integer_tangent_base_dvd",
+        "TangentConjecture.lift_iterated_prime"
+      ]
+    },
+    {
+      "id": "TangentConjecture.oneMinusUnit",
+      "kind": "def",
+      "statement": "(m : ℕ) → 0 < m → (PowerSeries ℤ)ˣ",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.oneMinusUnit.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (m m_1 : ℕ) (e_m : m = m_1) (hm : 0 < m), TangentConjecture.oneMinusUnit m hm = TangentConjecture.oneMinusUnit m_1 ⋯",
+      "deps": [
+        "TangentConjecture.oneMinusUnit"
+      ]
+    },
+    {
+      "id": "TangentConjecture.oneMinusUnit_val",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (hm : 0 < m), ↑(TangentConjecture.oneMinusUnit m hm) = 1 - PowerSeries.X ^ m",
+      "deps": [
+        "TangentConjecture.oneMinusUnit"
+      ]
+    },
+    {
+      "id": "TangentConjecture.operator",
+      "kind": "def",
+      "statement": "Polynomial ℤ → Polynomial ℤ",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.operator_C_mul",
+      "kind": "theorem",
+      "statement": "∀ (a : ℤ) (P : Polynomial ℤ),\n  TangentConjecture.operator (Polynomial.C a * P) = Polynomial.C a * TangentConjecture.operator P",
+      "deps": [
+        "TangentConjecture.operator"
+      ]
+    },
+    {
+      "id": "TangentConjecture.paired",
+      "kind": "def",
+      "statement": "(ℕ → TangentConjecture.Series) → ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.parameter"
+      ]
+    },
+    {
+      "id": "TangentConjecture.paired_head",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S → (S 0)⁻¹ = 1 + 2 * PowerSeries.X * (TangentConjecture.switched S 0)⁻¹",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.ClassicalTails.constant",
+        "TangentConjecture.ClassicalTails.step",
+        "TangentConjecture.Series",
+        "TangentConjecture.alternate",
+        "TangentConjecture.cancel_right",
+        "TangentConjecture.paired",
+        "TangentConjecture.parameter",
+        "TangentConjecture.switched",
+        "TangentConjecture.switched_constant"
+      ]
+    },
+    {
+      "id": "TangentConjecture.paired_step",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S →\n    ∀ (j : ℕ),\n      TangentConjecture.paired S j =\n        1 + PowerSeries.X - TangentConjecture.parameter j ^ 2 * PowerSeries.X * (TangentConjecture.alternate S j)⁻¹",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.ClassicalTails.constant",
+        "TangentConjecture.ClassicalTails.step",
+        "TangentConjecture.Series",
+        "TangentConjecture.alternate",
+        "TangentConjecture.convert_step",
+        "TangentConjecture.paired",
+        "TangentConjecture.parameter"
+      ]
+    },
+    {
+      "id": "TangentConjecture.parameter",
+      "kind": "def",
+      "statement": "ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series"
+      ]
+    },
+    {
+      "id": "TangentConjecture.primeIteratedDerivation",
+      "kind": "def",
+      "statement": "(p : ℕ) →\n  [inst : Fact (Nat.Prime p)] →\n    Derivation (ZMod p) (Polynomial (ZMod p)) (Polynomial (ZMod p)) →\n      Derivation (ZMod p) (Polynomial (ZMod p)) (Polynomial (ZMod p))",
+      "deps": [
+        "TangentConjecture.prime_iterate_mul"
+      ]
+    },
+    {
+      "id": "TangentConjecture.prime_iterate_mul",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (D : Derivation (ZMod p) (Polynomial (ZMod p)) (Polynomial (ZMod p)))\n  (a b : Polynomial (ZMod p)), (⇑D)^[p] (a * b) = a * (⇑D)^[p] b + b * (⇑D)^[p] a",
+      "deps": [
+        "TangentConjecture.iterate_leibniz"
+      ]
+    },
+    {
+      "id": "TangentConjecture.prime_iterate_stepping",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  p ≠ 2 →\n    ∀ (s : ℕ) (f : Polynomial (ZMod p)),\n      (⇑(TangentConjecture.tanDerivation (ZMod p)))^[1 + 2 * (p - 1) * s] f =\n        (TangentConjecture.tanDerivation (ZMod p)) f",
+      "deps": [
+        "TangentConjecture.tanDerivation",
+        "TangentConjecture.tanDerivation_period_base"
+      ]
+    },
+    {
+      "id": "TangentConjecture.rationalEulerUnit",
+      "kind": "def",
+      "statement": "(m : ℕ) → 0 < m → TangentConjecture.FSeriesˣ",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.oneMinusUnit",
+        "TangentConjecture.rationalize"
+      ]
+    },
+    {
+      "id": "TangentConjecture.rationalEulerUnit.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (m m_1 : ℕ) (e_m : m = m_1) (hm : 0 < m),\n  TangentConjecture.rationalEulerUnit m hm = TangentConjecture.rationalEulerUnit m_1 ⋯",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.rationalEulerUnit"
+      ]
+    },
+    {
+      "id": "TangentConjecture.rationalEulerUnit_inv",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (hm : 0 < m), ↑(TangentConjecture.rationalEulerUnit m hm)⁻¹ = TangentConjecture.geometric m",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.geometric",
+        "TangentConjecture.geometric_inverse",
+        "TangentConjecture.rationalEulerUnit",
+        "TangentConjecture.rationalEulerUnit_val"
+      ]
+    },
+    {
+      "id": "TangentConjecture.rationalEulerUnit_val",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (hm : 0 < m), ↑(TangentConjecture.rationalEulerUnit m hm) = 1 - PowerSeries.X ^ m",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.oneMinusUnit",
+        "TangentConjecture.oneMinusUnit_val",
+        "TangentConjecture.rationalEulerUnit",
+        "TangentConjecture.rationalize"
+      ]
+    },
+    {
+      "id": "TangentConjecture.rationalExponential_integral",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ},\n  TangentConjecture.GaussSequence b →\n    ∀ (n : ℕ), ∃ z, (PowerSeries.coeff n) (TangentConjecture.residualExponential b) = ↑z",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.coeff_mul_eq_zero_of_left",
+        "TangentConjecture.expand_finiteEuler",
+        "TangentConjecture.finiteEuler",
+        "TangentConjecture.rationalize",
+        "TangentConjecture.residual",
+        "TangentConjecture.residualExponential",
+        "TangentConjecture.residual_exponential_coeff"
+      ]
+    },
+    {
+      "id": "TangentConjecture.rationalize",
+      "kind": "def",
+      "statement": "PowerSeries ℤ →+* TangentConjecture.FSeries",
+      "deps": [
+        "TangentConjecture.FSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.rationalize_factor",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (hm : 0 < m) (z : ℤ),\n  TangentConjecture.rationalize ↑(TangentConjecture.oneMinusUnit m hm ^ (-z)) = ↑(TangentConjecture.eulerFactor m hm z)",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.eulerFactor",
+        "TangentConjecture.oneMinusUnit",
+        "TangentConjecture.rationalize"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residual",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.residualExponential",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → TangentConjecture.FSeries",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.logSeries"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residualExponential_constant",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℤ), PowerSeries.constantCoeff (TangentConjecture.residualExponential b) = 1",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.logSeries",
+        "TangentConjecture.logSeries_constant",
+        "TangentConjecture.residualExponential"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residualExponential_derivative",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℤ),\n  PowerSeries.X * (PowerSeries.derivative ℚ) (TangentConjecture.residualExponential b) =\n    TangentConjecture.logarithmicCoeffs b * TangentConjecture.residualExponential b",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.logSeries",
+        "TangentConjecture.logSeries_constant",
+        "TangentConjecture.logSeries_derivative",
+        "TangentConjecture.logarithmicCoeffs",
+        "TangentConjecture.residualExponential"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residual_exponential_coeff",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ} (k n : ℕ),\n  n ≤ k →\n    (PowerSeries.coeff n) (TangentConjecture.residualExponential (TangentConjecture.residual b k)) =\n      (PowerSeries.coeff n) 1",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.coeff_mul_eq_zero_of_left",
+        "TangentConjecture.logarithmicCoeffs",
+        "TangentConjecture.residual",
+        "TangentConjecture.residualExponential",
+        "TangentConjecture.residualExponential_constant",
+        "TangentConjecture.residualExponential_derivative",
+        "TangentConjecture.residual_zero"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residual_exponential_step",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ} (hb : TangentConjecture.GaussSequence b) (k : ℕ),\n  TangentConjecture.residualExponential (TangentConjecture.residual b k) =\n    ↑(TangentConjecture.eulerFactor (k + 1) ⋯ (TangentConjecture.eulerExponent hb k)) *\n      TangentConjecture.residualExponential (TangentConjecture.residual b (k + 1))",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.derivative_prod",
+        "TangentConjecture.eulerExponent",
+        "TangentConjecture.eulerFactor",
+        "TangentConjecture.eulerFactor_constant",
+        "TangentConjecture.log_equation_unique",
+        "TangentConjecture.logarithmicCoeffs",
+        "TangentConjecture.residual",
+        "TangentConjecture.residualExponential",
+        "TangentConjecture.residualExponential_constant",
+        "TangentConjecture.residualExponential_derivative",
+        "TangentConjecture.residual_log_coeffs",
+        "TangentConjecture.unitLog",
+        "TangentConjecture.unitLog_times_unit"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residual_gauss",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ},\n  TangentConjecture.GaussSequence b → ∀ (k : ℕ), TangentConjecture.GaussSequence (TangentConjecture.residual b k)",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.residual",
+        "TangentConjecture.residual_next_dvd",
+        "TangentConjecture.strip_gauss"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residual_log_coeffs",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ} (hb : TangentConjecture.GaussSequence b) (k : ℕ),\n  TangentConjecture.logarithmicCoeffs (TangentConjecture.residual b k) =\n    Multiplicative.toAdd\n        (TangentConjecture.unitLog (TangentConjecture.eulerFactor (k + 1) ⋯ (TangentConjecture.eulerExponent hb k))) +\n      TangentConjecture.logarithmicCoeffs (TangentConjecture.residual b (k + 1))",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.eulerExponent",
+        "TangentConjecture.eulerExponent_mul",
+        "TangentConjecture.eulerFactor",
+        "TangentConjecture.eulerFactor_logCoeffs",
+        "TangentConjecture.logarithmicCoeffs",
+        "TangentConjecture.residual",
+        "TangentConjecture.unitLog"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residual_next_dvd",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ} (k : ℕ),\n  TangentConjecture.GaussSequence (TangentConjecture.residual b k) → ↑(k + 1) ∣ TangentConjecture.residual b k (k + 1)",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.residual",
+        "TangentConjecture.residual_zero"
+      ]
+    },
+    {
+      "id": "TangentConjecture.residual_zero",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → ℤ) (k n : ℕ), 0 < n → n ≤ k → TangentConjecture.residual b k n = 0",
+      "deps": [
+        "TangentConjecture.residual"
+      ]
+    },
+    {
+      "id": "TangentConjecture.returns",
+      "kind": "def",
+      "statement": "ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.heightWeight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.returns_constant",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), PowerSeries.constantCoeff (TangentConjecture.returns h) = 1",
+      "deps": [
+        "TangentConjecture.returns"
+      ]
+    },
+    {
+      "id": "TangentConjecture.returns_inverse",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), TangentConjecture.returns (j + 1) = (TangentConjecture.classical j)⁻¹",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.cancel_right",
+        "TangentConjecture.classical",
+        "TangentConjecture.returns",
+        "TangentConjecture.returns_step"
+      ]
+    },
+    {
+      "id": "TangentConjecture.returns_step",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ),\n  TangentConjecture.returns h =\n    1 + PowerSeries.C ((↑h + 1) * ↑h) * PowerSeries.X * TangentConjecture.returns h * TangentConjecture.returns (h + 1)",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.column",
+        "TangentConjecture.column_return",
+        "TangentConjecture.expand_returns",
+        "TangentConjecture.returns"
+      ]
+    },
+    {
+      "id": "TangentConjecture.shifted_dvd_iff",
+      "kind": "theorem",
+      "statement": "∀ {m n : ℕ}, m ≤ n → (m ∣ n - m ↔ m ∣ n)",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.strip_gauss",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → ℤ},\n  TangentConjecture.GaussSequence b →\n    ∀ (m : ℕ) (z : ℤ), ↑m ∣ z → TangentConjecture.GaussSequence fun n => b n - if m ∣ n then z else 0",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.earlier_dvd_of_not_pow"
+      ]
+    },
+    {
+      "id": "TangentConjecture.switched",
+      "kind": "def",
+      "statement": "(ℕ → TangentConjecture.Series) → ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.alternate",
+        "TangentConjecture.paired"
+      ]
+    },
+    {
+      "id": "TangentConjecture.switched_constant",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S → ∀ (j : ℕ), PowerSeries.constantCoeff (TangentConjecture.switched S j) = 1",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.ClassicalTails.constant",
+        "TangentConjecture.Series",
+        "TangentConjecture.alternate",
+        "TangentConjecture.paired",
+        "TangentConjecture.parameter",
+        "TangentConjecture.switched"
+      ]
+    },
+    {
+      "id": "TangentConjecture.switched_step",
+      "kind": "theorem",
+      "statement": "∀ {S : ℕ → TangentConjecture.Series},\n  TangentConjecture.ClassicalTails S →\n    ∀ (j : ℕ),\n      TangentConjecture.switched S j =\n        TangentConjecture.base j - TangentConjecture.weight j * PowerSeries.X * (TangentConjecture.switched S (j + 1))⁻¹",
+      "deps": [
+        "TangentConjecture.ClassicalTails",
+        "TangentConjecture.Series",
+        "TangentConjecture.alternate",
+        "TangentConjecture.base",
+        "TangentConjecture.paired",
+        "TangentConjecture.paired_step",
+        "TangentConjecture.parameter",
+        "TangentConjecture.switched",
+        "TangentConjecture.weight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tanDerivation",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [inst : CommRing R] → Derivation R (Polynomial R) (Polynomial R)",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.tanDerivation_apply",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (f : Polynomial R),\n  (TangentConjecture.tanDerivation R) f = (1 + Polynomial.X ^ 2) * Polynomial.derivative f",
+      "deps": [
+        "TangentConjecture.tanDerivation"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tanDerivation_period_base",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  p ≠ 2 →\n    ∀ (f : Polynomial (ZMod p)),\n      (⇑(TangentConjecture.tanDerivation (ZMod p)))^[2 * p - 1] f = (TangentConjecture.tanDerivation (ZMod p)) f",
+      "deps": [
+        "TangentConjecture.tanDerivation",
+        "TangentConjecture.tanDerivation_prime_iterate"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tanDerivation_prime_iterate",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  p ≠ 2 →\n    ∀ (f : Polynomial (ZMod p)),\n      (⇑(TangentConjecture.tanDerivation (ZMod p)))^[p] f =\n        Polynomial.C ((-1) ^ ((p - 1) / 2)) * (TangentConjecture.tanDerivation (ZMod p)) f",
+      "deps": [
+        "TangentConjecture.iterate_tan_X",
+        "TangentConjecture.primeIteratedDerivation",
+        "TangentConjecture.tanDerivation",
+        "TangentConjecture.tanDerivation_apply",
+        "TangentConjecture.tanQuotient",
+        "TangentConjecture.tanQuotient_sign"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tanFactor_degree",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) [inst : CommRing R] [Nontrivial R], (1 + Polynomial.X ^ 2).natDegree = 2",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.tanQuotient",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [inst : CommRing R] → ℕ → Polynomial R",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.tanQuotient_constant",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  TangentConjecture.tanQuotient (ZMod p) (p - 1) =\n    Polynomial.C ((TangentConjecture.tanQuotient (ZMod p) (p - 1)).coeff 0)",
+      "deps": [
+        "TangentConjecture.const_of_small_degree_derivative_zero",
+        "TangentConjecture.iterate_tan_X",
+        "TangentConjecture.primeIteratedDerivation",
+        "TangentConjecture.tanDerivation",
+        "TangentConjecture.tanDerivation_apply",
+        "TangentConjecture.tanFactor_degree",
+        "TangentConjecture.tanQuotient",
+        "TangentConjecture.tanQuotient_degree"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tanQuotient_degree",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (n : ℕ), (TangentConjecture.tanQuotient R n).natDegree ≤ n",
+      "deps": [
+        "TangentConjecture.tanQuotient"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tanQuotient_residue",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (n : ℕ),\n  1 + Polynomial.X ^ 2 ∣ TangentConjecture.tanQuotient R n - (2 * Polynomial.X) ^ n",
+      "deps": [
+        "TangentConjecture.tanQuotient"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tanQuotient_sign",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  p ≠ 2 → TangentConjecture.tanQuotient (ZMod p) (p - 1) = Polynomial.C ((-1) ^ ((p - 1) / 2))",
+      "deps": [
+        "TangentConjecture.tanFactor_degree",
+        "TangentConjecture.tanQuotient",
+        "TangentConjecture.tanQuotient_constant",
+        "TangentConjecture.tanQuotient_residue"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangentIndexCast",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑(OMA.S_oeis_a000182.tangentNumber (n + 1)) = TangentConjecture.heightWeight 1 (2 * n) 0",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.classical",
+        "TangentConjecture.classical_tangent_coeff",
+        "TangentConjecture.heightWeight",
+        "TangentConjecture.returns",
+        "TangentConjecture.returns_inverse"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangentPolynomial_coeff",
+      "kind": "theorem",
+      "statement": "∀ (n j : ℕ), ↑((OMA.S_oeis_a000182.tangentPolynomial n).coeff (j + 1)) = TangentConjecture.heightWeight 1 n j",
+      "deps": [
+        "TangentConjecture.heightWeight"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_continuedFraction",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.ContinuedFraction",
+      "deps": [
+        "TangentConjecture.classical",
+        "TangentConjecture.classical_ok",
+        "TangentConjecture.classical_tangent_coeff",
+        "TangentConjecture.continuedFraction_of_classical"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_four",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.tangentNumber 4 = 272",
+      "deps": [
+        "TangentConjecture.heightWeight",
+        "TangentConjecture.tangentIndexCast"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_integrality",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.ShiftedGauss →\n  ∀ (i : ℕ), 0 < i → ∀ (n : ℕ), ∃ z, (PowerSeries.coeff n) (OMA.S_oeis_a000182.shiftedExponential i) = ↑z",
+      "deps": [
+        "TangentConjecture.GaussSequence",
+        "TangentConjecture.rationalExponential_integral"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_one",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.tangentNumber 1 = 1",
+      "deps": [
+        "TangentConjecture.heightWeight",
+        "TangentConjecture.tangentIndexCast"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_periodicity",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.Periodicity",
+      "deps": [
+        "TangentConjecture.odd_prime_step",
+        "TangentConjecture.two_power_modEq"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_polynomial_even",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Polynomial.C (2 ^ n) ∣ OMA.S_oeis_a000182.tangentPolynomial (2 * n + 1)",
+      "deps": [
+        "TangentConjecture.operator",
+        "TangentConjecture.operator_C_mul",
+        "TangentConjecture.twice_operator_even"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_shiftedGauss",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.ShiftedGauss",
+      "deps": [
+        "TangentConjecture.gauss_odd",
+        "TangentConjecture.gauss_two"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_two",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.tangentNumber 2 = 2",
+      "deps": [
+        "TangentConjecture.heightWeight",
+        "TangentConjecture.tangentIndexCast"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_two_power",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < n → 2 ^ (n - 1) ∣ OMA.S_oeis_a000182.tangentNumber n",
+      "deps": [
+        "TangentConjecture.tangent_polynomial_even"
+      ]
+    },
+    {
+      "id": "TangentConjecture.tangent_unshiftedGauss",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a000182.UnshiftedGauss",
+      "deps": [
+        "TangentConjecture.gauss_odd",
+        "TangentConjecture.gauss_two",
+        "TangentConjecture.tangent_four",
+        "TangentConjecture.tangent_one",
+        "TangentConjecture.tangent_two"
+      ]
+    },
+    {
+      "id": "TangentConjecture.transfer",
+      "kind": "theorem",
+      "statement": "∀ (h j : ℕ),\n  TangentConjecture.column h (j + 1) =\n    PowerSeries.C ↑h * (PowerSeries.X * TangentConjecture.column h 0) * TangentConjecture.column (h + 1) j",
+      "deps": [
+        "TangentConjecture.Series",
+        "TangentConjecture.column",
+        "TangentConjecture.column_succ",
+        "TangentConjecture.column_zero"
+      ]
+    },
+    {
+      "id": "TangentConjecture.twice_operator_even",
+      "kind": "theorem",
+      "statement": "∀ (P : Polynomial ℤ), Polynomial.C 2 ∣ TangentConjecture.operator (TangentConjecture.operator P)",
+      "deps": [
+        "TangentConjecture.operator"
+      ]
+    },
+    {
+      "id": "TangentConjecture.two_power_lower",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), 2 ≤ r → r + 2 ≤ 2 ^ r",
+      "deps": []
+    },
+    {
+      "id": "TangentConjecture.two_power_modEq",
+      "kind": "theorem",
+      "statement": "∀ {k m n : ℕ}, k + 1 ≤ m → m ≤ n → OMA.S_oeis_a000182.tangentNumber n ≡ OMA.S_oeis_a000182.tangentNumber m [ZMOD 2 ^ k]",
+      "deps": [
+        "TangentConjecture.tangent_two_power"
+      ]
+    },
+    {
+      "id": "TangentConjecture.unitLog",
+      "kind": "def",
+      "statement": "TangentConjecture.FSeriesˣ →* Multiplicative TangentConjecture.FSeries",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.derivative_prod"
+      ]
+    },
+    {
+      "id": "TangentConjecture.unitLog_times_unit",
+      "kind": "theorem",
+      "statement": "∀ (U : TangentConjecture.FSeriesˣ),\n  Multiplicative.toAdd (TangentConjecture.unitLog U) * ↑U = PowerSeries.X * (PowerSeries.derivative ℚ) ↑U",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.unitLog"
+      ]
+    },
+    {
+      "id": "TangentConjecture.unitLog_zpow",
+      "kind": "theorem",
+      "statement": "∀ (U : TangentConjecture.FSeriesˣ) (z : ℤ),\n  Multiplicative.toAdd (TangentConjecture.unitLog (U ^ z)) = ↑z * Multiplicative.toAdd (TangentConjecture.unitLog U)",
+      "deps": [
+        "TangentConjecture.FSeries",
+        "TangentConjecture.unitLog"
+      ]
+    },
+    {
+      "id": "TangentConjecture.weight",
+      "kind": "def",
+      "statement": "ℕ → TangentConjecture.Series",
+      "deps": [
+        "TangentConjecture.Series"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroup.toIntModule",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoid.toNatModule",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddHom.mk",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHom.instNonUnitalAlgHomClassOfAlgHomClass",
+    "AlgHomClass.toRingHomClass",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "Algebra.toModule",
+    "Algebra.toSMul",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.rec",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommGroup.toDivisionCommMonoid",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemigroup.toSemigroup",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Commute",
+    "Commute.add_pow",
+    "Commute.eq",
+    "Commute.mul_pow",
+    "Commute.pow_left",
+    "Commute.pow_right",
+    "Commute.refl",
+    "Commute.sub_left",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_or_of_imp",
+    "Derivation",
+    "Derivation.instAdd",
+    "Derivation.instAddCommMonoid",
+    "Derivation.instAddMonoidHomClass",
+    "Derivation.instFunLike",
+    "Derivation.instModule",
+    "Derivation.leibniz",
+    "Derivation.map_one_eq_zero",
+    "Derivation.mk",
+    "Derivation.toLinearMap",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvMonoid.toZPow",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Dvd.dvd.trans",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "EquivLike.toFunLike",
+    "EuclideanDomain.mod_self",
+    "EuclideanDomain.toCommRing",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "Fact.out",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.dvd_sum",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_range",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_eq_single_of_mem",
+    "Finset.sum_eq_zero",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finsupp",
+    "Function.iterate_add_apply",
+    "Function.iterate_one",
+    "Function.iterate_succ_apply",
+    "Function.iterate_succ_apply'",
+    "GE.ge",
+    "GT.gt",
+    "Group.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.symm",
+    "Int",
+    "Int.ModEq",
+    "Int.ModEq.dvd",
+    "Int.ModEq.refl._simp_1",
+    "Int.ModEq.sub",
+    "Int.ModEq.symm",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.castRingHom",
+    "Int.cast_add",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.cast_sub",
+    "Int.cast_zero",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.euclideanDomain",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsCancelMulZero",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.modEq_iff_dvd",
+    "Int.modEq_of_dvd",
+    "Int.modEq_zero_iff_dvd",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natCast_add",
+    "Int.natCast_dvd",
+    "Int.natCast_dvd_natCast",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.two_dvd_mul_add_one",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toIsCancelAdd",
+    "IsOrderedRing.toMulPosMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower",
+    "IsScalarTower.right",
+    "IsScalarTower.to_smulCommClass",
+    "IsStrictOrderedRing.toIsOrderedCancelAddMonoid",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsUnit",
+    "IsUnit.dvd._simp_1",
+    "IsUnit.unit",
+    "IsUnit.unit_spec",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.ext",
+    "LinearMap.instFunLike",
+    "LinearMap.instSub",
+    "LinearMap.mk",
+    "LinearMap.semilinearMapClass",
+    "LinearMap.sub_apply",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_emod",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natDiv",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_smul_upcast",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_smulg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.zero_smulg",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Module.End",
+    "Module.End.instMonoid",
+    "Module.End.instMul",
+    "Module.End.instRing",
+    "Module.End.instSemiring",
+    "Module.End.intCast_apply",
+    "Module.End.mul_apply",
+    "Module.End.pow_apply",
+    "Module.toDistribMulAction",
+    "Module.toMulActionWithZero",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.id",
+    "MonoidHom.instFunLike",
+    "MonoidHom.instMonoidHomClass",
+    "MonoidHom.mk",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulAction.toSemigroupAction",
+    "MulActionWithZero.toSMulWithZero",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiplicative",
+    "Multiplicative.divisionMonoid",
+    "Multiplicative.mulOneClass",
+    "Multiplicative.ofAdd",
+    "Multiplicative.toAdd",
+    "MvPowerSeries",
+    "MvPowerSeries.constantCoeff",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoid",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instAlgebra",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instInv",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Coprime",
+    "Nat.Coprime.dvd_of_dvd_mul_right",
+    "Nat.Coprime.pow_left",
+    "Nat.Coprime.pow_right",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_choose_self",
+    "Nat.Prime.eq_two_or_odd",
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.one_lt'",
+    "Nat.Prime.pos",
+    "Nat.Prime.two_le",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_commute",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_smul_eq_nsmul",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_self",
+    "Nat.choose_succ_self",
+    "Nat.choose_zero_right",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidable_dvd",
+    "Nat.dvd_add",
+    "Nat.dvd_iff_prime_pow_dvd_dvd",
+    "Nat.dvd_sub",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.even_iff",
+    "Nat.even_or_odd",
+    "Nat.factorial",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredEven",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.iterate",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.lt_two_pow_self",
+    "Nat.mul_add",
+    "Nat.mul_assoc",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_lt_mul_of_pos_left",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.ne_of_gt",
+    "Nat.not_dvd_of_pos_of_lt",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_lt_pow_right",
+    "Nat.prime_dvd_prime_iff_eq",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.sub_add_cancel",
+    "Nat.sub_self",
+    "Nat.sub_zero",
+    "Nat.succ",
+    "Nat.succ_le_of_lt",
+    "Nat.succ_ne_zero",
+    "Nat.succ_sub_succ",
+    "Nat.totient",
+    "Nat.totient_dvd_of_dvd",
+    "Nat.totient_pos",
+    "Nat.totient_prime_pow_succ",
+    "Nat.unique_units",
+    "Ne",
+    "Ne.eq_1",
+    "NeZero.charZero_one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalAlgHomClass.instLinearMapClass",
+    "NonUnitalAlgSemiHomClass.toMulHomClass",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommRing.toNonUnitalRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nontrivial",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "OMA.S_oeis_a000182.ContinuedFraction",
+    "OMA.S_oeis_a000182.Periodicity",
+    "OMA.S_oeis_a000182.ShiftedGauss",
+    "OMA.S_oeis_a000182.UnshiftedGauss",
+    "OMA.S_oeis_a000182.fractionApproximation",
+    "OMA.S_oeis_a000182.fractionApproximation._proof_1",
+    "OMA.S_oeis_a000182.fractionTail",
+    "OMA.S_oeis_a000182.shiftedExponential",
+    "OMA.S_oeis_a000182.tangentNumber",
+    "OMA.S_oeis_a000182.tangentPolynomial",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "OneHom.mk",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instAdd",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.C_dvd_iff_dvd_coeff",
+    "Polynomial.C_ne_zero",
+    "Polynomial.X",
+    "Polynomial.algebraOfAlgebra",
+    "Polynomial.coeff",
+    "Polynomial.coeff_C",
+    "Polynomial.coeff_C_zero",
+    "Polynomial.coeff_X",
+    "Polynomial.coeff_X_one",
+    "Polynomial.coeff_X_pow_mul'",
+    "Polynomial.coeff_add",
+    "Polynomial.coeff_derivative",
+    "Polynomial.coeff_eq_zero_of_natDegree_lt",
+    "Polynomial.coeff_map",
+    "Polynomial.coeff_zero",
+    "Polynomial.coeff_zero_eq_eval_zero",
+    "Polynomial.commRing",
+    "Polynomial.commSemiring",
+    "Polynomial.derivation_ext",
+    "Polynomial.derivative",
+    "Polynomial.derivative_C_mul",
+    "Polynomial.derivative_X_pow",
+    "Polynomial.derivative_X_pow_succ",
+    "Polynomial.derivative_add",
+    "Polynomial.derivative_map",
+    "Polynomial.derivative_mul",
+    "Polynomial.derivative_of_natDegree_zero",
+    "Polynomial.derivative_one",
+    "Polynomial.eq_zero_of_dvd_of_natDegree_lt",
+    "Polynomial.eval",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_one",
+    "Polynomial.eval_pow",
+    "Polynomial.eval_sub",
+    "Polynomial.ext",
+    "Polynomial.instAdd",
+    "Polynomial.instIsLeftCancelMulZeroOfIsCancelAdd",
+    "Polynomial.instMul",
+    "Polynomial.instNSMul",
+    "Polynomial.instNatCast",
+    "Polynomial.instNeg",
+    "Polynomial.instNoZeroDivisors",
+    "Polynomial.instOne",
+    "Polynomial.instSub",
+    "Polynomial.instZSMul",
+    "Polynomial.instZero",
+    "Polynomial.map",
+    "Polynomial.map_X",
+    "Polynomial.map_add",
+    "Polynomial.map_mul",
+    "Polynomial.map_one",
+    "Polynomial.map_pow",
+    "Polynomial.map_sub",
+    "Polynomial.mkDerivation",
+    "Polynomial.mkDerivation_X",
+    "Polynomial.mkDerivation_apply",
+    "Polynomial.module",
+    "Polynomial.natDegree",
+    "Polynomial.natDegree_C",
+    "Polynomial.natDegree_X_le",
+    "Polynomial.natDegree_X_pow",
+    "Polynomial.natDegree_add_eq_right_of_natDegree_lt",
+    "Polynomial.natDegree_add_le",
+    "Polynomial.natDegree_derivative_le",
+    "Polynomial.natDegree_mul_le",
+    "Polynomial.natDegree_ofNat",
+    "Polynomial.natDegree_one",
+    "Polynomial.natDegree_pow_le_of_le",
+    "Polynomial.natDegree_zero",
+    "Polynomial.ring",
+    "Polynomial.semiring",
+    "Polynomial.smulZeroClass",
+    "Polynomial.smul_eq_C_mul",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.HasSubst.of_constantCoeff_zero",
+    "PowerSeries.X",
+    "PowerSeries.X_dvd_iff",
+    "PowerSeries.X_ne_zero",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_derivative",
+    "PowerSeries.coeff_exp",
+    "PowerSeries.coeff_expand_mul",
+    "PowerSeries.coeff_expand_of_not_dvd",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.constantCoeff_inv",
+    "PowerSeries.constantCoeff_subst",
+    "PowerSeries.derivative",
+    "PowerSeries.derivative.ext",
+    "PowerSeries.derivative_X",
+    "PowerSeries.derivative_exp",
+    "PowerSeries.derivative_inv'",
+    "PowerSeries.derivative_one",
+    "PowerSeries.derivative_pow",
+    "PowerSeries.derivative_subst",
+    "PowerSeries.exp",
+    "PowerSeries.expand",
+    "PowerSeries.expand_C",
+    "PowerSeries.expand_X",
+    "PowerSeries.ext",
+    "PowerSeries.instNoZeroDivisors",
+    "PowerSeries.inv_mul_cancel",
+    "PowerSeries.isUnit_iff_constantCoeff",
+    "PowerSeries.map",
+    "PowerSeries.map_X",
+    "PowerSeries.mk",
+    "PowerSeries.mul_inv_cancel",
+    "PowerSeries.subst",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addLeftCancelSemigroup",
+    "Rat.addMonoid",
+    "Rat.cast",
+    "Rat.cast_one",
+    "Rat.commGroupWithZero",
+    "Rat.commMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNormedField",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.intCast_eq_one_iff._simp_1",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toNonAssocRing",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHom.toMonoidHom",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SMulCommClass",
+    "SMulWithZero.toSMulZeroClass",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupAction.toSMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "SemilinearMapClass.toMulActionSemiHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Unit.unit",
+    "Units",
+    "Units.ext",
+    "Units.instCommGroupUnits",
+    "Units.instDivInvMonoid",
+    "Units.instGroup",
+    "Units.instInv",
+    "Units.instMul",
+    "Units.instMulOneClass",
+    "Units.instOne",
+    "Units.inv_val",
+    "Units.map",
+    "Units.val",
+    "Units.val_mul",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.instField",
+    "ZMod.instIsDomain",
+    "ZMod.intCast_zmod_eq_zero_iff_dvd",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.nontrivial",
+    "ZMod.pow_card_sub_one_eq_one",
+    "ZPow.toPow",
+    "ZSMul.toSMul",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_left_inj._simp_1",
+    "add_mul",
+    "add_smul",
+    "add_sub_cancel_right",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "div_mul_cancel₀",
+    "div_self",
+    "div_zero",
+    "dvd_add",
+    "dvd_mul_left",
+    "dvd_mul_of_dvd_left",
+    "dvd_mul_of_dvd_right",
+    "dvd_mul_right",
+    "dvd_refl._simp_1",
+    "dvd_rfl",
+    "dvd_sub",
+    "dvd_trans",
+    "dvd_zero._simp_1",
+    "eq_false",
+    "eq_false'",
+    "eq_intCast",
+    "eq_ratCast",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "finsum",
+    "finsum_eq_single",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "iff_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instDistribSMul",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsAddTorsionFreeOfAddLeftStrictMonoOfAddRightStrictMono",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOneMultiplicativeOfZero",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSMulWithZeroNat",
+    "instSubNat",
+    "instTransEq",
+    "inv_one",
+    "isReduced_of_noZeroDivisors",
+    "isUnit_iff_eq_one._simp_2",
+    "isUnit_one._simp_2",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_mul_iff_one_le_left._simp_1",
+    "le_of_le_of_eq",
+    "map_add",
+    "map_intCast",
+    "map_inv₀",
+    "map_mul",
+    "map_natCast",
+    "map_neg",
+    "map_nsmul",
+    "map_ofNat",
+    "map_one",
+    "map_pow",
+    "map_smul",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "map_zpow",
+    "max_le",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_mul_left_iff._simp_1",
+    "mul_eq_zero",
+    "mul_inv_rev",
+    "mul_ite",
+    "mul_left_cancel₀",
+    "mul_neg",
+    "mul_one",
+    "mul_pow",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_mul",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_true_eq_false",
+    "nsmul_add",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "one_smul",
+    "one_zpow",
+    "or_false",
+    "or_true",
+    "pow_add",
+    "pow_dvd_pow",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_pos._simp_1",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "smulCommClass_self",
+    "smul_eq_mul",
+    "sub_add_cancel",
+    "sub_dvd_pow_sub_pow",
+    "sub_eq_zero",
+    "sub_mul",
+    "sub_neg_eq_add",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_pow",
+    "zero_smul",
+    "zero_sub",
+    "zero_tsub",
+    "zsmul_eq_mul"
+  ]
+}
