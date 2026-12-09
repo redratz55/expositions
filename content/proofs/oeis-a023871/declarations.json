@@ -1,0 +1,3515 @@
+{
+  "proofId": "oeis-a023871",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "Bala.Quad",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "Bala.Quad.mk"
+      ]
+    },
+    {
+      "id": "Bala.Quad.a",
+      "kind": "def",
+      "statement": "Bala.Quad → ℕ",
+      "deps": [
+        "Bala.Quad"
+      ]
+    },
+    {
+      "id": "Bala.Quad.b",
+      "kind": "def",
+      "statement": "Bala.Quad → ℕ",
+      "deps": [
+        "Bala.Quad"
+      ]
+    },
+    {
+      "id": "Bala.Quad.ext",
+      "kind": "theorem",
+      "statement": "∀ {u v : Bala.Quad}, u.a = v.a → u.b = v.b → u.x = v.x → u.y = v.y → u = v",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "Bala.Quad.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bala.Quad",
+      "deps": [
+        "Bala.Quad"
+      ]
+    },
+    {
+      "id": "Bala.Quad.x",
+      "kind": "def",
+      "statement": "Bala.Quad → ℕ",
+      "deps": [
+        "Bala.Quad"
+      ]
+    },
+    {
+      "id": "Bala.Quad.y",
+      "kind": "def",
+      "statement": "Bala.Quad → ℕ",
+      "deps": [
+        "Bala.Quad"
+      ]
+    },
+    {
+      "id": "Bala.instDecidableEqQuad",
+      "kind": "def",
+      "statement": "DecidableEq Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.instDecidableEqQuad.decEq"
+      ]
+    },
+    {
+      "id": "Bala.instDecidableEqQuad.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : Bala.Quad) → Decidable (x = x_1)",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.mk"
+      ]
+    },
+    {
+      "id": "Bala.instReprQuad",
+      "kind": "def",
+      "statement": "Repr Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.instReprQuad.repr"
+      ]
+    },
+    {
+      "id": "Bala.instReprQuad.repr",
+      "kind": "def",
+      "statement": "Bala.Quad → ℕ → Format",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "Bala.mem_quadSet",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {N : ℕ}, u ∈ Bala.quadSet N ↔ 0 < u.a ∧ 0 < u.b ∧ 0 < u.x ∧ 0 < u.y ∧ u.a * u.x + u.b * u.y = N",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.instDecidableEqQuad",
+        "Bala.quadSet"
+      ]
+    },
+    {
+      "id": "Bala.quadSet",
+      "kind": "def",
+      "statement": "ℕ → Finset Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.instDecidableEqQuad"
+      ]
+    },
+    {
+      "id": "BalaBoundary.initial",
+      "kind": "theorem",
+      "statement": "∀ {p s n : ℕ},\n  Nat.Prime p →\n    7 ≤ p →\n      0 < s → p ^ s ∣ n → ∑ z ∈ Bala.quadSet n with z.x = z.y, BalaSlope.slope p s z ^ 4 * BalaChain.quadratic z = 0",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.quadratic",
+        "BalaChain.sum_roots",
+        "BalaSlope.slope",
+        "BalaTerminal.sum_fourth_Ioo"
+      ]
+    },
+    {
+      "id": "BalaBoundary.leaf_value",
+      "kind": "theorem",
+      "statement": "∀ {p s g D i : ℕ},\n  Nat.Prime p →\n    i < D →\n      p ^ s ∣ g * D →\n        BalaSlope.slope p s { a := g, b := g, x := i, y := D - i } ^ 4 *\n            BalaChain.quadratic (BalaChain.step { a := g, b := g, x := i, y := D - i }) =\n          ↑g ^ 4 * if p ∣ i then 0 else (↑i)⁻¹ ^ 2",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaBoundary.weighted_quadratic",
+        "BalaChain.quadratic",
+        "BalaChain.step",
+        "BalaSlope.compatible",
+        "BalaSlope.slope",
+        "BalaSlope.slope_compatible"
+      ]
+    },
+    {
+      "id": "BalaBoundary.terminal",
+      "kind": "theorem",
+      "statement": "∀ {p s n : ℕ},\n  Nat.Prime p →\n    7 ≤ p →\n      p ^ s ∣ n →\n        ∑ z ∈ Bala.quadSet n with z.a = z.b, BalaSlope.slope p s z ^ 4 * BalaChain.quadratic (BalaChain.step z) = 0",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.quadSet",
+        "BalaBoundary.leaf_value",
+        "BalaChain.quadratic",
+        "BalaChain.step",
+        "BalaChain.sum_leaves",
+        "BalaSlope.slope",
+        "BalaTerminal.weighted_invSq_Ioo"
+      ]
+    },
+    {
+      "id": "BalaBoundary.weighted_quadratic",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (g D i j : R),\n  g * D = 0 → i * j = 1 → (-g * j) ^ 4 * (D ^ 2 - D * (D - i) + (D - i) ^ 2) = g ^ 4 * j ^ 2",
+      "deps": []
+    },
+    {
+      "id": "BalaChain.internal_sum",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (n : ℕ) (f : Bala.Quad → R),\n  ∑ x ∈ Bala.quadSet n with x.a ≠ x.b, f (BalaChain.step x) = ∑ x ∈ Bala.quadSet n with x.x ≠ x.y, f x",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.mem_previous",
+        "BalaChain.mem_step",
+        "BalaChain.previous",
+        "BalaChain.previous_step",
+        "BalaChain.step",
+        "BalaChain.step_previous"
+      ]
+    },
+    {
+      "id": "BalaChain.mem_coords",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x : Bala.Quad}, x ∈ Bala.quadSet n ↔ 0 < x.x ∧ 0 < x.y ∧ 0 < x.a ∧ 0 < x.b ∧ x.x * x.a + x.y * x.b = n",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet"
+      ]
+    },
+    {
+      "id": "BalaChain.mem_previous",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x : Bala.Quad},\n  x ∈ Bala.quadSet n →\n    x.x ≠ x.y → BalaChain.previous x ∈ Bala.quadSet n ∧ (BalaChain.previous x).a ≠ (BalaChain.previous x).b",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.mem_coords",
+        "BalaChain.previous"
+      ]
+    },
+    {
+      "id": "BalaChain.mem_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x : Bala.Quad},\n  x ∈ Bala.quadSet n → x.a ≠ x.b → BalaChain.step x ∈ Bala.quadSet n ∧ (BalaChain.step x).x ≠ (BalaChain.step x).y",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.mem_coords",
+        "BalaChain.step"
+      ]
+    },
+    {
+      "id": "BalaChain.previous",
+      "kind": "def",
+      "statement": "Bala.Quad → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaChain.previous_step",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x : Bala.Quad}, x ∈ Bala.quadSet n → x.a ≠ x.b → BalaChain.previous (BalaChain.step x) = x",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.mem_coords",
+        "BalaChain.previous",
+        "BalaChain.step"
+      ]
+    },
+    {
+      "id": "BalaChain.quadratic",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → Bala.Quad → R",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaChain.quadratic_step",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (z : Bala.Quad),\n  BalaChain.quadratic (BalaChain.step z) = BalaChain.quadratic z + 2 * ↑z.x * ↑z.y",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaChain.quadratic",
+        "BalaChain.step"
+      ]
+    },
+    {
+      "id": "BalaChain.rootIndex",
+      "kind": "def",
+      "statement": "Bala.Quad → (_ : ℕ) × ℕ",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.x"
+      ]
+    },
+    {
+      "id": "BalaChain.rootPairs",
+      "kind": "def",
+      "statement": "ℕ → Finset ((_ : ℕ) × ℕ)",
+      "deps": []
+    },
+    {
+      "id": "BalaChain.rootPoint",
+      "kind": "def",
+      "statement": "ℕ → (_ : ℕ) × ℕ → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.mk"
+      ]
+    },
+    {
+      "id": "BalaChain.root_decomp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {z : Bala.Quad}, z ∈ BalaChain.roots n → z.x ∈ n.divisors ∧ z.a + z.b = n / z.x",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaChain.roots"
+      ]
+    },
+    {
+      "id": "BalaChain.root_mem",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {t : (_ : ℕ) × ℕ}, t ∈ BalaChain.rootPairs n → BalaChain.rootPoint n t ∈ BalaChain.roots n",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaChain.rootPairs",
+        "BalaChain.rootPoint",
+        "BalaChain.roots"
+      ]
+    },
+    {
+      "id": "BalaChain.roots",
+      "kind": "def",
+      "statement": "ℕ → Finset Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet"
+      ]
+    },
+    {
+      "id": "BalaChain.step",
+      "kind": "def",
+      "statement": "Bala.Quad → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaChain.step_previous",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x : Bala.Quad}, x ∈ Bala.quadSet n → x.x ≠ x.y → BalaChain.step (BalaChain.previous x) = x",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.mem_coords",
+        "BalaChain.previous",
+        "BalaChain.step"
+      ]
+    },
+    {
+      "id": "BalaChain.sum_leaves",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (n : ℕ) (f : Bala.Quad → R),\n  ∑ z ∈ Bala.quadSet n with z.a = z.b, f z =\n    ∑ g ∈ n.divisors, ∑ i ∈ Finset.Ioo 0 (n / g), f { a := g, b := g, x := i, y := n / g - i }",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.sum_roots",
+        "BalaChain.transpose",
+        "BalaChain.transpose_mem"
+      ]
+    },
+    {
+      "id": "BalaChain.sum_roots",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] (n : ℕ) (f : Bala.Quad → R),\n  ∑ z ∈ Bala.quadSet n with z.x = z.y, f z =\n    ∑ g ∈ n.divisors, ∑ i ∈ Finset.Ioo 0 (n / g), f { a := i, b := n / g - i, x := g, y := g }",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.ext",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaChain.rootIndex",
+        "BalaChain.rootPoint",
+        "BalaChain.root_decomp",
+        "BalaChain.root_mem",
+        "BalaChain.roots"
+      ]
+    },
+    {
+      "id": "BalaChain.telescope",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (n : ℕ) (w : Bala.Quad → R),\n  (∀ z ∈ Bala.quadSet n, z.a ≠ z.b → w (BalaChain.step z) = w z) →\n    ∑ z ∈ Bala.quadSet n, w z * (2 * ↑z.x * ↑z.y) + ∑ z ∈ Bala.quadSet n with z.x = z.y, w z * BalaChain.quadratic z =\n      ∑ z ∈ Bala.quadSet n with z.a = z.b, w z * BalaChain.quadratic (BalaChain.step z)",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaChain.internal_sum",
+        "BalaChain.quadratic",
+        "BalaChain.quadratic_step",
+        "BalaChain.step"
+      ]
+    },
+    {
+      "id": "BalaChain.transpose",
+      "kind": "def",
+      "statement": "Bala.Quad → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaChain.transpose_mem",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {z : Bala.Quad}, z ∈ Bala.quadSet n → BalaChain.transpose z ∈ Bala.quadSet n",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaChain.transpose"
+      ]
+    },
+    {
+      "id": "BalaConv.L",
+      "kind": "def",
+      "statement": "ℕ → PowerSeries ℚ",
+      "deps": [
+        "BalaConv.term"
+      ]
+    },
+    {
+      "id": "BalaConv.L_eigen",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → BalaFrob.cartier p (BalaConv.L p) = PowerSeries.C (↑p ^ 2) * BalaConv.L p",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.coeff_L_units",
+        "BalaConv.unit_divisors_mul",
+        "BalaFrob.cartier",
+        "BalaFrob.coeff_cartier"
+      ]
+    },
+    {
+      "id": "BalaConv.L_sq_coeff",
+      "kind": "theorem",
+      "statement": "∀ (p N : ℕ),\n  (PowerSeries.coeff N) (BalaConv.L p ^ 2) =\n    ∑ u ∈ Bala.quadSet N with ¬p ∣ u.x ∧ ¬p ∣ u.y, ↑u.a ^ 2 * ↑u.b ^ 2 / (↑u.x * ↑u.y)",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaConv.L",
+        "BalaConv.L_sq_coeff_raw",
+        "BalaConv.term"
+      ]
+    },
+    {
+      "id": "BalaConv.L_sq_coeff_good",
+      "kind": "theorem",
+      "statement": "∀ (p N : ℕ), (PowerSeries.coeff N) (BalaConv.L p ^ 2) = ∑ u ∈ BalaFilter.good p N, ↑(u.a ^ 2 * u.b ^ 2) / ↑(u.x * u.y)",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaConv.L",
+        "BalaConv.L_sq_coeff",
+        "BalaFilter.good",
+        "BalaFilter.mem_good"
+      ]
+    },
+    {
+      "id": "BalaConv.L_sq_coeff_raw",
+      "kind": "theorem",
+      "statement": "∀ (p N : ℕ),\n  (PowerSeries.coeff N) (BalaConv.L p ^ 2) = ∑ u ∈ Bala.quadSet N, BalaConv.term p u.a u.x * BalaConv.term p u.b u.y",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaConv.L",
+        "BalaConv.QuadIndex",
+        "BalaConv.coeff_L_anti",
+        "BalaConv.idxSet",
+        "BalaConv.ofQuad",
+        "BalaConv.ofQuad_mem",
+        "BalaConv.ofQuad_toQuad",
+        "BalaConv.term",
+        "BalaConv.toQuad",
+        "BalaConv.toQuad_mem"
+      ]
+    },
+    {
+      "id": "BalaConv.L_zero",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), PowerSeries.constantCoeff (BalaConv.L p) = 0",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.coeff_L"
+      ]
+    },
+    {
+      "id": "BalaConv.QuadIndex",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "BalaConv.cartier_localL",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)], BalaFrob.cartier p (BalaConv.localL p) = PowerSeries.C (↑p ^ 2) * BalaConv.localL p",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.L_eigen",
+        "BalaConv.coeff_L_local",
+        "BalaConv.localL",
+        "BalaFrob.cartier",
+        "BalaFrob.coeff_cartier",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaConv.cartier_square_primitive",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)],\n  (∀ (s t : ℕ), ∑ u ∈ BalaFilter.good p (p ^ s * t), BalaSlope.weight p s u ≡ 0 [ZMOD ↑p ^ s]) →\n    ∃ b, BalaFrob.cartier p (BalaConv.localL p ^ 2) = PowerSeries.C ↑p * BalaFrob.theta b",
+      "deps": [
+        "Bala.Quad",
+        "BalaConv.L",
+        "BalaConv.coeff_L",
+        "BalaConv.localL",
+        "BalaConv.map_localL",
+        "BalaConv.square_euler_coefficient",
+        "BalaFilter.good",
+        "BalaFrob.cartier",
+        "BalaFrob.coeff_cartier",
+        "BalaFrob.coeff_theta",
+        "BalaFrob.localRing",
+        "BalaFrob.theta",
+        "BalaSlope.weight"
+      ]
+    },
+    {
+      "id": "BalaConv.coeff_L",
+      "kind": "theorem",
+      "statement": "∀ (p n : ℕ), (PowerSeries.coeff n) (BalaConv.L p) = ∑ x ∈ n.divisors, if ¬p ∣ x then ↑(n / x) ^ 2 / ↑x else 0",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.term"
+      ]
+    },
+    {
+      "id": "BalaConv.coeff_L_anti",
+      "kind": "theorem",
+      "statement": "∀ (p n : ℕ), (PowerSeries.coeff n) (BalaConv.L p) = ∑ d ∈ n.divisorsAntidiagonal, BalaConv.term p d.1 d.2",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.term"
+      ]
+    },
+    {
+      "id": "BalaConv.coeff_L_local",
+      "kind": "theorem",
+      "statement": "∀ (p n : ℕ) [hp : Fact (Nat.Prime p)], (PowerSeries.coeff n) (BalaConv.L p) ∈ BalaFrob.localRing p",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.coeff_L",
+        "BalaFrob.localRing",
+        "BalaFrob.unit_divisor_mem"
+      ]
+    },
+    {
+      "id": "BalaConv.coeff_L_units",
+      "kind": "theorem",
+      "statement": "∀ (p n : ℕ), (PowerSeries.coeff n) (BalaConv.L p) = ∑ x ∈ n.divisors with ¬p ∣ x, ↑(n / x) ^ 2 / ↑x",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.coeff_L"
+      ]
+    },
+    {
+      "id": "BalaConv.common_fraction",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] {p s : ℕ},\n  Nat.Prime p →\n    ∀ (T : Finset α) (a b : α → ℕ) (z : α → ZMod (p ^ s)),\n      (∀ i ∈ T, ¬p ∣ b i) →\n        (∀ i ∈ T, z i * ↑(b i) = ↑(a i)) → ∃ A B, ¬p ∣ B ∧ ∑ i ∈ T, ↑(a i) / ↑(b i) = ↑A / ↑B ∧ (∑ i ∈ T, z i) * ↑B = ↑A",
+      "deps": []
+    },
+    {
+      "id": "BalaConv.idxSet",
+      "kind": "def",
+      "statement": "ℕ → Finset BalaConv.QuadIndex",
+      "deps": [
+        "BalaConv.QuadIndex"
+      ]
+    },
+    {
+      "id": "BalaConv.localL",
+      "kind": "def",
+      "statement": "(p : ℕ) → [inst : Fact (Nat.Prime p)] → PowerSeries ↥(BalaFrob.localRing p)",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.coeff_L_local",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaConv.localL_zero",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)], PowerSeries.constantCoeff (BalaConv.localL p) = 0",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.L_zero",
+        "BalaConv.coeff_L_local",
+        "BalaConv.localL",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaConv.local_of_residue_sum_zero",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] {p s : ℕ} [hp : Fact (Nat.Prime p)] (T : Finset α) (a b : α → ℕ)\n  (z : α → ZMod (p ^ s)),\n  (∀ i ∈ T, ¬p ∣ b i) →\n    (∀ i ∈ T, z i * ↑(b i) = ↑(a i)) → ∑ i ∈ T, z i = 0 → (∑ i ∈ T, ↑(a i) / ↑(b i)) / ↑p ^ s ∈ BalaFrob.localRing p",
+      "deps": [
+        "BalaConv.common_fraction",
+        "BalaFrob.localRing",
+        "BalaFrob.unit_divisor_mem"
+      ]
+    },
+    {
+      "id": "BalaConv.map_localL",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  (PowerSeries.map (BalaFrob.localRing p).subtype) (BalaConv.localL p) = BalaConv.L p",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.coeff_L_local",
+        "BalaConv.localL",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaConv.ofQuad",
+      "kind": "def",
+      "statement": "Bala.Quad → BalaConv.QuadIndex",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaConv.QuadIndex"
+      ]
+    },
+    {
+      "id": "BalaConv.ofQuad_mem",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {u : Bala.Quad}, u ∈ Bala.quadSet N → BalaConv.ofQuad u ∈ BalaConv.idxSet N",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaConv.QuadIndex",
+        "BalaConv.idxSet",
+        "BalaConv.ofQuad"
+      ]
+    },
+    {
+      "id": "BalaConv.ofQuad_toQuad",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {t : BalaConv.QuadIndex}, t ∈ BalaConv.idxSet N → BalaConv.ofQuad (BalaConv.toQuad t) = t",
+      "deps": [
+        "BalaConv.QuadIndex",
+        "BalaConv.idxSet",
+        "BalaConv.ofQuad",
+        "BalaConv.toQuad"
+      ]
+    },
+    {
+      "id": "BalaConv.square_coefficient_local",
+      "kind": "theorem",
+      "statement": "∀ {p s N : ℕ} [hp : Fact (Nat.Prime p)],\n  p ^ s ∣ N →\n    ∑ u ∈ BalaFilter.good p N, BalaSlope.weight p s u ≡ 0 [ZMOD ↑p ^ s] →\n      (PowerSeries.coeff N) (BalaConv.L p ^ 2) / ↑p ^ s ∈ BalaFrob.localRing p",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.instDecidableEqQuad",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaConv.L",
+        "BalaConv.L_sq_coeff_good",
+        "BalaConv.local_of_residue_sum_zero",
+        "BalaFilter.good",
+        "BalaFilter.mem_good",
+        "BalaFrob.localRing",
+        "BalaSlope.compatible",
+        "BalaSlope.slope",
+        "BalaSlope.slope_compatible",
+        "BalaSlope.weight",
+        "BalaSlope.weight_cast"
+      ]
+    },
+    {
+      "id": "BalaConv.square_euler_coefficient",
+      "kind": "theorem",
+      "statement": "∀ {p n : ℕ} [hp : Fact (Nat.Prime p)],\n  (∀ (s t : ℕ), ∑ u ∈ BalaFilter.good p (p ^ s * t), BalaSlope.weight p s u ≡ 0 [ZMOD ↑p ^ s]) →\n    (PowerSeries.coeff (p * n)) (BalaConv.L p ^ 2) / (↑p * ↑n) ∈ BalaFrob.localRing p",
+      "deps": [
+        "Bala.Quad",
+        "BalaConv.L",
+        "BalaConv.square_coefficient_local",
+        "BalaFilter.good",
+        "BalaFrob.localRing",
+        "BalaFrob.unit_divisor_mem",
+        "BalaSlope.weight"
+      ]
+    },
+    {
+      "id": "BalaConv.term",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "BalaConv.toQuad",
+      "kind": "def",
+      "statement": "BalaConv.QuadIndex → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.mk",
+        "BalaConv.QuadIndex"
+      ]
+    },
+    {
+      "id": "BalaConv.toQuad_mem",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {t : BalaConv.QuadIndex}, t ∈ BalaConv.idxSet N → BalaConv.toQuad t ∈ Bala.quadSet N",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaConv.QuadIndex",
+        "BalaConv.idxSet",
+        "BalaConv.toQuad"
+      ]
+    },
+    {
+      "id": "BalaConv.unit_divisors_mul",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → ∀ (n : ℕ), {x ∈ (p * n).divisors | ¬p ∣ x} = {x ∈ n.divisors | ¬p ∣ x}",
+      "deps": []
+    },
+    {
+      "id": "BalaEstimate.good_sum",
+      "kind": "theorem",
+      "statement": "∀ {p s N : ℕ}, Nat.Prime p → 7 ≤ p → p ^ s ∣ N → ∑ u ∈ BalaFilter.good p N, BalaSlope.weight p s u ≡ 0 [ZMOD ↑p ^ s]",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaEstimate.primitive_sum",
+        "BalaFilter.good",
+        "BalaFilter.keepY",
+        "BalaFilter.mem_keepY",
+        "BalaFilter.primitive",
+        "BalaFilter.weighted_filter",
+        "BalaSlope.weight",
+        "BalaSlope.weight_swap_congr",
+        "BalaSlope.weight_up_congr"
+      ]
+    },
+    {
+      "id": "BalaEstimate.primitive_sum",
+      "kind": "theorem",
+      "statement": "∀ {p s N : ℕ},\n  Nat.Prime p → 7 ≤ p → p ^ s ∣ N → ∑ u ∈ BalaFilter.primitive p N, BalaSlope.weight p s u ≡ 0 [ZMOD ↑p ^ s]",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaBoundary.initial",
+        "BalaBoundary.terminal",
+        "BalaChain.quadratic",
+        "BalaChain.step",
+        "BalaChain.telescope",
+        "BalaFilter.primitive",
+        "BalaSlope.slope",
+        "BalaSlope.slope_step",
+        "BalaSlope.weight",
+        "BalaSlope.weight_cast"
+      ]
+    },
+    {
+      "id": "BalaFilter.badX",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "BalaFilter.primitive"
+      ]
+    },
+    {
+      "id": "BalaFilter.badX_divides_b",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {p N : ℕ}, Nat.Prime p → u ∈ BalaFilter.badX p (p * N) → p ∣ u.b",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaFilter.badX",
+        "BalaFilter.mem_badX"
+      ]
+    },
+    {
+      "id": "BalaFilter.down",
+      "kind": "def",
+      "statement": "ℕ → Bala.Quad → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaFilter.down_mem",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {p N : ℕ}, Nat.Prime p → u ∈ BalaFilter.badX p (p * N) → BalaFilter.down p u ∈ BalaFilter.keepY p N",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaFilter.badX",
+        "BalaFilter.badX_divides_b",
+        "BalaFilter.down",
+        "BalaFilter.keepY",
+        "BalaFilter.mem_badX",
+        "BalaFilter.mem_keepY"
+      ]
+    },
+    {
+      "id": "BalaFilter.down_up",
+      "kind": "theorem",
+      "statement": "∀ (u : Bala.Quad) {p : ℕ}, Nat.Prime p → BalaFilter.down p (BalaFilter.up p u) = u",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.ext",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaFilter.down",
+        "BalaFilter.up"
+      ]
+    },
+    {
+      "id": "BalaFilter.good",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "BalaFilter.keepY"
+      ]
+    },
+    {
+      "id": "BalaFilter.keepY",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.y",
+        "BalaFilter.primitive"
+      ]
+    },
+    {
+      "id": "BalaFilter.mem_badX",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {p N : ℕ}, u ∈ BalaFilter.badX p N ↔ u ∈ Bala.quadSet N ∧ p ∣ u.x ∧ ¬p ∣ u.y",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaFilter.badX"
+      ]
+    },
+    {
+      "id": "BalaFilter.mem_good",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {p N : ℕ}, u ∈ BalaFilter.good p N ↔ u ∈ Bala.quadSet N ∧ ¬p ∣ u.x ∧ ¬p ∣ u.y",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaFilter.good",
+        "BalaFilter.keepY",
+        "BalaFilter.mem_keepY"
+      ]
+    },
+    {
+      "id": "BalaFilter.mem_keepY",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {p N : ℕ}, u ∈ BalaFilter.keepY p N ↔ u ∈ Bala.quadSet N ∧ ¬p ∣ u.y",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaFilter.keepY"
+      ]
+    },
+    {
+      "id": "BalaFilter.primitive",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Finset Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet"
+      ]
+    },
+    {
+      "id": "BalaFilter.primitive_swap",
+      "kind": "theorem",
+      "statement": "∀ {p N : ℕ} {u : Bala.Quad}, BalaFilter.swap u ∈ BalaFilter.primitive p N ↔ u ∈ BalaFilter.primitive p N",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaFilter.primitive",
+        "BalaFilter.swap"
+      ]
+    },
+    {
+      "id": "BalaFilter.sum_badX_up",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : AddCommMonoid R] {p N : ℕ},\n  Nat.Prime p →\n    ∀ (w : Bala.Quad → R), ∑ u ∈ BalaFilter.badX p (p * N), w u = ∑ v ∈ BalaFilter.keepY p N, w (BalaFilter.up p v)",
+      "deps": [
+        "Bala.Quad",
+        "BalaFilter.badX",
+        "BalaFilter.down",
+        "BalaFilter.down_mem",
+        "BalaFilter.down_up",
+        "BalaFilter.keepY",
+        "BalaFilter.up",
+        "BalaFilter.up_down",
+        "BalaFilter.up_mem"
+      ]
+    },
+    {
+      "id": "BalaFilter.sum_good_add_badX",
+      "kind": "theorem",
+      "statement": "∀ {p N : ℕ} (w : Bala.Quad → ℤ),\n  ∑ u ∈ BalaFilter.good p N, w u + ∑ u ∈ BalaFilter.badX p N, w u = ∑ u ∈ BalaFilter.keepY p N, w u",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaFilter.badX",
+        "BalaFilter.good",
+        "BalaFilter.keepY",
+        "BalaFilter.mem_badX",
+        "BalaFilter.mem_keepY"
+      ]
+    },
+    {
+      "id": "BalaFilter.sum_keepY_add_badX",
+      "kind": "theorem",
+      "statement": "∀ {p N : ℕ} (w : Bala.Quad → ℤ) {q : ℤ},\n  (∀ u ∈ BalaFilter.primitive p N, w (BalaFilter.swap u) ≡ w u [ZMOD q]) →\n    ∑ u ∈ BalaFilter.keepY p N, w u + ∑ u ∈ BalaFilter.badX p N, w u ≡ ∑ u ∈ BalaFilter.primitive p N, w u [ZMOD q]",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaFilter.badX",
+        "BalaFilter.keepY",
+        "BalaFilter.primitive",
+        "BalaFilter.primitive_swap",
+        "BalaFilter.swap"
+      ]
+    },
+    {
+      "id": "BalaFilter.swap",
+      "kind": "def",
+      "statement": "Bala.Quad → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaFilter.up",
+      "kind": "def",
+      "statement": "ℕ → Bala.Quad → Bala.Quad",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaFilter.up_down",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {p N : ℕ}, Nat.Prime p → u ∈ BalaFilter.badX p (p * N) → BalaFilter.up p (BalaFilter.down p u) = u",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.ext",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.quadSet",
+        "BalaFilter.badX",
+        "BalaFilter.badX_divides_b",
+        "BalaFilter.down",
+        "BalaFilter.mem_badX",
+        "BalaFilter.up"
+      ]
+    },
+    {
+      "id": "BalaFilter.up_mem",
+      "kind": "theorem",
+      "statement": "∀ {u : Bala.Quad} {p N : ℕ}, Nat.Prime p → u ∈ BalaFilter.keepY p N → BalaFilter.up p u ∈ BalaFilter.badX p (p * N)",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaFilter.badX",
+        "BalaFilter.keepY",
+        "BalaFilter.mem_badX",
+        "BalaFilter.mem_keepY",
+        "BalaFilter.up"
+      ]
+    },
+    {
+      "id": "BalaFilter.weighted_filter",
+      "kind": "theorem",
+      "statement": "∀ {p t : ℕ},\n  Nat.Prime p →\n    ∀ (w : ℕ → Bala.Quad → ℤ),\n      (∀ (s : ℕ), ∑ u ∈ BalaFilter.primitive p (p ^ s * t), w s u ≡ 0 [ZMOD ↑p ^ s]) →\n        (∀ (s : ℕ), ∀ u ∈ BalaFilter.primitive p (p ^ s * t), w s (BalaFilter.swap u) ≡ w s u [ZMOD ↑p ^ s]) →\n          (∀ (s : ℕ),\n              ∀ u ∈ BalaFilter.keepY p (p ^ s * t), w (s + 1) (BalaFilter.up p u) ≡ ↑p * w s u [ZMOD ↑p ^ (s + 1)]) →\n            ∀ (s : ℕ), ∑ u ∈ BalaFilter.good p (p ^ s * t), w s u ≡ 0 [ZMOD ↑p ^ s]",
+      "deps": [
+        "Bala.Quad",
+        "BalaFilter.badX",
+        "BalaFilter.good",
+        "BalaFilter.keepY",
+        "BalaFilter.primitive",
+        "BalaFilter.sum_badX_up",
+        "BalaFilter.sum_good_add_badX",
+        "BalaFilter.sum_keepY_add_badX",
+        "BalaFilter.swap",
+        "BalaFilter.up"
+      ]
+    },
+    {
+      "id": "BalaFrob.cartier",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → ℕ → PowerSeries R → PowerSeries R",
+      "deps": []
+    },
+    {
+      "id": "BalaFrob.cartier_expand_mul",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p : ℕ) (hp : p ≠ 0) (f b : PowerSeries R),\n  BalaFrob.cartier p ((PowerSeries.expand p hp) f * b) = f * BalaFrob.cartier p b",
+      "deps": [
+        "BalaFrob.cartier",
+        "BalaFrob.coeff_cartier"
+      ]
+    },
+    {
+      "id": "BalaFrob.coeff_cartier",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p : ℕ) (f : PowerSeries R) (n : ℕ),\n  (PowerSeries.coeff n) (BalaFrob.cartier p f) = (PowerSeries.coeff (p * n)) f",
+      "deps": [
+        "BalaFrob.cartier"
+      ]
+    },
+    {
+      "id": "BalaFrob.coeff_expand_mul_cartier",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p : ℕ) (hp : p ≠ 0) (g b : PowerSeries R) (n : ℕ),\n  (PowerSeries.coeff (p * n)) ((PowerSeries.expand p hp) g * b) = (PowerSeries.coeff n) (g * BalaFrob.cartier p b)",
+      "deps": [
+        "BalaFrob.cartier",
+        "BalaFrob.cartier_expand_mul",
+        "BalaFrob.coeff_cartier"
+      ]
+    },
+    {
+      "id": "BalaFrob.coeff_theta",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (f : PowerSeries R) (n : ℕ),\n  (PowerSeries.coeff n) (BalaFrob.theta f) = ↑n * (PowerSeries.coeff n) f",
+      "deps": [
+        "BalaFrob.theta"
+      ]
+    },
+    {
+      "id": "BalaFrob.cubic_from_moments",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p : ℕ) (u M Q : ℕ → R),\n  (∀ (n : ℕ), ↑p * ↑n ∣ Q n) →\n    (∀ (n : ℕ), ∃ a, M (p * n) = ↑p ^ 2 * M n + ↑(p * n) * Q n + ↑(p * n) ^ 2 * a) →\n      (∀ (n : ℕ), ∃ a b, u (p * n) - u n = ↑p ^ 3 * ↑n * M n + ↑(p * n) ^ 2 * a * Q n + ↑(p * n) ^ 3 * b) →\n        ∀ (n e : ℕ), ↑p ^ (3 * (e + 1)) ∣ u (n * p ^ (e + 1)) - u (n * p ^ e)",
+      "deps": [
+        "BalaFrob.linear_moment_dvd"
+      ]
+    },
+    {
+      "id": "BalaFrob.divided_exp_scalar_mem",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)],\n  7 ≤ p → ∀ (n k j : ℕ), j ≤ 3 → j ≤ k → ↑(p * n) ^ (k - j) / ↑k.factorial ∈ BalaFrob.localRing p",
+      "deps": [
+        "BalaFrob.divided_exp_tail_mem",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.divided_exp_tail_mem",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {k j : ℕ},\n  7 ≤ p → j ≤ 3 → j ≤ k → ↑p ^ (k - j) / ↑k.factorial ∈ BalaFrob.localRing p",
+      "deps": [
+        "BalaFrob.factorial_bound",
+        "BalaFrob.localRing",
+        "BalaFrob.mem_local_iff"
+      ]
+    },
+    {
+      "id": "BalaFrob.expScaled",
+      "kind": "def",
+      "statement": "{p : ℕ} → [inst : Fact (Nat.Prime p)] → 7 ≤ p → ℕ → PowerSeries ↥(BalaFrob.localRing p)",
+      "deps": [
+        "BalaFrob.divided_exp_scalar_mem",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.expScaled.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp7 : 7 ≤ p) (n n_1 : ℕ),\n  n = n_1 → ∀ (a a_1 : Unit →₀ ℕ), a = a_1 → BalaFrob.expScaled hp7 n a = BalaFrob.expScaled hp7 n_1 a_1",
+      "deps": [
+        "BalaFrob.expScaled",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.expScaled_map",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp7 : 7 ≤ p) (n : ℕ),\n  (PowerSeries.map (BalaFrob.localRing p).subtype) (BalaFrob.expScaled hp7 n) =\n    (PowerSeries.rescale ↑(p * n)) (PowerSeries.exp ℚ)",
+      "deps": [
+        "BalaFrob.divided_exp_scalar_mem",
+        "BalaFrob.expScaled",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.expScaled_subst_taylor",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp7 : 7 ≤ p) (n : ℕ) (l : PowerSeries ↥(BalaFrob.localRing p)),\n  PowerSeries.HasSubst l →\n    have a := ↑(p * n);\n    PowerSeries.subst l (BalaFrob.expScaled hp7 n) =\n      1 + PowerSeries.C a * l + PowerSeries.C (a ^ 2) * PowerSeries.C (BalaFrob.halfLocal hp7) * l ^ 2 +\n        PowerSeries.C (a ^ 3) * PowerSeries.subst l (BalaFrob.expTail hp7 n)",
+      "deps": [
+        "BalaFrob.expScaled",
+        "BalaFrob.expScaled_taylor",
+        "BalaFrob.expTail",
+        "BalaFrob.halfLocal",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.expScaled_taylor",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp7 : 7 ≤ p) (n : ℕ),\n  have a := ↑(p * n);\n  BalaFrob.expScaled hp7 n =\n    1 + PowerSeries.C a * PowerSeries.X + PowerSeries.C (a ^ 2 * BalaFrob.halfLocal hp7) * PowerSeries.X ^ 2 +\n      PowerSeries.C (a ^ 3) * BalaFrob.expTail hp7 n",
+      "deps": [
+        "BalaFrob.divided_exp_scalar_mem",
+        "BalaFrob.expScaled",
+        "BalaFrob.expTail",
+        "BalaFrob.halfLocal",
+        "BalaFrob.localRing",
+        "BalaFrob.unit_divisor_mem"
+      ]
+    },
+    {
+      "id": "BalaFrob.expTail",
+      "kind": "def",
+      "statement": "{p : ℕ} → [inst : Fact (Nat.Prime p)] → 7 ≤ p → ℕ → PowerSeries ↥(BalaFrob.localRing p)",
+      "deps": [
+        "BalaFrob.divided_exp_scalar_mem",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.expTail.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp7 : 7 ≤ p) (n n_1 : ℕ),\n  n = n_1 → ∀ (a a_1 : Unit →₀ ℕ), a = a_1 → BalaFrob.expTail hp7 n a = BalaFrob.expTail hp7 n_1 a_1",
+      "deps": [
+        "BalaFrob.expTail",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.factorial_bound",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {k j : ℕ}, 7 ≤ p → j ≤ 3 → j ≤ k → padicValNat p k.factorial ≤ k - j",
+      "deps": []
+    },
+    {
+      "id": "BalaFrob.halfLocal",
+      "kind": "def",
+      "statement": "{p : ℕ} → [inst : Fact (Nat.Prime p)] → 7 ≤ p → ↥(BalaFrob.localRing p)",
+      "deps": [
+        "BalaFrob.localRing",
+        "BalaFrob.unit_divisor_mem"
+      ]
+    },
+    {
+      "id": "BalaFrob.halfLocal.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp7 : 7 ≤ p), BalaFrob.halfLocal hp7 = BalaFrob.halfLocal hp7",
+      "deps": [
+        "BalaFrob.halfLocal",
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.integral_of_local_divisibility",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (e : ℕ) (z : ℤ), ↑p ^ e ∣ ↑z → ↑p ^ e ∣ z",
+      "deps": [
+        "BalaFrob.localRing",
+        "BalaFrob.mem_local_iff"
+      ]
+    },
+    {
+      "id": "BalaFrob.linear_moment_dvd",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p : ℕ) (M Q : ℕ → R),\n  (∀ (n : ℕ), ↑p * ↑n ∣ Q n) →\n    (∀ (n : ℕ), ∃ a, M (p * n) = ↑p ^ 2 * M n + ↑(p * n) * Q n + ↑(p * n) ^ 2 * a) →\n      ∀ (n e : ℕ), ↑p ^ (2 * e) ∣ M (n * p ^ e)",
+      "deps": []
+    },
+    {
+      "id": "BalaFrob.localRing",
+      "kind": "def",
+      "statement": "(p : ℕ) → [Fact (Nat.Prime p)] → Subring ℚ",
+      "deps": []
+    },
+    {
+      "id": "BalaFrob.localRing.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (p p_1 : ℕ) (e_p : p = p_1) [inst : Fact (Nat.Prime p)], BalaFrob.localRing p = BalaFrob.localRing p_1",
+      "deps": [
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.mem_local_iff",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {z : ℚ}, z ≠ 0 → (z ∈ BalaFrob.localRing p ↔ 0 ≤ padicValRat p z)",
+      "deps": [
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.product_taylor",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (hp7 : 7 ≤ p) (l : PowerSeries ↥(BalaFrob.localRing p)),\n  PowerSeries.constantCoeff l = 0 →\n    (PowerSeries.map (BalaFrob.localRing p).subtype) l = BalaProduct.delta p ⋯ →\n      ∀ (n : ℕ),\n        ∃ t,\n          BalaProduct.G ↥(BalaFrob.localRing p) ^ (p * n) =\n            (PowerSeries.expand p ⋯) (BalaProduct.G ↥(BalaFrob.localRing p) ^ n) *\n              (1 + PowerSeries.C ↑(p * n) * l +\n                  PowerSeries.C (↑(p * n) ^ 2) * PowerSeries.C (BalaFrob.halfLocal hp7) * l ^ 2 +\n                PowerSeries.C (↑(p * n) ^ 3) * t)",
+      "deps": [
+        "BalaFrob.expScaled",
+        "BalaFrob.expScaled_map",
+        "BalaFrob.expScaled_subst_taylor",
+        "BalaFrob.expTail",
+        "BalaFrob.halfLocal",
+        "BalaFrob.localRing",
+        "BalaProduct.E",
+        "BalaProduct.G",
+        "BalaProduct.delta",
+        "BalaProduct.delta_const",
+        "BalaProduct.frob_exp",
+        "BalaProduct.map_G",
+        "BalaProduct.rescale_subst_E"
+      ]
+    },
+    {
+      "id": "BalaFrob.series_cubic",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (p : ℕ) (hp : p ≠ 0) (g l b : PowerSeries R) (c : R),\n  BalaFrob.cartier p l = PowerSeries.C (↑p ^ 2) * l →\n    BalaFrob.cartier p (l ^ 2) = PowerSeries.C ↑p * BalaFrob.theta b →\n      (∀ (n : ℕ),\n          ∃ t,\n            g ^ (p * n) =\n              (PowerSeries.expand p hp) (g ^ n) *\n                (1 + PowerSeries.C ↑(p * n) * l + PowerSeries.C (↑(p * n) ^ 2) * PowerSeries.C c * l ^ 2 +\n                  PowerSeries.C (↑(p * n) ^ 3) * t)) →\n        ∀ (n e : ℕ),\n          ↑p ^ (3 * (e + 1)) ∣\n            (PowerSeries.coeff (n * p ^ (e + 1))) (g ^ (n * p ^ (e + 1))) -\n              (PowerSeries.coeff (n * p ^ e)) (g ^ (n * p ^ e))",
+      "deps": [
+        "BalaFrob.cartier",
+        "BalaFrob.coeff_expand_mul_cartier",
+        "BalaFrob.cubic_from_moments",
+        "BalaFrob.theta",
+        "BalaFrob.weighted_square"
+      ]
+    },
+    {
+      "id": "BalaFrob.theta",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → PowerSeries R → PowerSeries R",
+      "deps": []
+    },
+    {
+      "id": "BalaFrob.theta_mul",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (f g : PowerSeries R),\n  BalaFrob.theta (f * g) = f * BalaFrob.theta g + g * BalaFrob.theta f",
+      "deps": [
+        "BalaFrob.theta"
+      ]
+    },
+    {
+      "id": "BalaFrob.theta_pow",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (f : PowerSeries R) (n : ℕ),\n  BalaFrob.theta (f ^ n) = PowerSeries.C ↑n * (f ^ (n - 1) * BalaFrob.theta f)",
+      "deps": [
+        "BalaFrob.theta"
+      ]
+    },
+    {
+      "id": "BalaFrob.unit_divisor_mem",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)] (a b : ℕ), ¬p ∣ b → ↑a / ↑b ∈ BalaFrob.localRing p",
+      "deps": [
+        "BalaFrob.localRing"
+      ]
+    },
+    {
+      "id": "BalaFrob.weighted_derivative_coeff",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (f b : PowerSeries R) (n : ℕ),\n  (PowerSeries.coeff n) (f ^ n * BalaFrob.theta b) =\n    ↑n * ((PowerSeries.coeff n) (f ^ n * b) - (PowerSeries.coeff n) (b * f ^ (n - 1) * BalaFrob.theta f))",
+      "deps": [
+        "BalaFrob.coeff_theta",
+        "BalaFrob.theta",
+        "BalaFrob.theta_mul",
+        "BalaFrob.theta_pow"
+      ]
+    },
+    {
+      "id": "BalaFrob.weighted_square",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (f b q : PowerSeries R) (p n : ℕ),\n  q = PowerSeries.C ↑p * BalaFrob.theta b → ↑p * ↑n ∣ (PowerSeries.coeff n) (f ^ n * q)",
+      "deps": [
+        "BalaFrob.theta",
+        "BalaFrob.weighted_derivative_coeff"
+      ]
+    },
+    {
+      "id": "BalaMain.local_cubic",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} [hp : Fact (Nat.Prime p)],\n  7 ≤ p →\n    ∀ (n e : ℕ),\n      ↑p ^ (3 * (e + 1)) ∣\n        BalaMain.seq (↥(BalaFrob.localRing p)) (n * p ^ (e + 1)) - BalaMain.seq (↥(BalaFrob.localRing p)) (n * p ^ e)",
+      "deps": [
+        "BalaConv.L",
+        "BalaConv.cartier_localL",
+        "BalaConv.cartier_square_primitive",
+        "BalaConv.coeff_L",
+        "BalaConv.localL",
+        "BalaConv.localL_zero",
+        "BalaConv.map_localL",
+        "BalaEstimate.good_sum",
+        "BalaFrob.cartier",
+        "BalaFrob.halfLocal",
+        "BalaFrob.localRing",
+        "BalaFrob.product_taylor",
+        "BalaFrob.series_cubic",
+        "BalaFrob.theta",
+        "BalaMain.seq",
+        "BalaProduct.G",
+        "BalaProduct.coeff_delta",
+        "BalaProduct.delta"
+      ]
+    },
+    {
+      "id": "BalaMain.seq",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [CommRing R] → ℕ → R",
+      "deps": [
+        "BalaProduct.G"
+      ]
+    },
+    {
+      "id": "BalaMain.seq_cast",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) [inst : CommRing R] (m : ℕ), ↑(BalaMain.seq ℤ m) = BalaMain.seq R m",
+      "deps": [
+        "BalaMain.seq",
+        "BalaProduct.G",
+        "BalaProduct.map_G"
+      ]
+    },
+    {
+      "id": "BalaMain.target_from_local",
+      "kind": "theorem",
+      "statement": "∀ {p n r : ℕ},\n  0 < r →\n    ∀ [inst : Fact (Nat.Prime p)],\n      (∀ (e : ℕ),\n          ↑p ^ (3 * (e + 1)) ∣\n            BalaMain.seq (↥(BalaFrob.localRing p)) (n * p ^ (e + 1)) -\n              BalaMain.seq (↥(BalaFrob.localRing p)) (n * p ^ e)) →\n        ∃ m, OMA.S_oeis_a023871.u (n * p ^ r) - OMA.S_oeis_a023871.u (n * p ^ (r - 1)) = ↑p ^ (3 * r) * ↑m",
+      "deps": [
+        "BalaFrob.integral_of_local_divisibility",
+        "BalaFrob.localRing",
+        "BalaMain.seq",
+        "BalaMain.seq_cast",
+        "BalaProduct.G",
+        "BalaProduct.u_eq_G"
+      ]
+    },
+    {
+      "id": "BalaProduct.E",
+      "kind": "def",
+      "statement": "PowerSeries ℚ → PowerSeries ℚ",
+      "deps": []
+    },
+    {
+      "id": "BalaProduct.E_H",
+      "kind": "theorem",
+      "statement": "BalaProduct.E BalaProduct.H = BalaProduct.G ℚ",
+      "deps": [
+        "BalaProduct.E",
+        "BalaProduct.E_eq_of_trunc",
+        "BalaProduct.E_finiteLog",
+        "BalaProduct.G",
+        "BalaProduct.H",
+        "BalaProduct.H_zero",
+        "BalaProduct.coeff_finite",
+        "BalaProduct.finiteLog",
+        "BalaProduct.finiteLog_const",
+        "BalaProduct.finiteProduct",
+        "BalaProduct.trunc_H"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_add",
+      "kind": "theorem",
+      "statement": "∀ (H K : PowerSeries ℚ),\n  PowerSeries.constantCoeff H = 0 →\n    PowerSeries.constantCoeff K = 0 → BalaProduct.E (H + K) = BalaProduct.E H * BalaProduct.E K",
+      "deps": [
+        "BalaProduct.E",
+        "BalaProduct.E_const",
+        "BalaProduct.E_der",
+        "BalaProduct.eq_of_ode"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_const",
+      "kind": "theorem",
+      "statement": "∀ (H : PowerSeries ℚ), PowerSeries.constantCoeff H = 0 → PowerSeries.constantCoeff (BalaProduct.E H) = 1",
+      "deps": [
+        "BalaProduct.E"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_der",
+      "kind": "theorem",
+      "statement": "∀ (H : PowerSeries ℚ),\n  PowerSeries.constantCoeff H = 0 →\n    (PowerSeries.derivative ℚ) (BalaProduct.E H) = BalaProduct.E H * (PowerSeries.derivative ℚ) H",
+      "deps": [
+        "BalaProduct.E"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_eq_of_trunc",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {H K : PowerSeries ℚ},\n  PowerSeries.constantCoeff H = 0 →\n    PowerSeries.constantCoeff K = 0 →\n      (PowerSeries.trunc (n + 1)) H = (PowerSeries.trunc (n + 1)) K →\n        (PowerSeries.coeff n) (BalaProduct.E H) = (PowerSeries.coeff n) (BalaProduct.E K)",
+      "deps": [
+        "BalaProduct.E"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_expand",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} (hp : p ≠ 0) (H : PowerSeries ℚ),\n  PowerSeries.constantCoeff H = 0 →\n    BalaProduct.E ((PowerSeries.expand p hp) H) = (PowerSeries.expand p hp) (BalaProduct.E H)",
+      "deps": [
+        "BalaProduct.E"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_finiteLog",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), BalaProduct.E (BalaProduct.finiteLog N) = BalaProduct.finiteProduct ℚ N",
+      "deps": [
+        "BalaProduct.E",
+        "BalaProduct.E_add",
+        "BalaProduct.E_logFactor",
+        "BalaProduct.E_zero",
+        "BalaProduct.finiteLog",
+        "BalaProduct.finiteLog_const",
+        "BalaProduct.finiteProduct",
+        "BalaProduct.finite_succ",
+        "BalaProduct.geom",
+        "BalaProduct.logFactor",
+        "BalaProduct.logFactor_zero"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_harmonic",
+      "kind": "theorem",
+      "statement": "BalaProduct.E BalaProduct.harmonic = PowerSeries.mk 1",
+      "deps": [
+        "BalaProduct.E",
+        "BalaProduct.E_const",
+        "BalaProduct.E_der",
+        "BalaProduct.eq_of_ode",
+        "BalaProduct.harmonic",
+        "BalaProduct.harmonic_der",
+        "BalaProduct.harmonic_zero"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_logFactor",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), BalaProduct.E (BalaProduct.logFactor k) = BalaProduct.geom ℚ k ^ k ^ 2",
+      "deps": [
+        "BalaProduct.E",
+        "BalaProduct.E_expand",
+        "BalaProduct.E_harmonic",
+        "BalaProduct.E_nsmul",
+        "BalaProduct.E_zero",
+        "BalaProduct.geom",
+        "BalaProduct.harmonic",
+        "BalaProduct.harmonic_zero",
+        "BalaProduct.logFactor"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_nsmul",
+      "kind": "theorem",
+      "statement": "∀ (H : PowerSeries ℚ), PowerSeries.constantCoeff H = 0 → ∀ (n : ℕ), BalaProduct.E (n • H) = BalaProduct.E H ^ n",
+      "deps": [
+        "BalaProduct.E",
+        "BalaProduct.E_add",
+        "BalaProduct.E_zero"
+      ]
+    },
+    {
+      "id": "BalaProduct.E_zero",
+      "kind": "theorem",
+      "statement": "BalaProduct.E 0 = 1",
+      "deps": [
+        "BalaProduct.E"
+      ]
+    },
+    {
+      "id": "BalaProduct.G",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [CommRing R] → PowerSeries R",
+      "deps": [
+        "BalaProduct.finiteProduct"
+      ]
+    },
+    {
+      "id": "BalaProduct.H",
+      "kind": "def",
+      "statement": "PowerSeries ℚ",
+      "deps": []
+    },
+    {
+      "id": "BalaProduct.H_zero",
+      "kind": "theorem",
+      "statement": "PowerSeries.constantCoeff BalaProduct.H = 0",
+      "deps": [
+        "BalaProduct.H"
+      ]
+    },
+    {
+      "id": "BalaProduct.coeff_H_div",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (PowerSeries.coeff n) BalaProduct.H = ∑ x ∈ n.divisors, ↑(n / x) ^ 2 / ↑x",
+      "deps": [
+        "BalaProduct.H"
+      ]
+    },
+    {
+      "id": "BalaProduct.coeff_delta",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} (hp : p ≠ 0) (n : ℕ),\n  (PowerSeries.coeff n) (BalaProduct.delta p hp) = ∑ x ∈ n.divisors, if ¬p ∣ x then ↑(n / x) ^ 2 / ↑x else 0",
+      "deps": [
+        "BalaProduct.H",
+        "BalaProduct.coeff_H_div",
+        "BalaProduct.delta"
+      ]
+    },
+    {
+      "id": "BalaProduct.coeff_finite",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {n M : ℕ},\n  n ≤ M → (PowerSeries.coeff n) (BalaProduct.finiteProduct R M) = (PowerSeries.coeff n) (BalaProduct.G R)",
+      "deps": [
+        "BalaProduct.G",
+        "BalaProduct.finiteProduct",
+        "BalaProduct.trunc_finite"
+      ]
+    },
+    {
+      "id": "BalaProduct.coeff_finiteLog",
+      "kind": "theorem",
+      "statement": "∀ (N i : ℕ), i ≤ N → (PowerSeries.coeff i) (BalaProduct.finiteLog N) = (PowerSeries.coeff i) BalaProduct.H",
+      "deps": [
+        "BalaProduct.H",
+        "BalaProduct.coeff_logFactor",
+        "BalaProduct.finiteLog",
+        "BalaProduct.finiteLog_const",
+        "BalaProduct.logFactor"
+      ]
+    },
+    {
+      "id": "BalaProduct.coeff_finite_pow",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {n N : ℕ},\n  n ≤ N →\n    ∀ (k : ℕ), (PowerSeries.coeff n) (BalaProduct.G R ^ k) = (PowerSeries.coeff n) (BalaProduct.finiteProduct R N ^ k)",
+      "deps": [
+        "BalaProduct.G",
+        "BalaProduct.finiteProduct",
+        "BalaProduct.trunc_G_eq"
+      ]
+    },
+    {
+      "id": "BalaProduct.coeff_geom",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) [inst : CommRing R] (k i : ℕ),\n  k ≠ 0 → (PowerSeries.coeff i) (BalaProduct.geom R k) = if k ∣ i then 1 else 0",
+      "deps": [
+        "BalaProduct.geom"
+      ]
+    },
+    {
+      "id": "BalaProduct.coeff_logFactor",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, k ≠ 0 → ∀ (n : ℕ), (PowerSeries.coeff n) (BalaProduct.logFactor k) = if k ∣ n then ↑k ^ 2 / ↑(n / k) else 0",
+      "deps": [
+        "BalaProduct.harmonic",
+        "BalaProduct.logFactor"
+      ]
+    },
+    {
+      "id": "BalaProduct.delta",
+      "kind": "def",
+      "statement": "(p : ℕ) → p ≠ 0 → PowerSeries ℚ",
+      "deps": [
+        "BalaProduct.H"
+      ]
+    },
+    {
+      "id": "BalaProduct.delta.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (p p_1 : ℕ) (e_p : p = p_1) (hp : p ≠ 0) (a a_1 : Unit →₀ ℕ),\n  a = a_1 → BalaProduct.delta p hp a = BalaProduct.delta p_1 ⋯ a_1",
+      "deps": [
+        "BalaProduct.delta"
+      ]
+    },
+    {
+      "id": "BalaProduct.delta_const",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} (hp : p ≠ 0), PowerSeries.constantCoeff (BalaProduct.delta p hp) = 0",
+      "deps": [
+        "BalaProduct.H",
+        "BalaProduct.H_zero",
+        "BalaProduct.delta"
+      ]
+    },
+    {
+      "id": "BalaProduct.eq_of_ode",
+      "kind": "theorem",
+      "statement": "∀ {F G L : PowerSeries ℚ},\n  PowerSeries.constantCoeff F = 1 →\n    PowerSeries.constantCoeff G = 1 →\n      (PowerSeries.derivative ℚ) F = F * L → (PowerSeries.derivative ℚ) G = G * L → F = G",
+      "deps": []
+    },
+    {
+      "id": "BalaProduct.finiteLog",
+      "kind": "def",
+      "statement": "ℕ → PowerSeries ℚ",
+      "deps": [
+        "BalaProduct.logFactor"
+      ]
+    },
+    {
+      "id": "BalaProduct.finiteLog_const",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), PowerSeries.constantCoeff (BalaProduct.finiteLog N) = 0",
+      "deps": [
+        "BalaProduct.finiteLog",
+        "BalaProduct.logFactor",
+        "BalaProduct.logFactor_zero"
+      ]
+    },
+    {
+      "id": "BalaProduct.finiteProduct",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [CommRing R] → ℕ → PowerSeries R",
+      "deps": [
+        "BalaProduct.geom"
+      ]
+    },
+    {
+      "id": "BalaProduct.finite_rat",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), BalaProduct.finiteProduct ℚ N = OMA.S_oeis_a023871.A N",
+      "deps": [
+        "BalaProduct.finiteProduct",
+        "BalaProduct.geom",
+        "BalaProduct.geom_rat"
+      ]
+    },
+    {
+      "id": "BalaProduct.finite_succ",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) [inst : CommRing R] (N : ℕ),\n  BalaProduct.finiteProduct R (N + 1) = BalaProduct.finiteProduct R N * BalaProduct.geom R (N + 1) ^ (N + 1) ^ 2",
+      "deps": [
+        "BalaProduct.finiteProduct",
+        "BalaProduct.geom"
+      ]
+    },
+    {
+      "id": "BalaProduct.frob_exp",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} (hp : p ≠ 0) (m : ℕ),\n  BalaProduct.G ℚ ^ (p * m) =\n    (PowerSeries.expand p hp) (BalaProduct.G ℚ) ^ m * BalaProduct.E ((p * m) • BalaProduct.delta p hp)",
+      "deps": [
+        "BalaProduct.E",
+        "BalaProduct.E_H",
+        "BalaProduct.E_add",
+        "BalaProduct.E_expand",
+        "BalaProduct.E_nsmul",
+        "BalaProduct.G",
+        "BalaProduct.H",
+        "BalaProduct.H_zero",
+        "BalaProduct.delta",
+        "BalaProduct.delta_const"
+      ]
+    },
+    {
+      "id": "BalaProduct.geom",
+      "kind": "def",
+      "statement": "(R : Type u_1) → [CommRing R] → ℕ → PowerSeries R",
+      "deps": []
+    },
+    {
+      "id": "BalaProduct.geom_mul",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) [inst : CommRing R] {k : ℕ}, k ≠ 0 → BalaProduct.geom R k * (1 - PowerSeries.X ^ k) = 1",
+      "deps": [
+        "BalaProduct.geom"
+      ]
+    },
+    {
+      "id": "BalaProduct.geom_rat",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k ≠ 0 → BalaProduct.geom ℚ k = (1 - PowerSeries.X ^ k)⁻¹",
+      "deps": [
+        "BalaProduct.geom",
+        "BalaProduct.geom_mul"
+      ]
+    },
+    {
+      "id": "BalaProduct.harmonic",
+      "kind": "def",
+      "statement": "PowerSeries ℚ",
+      "deps": []
+    },
+    {
+      "id": "BalaProduct.harmonic_der",
+      "kind": "theorem",
+      "statement": "(PowerSeries.derivative ℚ) BalaProduct.harmonic = PowerSeries.mk 1",
+      "deps": [
+        "BalaProduct.harmonic"
+      ]
+    },
+    {
+      "id": "BalaProduct.harmonic_zero",
+      "kind": "theorem",
+      "statement": "PowerSeries.constantCoeff BalaProduct.harmonic = 0",
+      "deps": [
+        "BalaProduct.harmonic"
+      ]
+    },
+    {
+      "id": "BalaProduct.logFactor",
+      "kind": "def",
+      "statement": "ℕ → PowerSeries ℚ",
+      "deps": [
+        "BalaProduct.harmonic"
+      ]
+    },
+    {
+      "id": "BalaProduct.logFactor_zero",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), PowerSeries.constantCoeff (BalaProduct.logFactor k) = 0",
+      "deps": [
+        "BalaProduct.harmonic",
+        "BalaProduct.harmonic_zero",
+        "BalaProduct.logFactor"
+      ]
+    },
+    {
+      "id": "BalaProduct.map_G",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) (S : Type u_2) [inst : CommRing R] [inst_1 : CommRing S] (f : R →+* S),\n  (PowerSeries.map f) (BalaProduct.G R) = BalaProduct.G S",
+      "deps": [
+        "BalaProduct.G",
+        "BalaProduct.finiteProduct",
+        "BalaProduct.map_finite"
+      ]
+    },
+    {
+      "id": "BalaProduct.map_finite",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) (S : Type u_2) [inst : CommRing R] [inst_1 : CommRing S] (f : R →+* S) (N : ℕ),\n  (PowerSeries.map f) (BalaProduct.finiteProduct R N) = BalaProduct.finiteProduct S N",
+      "deps": [
+        "BalaProduct.finiteProduct",
+        "BalaProduct.geom",
+        "BalaProduct.map_geom"
+      ]
+    },
+    {
+      "id": "BalaProduct.map_geom",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) (S : Type u_2) [inst : CommRing R] [inst_1 : CommRing S] (f : R →+* S) (k : ℕ),\n  (PowerSeries.map f) (BalaProduct.geom R k) = BalaProduct.geom S k",
+      "deps": [
+        "BalaProduct.coeff_geom",
+        "BalaProduct.geom"
+      ]
+    },
+    {
+      "id": "BalaProduct.rescale_subst_E",
+      "kind": "theorem",
+      "statement": "∀ (a : ℚ) (Z : PowerSeries ℚ),\n  PowerSeries.constantCoeff Z = 0 →\n    PowerSeries.subst Z ((PowerSeries.rescale a) (PowerSeries.exp ℚ)) = BalaProduct.E (a • Z)",
+      "deps": [
+        "BalaProduct.E"
+      ]
+    },
+    {
+      "id": "BalaProduct.trunc_G_eq",
+      "kind": "theorem",
+      "statement": "∀ (R : Type u_1) [inst : CommRing R] (N : ℕ),\n  (PowerSeries.trunc (N + 1)) (BalaProduct.G R) = (PowerSeries.trunc (N + 1)) (BalaProduct.finiteProduct R N)",
+      "deps": [
+        "BalaProduct.G",
+        "BalaProduct.coeff_finite",
+        "BalaProduct.finiteProduct"
+      ]
+    },
+    {
+      "id": "BalaProduct.trunc_H",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), (PowerSeries.trunc (N + 1)) BalaProduct.H = (PowerSeries.trunc (N + 1)) (BalaProduct.finiteLog N)",
+      "deps": [
+        "BalaProduct.H",
+        "BalaProduct.coeff_finiteLog",
+        "BalaProduct.finiteLog"
+      ]
+    },
+    {
+      "id": "BalaProduct.trunc_finite",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {n M : ℕ},\n  n ≤ M →\n    (PowerSeries.trunc (n + 1)) (BalaProduct.finiteProduct R M) =\n      (PowerSeries.trunc (n + 1)) (BalaProduct.finiteProduct R n)",
+      "deps": [
+        "BalaProduct.finiteProduct",
+        "BalaProduct.finite_succ",
+        "BalaProduct.geom",
+        "BalaProduct.trunc_geom_pow",
+        "BalaProduct.trunc_mult_right_one"
+      ]
+    },
+    {
+      "id": "BalaProduct.trunc_geom_large",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {n k : ℕ}, n < k → (PowerSeries.trunc (n + 1)) (BalaProduct.geom R k) = 1",
+      "deps": [
+        "BalaProduct.coeff_geom",
+        "BalaProduct.geom"
+      ]
+    },
+    {
+      "id": "BalaProduct.trunc_geom_pow",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {n k : ℕ},\n  n < k → ∀ (b : ℕ), (PowerSeries.trunc (n + 1)) (BalaProduct.geom R k ^ b) = 1",
+      "deps": [
+        "BalaProduct.geom",
+        "BalaProduct.trunc_geom_large"
+      ]
+    },
+    {
+      "id": "BalaProduct.trunc_mult_right_one",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] {n : ℕ} {f g : PowerSeries R},\n  (PowerSeries.trunc n) g = 1 → (PowerSeries.trunc n) (f * g) = (PowerSeries.trunc n) f",
+      "deps": []
+    },
+    {
+      "id": "BalaProduct.u_eq_G",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a023871.u n = ↑((PowerSeries.coeff n) (BalaProduct.G ℤ ^ n))",
+      "deps": [
+        "BalaProduct.G",
+        "BalaProduct.coeff_finite_pow",
+        "BalaProduct.finiteProduct",
+        "BalaProduct.u_eq_int"
+      ]
+    },
+    {
+      "id": "BalaProduct.u_eq_int",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a023871.u n = ↑((PowerSeries.coeff n) (BalaProduct.finiteProduct ℤ n ^ n))",
+      "deps": [
+        "BalaProduct.finiteProduct",
+        "BalaProduct.finite_rat",
+        "BalaProduct.map_finite"
+      ]
+    },
+    {
+      "id": "BalaSlope.compatible",
+      "kind": "def",
+      "statement": "{q : ℕ} → Bala.Quad → ZMod q → Prop",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaSlope.slope",
+      "kind": "def",
+      "statement": "(p s : ℕ) → Bala.Quad → ZMod (p ^ s)",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y"
+      ]
+    },
+    {
+      "id": "BalaSlope.slope_compatible",
+      "kind": "theorem",
+      "statement": "∀ {p s N : ℕ},\n  Nat.Prime p →\n    p ^ s ∣ N →\n      ∀ {u : Bala.Quad},\n        u.a * u.x + u.b * u.y = N → ¬p ∣ u.y ∨ ¬p ∣ u.x → BalaSlope.compatible u (BalaSlope.slope p s u)",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaSlope.compatible",
+        "BalaSlope.slope"
+      ]
+    },
+    {
+      "id": "BalaSlope.slope_step",
+      "kind": "theorem",
+      "statement": "∀ {p s N : ℕ},\n  Nat.Prime p →\n    p ^ s ∣ N →\n      ∀ {u : Bala.Quad}, u ∈ Bala.quadSet N → u.a ≠ u.b → BalaSlope.slope p s (BalaChain.step u) = BalaSlope.slope p s u",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaChain.step",
+        "BalaSlope.compatible",
+        "BalaSlope.slope",
+        "BalaSlope.slope_compatible",
+        "BalaSlope.slope_unique"
+      ]
+    },
+    {
+      "id": "BalaSlope.slope_swap",
+      "kind": "theorem",
+      "statement": "∀ {p s N : ℕ},\n  Nat.Prime p →\n    p ^ s ∣ N →\n      ∀ {u : Bala.Quad},\n        u.a * u.x + u.b * u.y = N →\n          ¬p ∣ u.y ∨ ¬p ∣ u.x → BalaSlope.slope p s { a := u.b, b := u.a, x := u.y, y := u.x } = -BalaSlope.slope p s u",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaSlope.compatible",
+        "BalaSlope.slope",
+        "BalaSlope.slope_compatible",
+        "BalaSlope.slope_unique"
+      ]
+    },
+    {
+      "id": "BalaSlope.slope_unique",
+      "kind": "theorem",
+      "statement": "∀ {p s : ℕ} {u : Bala.Quad},\n  Nat.Prime p → ¬p ∣ u.y ∨ ¬p ∣ u.x → ∀ {t : ZMod (p ^ s)}, BalaSlope.compatible u t → BalaSlope.slope p s u = t",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaSlope.compatible",
+        "BalaSlope.slope"
+      ]
+    },
+    {
+      "id": "BalaSlope.slope_up",
+      "kind": "theorem",
+      "statement": "∀ {p s : ℕ},\n  Nat.Prime p →\n    ∀ {u : Bala.Quad},\n      ¬p ∣ u.y →\n        have φ := ZMod.castHom ⋯ (ZMod (p ^ s));\n        φ (BalaSlope.slope p (s + 1) { a := u.a, b := p * u.b, x := p * u.x, y := u.y }) = BalaSlope.slope p s u",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaSlope.slope"
+      ]
+    },
+    {
+      "id": "BalaSlope.square_weight",
+      "kind": "theorem",
+      "statement": "∀ {q : ℕ} (u : Bala.Quad) {t : ZMod q},\n  BalaSlope.compatible u t →\n    u.x.Coprime q → u.y.Coprime q → t ^ 4 * ↑u.x * ↑u.y = ↑u.a ^ 2 * ↑u.b ^ 2 * (↑u.x)⁻¹ * (↑u.y)⁻¹",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaSlope.compatible"
+      ]
+    },
+    {
+      "id": "BalaSlope.weight",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bala.Quad → ℤ",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaSlope.slope"
+      ]
+    },
+    {
+      "id": "BalaSlope.weight_cast",
+      "kind": "theorem",
+      "statement": "∀ (p s : ℕ) [NeZero (p ^ s)] (u : Bala.Quad), ↑(BalaSlope.weight p s u) = BalaSlope.slope p s u ^ 4 * ↑u.x * ↑u.y",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaSlope.slope",
+        "BalaSlope.weight"
+      ]
+    },
+    {
+      "id": "BalaSlope.weight_swap_congr",
+      "kind": "theorem",
+      "statement": "∀ {p s N : ℕ},\n  Nat.Prime p →\n    p ^ s ∣ N →\n      ∀ {u : Bala.Quad},\n        u ∈ BalaFilter.primitive p N → BalaSlope.weight p s (BalaFilter.swap u) ≡ BalaSlope.weight p s u [ZMOD ↑p ^ s]",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "Bala.mem_quadSet",
+        "Bala.quadSet",
+        "BalaFilter.primitive",
+        "BalaFilter.swap",
+        "BalaSlope.slope",
+        "BalaSlope.slope_swap",
+        "BalaSlope.weight",
+        "BalaSlope.weight_cast"
+      ]
+    },
+    {
+      "id": "BalaSlope.weight_up_congr",
+      "kind": "theorem",
+      "statement": "∀ {p s : ℕ},\n  Nat.Prime p →\n    ∀ {u : Bala.Quad},\n      ¬p ∣ u.y → BalaSlope.weight p (s + 1) (BalaFilter.up p u) ≡ ↑p * BalaSlope.weight p s u [ZMOD ↑p ^ (s + 1)]",
+      "deps": [
+        "Bala.Quad",
+        "Bala.Quad.a",
+        "Bala.Quad.b",
+        "Bala.Quad.mk",
+        "Bala.Quad.x",
+        "Bala.Quad.y",
+        "BalaFilter.up",
+        "BalaSlope.slope",
+        "BalaSlope.slope_up",
+        "BalaSlope.weight"
+      ]
+    },
+    {
+      "id": "BalaTerminal.invSq",
+      "kind": "def",
+      "statement": "{q : ℕ} → ZMod q → ZMod q",
+      "deps": []
+    },
+    {
+      "id": "BalaTerminal.multiple_blocks",
+      "kind": "theorem",
+      "statement": "∀ {q D : ℕ} [inst : NeZero q], q ∣ D → ∀ (F : ZMod q → ZMod q), ∑ x, F x = 0 → ∑ x ∈ Finset.range D, F ↑x = 0",
+      "deps": [
+        "BalaTerminal.range_to_residues"
+      ]
+    },
+    {
+      "id": "BalaTerminal.range_to_residues",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ) [inst : NeZero q] (F : ZMod q → ZMod q), ∑ x ∈ Finset.range q, F ↑x = ∑ x, F x",
+      "deps": []
+    },
+    {
+      "id": "BalaTerminal.recipSum",
+      "kind": "def",
+      "statement": "(p s : ℕ) → ℕ → ZMod (p ^ s)",
+      "deps": []
+    },
+    {
+      "id": "BalaTerminal.recipSum_reduce",
+      "kind": "theorem",
+      "statement": "∀ {p s D : ℕ},\n  Nat.Prime p →\n    ∀ (f : ZMod (p ^ (s + 1)) →+* ZMod (p ^ s)), f (BalaTerminal.recipSum p (s + 1) D) = BalaTerminal.recipSum p s D",
+      "deps": [
+        "BalaTerminal.recipSum"
+      ]
+    },
+    {
+      "id": "BalaTerminal.sum_Ioo_eq_range",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : AddCommMonoid A] (f : ℕ → A) (D : ℕ),\n  f 0 = 0 → ∑ x ∈ Finset.Ioo 0 D, f x = ∑ x ∈ Finset.range D, f x",
+      "deps": []
+    },
+    {
+      "id": "BalaTerminal.sum_dilation",
+      "kind": "theorem",
+      "statement": "∀ {q : ℕ} [inst : NeZero q] (F : ZMod q → ZMod q) (u : (ZMod q)ˣ) (c : ZMod q),\n  IsUnit (c - 1) → (∀ (x : ZMod q), c * F (↑u * x) = F x) → ∑ x, F x = 0",
+      "deps": []
+    },
+    {
+      "id": "BalaTerminal.sum_fourth_Ioo",
+      "kind": "theorem",
+      "statement": "∀ {p l D : ℕ}, Nat.Prime p → 7 ≤ p → 0 < l → p ^ l ∣ D → ∑ x ∈ Finset.Ioo 0 D, ↑x ^ 4 = 0",
+      "deps": [
+        "BalaTerminal.sum_Ioo_eq_range",
+        "BalaTerminal.sum_fourth_range"
+      ]
+    },
+    {
+      "id": "BalaTerminal.sum_fourth_range",
+      "kind": "theorem",
+      "statement": "∀ {p l D : ℕ}, Nat.Prime p → 7 ≤ p → 0 < l → p ^ l ∣ D → ∑ x ∈ Finset.range D, ↑x ^ 4 = 0",
+      "deps": [
+        "BalaTerminal.multiple_blocks",
+        "BalaTerminal.sum_dilation"
+      ]
+    },
+    {
+      "id": "BalaTerminal.sum_invSq",
+      "kind": "theorem",
+      "statement": "∀ {p l : ℕ} (hp : Nat.Prime p), 7 ≤ p → 0 < l → ∑ x, BalaTerminal.invSq x = 0",
+      "deps": [
+        "BalaTerminal.invSq",
+        "BalaTerminal.sum_dilation"
+      ]
+    },
+    {
+      "id": "BalaTerminal.sum_invSq_range",
+      "kind": "theorem",
+      "statement": "∀ {p l D : ℕ}, Nat.Prime p → 7 ≤ p → 0 < l → p ^ l ∣ D → (∑ x ∈ Finset.range D, if p ∣ x then 0 else (↑x)⁻¹ ^ 2) = 0",
+      "deps": [
+        "BalaTerminal.invSq",
+        "BalaTerminal.multiple_blocks",
+        "BalaTerminal.sum_invSq"
+      ]
+    },
+    {
+      "id": "BalaTerminal.weightedAux",
+      "kind": "theorem",
+      "statement": "∀ {p s D g : ℕ}, Nat.Prime p → 7 ≤ p → p ^ s ∣ g * D → ↑g * BalaTerminal.recipSum p s D = 0",
+      "deps": [
+        "BalaTerminal.recipSum",
+        "BalaTerminal.recipSum_reduce",
+        "BalaTerminal.sum_invSq_range"
+      ]
+    },
+    {
+      "id": "BalaTerminal.weighted_invSq_Ioo",
+      "kind": "theorem",
+      "statement": "∀ {p s D g : ℕ}, Nat.Prime p → 7 ≤ p → p ^ s ∣ g * D → (↑g * ∑ x ∈ Finset.Ioo 0 D, if p ∣ x then 0 else (↑x)⁻¹ ^ 2) = 0",
+      "deps": [
+        "BalaTerminal.sum_Ioo_eq_range",
+        "BalaTerminal.weighted_invSq_range"
+      ]
+    },
+    {
+      "id": "BalaTerminal.weighted_invSq_range",
+      "kind": "theorem",
+      "statement": "∀ {p s D g : ℕ}, Nat.Prime p → 7 ≤ p → p ^ s ∣ g * D → (↑g * ∑ x ∈ Finset.range D, if p ∣ x then 0 else (↑x)⁻¹ ^ 2) = 0",
+      "deps": [
+        "BalaTerminal.weightedAux"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (p n r : ℕ),\n  Nat.Prime p →\n    7 ≤ p →\n      0 < n → 0 < r → ∃ m, OMA.S_oeis_a023871.u (n * p ^ r) - OMA.S_oeis_a023871.u (n * p ^ (r - 1)) = ↑p ^ (3 * r) * ↑m",
+      "deps": [
+        "BalaMain.local_cubic",
+        "BalaMain.target_from_local"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddSubgroupClass.sub",
+    "AddSubmonoidClass.toZeroMemClass",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHom.instNonUnitalAlgHomClassOfAlgHomClass",
+    "AlgHomClass.toRingHomClass",
+    "Algebra",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "Algebra.toModule",
+    "Algebra.toSMul",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommGroup.toDivisionCommMonoid",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_not._simp_1",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "Derivation",
+    "Derivation.instAddMonoidHomClass",
+    "Derivation.instFunLike",
+    "Derivation.leibniz",
+    "Derivation.map_one_eq_zero",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvMonoid.toZPow",
+    "DivInvOneMonoid.toDivInvMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Dvd.dvd.trans",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.dvd",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.propIntro",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.sum_comp",
+    "EquivLike.toFunLike",
+    "EuclideanDomain.mod_one",
+    "EuclideanDomain.toCommRing",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "Fact.out",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.fintype",
+    "Fin.instAdd",
+    "Fin.instMul",
+    "Fin.isLt",
+    "Fin.natCast_eq_mk",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Icc",
+    "Finset.Icc_eq_empty_of_lt",
+    "Finset.Ioo",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_subset",
+    "Finset.image",
+    "Finset.induction",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.map",
+    "Finset.mem_Icc",
+    "Finset.mem_Ioo",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_sigma",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_Icc_succ_top",
+    "Finset.prod_congr",
+    "Finset.range",
+    "Finset.sigma",
+    "Finset.sum",
+    "Finset.sum_Icc_succ_top",
+    "Finset.sum_add_distrib",
+    "Finset.sum_bij'",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_filter_add_sum_filter_not",
+    "Finset.sum_image",
+    "Finset.sum_insert",
+    "Finset.sum_map",
+    "Finset.sum_mul",
+    "Finset.sum_mul_sum",
+    "Finset.sum_nbij'",
+    "Finset.sum_product",
+    "Finset.sum_range_add",
+    "Finset.sum_sigma",
+    "Finset.sum_sigma'",
+    "Finset.sum_subset",
+    "Finset.univ",
+    "Finsupp",
+    "Fintype.decidableExistsFintype",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.instFunLikeEmbedding",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.ModEq",
+    "Int.ModEq.add",
+    "Int.ModEq.mul_left'",
+    "Int.ModEq.mul_right",
+    "Int.ModEq.pow",
+    "Int.ModEq.rfl",
+    "Int.ModEq.sub",
+    "Int.ModEq.sum",
+    "Int.ModEq.symm",
+    "Int.ModEq.trans",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.castRingHom",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_pow",
+    "Int.cast_sub",
+    "Int.cast_sub._simp_1",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.euclideanDomain",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instLEInt",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_dvd._simp_1",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsDomain.toIsCancelMulZero",
+    "IsFormallyReal.instIsReduced",
+    "IsFormallyReal.instOfIsStrictOrderedRing",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedRing.toMulPosMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower.right",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsUnit",
+    "IsUnit.dvd._simp_1",
+    "IsUnit.instDecidableOfExistsUnitsEqVal",
+    "IsUnit.mul",
+    "IsUnit.mul_left_cancel",
+    "IsUnit.mul_right_eq_zero",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Lean.injEq_helper",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_factorial",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div'",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.id",
+    "MonoidHom.instFunLike",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulAction.toSemigroupAction",
+    "MulMemClass.mul",
+    "MulMemClass.toSemigroup",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries",
+    "MvPowerSeries.C",
+    "MvPowerSeries.expand",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoid",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instAlgebra",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instInv",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "MvPowerSeries.map",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.dvd_of_dvd_mul_left",
+    "Nat.Coprime.dvd_of_dvd_mul_right",
+    "Nat.Coprime.symm",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.coprime_pow_of_not_dvd",
+    "Nat.Prime.dvd_mul",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.ne_zero",
+    "Nat.Prime.not_dvd_one",
+    "Nat.Prime.one_lt",
+    "Nat.Prime.pos",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.Simproc.add_sub_le",
+    "Nat.add_eq_right._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_mul",
+    "Nat.add_sub_of_le",
+    "Nat.ble",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_eq_zero._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidable_dvd",
+    "Nat.div_div_self",
+    "Nat.div_mul_cancel",
+    "Nat.divisors",
+    "Nat.divisorsAntidiagonal",
+    "Nat.divisors_zero",
+    "Nat.dvd_add_iff_left",
+    "Nat.dvd_add_iff_right",
+    "Nat.dvd_add_right",
+    "Nat.dvd_of_mem_divisors",
+    "Nat.dvd_of_mul_dvd_mul_left",
+    "Nat.eq_of_mul_eq_mul_left",
+    "Nat.exists_eq_pow_mul_and_not_dvd",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorial",
+    "Nat.factorial_ne_zero",
+    "Nat.gcd",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.le_induction",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.le_succ",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.map_div_left_divisors",
+    "Nat.mem_divisors",
+    "Nat.mem_divisorsAntidiagonal",
+    "Nat.mul",
+    "Nat.mul_add",
+    "Nat.mul_assoc",
+    "Nat.mul_comm",
+    "Nat.mul_div_assoc",
+    "Nat.mul_div_cancel",
+    "Nat.mul_div_cancel'",
+    "Nat.mul_div_cancel_left",
+    "Nat.mul_div_mul_left",
+    "Nat.mul_dvd_mul_iff_left",
+    "Nat.mul_dvd_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_pos",
+    "Nat.mul_succ",
+    "Nat.ne_of_gt",
+    "Nat.ne_zero_of_lt",
+    "Nat.ne_zero_of_mem_divisors",
+    "Nat.ne_zero_of_mem_divisorsAntidiagonal",
+    "Nat.not_dvd_of_pos_of_lt",
+    "Nat.pos_of_dvd_of_pos",
+    "Nat.pos_of_mem_divisors",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Nat.succ_pos",
+    "Nat.sum_div_divisors",
+    "Nat.zero_div",
+    "Nat.zero_lt_succ",
+    "Ne",
+    "Ne.bot_lt",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.mk",
+    "NeZero.ne",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NoZeroDivisors",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonAssocSemiring",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalAlgSemiHomClass.toDistribMulActionSemiHomClass",
+    "NonUnitalAlgSemiHomClass.toMulHomClass",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a023871.A",
+    "OMA.S_oeis_a023871.u",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "Or.symm",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instOne",
+    "Polynomial",
+    "Polynomial.coe_one",
+    "Polynomial.coeff",
+    "Polynomial.coeff_one",
+    "Polynomial.ext",
+    "Polynomial.instOne",
+    "Polynomial.module",
+    "Polynomial.semiring",
+    "Polynomial.toPowerSeries",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.HasSubst",
+    "PowerSeries.HasSubst.of_constantCoeff_zero",
+    "PowerSeries.HasSubst.of_constantCoeff_zero'",
+    "PowerSeries.X",
+    "PowerSeries.coe_substAlgHom",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_derivative",
+    "PowerSeries.coeff_exp",
+    "PowerSeries.coeff_expand",
+    "PowerSeries.coeff_expand_mul",
+    "PowerSeries.coeff_expand_of_not_dvd",
+    "PowerSeries.coeff_map",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_rescale",
+    "PowerSeries.coeff_smul",
+    "PowerSeries.coeff_subst'",
+    "PowerSeries.coeff_succ_mul_X",
+    "PowerSeries.coeff_trunc",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.coeff_zero_eq_constantCoeff_apply",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.constantCoeff_exp",
+    "PowerSeries.constantCoeff_expand",
+    "PowerSeries.constantCoeff_inv",
+    "PowerSeries.derivative",
+    "PowerSeries.derivative.ext",
+    "PowerSeries.derivative_X",
+    "PowerSeries.derivative_exp",
+    "PowerSeries.derivative_inv'",
+    "PowerSeries.derivative_one",
+    "PowerSeries.derivative_pow",
+    "PowerSeries.derivative_subst",
+    "PowerSeries.eq_inv_iff_mul_eq_one",
+    "PowerSeries.exp",
+    "PowerSeries.expand",
+    "PowerSeries.expand_X",
+    "PowerSeries.expand_subst",
+    "PowerSeries.ext",
+    "PowerSeries.map",
+    "PowerSeries.map_expand",
+    "PowerSeries.map_injective",
+    "PowerSeries.map_subst",
+    "PowerSeries.mk",
+    "PowerSeries.mk_one_mul_one_sub_eq_one",
+    "PowerSeries.mul_inv_cancel",
+    "PowerSeries.rescale",
+    "PowerSeries.smul_eq_C_mul",
+    "PowerSeries.subst",
+    "PowerSeries.substAlgHom",
+    "PowerSeries.subst_C",
+    "PowerSeries.subst_X",
+    "PowerSeries.subst_add",
+    "PowerSeries.subst_mul",
+    "PowerSeries.subst_pow",
+    "PowerSeries.subst_zero_eq_C_constantCoeff",
+    "PowerSeries.trunc",
+    "PowerSeries.trunc_mul_trunc",
+    "PowerSeries.trunc_one",
+    "PowerSeries.trunc_trunc_pow",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.exists",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addLeftCancelSemigroup",
+    "Rat.addMonoid",
+    "Rat.cast",
+    "Rat.cast_one",
+    "Rat.commGroupWithZero",
+    "Rat.commMonoid",
+    "Rat.commRing",
+    "Rat.commSemigroup",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instInv",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instLE",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPowInt",
+    "Rat.instPowNat",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.instSup",
+    "Rat.instZeroLEOneClass",
+    "Rat.isDomain",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.semigroup",
+    "Rat.semiring",
+    "Repr",
+    "Repr.mk",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toNonAssocRing",
+    "Ring.toSemiring",
+    "RingEquiv.toEquiv",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SMulZeroClass.toSMul",
+    "SProd.sprod",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemigroupAction.toSMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.coe_eq_coe._simp_1",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.mk",
+    "Sigma.snd",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Format",
+    "Std.Format.FlattenBehavior.allOrNone",
+    "Std.Format.bracket",
+    "Std.Format.group",
+    "Std.Format.instAppend",
+    "Std.Format.line",
+    "Std.Format.nest",
+    "Std.Format.nil",
+    "Std.Format.text",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "Submonoid.mk",
+    "SubmonoidClass.instPow",
+    "SubmonoidClass.toMulMemClass",
+    "Subring",
+    "Subring.coe_pow",
+    "Subring.instSetLike",
+    "Subring.instSubringClass",
+    "Subring.mk",
+    "Subring.mul_mem",
+    "Subring.pow_mem",
+    "Subring.subtype",
+    "Subring.sum_mem",
+    "Subring.toCommRing",
+    "Subring.toRing",
+    "SubringClass.addSubgroupClass",
+    "SubringClass.toSubsemiringClass",
+    "Subsemigroup.mk",
+    "Subsemiring.mk",
+    "SubsemiringClass.addSubmonoidWithOneClass",
+    "SubsemiringClass.toAddSubmonoidClass",
+    "SubsemiringClass.toCommSemiring",
+    "SubsemiringClass.toSubmonoidClass",
+    "Subsingleton",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.mk",
+    "Subtype.mk.congr_simp",
+    "Subtype.property",
+    "Subtype.val",
+    "Subtype.val_injective",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Units",
+    "Units.instCommGroupUnits",
+    "Units.instInv",
+    "Units.instMul",
+    "Units.isUnit",
+    "Units.mulLeft",
+    "Units.mul_inv",
+    "Units.val",
+    "Units.val_mul",
+    "ZMod",
+    "ZMod.cast",
+    "ZMod.castHom",
+    "ZMod.cast_id'",
+    "ZMod.charP",
+    "ZMod.coe_mul_inv_eq_one",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.finEquiv",
+    "ZMod.fintype",
+    "ZMod.instInv",
+    "ZMod.instUnique",
+    "ZMod.intCast_cast",
+    "ZMod.intCast_eq_intCast_iff",
+    "ZMod.inv_coe_unit",
+    "ZMod.inv_eq_of_mul_eq_one",
+    "ZMod.isUnit_iff_coprime",
+    "ZMod.isUnit_natCast_iff_not_dvd_pow",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.natCast_val",
+    "ZMod.natCast_zmod_val",
+    "ZMod.unitOfCoprime",
+    "ZMod.val",
+    "ZPow.toPow",
+    "Zero.toOfNat0",
+    "ZeroMemClass",
+    "ZeroMemClass.zero",
+    "ZeroMemClass.zero_mem._simp_1",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_pos'",
+    "add_sub_cancel_right",
+    "add_tsub_cancel_left",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "apply_ite",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "div_eq_mul_inv",
+    "div_ne_zero",
+    "div_one",
+    "div_self",
+    "div_zero",
+    "dvd_add",
+    "dvd_mul_of_dvd_right",
+    "dvd_mul_right",
+    "dvd_zero",
+    "dvd_zero._simp_1",
+    "eq_false",
+    "eq_of_heq",
+    "eq_ratCast",
+    "eq_self",
+    "eq_true",
+    "finsum",
+    "finsum_congr",
+    "finsum_eq_single",
+    "funext",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeUnitsOfDecidableEq",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsAddTorsionFreeOfAddLeftStrictMonoOfAddRightStrictMono",
+    "instIsCancelMulZero",
+    "instIsDedekindFiniteMonoidOfFinite",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instReprNat",
+    "instSMulOfMul",
+    "instSubNat",
+    "instTransEq",
+    "inv_eq_zero._simp_1",
+    "inv_mul_cancel₀",
+    "inv_one",
+    "inv_zero",
+    "isReduced_of_noZeroDivisors",
+    "isUnit_of_mul_isUnit_right",
+    "isUnit_one._simp_2",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_not",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_of_le_of_eq",
+    "le_refl",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_of_le_of_ne'",
+    "lt_self_iff_false",
+    "map_add",
+    "map_inv₀",
+    "map_mul",
+    "map_natCast",
+    "map_nsmul",
+    "map_one",
+    "map_pow",
+    "map_prod",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "max_le",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_mul_left_iff._simp_1",
+    "mul_inv_cancel₀",
+    "mul_inv_rev",
+    "mul_le_one₀",
+    "mul_left_comm",
+    "mul_ne_zero",
+    "mul_ne_zero_iff",
+    "mul_neg",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "natCast_mem",
+    "ne_of_gt",
+    "neg_mul",
+    "neg_neg",
+    "neg_nonpos",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "nsmul_zero",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "outParam",
+    "padicNorm",
+    "padicNorm.div",
+    "padicNorm.eq_zpow_of_nonzero",
+    "padicNorm.int_eq_one_iff",
+    "padicNorm.mul",
+    "padicNorm.neg",
+    "padicNorm.nonarchimedean",
+    "padicNorm.nonneg",
+    "padicNorm.of_int",
+    "padicNorm.one",
+    "padicNorm.zero",
+    "padicValInt",
+    "padicValInt_dvd_iff",
+    "padicValNat",
+    "padicValNat_one_right",
+    "padicValRat",
+    "padicValRat.div",
+    "padicValRat.mul",
+    "padicValRat.of_int",
+    "padicValRat.of_nat",
+    "padicValRat.pow",
+    "padicValRat.self",
+    "pow_add",
+    "pow_dvd_pow",
+    "pow_mul'",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "repr",
+    "rfl",
+    "semigroupDvd",
+    "smul_pow",
+    "smul_zero",
+    "sub_eq_of_eq_add",
+    "sub_mul",
+    "sub_nonneg",
+    "sub_one_mul_padicValNat_factorial_lt_of_ne_zero",
+    "sub_self",
+    "sub_zero",
+    "succ_nsmul",
+    "true_and",
+    "tsub_zero",
+    "zero_add",
+    "zero_div",
+    "zero_le._simp_1",
+    "zero_le_one._simp_1",
+    "zero_nsmul",
+    "zero_pow",
+    "zero_tsub",
+    "zpow_le_one_iff_right₀"
+  ]
+}
