@@ -1,0 +1,1541 @@
+{
+  "proofId": "mo-342194",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "GoFiniteFiberL2.FiniteFiberBound",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [DecidableEq A] → (A → A) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "GoFiniteFiberL2.L2",
+      "kind": "def",
+      "statement": "Type u_1 → Type u_1",
+      "deps": []
+    },
+    {
+      "id": "GoFiniteFiberL2.adjoint_apply_of_delta",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (U : GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A) (T : A → A),\n  (∀ (a : A), U (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (T a)) →\n    ∀ (v : GoFiniteFiberL2.L2 A) (a : A), ↑((ContinuousLinearMap.adjoint U) v) a = ↑v (T a)",
+      "deps": [
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.delta"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.basisMap",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  [inst : DecidableEq A] →\n    (T : A → A) → (K : ℕ) → GoFiniteFiberL2.FiniteFiberBound T K → GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.pullback"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.basisMap_adjoint_apply",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ) (hT : GoFiniteFiberL2.FiniteFiberBound T K)\n  (v : GoFiniteFiberL2.L2 A) (a : A), ↑((ContinuousLinearMap.adjoint (GoFiniteFiberL2.basisMap T K hT)) v) a = ↑v (T a)",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.adjoint_apply_of_delta",
+        "GoFiniteFiberL2.basisMap",
+        "GoFiniteFiberL2.basisMap_delta"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.basisMap_delta",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ) (hT : GoFiniteFiberL2.FiniteFiberBound T K) (a : A),\n  (GoFiniteFiberL2.basisMap T K hT) (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (T a)",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.basisMap",
+        "GoFiniteFiberL2.delta",
+        "GoFiniteFiberL2.pullback"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.delta",
+      "kind": "def",
+      "statement": "{A : Type u_1} → [DecidableEq A] → A → GoFiniteFiberL2.L2 A",
+      "deps": [
+        "GoFiniteFiberL2.L2"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.exists_basisMap",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ),\n  GoFiniteFiberL2.FiniteFiberBound T K →\n    ∃ U, (∀ (a : A), U (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (T a)) ∧ ‖U‖ ≤ √↑K",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.basisMap",
+        "GoFiniteFiberL2.basisMap_delta",
+        "GoFiniteFiberL2.delta",
+        "GoFiniteFiberL2.norm_basisMap_le"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.finiteFiberBound_of_finite",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ) (hf : ∀ (b : A), {a | T a = b}.Finite),\n  (∀ (b : A), ⋯.toFinset.card ≤ K) → GoFiniteFiberL2.FiniteFiberBound T K",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.mem_pullback",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ),\n  GoFiniteFiberL2.FiniteFiberBound T K → ∀ (v : GoFiniteFiberL2.L2 A), Memℓp (fun a => ↑v (T a)) 2",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.pullback_square_sum_le"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.norm_basisMap_le",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ) (hT : GoFiniteFiberL2.FiniteFiberBound T K),\n  ‖GoFiniteFiberL2.basisMap T K hT‖ ≤ √↑K",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.basisMap",
+        "GoFiniteFiberL2.norm_pullback_le",
+        "GoFiniteFiberL2.pullback"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.norm_pullback_le",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ) (hT : GoFiniteFiberL2.FiniteFiberBound T K),\n  ‖GoFiniteFiberL2.pullback T K hT‖ ≤ √↑K",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.pullback",
+        "GoFiniteFiberL2.pullbackLinear",
+        "GoFiniteFiberL2.pullbackLinear_norm_le"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.pullback",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  [inst : DecidableEq A] →\n    (T : A → A) → (K : ℕ) → GoFiniteFiberL2.FiniteFiberBound T K → GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.pullbackLinear",
+        "GoFiniteFiberL2.pullbackLinear_norm_le"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.pullback.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T T_1 : A → A) (e_T : T = T_1) (K K_1 : ℕ) (e_K : K = K_1)\n  (hT : GoFiniteFiberL2.FiniteFiberBound T K), GoFiniteFiberL2.pullback T K hT = GoFiniteFiberL2.pullback T_1 K_1 ⋯",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.pullback"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.pullbackLinear",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  [inst : DecidableEq A] →\n    (T : A → A) → (K : ℕ) → GoFiniteFiberL2.FiniteFiberBound T K → GoFiniteFiberL2.L2 A →ₗ[ℂ] GoFiniteFiberL2.L2 A",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.mem_pullback"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.pullbackLinear_norm_le",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ) (hT : GoFiniteFiberL2.FiniteFiberBound T K)\n  (v : GoFiniteFiberL2.L2 A), ‖(GoFiniteFiberL2.pullbackLinear T K hT) v‖ ≤ √↑K * ‖v‖",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.pullbackLinear",
+        "GoFiniteFiberL2.pullback_square_sum_le"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.pullback_apply",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ) (hT : GoFiniteFiberL2.FiniteFiberBound T K)\n  (v : GoFiniteFiberL2.L2 A) (a : A), ↑((GoFiniteFiberL2.pullback T K hT) v) a = ↑v (T a)",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.pullback"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.pullback_square_sum_le",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ),\n  GoFiniteFiberL2.FiniteFiberBound T K →\n    ∀ (v : GoFiniteFiberL2.L2 A) (s : Finset A), ∑ a ∈ s, ‖↑v (T a)‖ ^ 2 ≤ ↑K * ‖v‖ ^ 2",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.sum_comp_le"
+      ]
+    },
+    {
+      "id": "GoFiniteFiberL2.sum_comp_le",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (T : A → A) (K : ℕ),\n  GoFiniteFiberL2.FiniteFiberBound T K →\n    ∀ (s : Finset A) (w : A → ℝ), (∀ (a : A), 0 ≤ w a) → ∑ a ∈ s, w (T a) ≤ ↑K * ∑ b ∈ Finset.image T s, w b",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound"
+      ]
+    },
+    {
+      "id": "GoVacuumCommutant.clm_ext_delta",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : DecidableEq A] (X Y : GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n  (∀ (a : A), X (GoFiniteFiberL2.delta a) = Y (GoFiniteFiberL2.delta a)) → X = Y",
+      "deps": [
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.delta"
+      ]
+    },
+    {
+      "id": "GoVacuumCommutant.commute_apply",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [DecidableEq A] (X Y : GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n  Commute X Y → ∀ (v : GoFiniteFiberL2.L2 A), X (Y v) = Y (X v)",
+      "deps": [
+        "GoFiniteFiberL2.L2"
+      ]
+    },
+    {
+      "id": "GoVacuumCommutant.exists_operators_scalar_commutant",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {I : Type u_2} [inst : DecidableEq A] (f : I → A → A) (e : A) (K : ℕ),\n  (∀ (i : I), GoFiniteFiberL2.FiniteFiberBound (f i) K) →\n    (∀ (i : I) (a : A), f i a ≠ e) →\n      (∀ (a : A), a ≠ e → ∃ i, f i a = a) →\n        (∀ (a : A), ∃ w, List.foldr f e w = a) →\n          ∃ U,\n            (∀ (i : I) (a : A), (U i) (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (f i a)) ∧\n              ∀ (X : GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n                (∀ (i : I), Commute X (U i) ∧ Commute X (ContinuousLinearMap.adjoint (U i))) →\n                  ∃ scalar, X = scalar • ContinuousLinearMap.id ℂ (GoFiniteFiberL2.L2 A)",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.basisMap",
+        "GoFiniteFiberL2.basisMap_delta",
+        "GoFiniteFiberL2.delta",
+        "GoVacuumCommutant.scalar_commutant"
+      ]
+    },
+    {
+      "id": "GoVacuumCommutant.joint_kernel_eq_vacuum",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {I : Type u_2} [inst : DecidableEq A] (f : I → A → A) (e : A)\n  (U : I → GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n  (∀ (i : I) (a : A), (U i) (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (f i a)) →\n    (∀ (a : A), a ≠ e → ∃ i, f i a = a) →\n      ∀ (v : GoFiniteFiberL2.L2 A),\n        (∀ (i : I), (ContinuousLinearMap.adjoint (U i)) v = 0) → v = ↑v e • GoFiniteFiberL2.delta e",
+      "deps": [
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.adjoint_apply_of_delta",
+        "GoFiniteFiberL2.delta"
+      ]
+    },
+    {
+      "id": "GoVacuumCommutant.scalar_commutant",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {I : Type u_2} [inst : DecidableEq A] (f : I → A → A) (e : A)\n  (U : I → GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n  (∀ (i : I) (a : A), (U i) (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (f i a)) →\n    (∀ (i : I) (a : A), f i a ≠ e) →\n      (∀ (a : A), a ≠ e → ∃ i, f i a = a) →\n        (∀ (a : A), ∃ w, List.foldr f e w = a) →\n          ∀ (X : GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n            (∀ (i : I), Commute X (U i) ∧ Commute X (ContinuousLinearMap.adjoint (U i))) →\n              ∃ scalar, X = scalar • ContinuousLinearMap.id ℂ (GoFiniteFiberL2.L2 A)",
+      "deps": [
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.delta",
+        "GoVacuumCommutant.clm_ext_delta",
+        "GoVacuumCommutant.commute_apply",
+        "GoVacuumCommutant.joint_kernel_eq_vacuum",
+        "GoVacuumCommutant.scalar_on_word",
+        "GoVacuumCommutant.vacuum_in_joint_kernel"
+      ]
+    },
+    {
+      "id": "GoVacuumCommutant.scalar_on_word",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {I : Type u_2} [inst : DecidableEq A] (f : I → A → A) (e : A)\n  (U : I → GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n  (∀ (i : I) (a : A), (U i) (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (f i a)) →\n    ∀ (X : GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A) (scalar : ℂ),\n      X (GoFiniteFiberL2.delta e) = scalar • GoFiniteFiberL2.delta e →\n        (∀ (i : I), Commute X (U i)) →\n          ∀ (w : List I),\n            X (GoFiniteFiberL2.delta (List.foldr f e w)) = scalar • GoFiniteFiberL2.delta (List.foldr f e w)",
+      "deps": [
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.delta",
+        "GoVacuumCommutant.commute_apply"
+      ]
+    },
+    {
+      "id": "GoVacuumCommutant.vacuum_in_joint_kernel",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {I : Type u_2} [inst : DecidableEq A] (f : I → A → A) (e : A)\n  (U : I → GoFiniteFiberL2.L2 A →L[ℂ] GoFiniteFiberL2.L2 A),\n  (∀ (i : I) (a : A), (U i) (GoFiniteFiberL2.delta a) = GoFiniteFiberL2.delta (f i a)) →\n    (∀ (i : I) (a : A), f i a ≠ e) → ∀ (i : I), (ContinuousLinearMap.adjoint (U i)) (GoFiniteFiberL2.delta e) = 0",
+      "deps": [
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.adjoint_apply_of_delta",
+        "GoFiniteFiberL2.delta"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.IsSubposition",
+      "kind": "def",
+      "statement": "OMA.S_mo_342194.Position → OMA.S_mo_342194.Position → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.IsSubposition.empty",
+      "kind": "theorem",
+      "statement": "∀ {small large : OMA.S_mo_342194.Position},\n  OMA.S_mo_342194.IsSubposition small large → ∀ {p : OMA.S_mo_342194.Point}, large p = none → small p = none",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.IsSubposition.refl",
+      "kind": "theorem",
+      "statement": "∀ (position : OMA.S_mo_342194.Position), OMA.S_mo_342194.IsSubposition position position",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.IsSubposition.retained",
+      "kind": "theorem",
+      "statement": "∀ {small large : OMA.S_mo_342194.Position},\n  OMA.S_mo_342194.IsSubposition small large → ∀ {p : OMA.S_mo_342194.Point}, small p ≠ none → small p = large p",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.IsSubposition.trans",
+      "kind": "theorem",
+      "statement": "∀ {small middle large : OMA.S_mo_342194.Position},\n  OMA.S_mo_342194.IsSubposition small middle →\n    OMA.S_mo_342194.IsSubposition middle large → OMA.S_mo_342194.IsSubposition small large",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.admissible_of_subposition",
+      "kind": "theorem",
+      "statement": "∀ {small large : OMA.S_mo_342194.Position},\n  OMA.S_mo_342194.IsSubposition small large →\n    (∀ (p : OMA.S_mo_342194.Point), large p ≠ none → OMA.S_mo_342194.hasLiberty large p) →\n      ∀ (p : OMA.S_mo_342194.Point), small p ≠ none → OMA.S_mo_342194.hasLiberty small p",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition",
+        "OMA.S_mo_342194.IsSubposition.empty",
+        "OMA.S_mo_342194.hasLiberty_of_subposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.emptyAdmissible",
+      "kind": "def",
+      "statement": "OMA.S_mo_342194.AdmissiblePosition",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.every_position_reachable",
+      "kind": "theorem",
+      "statement": "∀ (move : Bool → OMA.S_mo_342194.Point → OMA.S_mo_342194.AdmissiblePosition → OMA.S_mo_342194.AdmissiblePosition),\n  (∀ (color : Bool) (p : OMA.S_mo_342194.Point) (position : OMA.S_mo_342194.AdmissiblePosition),\n      ↑(move color p position) = OMA.S_mo_342194.play color p ↑position) →\n    ∀ (target : OMA.S_mo_342194.AdmissiblePosition),\n      ∃ steps,\n        List.foldl (fun position step => move step.1 step.2 position) OMA.S_mo_342194.emptyAdmissible steps = target",
+      "deps": [
+        "OMA.S_mo_342194.admissible_of_subposition",
+        "OMA.S_mo_342194.emptyAdmissible",
+        "OMA.S_mo_342194.finite_of_subposition",
+        "OMA.S_mo_342194.play_eq_update_of_admissible",
+        "OMA.S_mo_342194.restrictAdmissible",
+        "OMA.S_mo_342194.restrictPosition",
+        "OMA.S_mo_342194.restrictPosition_insert",
+        "OMA.S_mo_342194.restrictPosition_subposition",
+        "OMA.S_mo_342194.restriction_support_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.finite_nonempty_has_liberty",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position},\n  {p | s p ≠ none}.Finite → (∃ p, s p ≠ none) → ∃ p, s p ≠ none ∧ OMA.S_mo_342194.hasLiberty s p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.finite_of_subposition",
+      "kind": "theorem",
+      "statement": "∀ {small large : OMA.S_mo_342194.Position},\n  OMA.S_mo_342194.IsSubposition small large → {p | large p ≠ none}.Finite → {p | small p ≠ none}.Finite",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition",
+        "OMA.S_mo_342194.IsSubposition.empty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.goMove",
+      "kind": "def",
+      "statement": "Bool → OMA.S_mo_342194.Point → OMA.S_mo_342194.AdmissiblePosition → OMA.S_mo_342194.AdmissiblePosition",
+      "deps": [
+        "OMA.S_mo_342194.play_admissible",
+        "OMA.S_mo_342194.play_finite"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.goMove_build",
+      "kind": "theorem",
+      "statement": "∀ (position : OMA.S_mo_342194.AdmissiblePosition),\n  ∃ steps,\n    List.foldr (fun step current => OMA.S_mo_342194.goMove step.1 step.2 current) OMA.S_mo_342194.emptyAdmissible\n        steps =\n      position",
+      "deps": [
+        "OMA.S_mo_342194.emptyAdmissible",
+        "OMA.S_mo_342194.every_position_reachable",
+        "OMA.S_mo_342194.goMove"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.goMove_finiteFiberBound",
+      "kind": "theorem",
+      "statement": "∀ [inst : DecidableEq OMA.S_mo_342194.AdmissiblePosition] (color : Bool) (p : OMA.S_mo_342194.Point),\n  GoFiniteFiberL2.FiniteFiberBound (OMA.S_mo_342194.goMove color p) 243",
+      "deps": [
+        "GoFiniteFiberL2.FiniteFiberBound",
+        "OMA.S_mo_342194.goMove",
+        "OMA.S_mo_342194.goMove_local_injective",
+        "OMA.S_mo_342194.localCode",
+        "OMA.S_mo_342194.localCode_fiber_card_le"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.goMove_fixed_nonempty",
+      "kind": "theorem",
+      "statement": "∀ (position : OMA.S_mo_342194.AdmissiblePosition),\n  position ≠ OMA.S_mo_342194.emptyAdmissible → ∃ i, OMA.S_mo_342194.goMove i.1 i.2 position = position",
+      "deps": [
+        "OMA.S_mo_342194.emptyAdmissible",
+        "OMA.S_mo_342194.goMove",
+        "OMA.S_mo_342194.play_eq_self_of_occupied"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.goMove_local_injective",
+      "kind": "theorem",
+      "statement": "∀ {color : Bool} {p : OMA.S_mo_342194.Point} {s t : OMA.S_mo_342194.AdmissiblePosition},\n  OMA.S_mo_342194.goMove color p s = OMA.S_mo_342194.goMove color p t →\n    OMA.S_mo_342194.localCode p s = OMA.S_mo_342194.localCode p t → s = t",
+      "deps": [
+        "OMA.S_mo_342194.goMove",
+        "OMA.S_mo_342194.localCode",
+        "OMA.S_mo_342194.localCode_eq_center",
+        "OMA.S_mo_342194.localCode_eq_neighbors",
+        "OMA.S_mo_342194.play_local_injective"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.goMove_ne_empty",
+      "kind": "theorem",
+      "statement": "∀ (color : Bool) (p : OMA.S_mo_342194.Point) (position : OMA.S_mo_342194.AdmissiblePosition),\n  OMA.S_mo_342194.goMove color p position ≠ OMA.S_mo_342194.emptyAdmissible",
+      "deps": [
+        "OMA.S_mo_342194.emptyAdmissible",
+        "OMA.S_mo_342194.goMove",
+        "OMA.S_mo_342194.play_ne_empty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.hasLiberty_iff_of_reachable",
+      "kind": "theorem",
+      "statement": "∀ {position : OMA.S_mo_342194.Position} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph position).Reachable p q →\n    (OMA.S_mo_342194.hasLiberty position p ↔ OMA.S_mo_342194.hasLiberty position q)",
+      "deps": [
+        "OMA.S_mo_342194.hasLiberty_of_reachable"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.hasLiberty_of_reachable",
+      "kind": "theorem",
+      "statement": "∀ {position : OMA.S_mo_342194.Position} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph position).Reachable p q →\n    OMA.S_mo_342194.hasLiberty position q → OMA.S_mo_342194.hasLiberty position p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.hasLiberty_of_subposition",
+      "kind": "theorem",
+      "statement": "∀ {small large : OMA.S_mo_342194.Position},\n  OMA.S_mo_342194.IsSubposition small large →\n    ∀ {p : OMA.S_mo_342194.Point},\n      small p ≠ none → OMA.S_mo_342194.hasLiberty large p → OMA.S_mo_342194.hasLiberty small p",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition",
+        "OMA.S_mo_342194.IsSubposition.empty",
+        "OMA.S_mo_342194.liberty_of_subposition_walk"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.liberty_of_subposition_walk",
+      "kind": "theorem",
+      "statement": "∀ {small large : OMA.S_mo_342194.Position},\n  OMA.S_mo_342194.IsSubposition small large →\n    ∀ {p q r : OMA.S_mo_342194.Point} (walk : (OMA.S_mo_342194.sameColorGraph large).Walk p q),\n      OMA.S_mo_342194.neighbors q r → small r = none → small p ≠ none → OMA.S_mo_342194.hasLiberty small p",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition",
+        "OMA.S_mo_342194.IsSubposition.retained",
+        "OMA.S_mo_342194.sameColorGraph_adj_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.localCode",
+      "kind": "def",
+      "statement": "OMA.S_mo_342194.Point → OMA.S_mo_342194.AdmissiblePosition → Fin 5 → Option Bool",
+      "deps": [
+        "OMA.S_mo_342194.localPoint"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.localCode_eq_center",
+      "kind": "theorem",
+      "statement": "∀ {g : OMA.S_mo_342194.Point} {s t : OMA.S_mo_342194.AdmissiblePosition},\n  OMA.S_mo_342194.localCode g s = OMA.S_mo_342194.localCode g t → ↑s g = ↑t g",
+      "deps": [
+        "OMA.S_mo_342194.localCode"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.localCode_eq_neighbors",
+      "kind": "theorem",
+      "statement": "∀ {g q : OMA.S_mo_342194.Point} {s t : OMA.S_mo_342194.AdmissiblePosition},\n  OMA.S_mo_342194.localCode g s = OMA.S_mo_342194.localCode g t → OMA.S_mo_342194.neighbors g q → ↑s q = ↑t q",
+      "deps": [
+        "OMA.S_mo_342194.localCode",
+        "OMA.S_mo_342194.neighbors_four_cases"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.localCode_fiber_card_le",
+      "kind": "theorem",
+      "statement": "∀ [inst : DecidableEq OMA.S_mo_342194.AdmissiblePosition] (g : OMA.S_mo_342194.Point)\n  (move : OMA.S_mo_342194.AdmissiblePosition → OMA.S_mo_342194.AdmissiblePosition),\n  (∀ (s t : OMA.S_mo_342194.AdmissiblePosition),\n      move s = move t → OMA.S_mo_342194.localCode g s = OMA.S_mo_342194.localCode g t → s = t) →\n    ∀ (s : Finset OMA.S_mo_342194.AdmissiblePosition) (b : OMA.S_mo_342194.AdmissiblePosition),\n      {a ∈ s | move a = b}.card ≤ 243",
+      "deps": [
+        "OMA.S_mo_342194.localCode"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.localPoint",
+      "kind": "def",
+      "statement": "OMA.S_mo_342194.Point → Fin 5 → OMA.S_mo_342194.Point",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.neighbors_four_cases",
+      "kind": "theorem",
+      "statement": "∀ {g q : OMA.S_mo_342194.Point},\n  OMA.S_mo_342194.neighbors g q → q = (g.1 + 1, g.2) ∨ q = (g.1 - 1, g.2) ∨ q = (g.1, g.2 + 1) ∨ q = (g.1, g.2 - 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.neighbors_symm",
+      "kind": "theorem",
+      "statement": "∀ {p q : OMA.S_mo_342194.Point}, OMA.S_mo_342194.neighbors p q → OMA.S_mo_342194.neighbors q p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.opponent_deleted_hits_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g p : OMA.S_mo_342194.Point},\n  s g = none →\n    (∀ (r : OMA.S_mo_342194.Point), s r ≠ none → OMA.S_mo_342194.hasLiberty s r) →\n      Function.update s g (some c) p = some !c →\n        ¬OMA.S_mo_342194.hasLiberty (Function.update s g (some c)) p →\n          ∃ q,\n            OMA.S_mo_342194.neighbors g q ∧\n              s q = some !c ∧\n                (OMA.S_mo_342194.sameColorGraph\n                      (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c)).Reachable\n                  p q",
+      "deps": [
+        "OMA.S_mo_342194.neighbors_symm",
+        "OMA.S_mo_342194.placed_opponent_reachable",
+        "OMA.S_mo_342194.reachable_color_eq",
+        "OMA.S_mo_342194.removeCaptured_removed_reachable",
+        "OMA.S_mo_342194.update_other_color_input"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.opponent_stage_eq_self_of_suicide",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g : OMA.S_mo_342194.Point},\n  s g = none →\n    (∀ (p : OMA.S_mo_342194.Point), s p ≠ none → OMA.S_mo_342194.hasLiberty s p) →\n      OMA.S_mo_342194.removeCaptured (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c) c g = none →\n        (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c) = Function.update s g (some c)",
+      "deps": [
+        "OMA.S_mo_342194.opponent_deleted_hits_neighbor",
+        "OMA.S_mo_342194.placed_then_opponent_at",
+        "OMA.S_mo_342194.reachable_color_eq",
+        "OMA.S_mo_342194.removeCaptured_changed",
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_liberty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.own_deleted_connected",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g p : OMA.S_mo_342194.Point},\n  s g = none →\n    (∀ (r : OMA.S_mo_342194.Point), s r ≠ none → OMA.S_mo_342194.hasLiberty s r) →\n      OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) (!c) p = some c →\n        ¬OMA.S_mo_342194.hasLiberty (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c) p →\n          (OMA.S_mo_342194.sameColorGraph (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c)).Reachable\n            p g",
+      "deps": [
+        "OMA.S_mo_342194.own_liberty_or_connected"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.own_liberty_or_connected",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g p : OMA.S_mo_342194.Point},\n  s g = none →\n    (∀ (r : OMA.S_mo_342194.Point), s r ≠ none → OMA.S_mo_342194.hasLiberty s r) →\n      OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) (!c) p = some c →\n        OMA.S_mo_342194.hasLiberty (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c) p ∨\n          (OMA.S_mo_342194.sameColorGraph (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c)).Reachable\n            p g",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition.empty",
+        "OMA.S_mo_342194.placed_then_opponent_at",
+        "OMA.S_mo_342194.placed_then_opponent_keeps_own",
+        "OMA.S_mo_342194.reachable_color_eq",
+        "OMA.S_mo_342194.reachable_of_color_retained",
+        "OMA.S_mo_342194.removeCaptured_input_of_some",
+        "OMA.S_mo_342194.removeCaptured_isSubposition",
+        "OMA.S_mo_342194.sameColorGraph_adj_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.own_stage_eq_self_of_survive",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g : OMA.S_mo_342194.Point},\n  s g = none →\n    (∀ (p : OMA.S_mo_342194.Point), s p ≠ none → OMA.S_mo_342194.hasLiberty s p) →\n      OMA.S_mo_342194.removeCaptured (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c) c g = some c →\n        OMA.S_mo_342194.removeCaptured (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c) c =\n          OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c",
+      "deps": [
+        "OMA.S_mo_342194.hasLiberty_of_reachable",
+        "OMA.S_mo_342194.own_liberty_or_connected",
+        "OMA.S_mo_342194.removeCaptured_changed",
+        "OMA.S_mo_342194.removeCaptured_liberty_of_same"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.placed_opponent_reachable",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g p q : OMA.S_mo_342194.Point},\n  s g = none →\n    s p = some !c →\n      (OMA.S_mo_342194.sameColorGraph s).Reachable p q →\n        (OMA.S_mo_342194.sameColorGraph (Function.update s g (some c))).Reachable p q",
+      "deps": [
+        "OMA.S_mo_342194.reachable_of_color_retained",
+        "OMA.S_mo_342194.update_retains_occupied"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.placed_then_opponent_at",
+      "kind": "theorem",
+      "statement": "∀ (s : OMA.S_mo_342194.Position) (c : Bool) (g : OMA.S_mo_342194.Point),\n  OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) (!c) g = some c",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_ne"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.placed_then_opponent_keeps_own",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g p : OMA.S_mo_342194.Point},\n  s g = none → s p = some c → OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) (!c) p = some c",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_other",
+        "OMA.S_mo_342194.update_retains_occupied"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.play_admissible",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position},\n  (∀ (p : OMA.S_mo_342194.Point), s p ≠ none → OMA.S_mo_342194.hasLiberty s p) →\n    ∀ (c : Bool) (g p : OMA.S_mo_342194.Point),\n      OMA.S_mo_342194.play c g s p ≠ none → OMA.S_mo_342194.hasLiberty (OMA.S_mo_342194.play c g s) p",
+      "deps": [
+        "OMA.S_mo_342194.play_eq_removals_of_empty",
+        "OMA.S_mo_342194.play_eq_self_of_occupied",
+        "OMA.S_mo_342194.two_removals_admissible"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.play_eq_removals_of_empty",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g : OMA.S_mo_342194.Point},\n  s g = none →\n    OMA.S_mo_342194.play c g s =\n      OMA.S_mo_342194.removeCaptured (OMA.S_mo_342194.removeCaptured (Function.update s g (some c)) !c) c",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.play_eq_self_of_occupied",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point}, s p ≠ none → OMA.S_mo_342194.play c p s = s",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.play_eq_update_of_admissible",
+      "kind": "theorem",
+      "statement": "∀ (position : OMA.S_mo_342194.Position) (color : Bool) (p : OMA.S_mo_342194.Point),\n  position p = none →\n    (∀ (q : OMA.S_mo_342194.Point),\n        Function.update position p (some color) q ≠ none →\n          OMA.S_mo_342194.hasLiberty (Function.update position p (some color)) q) →\n      OMA.S_mo_342194.play color p position = Function.update position p (some color)",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_eq_self"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.play_finite",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position},\n  {p | s p ≠ none}.Finite → ∀ (c : Bool) (g : OMA.S_mo_342194.Point), {p | OMA.S_mo_342194.play c g s p ≠ none}.Finite",
+      "deps": [
+        "OMA.S_mo_342194.play_eq_removals_of_empty",
+        "OMA.S_mo_342194.play_eq_self_of_occupied",
+        "OMA.S_mo_342194.removeCaptured_finite",
+        "OMA.S_mo_342194.update_stone_finite"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.play_local_injective",
+      "kind": "theorem",
+      "statement": "∀ {s t : OMA.S_mo_342194.Position} {c : Bool} {g : OMA.S_mo_342194.Point},\n  (∀ (p : OMA.S_mo_342194.Point), s p ≠ none → OMA.S_mo_342194.hasLiberty s p) →\n    (∀ (p : OMA.S_mo_342194.Point), t p ≠ none → OMA.S_mo_342194.hasLiberty t p) →\n      OMA.S_mo_342194.play c g s = OMA.S_mo_342194.play c g t →\n        s g = t g → (∀ (q : OMA.S_mo_342194.Point), OMA.S_mo_342194.neighbors g q → s q = t q) → s = t",
+      "deps": [
+        "OMA.S_mo_342194.opponent_deleted_hits_neighbor",
+        "OMA.S_mo_342194.opponent_stage_eq_self_of_suicide",
+        "OMA.S_mo_342194.own_deleted_connected",
+        "OMA.S_mo_342194.own_stage_eq_self_of_survive",
+        "OMA.S_mo_342194.placed_then_opponent_at",
+        "OMA.S_mo_342194.play_eq_removals_of_empty",
+        "OMA.S_mo_342194.play_eq_self_of_occupied",
+        "OMA.S_mo_342194.removeCaptured_injective_of_connected",
+        "OMA.S_mo_342194.removeCaptured_injective_of_hits",
+        "OMA.S_mo_342194.removeCaptured_subposition",
+        "OMA.S_mo_342194.update_retains_occupied"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.play_ne_empty",
+      "kind": "theorem",
+      "statement": "∀ (s : OMA.S_mo_342194.AdmissiblePosition) (c : Bool) (g : OMA.S_mo_342194.Point),\n  OMA.S_mo_342194.play c g ↑s ≠ fun x => none",
+      "deps": [
+        "OMA.S_mo_342194.play_nonempty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.play_nonempty",
+      "kind": "theorem",
+      "statement": "∀ (s : OMA.S_mo_342194.AdmissiblePosition) (c : Bool) (g : OMA.S_mo_342194.Point),\n  ∃ p, OMA.S_mo_342194.play c g (↑s) p ≠ none",
+      "deps": [
+        "OMA.S_mo_342194.play_eq_removals_of_empty",
+        "OMA.S_mo_342194.play_eq_self_of_occupied",
+        "OMA.S_mo_342194.two_removals_nonempty",
+        "OMA.S_mo_342194.update_stone_finite"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.proof_main",
+      "kind": "theorem",
+      "statement": "∃ move operators,\n  (∀ (color : Bool) (p : OMA.S_mo_342194.Point) (position : OMA.S_mo_342194.AdmissiblePosition),\n      ↑(move color p position) = OMA.S_mo_342194.play color p ↑position) ∧\n    (∀ (color : Bool) (p : OMA.S_mo_342194.Point) (position : OMA.S_mo_342194.AdmissiblePosition),\n        (operators color p) (OMA.S_mo_342194.basisVector position) =\n          OMA.S_mo_342194.basisVector (move color p position)) ∧\n      ∀ (candidate : OMA.S_mo_342194.PositionHilbert →L[ℂ] OMA.S_mo_342194.PositionHilbert),\n        (∀ (color : Bool) (p : OMA.S_mo_342194.Point),\n            Commute candidate (operators color p) ∧\n              Commute candidate (ContinuousLinearMap.adjoint (operators color p))) →\n          ∃ scalar, candidate = scalar • ContinuousLinearMap.id ℂ OMA.S_mo_342194.PositionHilbert",
+      "deps": [
+        "GoFiniteFiberL2.L2",
+        "GoFiniteFiberL2.delta",
+        "GoVacuumCommutant.exists_operators_scalar_commutant",
+        "OMA.S_mo_342194.emptyAdmissible",
+        "OMA.S_mo_342194.goMove",
+        "OMA.S_mo_342194.goMove_build",
+        "OMA.S_mo_342194.goMove_finiteFiberBound",
+        "OMA.S_mo_342194.goMove_fixed_nonempty",
+        "OMA.S_mo_342194.goMove_ne_empty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.reachable_color_eq",
+      "kind": "theorem",
+      "statement": "∀ {position : OMA.S_mo_342194.Position} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph position).Reachable p q → position p = position q",
+      "deps": [
+        "OMA.S_mo_342194.sameColorGraph_adj_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.reachable_of_color_retained",
+      "kind": "theorem",
+      "statement": "∀ {source target : OMA.S_mo_342194.Position} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph source).Reachable p q →\n    (∀ (r : OMA.S_mo_342194.Point), source r = source p → target r = source r) →\n      (OMA.S_mo_342194.sameColorGraph target).Reachable p q",
+      "deps": [
+        "OMA.S_mo_342194.sameColorGraph_adj_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.reachable_of_component_constant",
+      "kind": "theorem",
+      "statement": "∀ {source target : OMA.S_mo_342194.Position} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph source).Reachable p q →\n    (∀ (r : OMA.S_mo_342194.Point), (OMA.S_mo_342194.sameColorGraph source).Reachable p r → target r = target p) →\n      (OMA.S_mo_342194.sameColorGraph target).Reachable p q",
+      "deps": [
+        "OMA.S_mo_342194.sameColorGraph_adj_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_changed",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point},\n  OMA.S_mo_342194.removeCaptured s c p ≠ s p →\n    s p = some c ∧ ¬OMA.S_mo_342194.hasLiberty s p ∧ OMA.S_mo_342194.removeCaptured s c p = none",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_empty_adj_eq",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph (OMA.S_mo_342194.removeCaptured s c)).Adj p q →\n    OMA.S_mo_342194.removeCaptured s c p = none → s p = s q",
+      "deps": [
+        "OMA.S_mo_342194.neighbors_symm",
+        "OMA.S_mo_342194.removeCaptured_eq_none_iff",
+        "OMA.S_mo_342194.sameColorGraph_adj_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_empty_reachable_eq",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph (OMA.S_mo_342194.removeCaptured s c)).Reachable p q →\n    OMA.S_mo_342194.removeCaptured s c p = none → s p = s q",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_empty_adj_eq",
+        "OMA.S_mo_342194.sameColorGraph_adj_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_eq_none_iff",
+      "kind": "theorem",
+      "statement": "∀ (s : OMA.S_mo_342194.Position) (c : Bool) (p : OMA.S_mo_342194.Point),\n  OMA.S_mo_342194.removeCaptured s c p = none ↔ s p = none ∨ s p = some c ∧ ¬OMA.S_mo_342194.hasLiberty s p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_eq_self",
+      "kind": "theorem",
+      "statement": "∀ {position : OMA.S_mo_342194.Position},\n  (∀ (p : OMA.S_mo_342194.Point), position p ≠ none → OMA.S_mo_342194.hasLiberty position p) →\n    ∀ (color : Bool), OMA.S_mo_342194.removeCaptured position color = position",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_eq_self_of_liberty",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point},\n  OMA.S_mo_342194.hasLiberty s p → OMA.S_mo_342194.removeCaptured s c p = s p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_eq_self_of_ne",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point},\n  s p ≠ some c → OMA.S_mo_342194.removeCaptured s c p = s p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_eq_self_of_nonempty",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point},\n  OMA.S_mo_342194.removeCaptured s c p ≠ none → OMA.S_mo_342194.removeCaptured s c p = s p",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_subposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_finite",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position},\n  {p | s p ≠ none}.Finite → ∀ (c : Bool), {p | OMA.S_mo_342194.removeCaptured s c p ≠ none}.Finite",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_nonempty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_injective_of_connected",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_342194.Position} {c : Bool} {g : OMA.S_mo_342194.Point},\n  OMA.S_mo_342194.removeCaptured a c = OMA.S_mo_342194.removeCaptured b c →\n    a g = some c →\n      b g = some c →\n        (∀ (p : OMA.S_mo_342194.Point),\n            a p = some c → ¬OMA.S_mo_342194.hasLiberty a p → (OMA.S_mo_342194.sameColorGraph a).Reachable p g) →\n          (∀ (p : OMA.S_mo_342194.Point),\n              b p = some c → ¬OMA.S_mo_342194.hasLiberty b p → (OMA.S_mo_342194.sameColorGraph b).Reachable p g) →\n            a = b",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_injective_of_hits",
+        "OMA.S_mo_342194.removeCaptured_removed_reachable"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_injective_of_hits",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_342194.Position} {c : Bool} {Q : OMA.S_mo_342194.Point → Prop},\n  OMA.S_mo_342194.removeCaptured a c = OMA.S_mo_342194.removeCaptured b c →\n    (∀ (q : OMA.S_mo_342194.Point), Q q → a q = b q) →\n      (∀ (p : OMA.S_mo_342194.Point),\n          a p = some c →\n            ¬OMA.S_mo_342194.hasLiberty a p →\n              ∃ q,\n                Q q ∧\n                  a q = some c ∧ (OMA.S_mo_342194.sameColorGraph (OMA.S_mo_342194.removeCaptured a c)).Reachable p q) →\n        (∀ (p : OMA.S_mo_342194.Point),\n            b p = some c →\n              ¬OMA.S_mo_342194.hasLiberty b p →\n                ∃ q,\n                  Q q ∧\n                    b q = some c ∧\n                      (OMA.S_mo_342194.sameColorGraph (OMA.S_mo_342194.removeCaptured b c)).Reachable p q) →\n          a = b",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_empty_reachable_eq",
+        "OMA.S_mo_342194.removeCaptured_eq_none_iff",
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_nonempty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_input_of_some",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c r : Bool} {p : OMA.S_mo_342194.Point},\n  OMA.S_mo_342194.removeCaptured s c p = some r → s p = some r",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_nonempty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_isSubposition",
+      "kind": "theorem",
+      "statement": "∀ (s : OMA.S_mo_342194.Position) (c : Bool), OMA.S_mo_342194.IsSubposition (OMA.S_mo_342194.removeCaptured s c) s",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition",
+        "OMA.S_mo_342194.removeCaptured_subposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_liberty_of_same",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point},\n  OMA.S_mo_342194.removeCaptured s c p = some c → OMA.S_mo_342194.hasLiberty s p",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_input_of_some"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_other",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point},\n  s p = some !c → OMA.S_mo_342194.removeCaptured s c p = some !c",
+      "deps": [
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_ne"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_preserves_liberty",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p : OMA.S_mo_342194.Point},\n  s p ≠ none → OMA.S_mo_342194.hasLiberty s p → OMA.S_mo_342194.hasLiberty (OMA.S_mo_342194.removeCaptured s c) p",
+      "deps": [
+        "OMA.S_mo_342194.hasLiberty_of_subposition",
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_liberty",
+        "OMA.S_mo_342194.removeCaptured_isSubposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_removed_reachable",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {p q : OMA.S_mo_342194.Point},\n  (OMA.S_mo_342194.sameColorGraph s).Reachable p q →\n    s p = some c →\n      ¬OMA.S_mo_342194.hasLiberty s p →\n        (OMA.S_mo_342194.sameColorGraph (OMA.S_mo_342194.removeCaptured s c)).Reachable p q",
+      "deps": [
+        "OMA.S_mo_342194.hasLiberty_of_reachable",
+        "OMA.S_mo_342194.reachable_color_eq",
+        "OMA.S_mo_342194.reachable_of_component_constant"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.removeCaptured_subposition",
+      "kind": "theorem",
+      "statement": "∀ (s : OMA.S_mo_342194.Position) (c : Bool) (p : OMA.S_mo_342194.Point),\n  OMA.S_mo_342194.removeCaptured s c p = none ∨ OMA.S_mo_342194.removeCaptured s c p = s p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.restrictAdmissible",
+      "kind": "def",
+      "statement": "OMA.S_mo_342194.AdmissiblePosition → Finset OMA.S_mo_342194.Point → OMA.S_mo_342194.AdmissiblePosition",
+      "deps": [
+        "OMA.S_mo_342194.admissible_of_subposition",
+        "OMA.S_mo_342194.finite_of_subposition",
+        "OMA.S_mo_342194.restrictPosition",
+        "OMA.S_mo_342194.restrictPosition_subposition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.restrictPosition",
+      "kind": "def",
+      "statement": "OMA.S_mo_342194.Position → Finset OMA.S_mo_342194.Point → OMA.S_mo_342194.Position",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.restrictPosition_empty",
+      "kind": "theorem",
+      "statement": "∀ (target : OMA.S_mo_342194.Position), OMA.S_mo_342194.restrictPosition target ∅ = fun x => none",
+      "deps": [
+        "OMA.S_mo_342194.restrictPosition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.restrictPosition_insert",
+      "kind": "theorem",
+      "statement": "∀ (target : OMA.S_mo_342194.Position) (s : Finset OMA.S_mo_342194.Point) (p : OMA.S_mo_342194.Point),\n  OMA.S_mo_342194.restrictPosition target (insert p s) =\n    Function.update (OMA.S_mo_342194.restrictPosition target s) p (target p)",
+      "deps": [
+        "OMA.S_mo_342194.restrictPosition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.restrictPosition_subposition",
+      "kind": "theorem",
+      "statement": "∀ (target : OMA.S_mo_342194.Position) (s : Finset OMA.S_mo_342194.Point),\n  OMA.S_mo_342194.IsSubposition (OMA.S_mo_342194.restrictPosition target s) target",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition",
+        "OMA.S_mo_342194.restrictPosition"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.restriction_support_eq",
+      "kind": "theorem",
+      "statement": "∀ (target : OMA.S_mo_342194.AdmissiblePosition), OMA.S_mo_342194.restrictAdmissible target ⋯.toFinset = target",
+      "deps": [
+        "OMA.S_mo_342194.restrictAdmissible"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.sameColorGraph_adj_iff",
+      "kind": "theorem",
+      "statement": "∀ (position : OMA.S_mo_342194.Position) (p q : OMA.S_mo_342194.Point),\n  (OMA.S_mo_342194.sameColorGraph position).Adj p q ↔ OMA.S_mo_342194.neighbors p q ∧ position p = position q",
+      "deps": [
+        "OMA.S_mo_342194.neighbors_symm"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.two_removals_admissible",
+      "kind": "theorem",
+      "statement": "∀ (s : OMA.S_mo_342194.Position) (c : Bool) (p : OMA.S_mo_342194.Point),\n  OMA.S_mo_342194.removeCaptured (OMA.S_mo_342194.removeCaptured s !c) c p ≠ none →\n    OMA.S_mo_342194.hasLiberty (OMA.S_mo_342194.removeCaptured (OMA.S_mo_342194.removeCaptured s !c) c) p",
+      "deps": [
+        "OMA.S_mo_342194.IsSubposition.empty",
+        "OMA.S_mo_342194.hasLiberty_of_subposition",
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_nonempty",
+        "OMA.S_mo_342194.removeCaptured_isSubposition",
+        "OMA.S_mo_342194.removeCaptured_liberty_of_same"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.two_removals_nonempty",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position},\n  {p | s p ≠ none}.Finite →\n    (∃ p, s p ≠ none) →\n      ∀ (c : Bool), ∃ p, OMA.S_mo_342194.removeCaptured (OMA.S_mo_342194.removeCaptured s !c) c p ≠ none",
+      "deps": [
+        "OMA.S_mo_342194.finite_nonempty_has_liberty",
+        "OMA.S_mo_342194.removeCaptured_eq_self_of_liberty",
+        "OMA.S_mo_342194.removeCaptured_preserves_liberty"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_342194.update_other_color_input",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {c : Bool} {g p : OMA.S_mo_342194.Point},\n  Function.update s g (some c) p = some !c → s p = some !c",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.update_retains_occupied",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position} {g p : OMA.S_mo_342194.Point} {v : Option Bool},\n  s g = none → s p ≠ none → Function.update s g v p = s p",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_342194.update_stone_finite",
+      "kind": "theorem",
+      "statement": "∀ {s : OMA.S_mo_342194.Position},\n  {p | s p ≠ none}.Finite → ∀ (c : Bool) (g : OMA.S_mo_342194.Point), {p | Function.update s g (some c) p ≠ none}.Finite",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ move operators,\n  (∀ (color : Bool) (p : OMA.S_mo_342194.Point) (position : OMA.S_mo_342194.AdmissiblePosition),\n      ↑(move color p position) = OMA.S_mo_342194.play color p ↑position) ∧\n    (∀ (color : Bool) (p : OMA.S_mo_342194.Point) (position : OMA.S_mo_342194.AdmissiblePosition),\n        (operators color p) (OMA.S_mo_342194.basisVector position) =\n          OMA.S_mo_342194.basisVector (move color p position)) ∧\n      ∀ (candidate : OMA.S_mo_342194.PositionHilbert →L[ℂ] OMA.S_mo_342194.PositionHilbert),\n        (∀ (color : Bool) (p : OMA.S_mo_342194.Point),\n            Commute candidate (operators color p) ∧\n              Commute candidate (ContinuousLinearMap.adjoint (operators color p))) →\n          ∃ scalar, candidate = scalar • ContinuousLinearMap.id ℂ OMA.S_mo_342194.PositionHilbert",
+      "deps": [
+        "OMA.S_mo_342194.proof_main"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddHom.mk",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toNatCast",
+    "AddSemigroup.toAdd",
+    "AddSubgroup",
+    "AddSubgroup.instSetLike",
+    "AddSubgroup.toAddCommGroup",
+    "AddSubgroup.toAddGroup",
+    "AddSubgroup.zero",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_not",
+    "Bool.not_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommSemiring.toSemiring",
+    "Commute",
+    "Commute.eq",
+    "CompleteSpace",
+    "Complex",
+    "Complex.instCommSemiring",
+    "Complex.instCompleteSpace",
+    "Complex.instDenselyNormedField",
+    "Complex.instNorm",
+    "Complex.instNormedAddCommGroup",
+    "Complex.instNormedField",
+    "Complex.instOne",
+    "Complex.instRCLike",
+    "Complex.instRing",
+    "Complex.instSemiring",
+    "Complex.instZero",
+    "ContinuousAdd",
+    "ContinuousConstSMul",
+    "ContinuousLinearMap",
+    "ContinuousLinearMap.addCommGroup._proof_7",
+    "ContinuousLinearMap.adjoint",
+    "ContinuousLinearMap.adjoint_inner_right",
+    "ContinuousLinearMap.comp",
+    "ContinuousLinearMap.continuousSemilinearMapClass",
+    "ContinuousLinearMap.ext",
+    "ContinuousLinearMap.funLike",
+    "ContinuousLinearMap.hasOpNorm",
+    "ContinuousLinearMap.id",
+    "ContinuousLinearMap.instMul",
+    "ContinuousLinearMap.instSMul",
+    "ContinuousLinearMap.module",
+    "ContinuousLinearMap.toSeminormedAddCommGroup",
+    "ContinuousSemilinearMapClass.toSemilinearMapClass",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DenselyNormedField.toNontriviallyNormedField",
+    "DenselyNormedField.toNormedField",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivisionSemiring.toSemiring",
+    "EMetricSpace.metrizableSpace",
+    "ENNReal",
+    "ENNReal.instAddCommMonoidWithOne",
+    "ENNReal.instTop",
+    "ENNReal.ofNat_ne_top._simp_1",
+    "ENNReal.toReal",
+    "ENNReal.toReal_ofNat",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_univ",
+    "Finset.decidableMem",
+    "Finset.filter",
+    "Finset.image",
+    "Finset.induction_on",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.mem_filter",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.notMem_empty._simp_1",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_fiberwise_of_maps_to'",
+    "Finset.sum_le_sum",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_bool",
+    "Fintype.card_fin",
+    "Fintype.card_fun",
+    "Fintype.card_option",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.update",
+    "Function.update_of_ne",
+    "Function.update_self",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inner.inner",
+    "InnerProductSpace.toInner",
+    "InnerProductSpace.toNormedSpace",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddGroup",
+    "Int.instCommRing",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMonoid",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.natAbs",
+    "Int.natAbs_eq_iff",
+    "Int.natAbs_eq_zero",
+    "Int.natAbs_neg",
+    "Int.natAbs_of_isUnit",
+    "Int.natCast_add",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "IsBoundedSMul",
+    "IsBoundedSMul.toUniformContinuousConstSMul",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsUnit",
+    "IsUnit.neg_iff._simp_1",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearIsometryEquiv",
+    "LinearIsometryEquiv.instEquivLike",
+    "LinearIsometryEquiv.norm_map",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.mk",
+    "LinearMap.mkContinuous",
+    "LinearMap.mkContinuous_norm_le",
+    "List",
+    "List.cons",
+    "List.foldl",
+    "List.foldl_append",
+    "List.foldr",
+    "List.foldr_reverse",
+    "List.instAppend",
+    "List.nil",
+    "List.rec",
+    "List.reverse",
+    "Membership.mem",
+    "Memℓp",
+    "MetricSpace.toEMetricSpace",
+    "Module",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHom.map_ite_one_zero",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulAction.toSemigroupAction",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.cast",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.instAddMonoid",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instPreorder",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.ofNat_pos._simp_1",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "Nonempty.casesOn",
+    "NontriviallyNormedField.toNormedField",
+    "Norm.norm",
+    "NormedAddCommGroup",
+    "NormedAddCommGroup.toAddCommGroup",
+    "NormedAddCommGroup.toMetricSpace",
+    "NormedAddCommGroup.toNorm",
+    "NormedAddCommGroup.toSeminormedAddCommGroup",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedField.toField",
+    "NormedField.toNormedCommRing",
+    "NormedRing",
+    "NormedRing.toRing",
+    "NormedRing.toSeminormedRing",
+    "NormedSpace.toIsBoundedSMul",
+    "NormedSpace.toModule",
+    "Not",
+    "OMA.S_mo_342194.AdmissiblePosition",
+    "OMA.S_mo_342194.Point",
+    "OMA.S_mo_342194.Position",
+    "OMA.S_mo_342194.PositionHilbert",
+    "OMA.S_mo_342194.PositionHilbert._proof_1",
+    "OMA.S_mo_342194.basisVector",
+    "OMA.S_mo_342194.hasLiberty",
+    "OMA.S_mo_342194.neighbors",
+    "OMA.S_mo_342194.play",
+    "OMA.S_mo_342194.removeCaptured",
+    "OMA.S_mo_342194.sameColorGraph",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.decidableEqNone",
+    "Option.instDecidableEq",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Option.some_ne_none",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.single",
+    "Pi.single_apply",
+    "Pi.single_eq_of_ne",
+    "Pi.single_eq_same",
+    "PreLp",
+    "PreLp.instAddCommGroup",
+    "Preorder.toLE",
+    "Prod",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "PseudoMetricSpace.toUniformSpace",
+    "RCLike.innerProductSpace",
+    "RCLike.toDenselyNormedField",
+    "RCLike.toStarRing",
+    "Real",
+    "Real.commRing",
+    "Real.instAddCommMonoid",
+    "Real.instAddGroup",
+    "Real.instCommMonoid",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNontrivial",
+    "Real.instPow",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.rpow_two",
+    "Real.semiring",
+    "Real.sq_sqrt",
+    "Real.sqrt",
+    "Real.sqrt_nonneg",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomCompTriple.ids",
+    "RingHomInvPair",
+    "RingHomInvPair.instStarRingEnd",
+    "RingHomIsometric",
+    "RingHomIsometric.ids",
+    "SMulCommClass",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "SemigroupAction.toSMul",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toMulActionSemiHomClass",
+    "SeminormedAddCommGroup.toAddCommGroup",
+    "SeminormedAddCommGroup.toIsTopologicalAddGroup",
+    "SeminormedAddCommGroup.toNorm",
+    "SeminormedAddCommGroup.toPseudoMetricSpace",
+    "SeminormedAddCommGroup.toSeminormedAddGroup",
+    "SeminormedAddGroup.toNorm",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedCommRing.toSeminormedRing",
+    "SeminormedRing.toNorm",
+    "SeminormedRing.toPseudoMetricSpace",
+    "SeminormedRing.toRing",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Finite",
+    "Set.Finite.insert",
+    "Set.Finite.mem_toFinset",
+    "Set.Finite.mem_toFinset._simp_1",
+    "Set.Finite.subset",
+    "Set.Finite.toFinset",
+    "Set.exists_max_image",
+    "Set.finite_empty._simp_1",
+    "Set.instEmptyCollection",
+    "Set.instInsert",
+    "Set.instMembership",
+    "Set.mem_setOf_eq",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.refl",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.rec",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Top.top",
+    "TopologicalSpace.t2Space_of_metrizableSpace",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "UniformContinuousConstSMul.instContinuousConstSMul",
+    "UniformSpace.toTopologicalSpace",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dite",
+    "eq_comm",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "fact_one_le_two_ennreal",
+    "false_and",
+    "false_or",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instTransEq",
+    "instTransEq_1",
+    "isUnit_one._simp_2",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_of_le_of_eq",
+    "lp",
+    "lp.completeSpace",
+    "lp.ext",
+    "lp.ext_continuousLinearMap",
+    "lp.inner_single_left",
+    "lp.inner_single_right",
+    "lp.instInnerProductSpace",
+    "lp.instIsBoundedSMulSubtypePreLpMemAddSubgroup",
+    "lp.instModuleSubtypePreLpMemAddSubgroup",
+    "lp.instNormSubtypePreLpMemAddSubgroup",
+    "lp.instNormedSpace",
+    "lp.instSMulCommClassSubtypePreLpMemAddSubgroup",
+    "lp.norm_le_of_forall_sum_le",
+    "lp.normedAddCommGroup",
+    "lp.single",
+    "lp.singleContinuousLinearMap",
+    "lp.single_smul",
+    "lp.sum_rpow_le_norm_rpow",
+    "map_one",
+    "map_smul",
+    "map_zero",
+    "memℓp_gen'",
+    "mul_ite",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_nonneg",
+    "mul_one",
+    "mul_pow",
+    "neg_sub",
+    "noConfusion_of_Nat",
+    "norm_nonneg",
+    "not_false",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "or_true",
+    "propext",
+    "rfl",
+    "smulCommClass_self",
+    "sq_nonneg",
+    "starRingEnd",
+    "sub_self",
+    "true_or",
+    "zero_ne_one._simp_1"
+  ]
+}

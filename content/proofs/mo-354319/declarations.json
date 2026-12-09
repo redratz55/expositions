@@ -1,0 +1,741 @@
+{
+  "proofId": "mo-354319",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∃ B,\n    (∀ (n : ℕ), 0 < B n) ∧\n      (∀ (k : ℕ), 0 < k → ∃ N, ∀ n ≥ N, B n ^ k ≤ 2 ^ n) ∧\n        ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (w : Fin n → ℕ),\n          (∀ (v : Fin n), 0 < w v) → ∃ w', (∀ (v : Fin n), 0 < w' v ∧ w' v ≤ B n) ∧ optima G w' = optima G w",
+      "deps": [
+        "Q1",
+        "Q21",
+        "Q27",
+        "aV",
+        "bV",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q0",
+      "kind": "theorem",
+      "statement": "∀ {m k : ℕ} {x : Fin (4 * (m + 1))}, ↑x / 4 ≤ k + 1 → x ∉ Q3 m (k + 1)",
+      "deps": [
+        "Q3"
+      ]
+    },
+    {
+      "id": "Q1",
+      "kind": "def",
+      "statement": "(m : ℕ) → SimpleGraph (Fin (4 * (m + 1)))",
+      "deps": [
+        "Q14",
+        "Q20",
+        "Q23",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q10",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ) (hk : k + 1 ≤ m), (Q1 m).IsIndepSet ↑(insert (tV m (k + 1) hk) (Q3 m (k + 1)))",
+      "deps": [
+        "Q1",
+        "Q13",
+        "Q2",
+        "Q3",
+        "Q4",
+        "tV"
+      ]
+    },
+    {
+      "id": "Q11",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (T : Finset (Fin (4 * (m + 1)))), (Q1 m).IsIndepSet ↑T → ∑ v ∈ T, wt m v ≤ 2 ^ (m + 1)",
+      "deps": [
+        "Q1",
+        "Q15",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q12",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {G : SimpleGraph (Fin n)} {w : Fin n → ℕ} {S1 S2 : Finset (Fin n)},\n  S1 ∈ optima G w → S2 ∈ optima G w → ∑ v ∈ S1, w v = ∑ v ∈ S2, w v",
+      "deps": []
+    },
+    {
+      "id": "Q13",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ), (Q1 m).IsIndepSet ↑(Q3 m k)",
+      "deps": [
+        "Q1",
+        "Q3",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q14",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {u v : Fin (4 * (m + 1))}, Q23 u v → Q23 v u",
+      "deps": [
+        "Q22",
+        "Q23",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q15",
+      "kind": "theorem",
+      "statement": "∀ (m L : ℕ),\n  L ≤ m →\n    ∀ (T : Finset (Fin (4 * (m + 1)))), (Q1 m).IsIndepSet ↑T → (∀ v ∈ T, ↑v / 4 ≤ L) → ∑ v ∈ T, wt m v ≤ 2 ^ (L + 1)",
+      "deps": [
+        "Q1",
+        "Q26",
+        "Q7",
+        "Q8",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q16",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ) (hk : k + 1 ≤ m), setB m k hk ∈ optima (Q1 m) (wt m)",
+      "deps": [
+        "Q0",
+        "Q1",
+        "Q11",
+        "Q2",
+        "Q28",
+        "Q3",
+        "Q4",
+        "Q6",
+        "Q7",
+        "Q9",
+        "aV",
+        "sV",
+        "setB",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q17",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ) (hk : k + 1 ≤ m), setD m k hk ∈ optima (Q1 m) (wt m)",
+      "deps": [
+        "Q0",
+        "Q1",
+        "Q11",
+        "Q2",
+        "Q28",
+        "Q3",
+        "Q4",
+        "Q6",
+        "Q7",
+        "Q9",
+        "aV",
+        "bV",
+        "sV",
+        "setD",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q18",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ) (hk : k + 1 ≤ m), setC m k hk ∈ optima (Q1 m) (wt m)",
+      "deps": [
+        "Q0",
+        "Q1",
+        "Q10",
+        "Q11",
+        "Q2",
+        "Q28",
+        "Q3",
+        "Q4",
+        "Q6",
+        "Q7",
+        "bV",
+        "setC",
+        "tV",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q19",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ) (hk : k + 1 ≤ m), setE m k hk ∈ optima (Q1 m) (wt m)",
+      "deps": [
+        "Q0",
+        "Q1",
+        "Q10",
+        "Q11",
+        "Q2",
+        "Q28",
+        "Q3",
+        "Q4",
+        "Q6",
+        "Q7",
+        "aV",
+        "bV",
+        "setE",
+        "tV",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {u v : Fin (4 * (m + 1))}, ↑u / 4 < ↑v / 4 → 2 ≤ ↑v % 4 → ¬(Q1 m).Adj u v",
+      "deps": [
+        "Q1",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q20",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), ¬Q7 r r",
+      "deps": [
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q21",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (w' : Fin (4 * (m + 1)) → ℕ),\n  (∀ (v : Fin (4 * (m + 1))), 0 < w' v) →\n    optima (Q1 m) w' = optima (Q1 m) (wt m) → ∀ (k : ℕ) (hk : k ≤ m), 2 ^ k ≤ w' (aV m k hk) ∧ 2 ^ k ≤ w' (bV m k hk)",
+      "deps": [
+        "Q0",
+        "Q1",
+        "Q12",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q3",
+        "aV",
+        "bV",
+        "sV",
+        "setB",
+        "setC",
+        "setD",
+        "setE",
+        "tV",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q22",
+      "kind": "theorem",
+      "statement": "∀ {r1 r2 : ℕ}, Q7 r1 r2 → Q7 r2 r1",
+      "deps": [
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q23",
+      "kind": "def",
+      "statement": "{m : ℕ} → Fin (4 * (m + 1)) → Fin (4 * (m + 1)) → Prop",
+      "deps": [
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q24",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {x y : Fin (4 * (m + 1))},\n  ↑x / 4 = ↑y / 4 → x ≠ y → ↑x % 4 = 0 ∨ ↑x % 4 = 3 → ↑y % 4 = 0 ∨ ↑y % 4 = 3 → (Q1 m).Adj x y",
+      "deps": [
+        "Q1",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q25",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {x y : Fin (4 * (m + 1))},\n  ↑x / 4 = ↑y / 4 → x ≠ y → ¬(↑x % 4 = 0 ∨ ↑x % 4 = 3) → ¬(↑y % 4 = 0 ∨ ↑y % 4 = 3) → (Q1 m).Adj x y",
+      "deps": [
+        "Q1",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q26",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {x y : Fin (4 * (m + 1))}, ↑x / 4 = ↑y / 4 → x ≠ y → 2 ≤ ↑x % 4 → 2 ≤ ↑y % 4 → (Q1 m).Adj x y",
+      "deps": [
+        "Q1",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q27",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (u : Fin (4 * (m + 1))), 0 < wt m u",
+      "deps": [
+        "wt"
+      ]
+    },
+    {
+      "id": "Q28",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ), k ≤ m → ∑ v ∈ Q3 m k, wt m v + 2 ^ (k + 1) = 2 ^ (m + 1)",
+      "deps": [
+        "Q3",
+        "Q5",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "def",
+      "statement": "(m : ℕ) → ℕ → Finset (Fin (4 * (m + 1)))",
+      "deps": []
+    },
+    {
+      "id": "Q4",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {S : Finset (Fin (4 * (m + 1)))} {x : Fin (4 * (m + 1))},\n  (Q1 m).IsIndepSet ↑S → (∀ y ∈ S, ¬(Q1 m).Adj x y) → (Q1 m).IsIndepSet ↑(insert x S)",
+      "deps": [
+        "Q1",
+        "Q14"
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "theorem",
+      "statement": "∀ (m d : ℕ), d ≤ m → ∑ v ∈ Q3 m (m - d), wt m v + 2 ^ (m - d + 1) = 2 ^ (m + 1)",
+      "deps": [
+        "Q3",
+        "sV",
+        "wt"
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {u v : Fin (4 * (m + 1))}, ↑u / 4 = ↑v / 4 → ¬Q7 (↑u % 4) (↑v % 4) → ¬(Q1 m).Adj u v",
+      "deps": [
+        "Q1",
+        "Q7"
+      ]
+    },
+    {
+      "id": "Q7",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "Q8",
+      "kind": "theorem",
+      "statement": "∀ {m L : ℕ} {S : Finset (Fin (4 * (m + 1)))}, (Q1 m).IsIndepSet ↑S → (∀ v ∈ S, ↑v / 4 = L) → S.card ≤ 2",
+      "deps": [
+        "Q1",
+        "Q24",
+        "Q25"
+      ]
+    },
+    {
+      "id": "Q9",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ) (hk : k + 1 ≤ m), (Q1 m).IsIndepSet ↑(insert (sV m (k + 1) hk) (Q3 m (k + 1)))",
+      "deps": [
+        "Q1",
+        "Q13",
+        "Q2",
+        "Q3",
+        "Q4",
+        "sV"
+      ]
+    },
+    {
+      "id": "aV",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k ≤ m → Fin (4 * (m + 1))",
+      "deps": []
+    },
+    {
+      "id": "bV",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k ≤ m → Fin (4 * (m + 1))",
+      "deps": []
+    },
+    {
+      "id": "sV",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k ≤ m → Fin (4 * (m + 1))",
+      "deps": []
+    },
+    {
+      "id": "setB",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k + 1 ≤ m → Finset (Fin (4 * (m + 1)))",
+      "deps": [
+        "Q3",
+        "aV",
+        "sV"
+      ]
+    },
+    {
+      "id": "setC",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k + 1 ≤ m → Finset (Fin (4 * (m + 1)))",
+      "deps": [
+        "Q3",
+        "bV",
+        "tV"
+      ]
+    },
+    {
+      "id": "setD",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k + 1 ≤ m → Finset (Fin (4 * (m + 1)))",
+      "deps": [
+        "Q3",
+        "aV",
+        "bV",
+        "sV"
+      ]
+    },
+    {
+      "id": "setE",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k + 1 ≤ m → Finset (Fin (4 * (m + 1)))",
+      "deps": [
+        "Q3",
+        "aV",
+        "bV",
+        "tV"
+      ]
+    },
+    {
+      "id": "tV",
+      "kind": "def",
+      "statement": "(m k : ℕ) → k ≤ m → Fin (4 * (m + 1))",
+      "deps": []
+    },
+    {
+      "id": "wt",
+      "kind": "def",
+      "statement": "(m : ℕ) → Fin (4 * (m + 1)) → ℕ",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_le_one",
+    "Finset.decidableMem",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.mem_coe",
+    "Finset.mem_filter",
+    "Finset.mem_insert",
+    "Finset.mem_univ",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_empty",
+    "Finset.sum_filter_add_sum_filter_not",
+    "Finset.sum_insert",
+    "Finset.univ",
+    "Fintype",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.pow_succ",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_le_add",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.eq_zero_of_le_zero",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransLe",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_le_mul_right",
+    "Nat.pow_le_pow_iff_right",
+    "Nat.pow_le_pow_left",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.two_pow_pos",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "Not",
+    "OMA.S_mo_354319.optima",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Semiring",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.IsIndepSet",
+    "SimpleGraph.mk",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Irrefl",
+    "Std.Irrefl.mk",
+    "Std.Symm",
+    "Std.Symm.mk",
+    "Trans.trans",
+    "True",
+    "Zero.toOfNat0",
+    "add_zero",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_self",
+    "eq_true",
+    "id",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "instTransEq_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "le_trans",
+    "mul_comm",
+    "mul_one",
+    "not_or._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "pow_mul",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "true_and",
+    "tsub_zero",
+    "zero_add"
+  ]
+}
