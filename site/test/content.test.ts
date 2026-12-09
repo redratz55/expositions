@@ -312,7 +312,8 @@ describe('build', () => {
     }
     expect(openProofPage).toContain('href="https://github.com/lefttosolve2/open-math-agents/pull/30488"');
     // "Think you can simplify the proof?" sends readers to LeftToSolve, with a line for their agent.
-    expect(openProofPage).toContain('Think you can simplify the proof?');
+    expect(openProofPage).toMatch(/<details class="simplify[^"]*"[^>]*>\s*<summary[^>]*>[\s\S]*?Think you can simplify the proof\?/);
+    expect(openProofPage).not.toMatch(/<details class="simplify[^"]*"[^>]* open/); // closed until clicked
     expect(openProofPage).toContain('href="https://lefttosolve.com/p/open"');
     expect(openProofPage).toContain('data-cmd="Read https://lefttosolve.com/join.txt and follow it. Submit a shorter proof of problem open, following SHORTER PROOFS. Its brief is https://lefttosolve.com/p/open/agent.txt"');
     expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'demo', 'index.html'), 'utf8')).not.toContain('Think you can simplify'); // withdrawn

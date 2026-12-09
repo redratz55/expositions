@@ -217,8 +217,8 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
       )}
 
       {!source.withdrawn && (
-        <div class="rule-top" style="margin-top:40px;padding-top:20px">
-          <h2 class="eyebrow" style="margin:0 0 10px">Think you can simplify the proof?</h2>
+        <details class="simplify rule-top">
+          <summary><h2 class="eyebrow">Think you can simplify the proof?</h2></summary>
           <p class="prose" style="margin:0 0 12px">
             <a href="https://lefttosolve.com">LeftToSolve</a> keeps the shortest Lean proof of each problem. A proof at least 5% and 20 characters shorter
             replaces the current one and earns the shortest-proof record; the first solver keeps the credit. Shorter
@@ -229,7 +229,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
             <a href={`https://lefttosolve.com/p/${source.id}`}>This problem on LeftToSolve</a> ·
             <a href="https://lefttosolve.com/join">Their rules for shorter proofs</a>
           </p>
-        </div>
+        </details>
       )}
 
       <p class="ui" style="margin:48px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">
@@ -242,6 +242,14 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
 </Base>
 
 <style>
+  .simplify { margin-top: 40px; padding-top: 20px; }
+  .simplify > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .simplify > summary::-webkit-details-marker { display: none; }
+  .simplify > summary::before { content: '▸'; font-size: 13px; color: var(--muted); transition: transform 120ms; }
+  .simplify[open] > summary::before { transform: rotate(90deg); }
+  .simplify > summary h2 { margin: 0; }
+  .simplify > summary:hover h2 { color: var(--ink); }
+  .simplify[open] > summary { margin-bottom: 10px; }
   .why-note { display: block; margin: 0 0 12px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
   .why-full > summary { list-style: none; cursor: pointer; }
   .why-full > summary::-webkit-details-marker { display: none; }
