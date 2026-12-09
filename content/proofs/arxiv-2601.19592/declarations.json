@@ -1,0 +1,1663 @@
+{
+  "proofId": "arxiv-2601.19592",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (G : Type u_1) [inst : Group G] [inst_1 : DecidableEq G] (H : Type u_2) [inst_2 : Group H] [inst_3 : DecidableEq H],\n  Nonempty (↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) ↔\n    Nonempty (G ≃* H)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.lift",
+        "Proof_S_arxiv_2601_19592.recover"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.Equation",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : DecidableEq G] →\n      ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) → ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) → Type (max 0 u_1)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.Fiber",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  [inst : Group G] → [inst_1 : DecidableEq G] → ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) → Type (max 0 u_1)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.Separate",
+      "kind": "def",
+      "statement": "{G : Type u_1} → [Group G] → G → Finset G → Prop",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.card_pair_mul_iff",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (z r : G),\n  z ≠ 1 → r ≠ 1 → ((↑(Proof_S_arxiv_2601_19592.pair z * Proof_S_arxiv_2601_19592.pair r)).card < 4 ↔ r = z ∨ r = z⁻¹)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_pair",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.cycle_positive",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [DecidableEq G] (y : G),\n  0 < orderOf y → ∀ {z : G}, z ∈ Subgroup.zpowers y → ∃ s, 0 < s ∧ s ≤ orderOf y ∧ z = y ^ s",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_cycle",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.eq_pair_of_no_two",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  (¬∃ x y, x ∈ ↑A ∧ y ∈ ↑A ∧ x ≠ 1 ∧ y ≠ 1 ∧ x ≠ y) → ∃ a, A = Proof_S_arxiv_2601_19592.pair a",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.equationEquiv",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  {H : Type u_2} →\n    [inst : Group G] →\n      [inst_1 : DecidableEq G] →\n        [inst_2 : Group H] →\n          [inst_3 : DecidableEq H] →\n            (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) →\n              (p q : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)) →\n                Proof_S_arxiv_2601_19592.Equation p q ≃ Proof_S_arxiv_2601_19592.Equation (f p) (f q)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Equation"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.erase_mul",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  ∀ T ⊆ ↑A,\n    ∀ (h1 : 1 ∉ T) {n : ℕ},\n      2 ≤ n →\n        have B := ⟨↑(A ^ n) \\ T, ⋯⟩;\n        B * A = A ^ (n + 1)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_l",
+        "Proof_S_arxiv_2601_19592.mem_mul_r",
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.sub_pow"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.eventually_separate",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [DecidableEq G] (t : G),\n  orderOf t = 0 → ∀ (A : Finset G), ∃ N, ∀ n ≥ N, Proof_S_arxiv_2601_19592.Separate (t ^ n) A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.failure_nocyclic",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x y : G),\n  Proof_S_arxiv_2601_19592.pullback f (x * y) ≠\n      Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y →\n    x ∉ Subgroup.zpowers y ∧ y ∉ Subgroup.zpowers x",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pull_cyclic_left",
+        "Proof_S_arxiv_2601_19592.pull_cyclic_right",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.fiberEquiv",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  {H : Type u_2} →\n    [inst : Group G] →\n      [inst_1 : DecidableEq G] →\n        [inst_2 : Group H] →\n          [inst_3 : DecidableEq H] →\n            (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) →\n              (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)) →\n                Proof_S_arxiv_2601_19592.Fiber A ≃ Proof_S_arxiv_2601_19592.Fiber (f A)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Fiber"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.fiber_bound",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x : G) (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  A * Proof_S_arxiv_2601_19592.pair x = Proof_S_arxiv_2601_19592.pair x ^ 3 →\n    ↑A ⊆ ↑(Proof_S_arxiv_2601_19592.pair x ^ 3)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_l",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.fiber_double",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] {A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)}\n  {x y : G},\n  x ∈ ↑A →\n    y ∈ ↑A → x ≠ 1 → y ≠ 1 → x ≠ y → A ^ 3 = A ^ 4 → A ^ 2 ≠ A ^ 3 → Nonempty (Fin 8 ↪ Proof_S_arxiv_2601_19592.Fiber A)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Fiber",
+        "Proof_S_arxiv_2601_19592.erase_mul",
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.removed",
+        "Proof_S_arxiv_2601_19592.removed_inj",
+        "Proof_S_arxiv_2601_19592.sub_pow"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.fiber_erase_bound",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] {x : G} {k : ℕ}\n  (e : Fin k ↪ Proof_S_arxiv_2601_19592.Fiber (Proof_S_arxiv_2601_19592.pair x)) (S : Finset (Finset G)),\n  (∀ (A : Proof_S_arxiv_2601_19592.Fiber (Proof_S_arxiv_2601_19592.pair x)), (↑↑A).erase 1 ∈ S) → k ≤ S.card",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Fiber",
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.fiber_exponent_bound",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] {x : G} {k m : ℕ}\n  (e : Fin k ↪ Proof_S_arxiv_2601_19592.Fiber (Proof_S_arxiv_2601_19592.pair x)),\n  Proof_S_arxiv_2601_19592.pair x ^ 3 = Proof_S_arxiv_2601_19592.pair x ^ m →\n    ∀ (strict : Prop) [inst_2 : Decidable strict],\n      (strict → ∀ (A : Proof_S_arxiv_2601_19592.Fiber (Proof_S_arxiv_2601_19592.pair x)), ↑A ≠ 1) →\n        k ≤ 2 ^ m - if strict then 1 else 0",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Fiber",
+        "Proof_S_arxiv_2601_19592.fiber_bound",
+        "Proof_S_arxiv_2601_19592.fiber_erase_bound",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.fiber_long_bound",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] {x : G} {k : ℕ}\n  (e : Fin k ↪ Proof_S_arxiv_2601_19592.Fiber (Proof_S_arxiv_2601_19592.pair x)), orderOf x = 0 ∨ 4 < orderOf x → k ≤ 2",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Fiber",
+        "Proof_S_arxiv_2601_19592.fiber_bound",
+        "Proof_S_arxiv_2601_19592.fiber_erase_bound",
+        "Proof_S_arxiv_2601_19592.mem_mul_pair",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.fiber_lower",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] {A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)}\n  {x y : G}, x ∈ ↑A → y ∈ ↑A → x ≠ 1 → y ≠ 1 → x ≠ y → Nonempty (Fin 4 ↪ Proof_S_arxiv_2601_19592.Fiber A)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Fiber",
+        "Proof_S_arxiv_2601_19592.erase_mul",
+        "Proof_S_arxiv_2601_19592.removed",
+        "Proof_S_arxiv_2601_19592.removed_inj"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.force_product_of_pair",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x y : G),\n  Proof_S_arxiv_2601_19592.pullback f (x * y) ∈\n      ↑(Proof_S_arxiv_2601_19592.pair (Proof_S_arxiv_2601_19592.pullback f x) *\n          Proof_S_arxiv_2601_19592.pair (Proof_S_arxiv_2601_19592.pullback f y)) →\n    Proof_S_arxiv_2601_19592.pullback f (x * y) =\n      Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_pair",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_inv",
+        "Proof_S_arxiv_2601_19592.pull_one",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.grid_identity",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x y : G) (r s : ℕ),\n  0 < r →\n    x ^ r = y ^ s →\n      Proof_S_arxiv_2601_19592.pair x ^ (r - 1) * Proof_S_arxiv_2601_19592.pair (x * y) *\n          Proof_S_arxiv_2601_19592.pair y ^ s =\n        Proof_S_arxiv_2601_19592.pair x ^ r * Proof_S_arxiv_2601_19592.pair y ^ (s + 1)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.inverse_pair_identity",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x : G),\n  Proof_S_arxiv_2601_19592.pair x ^ 2 * Proof_S_arxiv_2601_19592.pair x⁻¹ =\n    Proof_S_arxiv_2601_19592.pair (x ^ 2) * Proof_S_arxiv_2601_19592.pair x⁻¹",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_pair",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.lift",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  {H : Type u_2} →\n    [inst : Group G] →\n      [inst_1 : DecidableEq G] →\n        [inst_2 : Group H] →\n          [inst_3 : DecidableEq H] →\n            G ≃* H → ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.one_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.map_pair",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G),\n  ∃ y, f (Proof_S_arxiv_2601_19592.pair x) = Proof_S_arxiv_2601_19592.pair y",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Fiber",
+        "Proof_S_arxiv_2601_19592.eq_pair_of_no_two",
+        "Proof_S_arxiv_2601_19592.fiberEquiv",
+        "Proof_S_arxiv_2601_19592.fiber_double",
+        "Proof_S_arxiv_2601_19592.fiber_exponent_bound",
+        "Proof_S_arxiv_2601_19592.fiber_long_bound",
+        "Proof_S_arxiv_2601_19592.fiber_lower",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_one",
+        "Proof_S_arxiv_2601_19592.pair_pow_succ_order",
+        "Proof_S_arxiv_2601_19592.sub_pow"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_cycle",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (y z : G),\n  0 < orderOf y → (z ∈ ↑(Proof_S_arxiv_2601_19592.pair y ^ orderOf y) ↔ z ∈ Subgroup.zpowers y)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_grid",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (a b z : G) (m n : ℕ),\n  z ∈ ↑(Proof_S_arxiv_2601_19592.pair a ^ m * Proof_S_arxiv_2601_19592.pair b ^ n) ↔ ∃ i ≤ m, ∃ j ≤ n, z = a ^ i * b ^ j",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_mul_l",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A B : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G))\n  {x : G}, x ∈ ↑A → x ∈ ↑(A * B)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.one_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_mul_pair",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x t : G)\n  (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  t ∈ ↑(A * Proof_S_arxiv_2601_19592.pair x) ↔ t ∈ ↑A ∨ t * x⁻¹ ∈ ↑A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_mul_r",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A B : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G))\n  {x : G}, x ∈ ↑B → x ∈ ↑(A * B)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.one_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_pair_mul",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x t : G)\n  (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  t ∈ ↑(Proof_S_arxiv_2601_19592.pair x * A) ↔ t ∈ ↑A ∨ x⁻¹ * t ∈ ↑A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_pair_pair",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x y t : G),\n  t ∈ ↑(Proof_S_arxiv_2601_19592.pair x * Proof_S_arxiv_2601_19592.pair y) ↔ t = 1 ∨ t = x ∨ t = y ∨ t = x * y",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_mul",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_pair_pow",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x z : G) (n : ℕ),\n  z ∈ ↑(Proof_S_arxiv_2601_19592.pair x ^ n) ↔ ∃ i ≤ n, z = x ^ i",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_pair",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_power_subgroup",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (x : G) (n : ℕ), x ^ n ∈ Subgroup.zpowers x",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mem_shift",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (t : G) (i : ℤ) (A : Finset G) (z : G),\n  z ∈ Proof_S_arxiv_2601_19592.shift t i A ↔ z * (t ^ i)⁻¹ ∈ A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.min_power",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (x y : G),\n  0 < orderOf x → ∃ r, 0 < r ∧ x ^ r ∈ Subgroup.zpowers y ∧ ∀ (i : ℕ), 0 < i → x ^ i ∈ Subgroup.zpowers y → r ≤ i",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.mul_mem_iff",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A B : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G))\n  (z : G), z ∈ ↑(A * B) ↔ ∃ a ∈ ↑A, ∃ b ∈ ↑B, a * b = z",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.one_mem",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)), 1 ∈ ↑A",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pad",
+      "kind": "def",
+      "statement": "{G : Type u_1} → [Group G] → [DecidableEq G] → G → ℤ → Finset G → Finset G → Finset G",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.padEquiv",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : DecidableEq G] →\n      (t : G) →\n        (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)) →\n          Proof_S_arxiv_2601_19592.Separate t ↑A →\n            ↥(↑A).powerset ≃\n              Proof_S_arxiv_2601_19592.Equation (Proof_S_arxiv_2601_19592.pair t)\n                (A * Proof_S_arxiv_2601_19592.pair t ^ 3)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Equation",
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.pad",
+        "Proof_S_arxiv_2601_19592.pad_fiber",
+        "Proof_S_arxiv_2601_19592.pad_inj",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.shift",
+        "Proof_S_arxiv_2601_19592.shift_zero",
+        "Proof_S_arxiv_2601_19592.span",
+        "Proof_S_arxiv_2601_19592.span_zero"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pad_card",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (t : G) {k : ℤ},\n  k = 0 ∨ k = -1 →\n    ∀ {A U : Finset G},\n      Proof_S_arxiv_2601_19592.Separate t A → U ⊆ A → (Proof_S_arxiv_2601_19592.pad t k A U).card = 2 * A.card + U.card",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.pad",
+        "Proof_S_arxiv_2601_19592.shift",
+        "Proof_S_arxiv_2601_19592.shift_sub"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pad_fiber",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (t : G) (k : ℤ),\n  k = 0 ∨ k = -1 →\n    ∀ (A : Finset G),\n      Proof_S_arxiv_2601_19592.Separate t A →\n        ∀ (X : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n          ↑(X * Proof_S_arxiv_2601_19592.pair t) = Proof_S_arxiv_2601_19592.span t k A ↔\n            ∃ U ⊆ A, ↑X = Proof_S_arxiv_2601_19592.pad t k A U",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.mem_mul_l",
+        "Proof_S_arxiv_2601_19592.mem_mul_pair",
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.pad",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.shift",
+        "Proof_S_arxiv_2601_19592.shift_step",
+        "Proof_S_arxiv_2601_19592.shift_sub",
+        "Proof_S_arxiv_2601_19592.span"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pad_inj",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (t : G) {k : ℤ},\n  k = 0 ∨ k = -1 →\n    ∀ {A U V : Finset G},\n      Proof_S_arxiv_2601_19592.Separate t A →\n        U ⊆ A → V ⊆ A → Proof_S_arxiv_2601_19592.pad t k A U = Proof_S_arxiv_2601_19592.pad t k A V → U = V",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.pad",
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pad_middle_one",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (t : G) {A U : Finset G},\n  1 ∈ A → Proof_S_arxiv_2601_19592.Separate t A → (1 ∈ Proof_S_arxiv_2601_19592.pad t (-1) A U ↔ 1 ∈ U)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.pad",
+        "Proof_S_arxiv_2601_19592.shift",
+        "Proof_S_arxiv_2601_19592.shift_zero"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pad_mul_left",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (t z : G) (k : ℤ)\n  (A U X : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  ↑X = Proof_S_arxiv_2601_19592.pad t k ↑A ↑U →\n    ↑(Proof_S_arxiv_2601_19592.pair z * X) =\n      Proof_S_arxiv_2601_19592.pad t k ↑(Proof_S_arxiv_2601_19592.pair z * A) ↑(Proof_S_arxiv_2601_19592.pair z * U)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_mul",
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.pad",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair",
+      "kind": "def",
+      "statement": "{G : Type u_1} → [inst : Group G] → [inst_1 : DecidableEq G] → G → ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_cycle_eq",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (y : G),\n  0 < orderOf y →\n    ∀ (u v : G),\n      u⁻¹ * v ∈ Subgroup.zpowers y →\n        Proof_S_arxiv_2601_19592.pair u * Proof_S_arxiv_2601_19592.pair y ^ orderOf y =\n          Proof_S_arxiv_2601_19592.pair v * Proof_S_arxiv_2601_19592.pair y ^ orderOf y",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_cycle",
+        "Proof_S_arxiv_2601_19592.mem_pair_mul",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_inj",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G], Function.Injective Proof_S_arxiv_2601_19592.pair",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_mem",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x t : G),\n  t ∈ ↑(Proof_S_arxiv_2601_19592.pair x) ↔ t = 1 ∨ t = x",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_of_card_two",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  (↑A).card = 2 → ∃ r, r ≠ 1 ∧ A = Proof_S_arxiv_2601_19592.pair r",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_one",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G], Proof_S_arxiv_2601_19592.pair 1 = 1",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_pow_double",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x : G) (k : ℕ),\n  Proof_S_arxiv_2601_19592.pair (x ^ (k + 1)) * Proof_S_arxiv_2601_19592.pair x ^ k =\n    Proof_S_arxiv_2601_19592.pair x ^ (k + 1 + k)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_mul",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_pow_succ_eq_iff",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x : G) (n : ℕ),\n  Proof_S_arxiv_2601_19592.pair x ^ (n + 1) = Proof_S_arxiv_2601_19592.pair x ^ n ↔ ∃ i ≤ n, x ^ (n + 1) = x ^ i",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pair_pow_succ_order",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (x : G) (n : ℕ),\n  Proof_S_arxiv_2601_19592.pair x ^ (n + 1) = Proof_S_arxiv_2601_19592.pair x ^ n ↔ 0 < orderOf x ∧ orderOf x ≤ n + 1",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_pow_succ_eq_iff"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pow_idx_inj",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (x : G) {i j : ℕ},\n  orderOf x = 0 ∨ i < orderOf x → orderOf x = 0 ∨ j < orderOf x → x ^ i = x ^ j → i = j",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pullEquiv",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  {H : Type u_2} →\n    [inst : Group G] →\n      [inst_1 : DecidableEq G] →\n        [inst_2 : Group H] →\n          [inst_3 : DecidableEq H] →\n            ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H) → G ≃ H",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_cancel"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_card",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (a : G),\n  orderOf a = 0 → ∀ (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)), (↑(f A)).card = (↑A).card",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Equation",
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.equationEquiv",
+        "Proof_S_arxiv_2601_19592.eventually_separate",
+        "Proof_S_arxiv_2601_19592.padEquiv",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pull_order",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_cyclic_left",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G)\n  (n : ℤ),\n  Proof_S_arxiv_2601_19592.pullback f (x ^ n * x) =\n    Proof_S_arxiv_2601_19592.pullback f (x ^ n) * Proof_S_arxiv_2601_19592.pullback f x",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pull_zpow",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_cyclic_mem",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x y : G),\n  Proof_S_arxiv_2601_19592.pullback f x ∈ Subgroup.zpowers (Proof_S_arxiv_2601_19592.pullback f y) ↔\n    x ∈ Subgroup.zpowers y",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_zpow",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_cyclic_right",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G)\n  (n : ℤ),\n  Proof_S_arxiv_2601_19592.pullback f (x * x ^ n) =\n    Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f (x ^ n)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pull_zpow",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_incidence",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (a : G),\n  orderOf a = 0 →\n    ∀ (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)) (z : G),\n      z ∈ ↑A ∨ z⁻¹ ∈ ↑A →\n        Proof_S_arxiv_2601_19592.pullback f z ∈ ↑(f A) ∨ (Proof_S_arxiv_2601_19592.pullback f z)⁻¹ ∈ ↑(f A)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.card_pair_mul_iff",
+        "Proof_S_arxiv_2601_19592.eventually_separate",
+        "Proof_S_arxiv_2601_19592.mem_mul_r",
+        "Proof_S_arxiv_2601_19592.mem_pair_mul",
+        "Proof_S_arxiv_2601_19592.one_mem",
+        "Proof_S_arxiv_2601_19592.pad",
+        "Proof_S_arxiv_2601_19592.pad_card",
+        "Proof_S_arxiv_2601_19592.pad_fiber",
+        "Proof_S_arxiv_2601_19592.pad_middle_one",
+        "Proof_S_arxiv_2601_19592.pad_mul_left",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem",
+        "Proof_S_arxiv_2601_19592.pair_of_card_two",
+        "Proof_S_arxiv_2601_19592.pull_card",
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_inv",
+        "Proof_S_arxiv_2601_19592.pull_one",
+        "Proof_S_arxiv_2601_19592.pull_order",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec",
+        "Proof_S_arxiv_2601_19592.separate_mono",
+        "Proof_S_arxiv_2601_19592.span",
+        "Proof_S_arxiv_2601_19592.span_center"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_inj",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)),\n  Function.Injective (Proof_S_arxiv_2601_19592.pullback f)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pullEquiv",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_inv",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G),\n  Proof_S_arxiv_2601_19592.pullback f x⁻¹ = (Proof_S_arxiv_2601_19592.pullback f x)⁻¹",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.inverse_pair_identity",
+        "Proof_S_arxiv_2601_19592.mem_mul_l",
+        "Proof_S_arxiv_2601_19592.mem_pair_pair",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_one",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_mul_infinite",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (u : G),\n  orderOf u = 0 →\n    ∀ (x y : G),\n      Proof_S_arxiv_2601_19592.pullback f (x * y) =\n        Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.force_product_of_pair",
+        "Proof_S_arxiv_2601_19592.mem_pair_pair",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_inv",
+        "Proof_S_arxiv_2601_19592.pull_one",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pull_weak_mul",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_mul_torsion",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)),\n  (∀ (z : G), 0 < orderOf z) →\n    ∀ (x y : G),\n      Proof_S_arxiv_2601_19592.pullback f (x * y) =\n        Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.force_product_of_pair",
+        "Proof_S_arxiv_2601_19592.mem_mul_l",
+        "Proof_S_arxiv_2601_19592.mem_mul_pair",
+        "Proof_S_arxiv_2601_19592.mem_mul_r",
+        "Proof_S_arxiv_2601_19592.mem_pair_pair",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec",
+        "Proof_S_arxiv_2601_19592.torsion_bad_square"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_one",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)),\n  Proof_S_arxiv_2601_19592.pullback f 1 = 1",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_inj",
+        "Proof_S_arxiv_2601_19592.pair_one",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_order",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G),\n  orderOf (Proof_S_arxiv_2601_19592.pullback f x) = orderOf x",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_pow_succ_order",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_pow",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G)\n  (k : ℕ), Proof_S_arxiv_2601_19592.pullback f (x ^ k) = Proof_S_arxiv_2601_19592.pullback f x ^ k",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pow_idx_inj",
+        "Proof_S_arxiv_2601_19592.pull_order",
+        "Proof_S_arxiv_2601_19592.pull_pow_le",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_cancel"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_pow_le",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G)\n  (k : ℕ),\n  orderOf x = 0 ∨ k < orderOf x →\n    ∃ j ≤ k, Proof_S_arxiv_2601_19592.pullback f (x ^ k) = Proof_S_arxiv_2601_19592.pullback f x ^ j",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_l",
+        "Proof_S_arxiv_2601_19592.mem_pair_mul",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem",
+        "Proof_S_arxiv_2601_19592.pair_pow_double",
+        "Proof_S_arxiv_2601_19592.pow_idx_inj",
+        "Proof_S_arxiv_2601_19592.pull_one",
+        "Proof_S_arxiv_2601_19592.pull_order",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_weak_mul",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (u : G),\n  orderOf u = 0 →\n    ∀ (x y : G),\n      Proof_S_arxiv_2601_19592.pullback f (x * y) =\n          Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y ∨\n        Proof_S_arxiv_2601_19592.pullback f (x * y) =\n          (Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y)⁻¹",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.force_product_of_pair",
+        "Proof_S_arxiv_2601_19592.mem_pair_pair",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pull_cyclic_left",
+        "Proof_S_arxiv_2601_19592.pull_cyclic_right",
+        "Proof_S_arxiv_2601_19592.pull_incidence",
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_inv",
+        "Proof_S_arxiv_2601_19592.pull_one",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pull_zpow",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G)\n  (n : ℤ), Proof_S_arxiv_2601_19592.pullback f (x ^ n) = Proof_S_arxiv_2601_19592.pullback f x ^ n",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pull_inv",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pullback",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  {H : Type u_2} →\n    [inst : Group G] →\n      [inst_1 : DecidableEq G] →\n        [inst_2 : Group H] →\n          [inst_3 : DecidableEq H] →\n            ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H) → G → H",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.map_pair",
+        "Proof_S_arxiv_2601_19592.pair"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pullback_cancel",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G),\n  Proof_S_arxiv_2601_19592.pullback f.symm (Proof_S_arxiv_2601_19592.pullback f x) = x",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_inj",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.pullback_spec",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x : G),\n  f (Proof_S_arxiv_2601_19592.pair x) = Proof_S_arxiv_2601_19592.pair (Proof_S_arxiv_2601_19592.pullback f x)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.map_pair",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.recover",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  {H : Type u_2} →\n    [inst : Group G] →\n      [inst_1 : DecidableEq G] →\n        [inst_2 : Group H] →\n          [inst_3 : DecidableEq H] →\n            ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H) → G ≃* H",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.pullEquiv",
+        "Proof_S_arxiv_2601_19592.pull_mul_infinite",
+        "Proof_S_arxiv_2601_19592.pull_mul_torsion",
+        "Proof_S_arxiv_2601_19592.pullback"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.removed",
+      "kind": "def",
+      "statement": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : DecidableEq G] →\n      ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) →\n        ℕ → (T : Finset G) → 1 ∉ T → ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.one_mem"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.removed_inj",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)) {n : ℕ},\n  1 ≤ n →\n    ∀ {T U : Finset G},\n      T ⊆ ↑A →\n        U ⊆ ↑A →\n          ∀ (h1 : 1 ∉ T) (h2 : 1 ∉ U),\n            Proof_S_arxiv_2601_19592.removed A n T h1 = Proof_S_arxiv_2601_19592.removed A n U h2 → T = U",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.removed",
+        "Proof_S_arxiv_2601_19592.sub_pow"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.separate_mono",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (t : G) {B C : Finset G},\n  B ⊆ C → Proof_S_arxiv_2601_19592.Separate t C → Proof_S_arxiv_2601_19592.Separate t B",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.Separate",
+        "Proof_S_arxiv_2601_19592.shift",
+        "Proof_S_arxiv_2601_19592.shift_sub"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.shift",
+      "kind": "def",
+      "statement": "{G : Type u_1} → [Group G] → G → ℤ → Finset G → Finset G",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.shift_step",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (t : G) (i : ℤ) (A : Finset G) (z : G),\n  z * t ∈ Proof_S_arxiv_2601_19592.shift t (i + 1) A ↔ z ∈ Proof_S_arxiv_2601_19592.shift t i A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.shift_sub",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (t : G) (i : ℤ) (A B : Finset G),\n  A ⊆ B → Proof_S_arxiv_2601_19592.shift t i A ⊆ Proof_S_arxiv_2601_19592.shift t i B",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.shift_zero",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] (t : G) (A : Finset G), Proof_S_arxiv_2601_19592.shift t 0 A = A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.span",
+      "kind": "def",
+      "statement": "{G : Type u_1} → [Group G] → [DecidableEq G] → G → ℤ → Finset G → Finset G",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.shift"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.span_center",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (t : G) (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  ↑(A * Proof_S_arxiv_2601_19592.pair t⁻¹ * Proof_S_arxiv_2601_19592.pair t ^ 2) =\n    Proof_S_arxiv_2601_19592.span t (-1) ↑A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_pair",
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.shift",
+        "Proof_S_arxiv_2601_19592.shift_zero",
+        "Proof_S_arxiv_2601_19592.span"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.span_zero",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (t : G) (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)),\n  ↑(A * Proof_S_arxiv_2601_19592.pair t ^ 3) = Proof_S_arxiv_2601_19592.span t 0 ↑A",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_pair",
+        "Proof_S_arxiv_2601_19592.mem_shift",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.shift",
+        "Proof_S_arxiv_2601_19592.shift_zero",
+        "Proof_S_arxiv_2601_19592.span"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.sub_pow",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G))\n  {n m : ℕ}, n ≤ m → ↑(A ^ n) ⊆ ↑(A ^ m)",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_mul_l"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.torsion_bad_col",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x y : G),\n  0 < orderOf x →\n    0 < orderOf y →\n      Proof_S_arxiv_2601_19592.pullback f (x * y) ≠\n          Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y →\n        ∃ j,\n          2 ≤ j ∧\n            j < orderOf y ∧\n              Proof_S_arxiv_2601_19592.pullback f (x * y) =\n                Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y ^ j",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.cycle_positive",
+        "Proof_S_arxiv_2601_19592.min_power",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.torsion_column"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.torsion_bad_square",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x y : G),\n  0 < orderOf x →\n    0 < orderOf y →\n      Proof_S_arxiv_2601_19592.pullback f (x * y) ≠\n          Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y →\n        x ^ 2 * y ^ 2 = 1",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.mem_power_subgroup",
+        "Proof_S_arxiv_2601_19592.pull_inv",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.torsion_bad_square_one_side"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.torsion_bad_square_one_side",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x y : G),\n  0 < orderOf x →\n    0 < orderOf y →\n      Proof_S_arxiv_2601_19592.pullback f (x * y) ≠\n          Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y →\n        ∃ r, 2 ≤ r ∧ x ^ r = (y ^ 2)⁻¹ ∧ ∀ (i : ℕ), 0 < i → x ^ i ∈ Subgroup.zpowers y → r ≤ i",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.cycle_positive",
+        "Proof_S_arxiv_2601_19592.failure_nocyclic",
+        "Proof_S_arxiv_2601_19592.grid_identity",
+        "Proof_S_arxiv_2601_19592.mem_grid",
+        "Proof_S_arxiv_2601_19592.mem_mul_r",
+        "Proof_S_arxiv_2601_19592.mem_pair_pow",
+        "Proof_S_arxiv_2601_19592.mem_power_subgroup",
+        "Proof_S_arxiv_2601_19592.min_power",
+        "Proof_S_arxiv_2601_19592.mul_mem_iff",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_mem",
+        "Proof_S_arxiv_2601_19592.pow_idx_inj",
+        "Proof_S_arxiv_2601_19592.pull_cyclic_mem",
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_inv",
+        "Proof_S_arxiv_2601_19592.pull_order",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec",
+        "Proof_S_arxiv_2601_19592.torsion_bad_col",
+        "Proof_S_arxiv_2601_19592.torsion_column"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.torsion_column",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Group H] [inst_3 : DecidableEq H]\n  (f : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G) ≃* ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid H)) (x y : G),\n  0 < orderOf y →\n    ∀ (r s : ℕ),\n      0 < r →\n        x ^ r = y ^ s →\n          (∀ (i : ℕ), 0 < i → x ^ i ∈ Subgroup.zpowers y → r ≤ i) →\n            Proof_S_arxiv_2601_19592.pullback f (x * y) ≠\n                Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y →\n              ∃ j,\n                2 ≤ j ∧\n                  j < orderOf y ∧\n                    Proof_S_arxiv_2601_19592.pullback f (x * y) =\n                      Proof_S_arxiv_2601_19592.pullback f x * Proof_S_arxiv_2601_19592.pullback f y ^ j",
+      "deps": [
+        "Proof_S_arxiv_2601_19592.failure_nocyclic",
+        "Proof_S_arxiv_2601_19592.grid_identity",
+        "Proof_S_arxiv_2601_19592.mem_cycle",
+        "Proof_S_arxiv_2601_19592.mem_grid",
+        "Proof_S_arxiv_2601_19592.mem_mul_l",
+        "Proof_S_arxiv_2601_19592.mem_mul_r",
+        "Proof_S_arxiv_2601_19592.mem_pair_mul",
+        "Proof_S_arxiv_2601_19592.mem_power_subgroup",
+        "Proof_S_arxiv_2601_19592.pair",
+        "Proof_S_arxiv_2601_19592.pair_cycle_eq",
+        "Proof_S_arxiv_2601_19592.pair_mem",
+        "Proof_S_arxiv_2601_19592.pull_cyclic_mem",
+        "Proof_S_arxiv_2601_19592.pull_inj",
+        "Proof_S_arxiv_2601_19592.pull_order",
+        "Proof_S_arxiv_2601_19592.pull_pow",
+        "Proof_S_arxiv_2601_19592.pullback",
+        "Proof_S_arxiv_2601_19592.pullback_spec"
+      ]
+    },
+    {
+      "id": "Proof_S_arxiv_2601_19592.val_pow",
+      "kind": "theorem",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (A : ↥(OMA.S_arxiv_2601_19592.reducedPowerMonoid G)) (n : ℕ),\n  ↑(A ^ n) = ↑A ^ n",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CancelMonoid.toLeftCancelMonoid",
+    "CancelMonoid.toRightCancelMonoid",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "Disjoint",
+    "Disjoint.mono",
+    "Disjoint.mono_left",
+    "Disjoint.mono_right",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DivInvMonoid",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvMonoid.toZPow",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionMonoid.toInvolutiveInv",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.mulRight",
+    "Equiv.mulRight_symm",
+    "Equiv.ofBijective",
+    "Equiv.symm",
+    "Equiv.toEmbedding",
+    "Equiv.toFun",
+    "Equiv.trans",
+    "EquivLike.coe_symm_apply_apply",
+    "EquivLike.toEquiv",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.elim",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.fintype",
+    "Finset",
+    "Finset.Subset.antisymm",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_eq_two",
+    "Finset.card_erase_of_mem",
+    "Finset.card_image_le",
+    "Finset.card_insert_le",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_map",
+    "Finset.card_pair",
+    "Finset.card_powerset",
+    "Finset.card_range",
+    "Finset.card_singleton",
+    "Finset.card_union_of_disjoint",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.disjoint_left",
+    "Finset.disjoint_union_left",
+    "Finset.empty_mem_powerset",
+    "Finset.equivFin",
+    "Finset.erase",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_subset",
+    "Finset.finite_toSet",
+    "Finset.image",
+    "Finset.insert_eq_of_mem",
+    "Finset.insert_erase",
+    "Finset.insert_idem",
+    "Finset.insert_subset_iff",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instLawfulSingleton",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inv",
+    "Finset.le_sup",
+    "Finset.map",
+    "Finset.mem_erase",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_inv'._simp_2",
+    "Finset.mem_map",
+    "Finset.mem_map_equiv._simp_1",
+    "Finset.mem_mul",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_one._simp_2",
+    "Finset.mem_powerset",
+    "Finset.mem_range",
+    "Finset.mem_sdiff",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union",
+    "Finset.mem_union._simp_1",
+    "Finset.monoid",
+    "Finset.mul",
+    "Finset.mulOneClass",
+    "Finset.ne_of_mem_erase",
+    "Finset.not_subset",
+    "Finset.npow",
+    "Finset.pair_comm",
+    "Finset.powerset",
+    "Finset.range",
+    "Finset.semigroup",
+    "Finset.singleton_subset_iff._simp_1",
+    "Finset.sup",
+    "Finset.union_assoc",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_le_of_injective",
+    "Fintype.card_sum",
+    "Fintype.equivFin",
+    "FunLike",
+    "Function.Embedding",
+    "Function.Embedding.injective",
+    "Function.Embedding.mk",
+    "Function.Embedding.trans",
+    "Function.Injective",
+    "Function.Injective.eq_iff",
+    "Function.Injective.injOn",
+    "Function.Surjective",
+    "Function.instFunLikeEmbedding",
+    "GE.ge",
+    "GT.gt",
+    "Group",
+    "Group.toCancelMonoid",
+    "Group.toDivInvMonoid",
+    "Group.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.ModEq",
+    "Int.add_one_le_of_lt",
+    "Int.casesOn",
+    "Int.decLe",
+    "Int.emod_emod_of_dvd",
+    "Int.emod_lt_of_pos",
+    "Int.emod_nonneg",
+    "Int.emod_zero",
+    "Int.instAdd",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_neg",
+    "Int.mul_sub",
+    "Int.natAbs",
+    "Int.natAbs_mul",
+    "Int.natAbs_natCast",
+    "Int.natAbs_pos",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.neg.match_1",
+    "Int.negOfNat",
+    "Int.negSucc",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveInv.toInv",
+    "IsEmpty.forall_iff._simp_1",
+    "IsOfFinOrder",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulSingleton.insert_empty_eq",
+    "Lean.Grind._simp_1",
+    "Lean.Grind.and_eq_of_eq_false_left",
+    "Lean.Grind.and_eq_of_eq_false_right",
+    "Lean.Grind.and_eq_of_eq_true_left",
+    "Lean.Grind.and_eq_of_eq_true_right",
+    "Lean.Grind.eq_congr",
+    "Lean.Grind.eq_false_of_not_eq_true",
+    "Lean.Grind.eq_true_of_and_eq_true_right",
+    "Lean.Grind.iff_eq",
+    "Lean.Grind.imp_eq_of_eq_true_left",
+    "Lean.Grind.intro_with_eq",
+    "Lean.Grind.not_and",
+    "Lean.Grind.not_eq_of_eq_false",
+    "Lean.Grind.not_eq_of_eq_true",
+    "Lean.Grind.not_eq_prop",
+    "Lean.Grind.not_not",
+    "Lean.Grind.not_or",
+    "Lean.Grind.of_eq_eq_true",
+    "Lean.Grind.or_eq_of_eq_false_left",
+    "Lean.Grind.or_eq_of_eq_false_right",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.emod_ofNat_nonneg",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LeftCancelMonoid.toLeftCancelSemigroup",
+    "LeftCancelMonoid.toMonoid",
+    "LeftCancelSemigroup.toIsLeftCancelMul",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Tactic.Group._zpow_trick",
+    "Mathlib.Tactic.Group._zpow_trick_one'",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.RingNF.int_rawCast_neg",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Max.max",
+    "Membership.mem",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom.map_pow",
+    "MonoidHomClass",
+    "MonoidHomClass.toMulHomClass",
+    "MonoidHomClass.toOneHomClass",
+    "MulEquiv",
+    "MulEquiv.apply_symm_apply",
+    "MulEquiv.injective",
+    "MulEquiv.instEquivLike",
+    "MulEquiv.instMulEquivClass",
+    "MulEquiv.mk",
+    "MulEquiv.symm",
+    "MulEquiv.symm_apply_apply",
+    "MulEquiv.toEquiv",
+    "MulEquivClass.instMonoidHomClass",
+    "MulMemClass.toSemigroup",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.ModEq",
+    "Nat.add_sub_of_le",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.find",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDvd",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_le",
+    "Nat.mod_lt",
+    "Nat.ne_of_gt",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_right_injective",
+    "Nat.pred",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_le_sub_right",
+    "Nat.succ",
+    "Nat.succ_eq_add_one",
+    "Nat.succ_pred_eq_of_pos",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Not",
+    "OMA.S_arxiv_2601_19592.reducedPowerMonoid",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.imp",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "RightCancelMonoid.toRightCancelSemigroup",
+    "RightCancelSemigroup.toIsRightCancelMul",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "SDiff.sdiff",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toMulZeroClass",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Finite",
+    "Set.Finite.mem_toFinset",
+    "Set.Finite.preimage",
+    "Set.Finite.toFinset",
+    "Set.instMembership",
+    "Set.preimage",
+    "SetLike.coe",
+    "SetLike.coe_eq_coe._simp_1",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subgroup",
+    "Subgroup.decidableMemZPowers",
+    "Subgroup.instSetLike",
+    "Subgroup.inv_mem",
+    "Subgroup.mem_zpowers",
+    "Subgroup.mem_zpowers_iff",
+    "Subgroup.mul_mem",
+    "Subgroup.one_mem",
+    "Subgroup.pow_mem",
+    "Subgroup.zpowers",
+    "Submonoid",
+    "Submonoid.instSetLike",
+    "Submonoid.instSubmonoidClass",
+    "Submonoid.mul",
+    "Submonoid.one",
+    "Submonoid.subtype",
+    "Submonoid.toMonoid",
+    "Submonoid.toMulOneClass",
+    "SubmonoidClass",
+    "SubmonoidClass.instPow",
+    "SubmonoidClass.toMulMemClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inr",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "ZPow.toPow",
+    "Zero.toOfNat0",
+    "add_neg_cancel",
+    "add_zero",
+    "and_true",
+    "by_contra",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "dvd_refl._simp_1",
+    "eq_false",
+    "eq_inv_mul_iff_mul_eq",
+    "eq_inv_of_mul_eq_one_left",
+    "eq_inv_of_mul_eq_one_right",
+    "eq_self",
+    "eq_true",
+    "exists_eq_left._simp_1",
+    "false_or",
+    "finCongr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "iff_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instFintypeSum",
+    "instHAdd",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "inv_eq_one",
+    "inv_eq_one._simp_2",
+    "inv_injective",
+    "inv_inv",
+    "inv_mul_cancel",
+    "inv_mul_cancel_left",
+    "inv_mul_cancel_right",
+    "inv_mul_eq_iff_eq_mul",
+    "inv_one",
+    "inv_pow",
+    "ite",
+    "ite_congr",
+    "le_antisymm",
+    "le_max_left",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "le_trans",
+    "left_eq_mul._simp_2",
+    "lt_of_le_of_lt",
+    "lt_self_iff_false._simp_1",
+    "map_mul",
+    "map_one",
+    "map_pow",
+    "mul_assoc",
+    "mul_eq_left._simp_2",
+    "mul_eq_one_iff_eq_inv",
+    "mul_eq_right._simp_2",
+    "mul_inv_cancel",
+    "mul_inv_cancel_left",
+    "mul_inv_cancel_right",
+    "mul_inv_eq_iff_eq_mul",
+    "mul_inv_rev",
+    "mul_left_cancel",
+    "mul_left_inj._simp_2",
+    "mul_one",
+    "mul_right_cancel",
+    "mul_zpow_neg_one",
+    "neg_add_cancel",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_or",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_false",
+    "or_self",
+    "or_true",
+    "orderOf",
+    "orderOf_dvd_of_pow_eq_one",
+    "orderOf_eq_one_iff._simp_2",
+    "orderOf_eq_zero_iff._simp_2",
+    "orderOf_inv",
+    "pow_add",
+    "pow_eq_pow_iff_modEq",
+    "pow_inj_iff_of_orderOf_eq_zero",
+    "pow_mod_orderOf",
+    "pow_one",
+    "pow_orderOf_eq_one",
+    "pow_succ",
+    "pow_succ'",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "right_eq_mul._simp_2",
+    "semigroupDvd",
+    "sub_ne_zero",
+    "true_or",
+    "tsub_zero",
+    "zero_add",
+    "zero_dvd_iff._simp_1",
+    "zpow_add",
+    "zpow_add_one",
+    "zpow_eq_zpow_iff_modEq",
+    "zpow_mul",
+    "zpow_natCast",
+    "zpow_neg",
+    "zpow_negSucc",
+    "zpow_neg_one",
+    "zpow_ofNat",
+    "zpow_one_add",
+    "zpow_sub",
+    "zpow_zero"
+  ]
+}
