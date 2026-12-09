@@ -1,0 +1,3345 @@
+{
+  "proofId": "mo-488874",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_mo_488874.Copy",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {E : Type u_2} → OMA.S_mo_488874.Multigraph V E → Type (max u_2 0)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Inner",
+      "kind": "def",
+      "statement": "Type u_3 → ℕ → Type (max u_3 0)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.LobeE",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.LobeV",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Multigraph.degree.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V]\n  (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 → ∀ (c c_1 : E → ℕ), c = c_1 → ∀ (v v_1 : V), v = v_1 → G.degree c v = G_1.degree c_1 v_1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Multigraph.degree_add",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E)\n  (x y : E → ℕ),\n  (∀ (e : E), x e + y e = G.multiplicity e) → ∀ (v : V), G.degree x v + G.degree y v = G.degree G.multiplicity v",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Multigraph.degree_le_max",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) (c : E → ℕ) (v : V), G.degree c v ≤ G.maxDegree c",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Multigraph.degree_pos_of_edge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E)\n  {c : E → ℕ} {e : E}, 0 < c e → 0 < G.degree c (G.source e)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Multigraph.maxDegree.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] {inst_2 : DecidableEq V}\n  [inst_3 : DecidableEq V] (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 → ∀ (c c_1 : E → ℕ), c = c_1 → G.maxDegree c = G_1.maxDegree c_1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Multigraph.maxDegree_pos",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {c : E → ℕ}, (∃ e, 0 < c e) → 0 < G.maxDegree c",
+      "deps": [
+        "OMA.S_mo_488874.Multigraph.degree_le_max",
+        "OMA.S_mo_488874.Multigraph.degree_pos_of_edge"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Multigraph.mk.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} (source source_1 : E → V) (e_source : source = source_1) (target target_1 : E → V)\n  (e_target : target = target_1) (no_loops : ∀ (e : E), source e ≠ target e) (multiplicity multiplicity_1 : E → ℕ),\n  multiplicity = multiplicity_1 →\n    { source := source, target := target, no_loops := no_loops, multiplicity := multiplicity } =\n      { source := source_1, target := target_1, no_loops := ⋯, multiplicity := multiplicity_1 }",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Core",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) →\n          (r : ℕ) → (U : Set (OMA.S_mo_488874.q2 G r)) → SimpleGraph ↑(⊤.deleteVerts U).verts",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Fiber",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → Set (OMA.S_mo_488874.q2 G r) → Set (OMA.S_mo_488874.q2 G r)",
+      "deps": [
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Good",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        {G : OMA.S_mo_488874.Multigraph V E} →\n          {r : ℕ} → {U : Set (OMA.S_mo_488874.q2 G r)} → OMA.S_mo_488874.Normal.q6 G r U → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Good.mk",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Good.mk",
+      "kind": "other",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {c : OMA.S_mo_488874.Normal.q6 G r U},\n  c ∈ (OMA.S_mo_488874.Normal.Core G r U).oddComponents →\n    (∀ (z : OMA.S_mo_488874.Slack G r), ¬OMA.S_mo_488874.Normal.Lives c (Sum.inl (Sum.inr z))) →\n      (∀ (v : V) (i : Fin (r - 2)),\n          OMA.S_mo_488874.Normal.S G r U v → ¬OMA.S_mo_488874.Normal.Lives c (Sum.inr (v, i))) →\n        (∀ (e : OMA.S_mo_488874.Copy G) (b : Bool),\n            OMA.S_mo_488874.Normal.T G r U (OMA.S_mo_488874.q1 G e b) →\n              OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.q1 G e !b) →\n                ¬OMA.S_mo_488874.Normal.Lives c (OMA.S_mo_488874.Normal.real G r e b)) →\n          OMA.S_mo_488874.Normal.Good c",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Good.no_crossing",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {c : OMA.S_mo_488874.Normal.q6 G r U},\n  OMA.S_mo_488874.Normal.Good c →\n    ∀ (e : OMA.S_mo_488874.Copy G) (b : Bool),\n      OMA.S_mo_488874.Normal.T G r U (OMA.S_mo_488874.q1 G e b) →\n        OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.q1 G e !b) →\n          ¬OMA.S_mo_488874.Normal.Lives c (OMA.S_mo_488874.Normal.real G r e b)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Good.no_inner",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {c : OMA.S_mo_488874.Normal.q6 G r U},\n  OMA.S_mo_488874.Normal.Good c →\n    ∀ (v : V) (i : Fin (r - 2)), OMA.S_mo_488874.Normal.S G r U v → ¬OMA.S_mo_488874.Normal.Lives c (Sum.inr (v, i))",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Good.no_slack",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {c : OMA.S_mo_488874.Normal.q6 G r U},\n  OMA.S_mo_488874.Normal.Good c →\n    ∀ (z : OMA.S_mo_488874.Slack G r), ¬OMA.S_mo_488874.Normal.Lives c (Sum.inl (Sum.inr z))",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Good.odd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {c : OMA.S_mo_488874.Normal.q6 G r U},\n  OMA.S_mo_488874.Normal.Good c → c ∈ (OMA.S_mo_488874.Normal.Core G r U).oddComponents",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Index",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → Set (OMA.S_mo_488874.q2 G r) → Type (max 0 u_1 u_2)",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.Lives",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        {G : OMA.S_mo_488874.Multigraph V E} →\n          {r : ℕ} → {U : Set (OMA.S_mo_488874.q2 G r)} → OMA.S_mo_488874.Normal.q6 G r U → OMA.S_mo_488874.q2 G r → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.S",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → Set (OMA.S_mo_488874.q2 G r) → V → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.T",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → Set (OMA.S_mo_488874.q2 G r) → V → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.W",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → Set (OMA.S_mo_488874.q2 G r) → V → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.extra",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        {K : Type u_3} →\n          [DecidableEq K] →\n            (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → (V → K) → K → K → OMA.S_mo_488874.Port G r → ℕ",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q1"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.extra.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {K : Type u_3} {inst_2 : DecidableEq K}\n  [inst_3 : DecidableEq K] (G : OMA.S_mo_488874.Multigraph V E) (r : ℕ) (l l_1 : V → K),\n  l = l_1 →\n    ∀ (a a_1 : K),\n      a = a_1 →\n        ∀ (b b_1 : K),\n          b = b_1 →\n            ∀ (a_2 a_3 : OMA.S_mo_488874.Port G r),\n              a_2 = a_3 → OMA.S_mo_488874.Normal.extra G r l a b a_2 = OMA.S_mo_488874.Normal.extra G r l_1 a_1 b_1 a_3",
+      "deps": [
+        "OMA.S_mo_488874.Normal.extra",
+        "OMA.S_mo_488874.Port"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.flag",
+      "kind": "def",
+      "statement": "Prop → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.home",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        {G : OMA.S_mo_488874.Multigraph V E} →\n          {r : ℕ} →\n            {U : Set (OMA.S_mo_488874.q2 G r)} →\n              3 ≤ r → OMA.S_mo_488874.Normal.q4 G r U → V → Option (OMA.S_mo_488874.Normal.q6 G r U)",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.W",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qt",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.home.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r) (hmin : OMA.S_mo_488874.Normal.q4 G r U) (v v_1 : V),\n  v = v_1 → OMA.S_mo_488874.Normal.home hr hmin v = OMA.S_mo_488874.Normal.home hr hmin v_1",
+      "deps": [
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.q4",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] → (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → Set (OMA.S_mo_488874.q2 G r) → Prop",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.rr",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.q6",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → Set (OMA.S_mo_488874.q2 G r) → Type (max u_1 u_2)",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.q8",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        {G : OMA.S_mo_488874.Multigraph V E} →\n          {r : ℕ} →\n            {U : Set (OMA.S_mo_488874.q2 G r)} →\n              {z : OMA.S_mo_488874.q2 G r} → z ∉ U → ↑(OMA.S_mo_488874.Normal.Fiber G r U)",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Fiber",
+        "OMA.S_mo_488874.TutteLib.mem_del_verts",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.q8.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {z z_1 : OMA.S_mo_488874.q2 G r} (e_z : z = z_1) (h : z ∉ U),\n  OMA.S_mo_488874.Normal.q8 h = OMA.S_mo_488874.Normal.q8 ⋯",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Fiber",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qC",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (i : OMA.S_mo_488874.Normal.Index G r U) (z : OMA.S_mo_488874.Slack G r),\n  OMA.S_mo_488874.Normal.tag hr hm z.fst ≠ OMA.S_mo_488874.block i",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Good.no_slack",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qf",
+        "OMA.S_mo_488874.Normal.qi",
+        "OMA.S_mo_488874.Normal.qj",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qD",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] {K : Type u_3} [inst_1 : DecidableEq K]\n  (G : OMA.S_mo_488874.Multigraph V E) (l : V → K) (a b : K),\n  #{p | l (OMA.S_mo_488874.q1 G p.1 p.2) = a ∧ l (OMA.S_mo_488874.q1 G p.1 !p.2) = b} = OMA.S_mo_488874.qa G l a b",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Normal.qL",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qL",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] {K : Type u_3} [inst_1 : DecidableEq K]\n  (G : OMA.S_mo_488874.Multigraph V E) (l : V → K) (a b : K),\n  ∑ p,\n      OMA.S_mo_488874.pt a (l (OMA.S_mo_488874.q1 G p.1 p.2)) *\n        OMA.S_mo_488874.pt b (l (OMA.S_mo_488874.q1 G p.1 !p.2)) =\n    OMA.S_mo_488874.qa G l a b",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.pt.congr_simp",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q7",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qN",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (v : V),\n  OMA.S_mo_488874.Normal.tag hr hm v = OMA.S_mo_488874.q0 ↔ OMA.S_mo_488874.Normal.T G r U v",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qf",
+        "OMA.S_mo_488874.Normal.qj",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qe"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qO",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)},\n  (OMA.S_mo_488874.Normal.Core G r U).oddComponents.ncard ≤\n    Fintype.card (OMA.S_mo_488874.Normal.Index G r U) + (r - 2) * #{v | OMA.S_mo_488874.Normal.S G r U v} +\n        #{p |\n            OMA.S_mo_488874.Normal.T G r U (OMA.S_mo_488874.q1 G p.1 p.2) ∧\n              OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.q1 G p.1 !p.2)} +\n      1",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Good.mk",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qd",
+        "OMA.S_mo_488874.Normal.r6",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qR",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U → ∀ {v : V} {i j : Fin (r - 2)}, Sum.inr (v, i) ∈ U → Sum.inr (v, j) ∈ U",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Fiber",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {p q : OMA.S_mo_488874.Port G r} (hp : Sum.inl p ∉ U) (hq : Sum.inl q ∉ U),\n  OMA.S_mo_488874.qK G r p = OMA.S_mo_488874.qK G r q →\n    (OMA.S_mo_488874.Normal.Core G r U).Reachable (OMA.S_mo_488874.Normal.q8 hp) (OMA.S_mo_488874.Normal.q8 hq)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qf",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r) (hmin : OMA.S_mo_488874.Normal.q4 G r U) {v : V}\n  {c : OMA.S_mo_488874.Normal.q6 G r U},\n  OMA.S_mo_488874.Normal.home hr hmin v = some c → OMA.S_mo_488874.Normal.W G r U v",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.W",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qt",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qi",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r) (hmin : OMA.S_mo_488874.Normal.q4 G r U)\n  {p : OMA.S_mo_488874.Port G r},\n  OMA.S_mo_488874.Normal.W G r U (OMA.S_mo_488874.owner G r p) →\n    ∀ (c : OMA.S_mo_488874.Normal.q6 G r U),\n      OMA.S_mo_488874.Normal.Lives c (Sum.inl p) ↔\n        OMA.S_mo_488874.Normal.home hr hmin (OMA.S_mo_488874.owner G r p) = some c",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.W",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qk",
+        "OMA.S_mo_488874.Normal.qt",
+        "OMA.S_mo_488874.Normal.r0",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (v : V) (i : OMA.S_mo_488874.Normal.Index G r U),\n  OMA.S_mo_488874.Normal.tag hr hm v = OMA.S_mo_488874.block i ↔ OMA.S_mo_488874.Normal.home hr hm v = some ↑i",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qe"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qk",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {z w : OMA.S_mo_488874.q2 G r} (hz : z ∉ U) (hw : w ∉ U),\n  (OMA.S_mo_488874.Normal.Core G r U).Reachable (OMA.S_mo_488874.Normal.q8 hz) (OMA.S_mo_488874.Normal.q8 hw) →\n    ∀ (c : OMA.S_mo_488874.Normal.q6 G r U), OMA.S_mo_488874.Normal.Lives c z ↔ OMA.S_mo_488874.Normal.Lives c w",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.ql",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U →\n    ∀ (e : OMA.S_mo_488874.Copy G) (b : Bool),\n      OMA.S_mo_488874.Normal.real G r e b ∉ U ↔ ¬OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.q1 G e b)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.r0",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.Normal.rs",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qt",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U →\n    ∀ {v : V}, ¬OMA.S_mo_488874.Normal.T G r U v → ∀ (i : Fin (r - 2)), Sum.inr (v, i) ∉ U",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.qR",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.qw",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (i : OMA.S_mo_488874.Normal.Index G r U)\n  (a : OMA.S_mo_488874.Part (OMA.S_mo_488874.Normal.Index G r U)),\n  a ≠ OMA.S_mo_488874.q3 →\n    a ≠ OMA.S_mo_488874.q0 →\n      a ≠ OMA.S_mo_488874.block i →\n        OMA.S_mo_488874.qa G (OMA.S_mo_488874.Normal.tag hr hm) (OMA.S_mo_488874.block i) a = 0",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qD",
+        "OMA.S_mo_488874.Normal.rf",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.r0",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U →\n    ∀ {p : OMA.S_mo_488874.Port G r}, OMA.S_mo_488874.Normal.W G r U (OMA.S_mo_488874.owner G r p) → Sum.inl p ∉ U",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Fiber",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.W",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qd",
+        "OMA.S_mo_488874.Normal.rb",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.r5",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {H : SimpleGraph V} {P : V → Prop},\n  (∀ (a b : V), H.Adj a b → P a → P b) → ∀ {a b : V}, H.connectedComponentMk a = H.connectedComponentMk b → P a → P b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.r6",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} {X : Type u_3} (s : Finset X) (node : X → OMA.S_mo_488874.q2 G r),\n  {c | ∃ x ∈ s, OMA.S_mo_488874.Normal.Lives c (node x)}.ncard ≤ #s",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.r8",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U →\n    ∀ {e : OMA.S_mo_488874.Copy G} {b : Bool},\n      ¬OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.q1 G e b) →\n        ¬OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.q1 G e !b) →\n          ∀ (c : OMA.S_mo_488874.Normal.q6 G r U),\n            OMA.S_mo_488874.Normal.Lives c (OMA.S_mo_488874.Normal.real G r e b) ↔\n              OMA.S_mo_488874.Normal.Lives c (OMA.S_mo_488874.Normal.real G r e !b)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qd",
+        "OMA.S_mo_488874.Normal.qk",
+        "OMA.S_mo_488874.Normal.ql",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.r9",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U),\n  G.maxDegree G.multiplicity ≤ r →\n    ∀ (i : OMA.S_mo_488874.Normal.Index G r U) {v : V},\n      OMA.S_mo_488874.Normal.tag hr hm v = OMA.S_mo_488874.block i → G.degree G.multiplicity v = r",
+      "deps": [
+        "OMA.S_mo_488874.Multigraph.degree_le_max",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.qC",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rA",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U →\n    ∀ {e : OMA.S_mo_488874.Copy G},\n      (∀ (b : Bool), OMA.S_mo_488874.Normal.T G r U (OMA.S_mo_488874.q1 G e b)) →\n        ∀ {c : OMA.S_mo_488874.Normal.q6 G r U} {b : Bool},\n          OMA.S_mo_488874.Normal.Lives c (OMA.S_mo_488874.Normal.real G r e b) →\n            c ∉ (OMA.S_mo_488874.Normal.Core G r U).oddComponents",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Fiber",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qd",
+        "OMA.S_mo_488874.Normal.r5",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.Normal.rs",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj",
+        "OMA.S_mo_488874.TutteLib.mem_del_verts",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rB",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (c : OMA.S_mo_488874.Normal.q6 G r U),\n  (ConnectedComponent.supp c).ncard = ∑ z, OMA.S_mo_488874.Normal.flag (OMA.S_mo_488874.Normal.Lives c z)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.flag",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.rb",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rC",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (i : OMA.S_mo_488874.Normal.Index G r U) (p : OMA.S_mo_488874.Port G r),\n  OMA.S_mo_488874.Normal.flag (OMA.S_mo_488874.Normal.Lives (↑i) (Sum.inl p)) =\n    OMA.S_mo_488874.pt (OMA.S_mo_488874.block i) (OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.owner G r p)) +\n      OMA.S_mo_488874.Normal.extra G r (OMA.S_mo_488874.Normal.tag hr hm) OMA.S_mo_488874.q0 (OMA.S_mo_488874.block i) p",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Good.no_slack",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.extra",
+        "OMA.S_mo_488874.Normal.flag",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qC",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.Normal.rl",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rD",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U),\n  G.maxDegree G.multiplicity ≤ r →\n    ∀ (i : OMA.S_mo_488874.Normal.Index G r U),\n      (ConnectedComponent.supp ↑i).ncard =\n        (r + (r - 2)) * OMA.S_mo_488874.q5 (OMA.S_mo_488874.Normal.tag hr hm) (OMA.S_mo_488874.block i) +\n          OMA.S_mo_488874.qa G (OMA.S_mo_488874.Normal.tag hr hm) OMA.S_mo_488874.q0 (OMA.S_mo_488874.block i)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.extra",
+        "OMA.S_mo_488874.Normal.flag",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qL",
+        "OMA.S_mo_488874.Normal.rB",
+        "OMA.S_mo_488874.Normal.rC",
+        "OMA.S_mo_488874.Normal.rJ",
+        "OMA.S_mo_488874.Normal.rP",
+        "OMA.S_mo_488874.Normal.rd",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rE",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U),\n  OMA.S_mo_488874.q5 (OMA.S_mo_488874.Normal.tag hr hm) OMA.S_mo_488874.q3 = #{v | OMA.S_mo_488874.Normal.S G r U v}",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.rc",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.q5"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rF",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U),\n  OMA.S_mo_488874.q5 (OMA.S_mo_488874.Normal.tag hr hm) OMA.S_mo_488874.q0 = #{v | OMA.S_mo_488874.Normal.T G r U v}",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qN",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q5"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rJ",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ},\n  G.maxDegree G.multiplicity ≤ r → ∀ (f : V → ℕ), ∑ p, f (OMA.S_mo_488874.owner G r p) = r * ∑ v, f v",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.qW"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rO",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U),\n  OMA.S_mo_488874.qa G (OMA.S_mo_488874.Normal.tag hr hm) OMA.S_mo_488874.q3 OMA.S_mo_488874.q0 =\n    #{p |\n        OMA.S_mo_488874.Normal.T G r U (OMA.S_mo_488874.q1 G p.1 p.2) ∧\n          OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.q1 G p.1 !p.2)}",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qD",
+        "OMA.S_mo_488874.Normal.qN",
+        "OMA.S_mo_488874.Normal.rc",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qI",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rP",
+      "kind": "theorem",
+      "statement": "∀ {B : Type u_3} [inst : DecidableEq B] (a b : B), OMA.S_mo_488874.Normal.flag (b = a) = OMA.S_mo_488874.pt a b",
+      "deps": [
+        "OMA.S_mo_488874.Normal.flag",
+        "OMA.S_mo_488874.pt"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rQ",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r) (hmin : OMA.S_mo_488874.Normal.q4 G r U)\n  {p q : OMA.S_mo_488874.Port G r},\n  OMA.S_mo_488874.Normal.W G r U (OMA.S_mo_488874.owner G r p) →\n    OMA.S_mo_488874.Normal.W G r U (OMA.S_mo_488874.owner G r q) →\n      OMA.S_mo_488874.qK G r p = OMA.S_mo_488874.qK G r q →\n        OMA.S_mo_488874.Normal.home hr hmin (OMA.S_mo_488874.owner G r p) =\n          OMA.S_mo_488874.Normal.home hr hmin (OMA.S_mo_488874.owner G r q)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.W",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qd",
+        "OMA.S_mo_488874.Normal.qi",
+        "OMA.S_mo_488874.Normal.qk",
+        "OMA.S_mo_488874.Normal.r0",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rb",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} (z : ↑(OMA.S_mo_488874.Normal.Fiber G r U)), ↑z ∉ U",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Fiber",
+        "OMA.S_mo_488874.TutteLib.mem_del_verts",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rc",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (v : V),\n  OMA.S_mo_488874.Normal.tag hr hm v = OMA.S_mo_488874.q3 ↔ OMA.S_mo_488874.Normal.S G r U v",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qf",
+        "OMA.S_mo_488874.Normal.qj",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qe"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (i : OMA.S_mo_488874.Normal.Index G r U) (v : V) (j : Fin (r - 2)),\n  OMA.S_mo_488874.Normal.Lives (↑i) (Sum.inr (v, j)) ↔ OMA.S_mo_488874.Normal.tag hr hm v = OMA.S_mo_488874.block i",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Good.no_inner",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qf",
+        "OMA.S_mo_488874.Normal.qj",
+        "OMA.S_mo_488874.Normal.rk",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.re",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U),\n  G.maxDegree G.multiplicity ≤ r →\n    ∀ (i : OMA.S_mo_488874.Normal.Index G r U),\n      0 < OMA.S_mo_488874.q5 (OMA.S_mo_488874.Normal.tag hr hm) (OMA.S_mo_488874.block i)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.rp",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qn"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.real",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → OMA.S_mo_488874.Copy G → Bool → OMA.S_mo_488874.q2 G r",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rf",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (i : OMA.S_mo_488874.Normal.Index G r U) (e : OMA.S_mo_488874.Copy G)\n  (b : Bool),\n  OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.q1 G e b) = OMA.S_mo_488874.block i →\n    OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.q1 G e !b) ≠ OMA.S_mo_488874.q3 →\n      OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.q1 G e !b) ≠ OMA.S_mo_488874.q0 →\n        OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.q1 G e !b) = OMA.S_mo_488874.block i",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.W",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qN",
+        "OMA.S_mo_488874.Normal.qf",
+        "OMA.S_mo_488874.Normal.qj",
+        "OMA.S_mo_488874.Normal.rQ",
+        "OMA.S_mo_488874.Normal.rc",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qK"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rg",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ},\n  G.maxDegree G.multiplicity ≤ r → ∀ (P : V → Prop), #{p | P (OMA.S_mo_488874.owner G r p)} = r * #{v | P v}",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.qW"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rk",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r) (hmin : OMA.S_mo_488874.Normal.q4 G r U) {v : V},\n  OMA.S_mo_488874.Normal.W G r U v →\n    ∀ (i : Fin (r - 2)) (c : OMA.S_mo_488874.Normal.q6 G r U),\n      OMA.S_mo_488874.Normal.Lives c (Sum.inr (v, i)) ↔ OMA.S_mo_488874.Normal.home hr hmin v = some c",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.W",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qi",
+        "OMA.S_mo_488874.Normal.qk",
+        "OMA.S_mo_488874.Normal.qt",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rl",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (i : OMA.S_mo_488874.Normal.Index G r U) (e : OMA.S_mo_488874.Copy G)\n  (b : Bool),\n  OMA.S_mo_488874.Normal.Lives (↑i) (OMA.S_mo_488874.Normal.real G r e b) ↔\n    OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.q1 G e b) = OMA.S_mo_488874.block i ∨\n      OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.q1 G e b) = OMA.S_mo_488874.q0 ∧\n        OMA.S_mo_488874.Normal.tag hr hm (OMA.S_mo_488874.q1 G e !b) = OMA.S_mo_488874.block i",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Good.no_crossing",
+        "OMA.S_mo_488874.Normal.Good.odd",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.Lives",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.q8",
+        "OMA.S_mo_488874.Normal.qN",
+        "OMA.S_mo_488874.Normal.qf",
+        "OMA.S_mo_488874.Normal.qi",
+        "OMA.S_mo_488874.Normal.qj",
+        "OMA.S_mo_488874.Normal.ql",
+        "OMA.S_mo_488874.Normal.r8",
+        "OMA.S_mo_488874.Normal.rA",
+        "OMA.S_mo_488874.Normal.real",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rm",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)},\n  3 ≤ r →\n    G.maxDegree G.multiplicity ≤ r →\n      (OMA.S_mo_488874.qb G r).IsTutteViolator U → U.ncard + 2 ≤ (OMA.S_mo_488874.Normal.Core G r U).oddComponents.ncard",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Fiber",
+        "OMA.S_mo_488874.Normal.rg",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U),\n  G.maxDegree G.multiplicity ≤ r →\n    ∀ (i : OMA.S_mo_488874.Normal.Index G r U),\n      Odd (OMA.S_mo_488874.qa G (OMA.S_mo_488874.Normal.tag hr hm) (OMA.S_mo_488874.block i) OMA.S_mo_488874.q0)",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Good.odd",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.rD",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qI",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U →\n    ∀ {p : OMA.S_mo_488874.Port G r}, OMA.S_mo_488874.Normal.T G r U (OMA.S_mo_488874.owner G r p) → Sum.inl p ∉ U",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.qd",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.mem_del_verts",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rt",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)},\n  G.maxDegree G.multiplicity ≤ r →\n    OMA.S_mo_488874.Normal.q4 G r U →\n      U.ncard = r * #{v | OMA.S_mo_488874.Normal.S G r U v} + (r - 2) * #{v | OMA.S_mo_488874.Normal.T G r U v}",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.rg",
+        "OMA.S_mo_488874.Normal.rv",
+        "OMA.S_mo_488874.Normal.rx",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rv",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U →\n    ∀ (p : OMA.S_mo_488874.Port G r), Sum.inl p ∈ U ↔ OMA.S_mo_488874.Normal.S G r U (OMA.S_mo_488874.owner G r p)",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.r0",
+        "OMA.S_mo_488874.Normal.rs",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.rx",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ}\n  {U : Set (OMA.S_mo_488874.q2 G r)},\n  OMA.S_mo_488874.Normal.q4 G r U → ∀ (v : V) (i : Fin (r - 2)), Sum.inr (v, i) ∈ U ↔ OMA.S_mo_488874.Normal.T G r U v",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.qR",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.tag",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [Fintype V] →\n      [inst : Fintype E] →\n        [inst_1 : DecidableEq V] →\n          {G : OMA.S_mo_488874.Multigraph V E} →\n            {r : ℕ} →\n              {U : Set (OMA.S_mo_488874.q2 G r)} →\n                3 ≤ r → OMA.S_mo_488874.Normal.q4 G r U → V → OMA.S_mo_488874.Part (OMA.S_mo_488874.Normal.Index G r U)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.home",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qe"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Normal.tag.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {U : Set (OMA.S_mo_488874.q2 G r)} (hr : 3 ≤ r)\n  (hm : OMA.S_mo_488874.Normal.q4 G r U) (v v_1 : V),\n  v = v_1 → OMA.S_mo_488874.Normal.tag hr hm v = OMA.S_mo_488874.Normal.tag hr hm v_1",
+      "deps": [
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.q4",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Part",
+      "kind": "def",
+      "statement": "Type u_1 → Type (max 0 u_1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Port",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} → [Fintype E] → [DecidableEq V] → OMA.S_mo_488874.Multigraph V E → ℕ → Type (max u_2 u_1)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Slack"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Port.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V]\n  (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 → ∀ (r r_1 : ℕ), r = r_1 → OMA.S_mo_488874.Port G r = OMA.S_mo_488874.Port G_1 r_1",
+      "deps": [
+        "OMA.S_mo_488874.Port"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.Slack",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {E : Type u_2} → [Fintype E] → [DecidableEq V] → OMA.S_mo_488874.Multigraph V E → ℕ → Type (max u_1 0)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.Slack.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V]\n  (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 → ∀ (r r_1 : ℕ), r = r_1 → OMA.S_mo_488874.Slack G r = OMA.S_mo_488874.Slack G_1 r_1",
+      "deps": [
+        "OMA.S_mo_488874.Slack"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.del",
+      "kind": "def",
+      "statement": "{W : Type u_1} → (Γ : SimpleGraph W) → (U : Set W) → SimpleGraph ↑(⊤.deleteVerts U).verts",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.del_adj",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} (Γ : SimpleGraph W) {U : Set W} {a b : ↑(⊤.deleteVerts U).verts},\n  (OMA.S_mo_488874.TutteLib.del Γ U).Adj a b ↔ Γ.Adj ↑a ↑b",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.del"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.exists_min_violator",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} (Γ : SimpleGraph W) [Finite W],\n  (∃ U, Γ.IsTutteViolator U) → ∃ U, Γ.IsTutteViolator U ∧ ∀ x ∈ U, ¬OMA.S_mo_488874.TutteLib.rr Γ U x",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.qs",
+        "OMA.S_mo_488874.TutteLib.rr"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.mem_del_verts",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} (Γ : SimpleGraph W) {U : Set W} {a : W}, a ∈ (⊤.deleteVerts U).verts ↔ a ∉ U",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.oddComponents_ncard_eq_of_label",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {L : Type u_2} (H : SimpleGraph X) (φ : X → L) [inst : Fintype X],\n  (∀ (x y : X), H.Adj x y → φ x = φ y) →\n    (∀ (x y : X), φ x = φ y → H.Reachable x y) → H.oddComponents.ncard = #({l ∈ image φ univ | Odd #{x | φ x = l}})",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.qg"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.qZ",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} (Γ : SimpleGraph W) (U : Set W) (x : W), Function.Injective ⇑(OMA.S_mo_488874.TutteLib.rI Γ U x)",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.rI"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.qg",
+      "kind": "theorem",
+      "statement": "∀ {X : Type u_1} {L : Type u_2} (H : SimpleGraph X) (φ : X → L),\n  (∀ (x y : X), H.Adj x y → φ x = φ y) → ∀ {x y : X}, H.Reachable x y → φ x = φ y",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.qs",
+      "kind": "theorem",
+      "statement": "∀ {W : Type u_1} (Γ : SimpleGraph W) [Finite W] (U : Set W),\n  ∀ x ∈ U,\n    (∀ (a b c : ↑(⊤.deleteVerts U).verts),\n        Γ.Adj x ↑a →\n          Γ.Adj x ↑b →\n            Γ.Adj x ↑c →\n              (OMA.S_mo_488874.TutteLib.del Γ U).Reachable a b ∨\n                (OMA.S_mo_488874.TutteLib.del Γ U).Reachable a c ∨ (OMA.S_mo_488874.TutteLib.del Γ U).Reachable b c) →\n      (OMA.S_mo_488874.TutteLib.del Γ U).oddComponents.ncard ≤\n        (OMA.S_mo_488874.TutteLib.del Γ (U \\ {x})).oddComponents.ncard + 1",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj",
+        "OMA.S_mo_488874.TutteLib.qZ",
+        "OMA.S_mo_488874.TutteLib.qg",
+        "OMA.S_mo_488874.TutteLib.rI"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.rI",
+      "kind": "def",
+      "statement": "{W : Type u_1} →\n  (Γ : SimpleGraph W) →\n    (U : Set W) → (x : W) → OMA.S_mo_488874.TutteLib.del Γ U →g OMA.S_mo_488874.TutteLib.del Γ (U \\ {x})",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.del",
+        "OMA.S_mo_488874.TutteLib.del_adj"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.TutteLib.rr",
+      "kind": "def",
+      "statement": "{W : Type u_1} → SimpleGraph W → Set W → W → Prop",
+      "deps": [
+        "OMA.S_mo_488874.TutteLib.del"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.block",
+      "kind": "def",
+      "statement": "{I : Type u_1} → I → OMA.S_mo_488874.Part I",
+      "deps": [
+        "OMA.S_mo_488874.Part"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.complete_formula",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ),\n  match OMA.S_mo_488874.minimum r with\n  | some m => IsLeast (OMA.S_mo_488874.counts r) m\n  | none => OMA.S_mo_488874.counts r = ∅",
+      "deps": [
+        "OMA.S_mo_488874.qp",
+        "OMA.S_mo_488874.r1"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.lobes",
+      "kind": "def",
+      "statement": "(k : ℕ) → OMA.S_mo_488874.Multigraph (OMA.S_mo_488874.LobeV k) (OMA.S_mo_488874.LobeE k)",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.owner",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] → (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → OMA.S_mo_488874.Port G r → V",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q1"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.pt",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [DecidableEq V] → V → V → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.pt.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {inst : DecidableEq V} [inst_1 : DecidableEq V] (v v_1 : V),\n  v = v_1 → ∀ (w w_1 : V), w = w_1 → OMA.S_mo_488874.pt v w = OMA.S_mo_488874.pt v_1 w_1",
+      "deps": [
+        "OMA.S_mo_488874.pt"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q0",
+      "kind": "def",
+      "statement": "{I : Type u_1} → OMA.S_mo_488874.Part I",
+      "deps": [
+        "OMA.S_mo_488874.Part"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q1",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {E : Type u_2} → (G : OMA.S_mo_488874.Multigraph V E) → OMA.S_mo_488874.Copy G → Bool → V",
+      "deps": [
+        "OMA.S_mo_488874.Copy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q2",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} → [Fintype E] → [DecidableEq V] → OMA.S_mo_488874.Multigraph V E → ℕ → Type (max (max u_2 u_1) u_1)",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q2.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V]\n  (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 → ∀ (r r_1 : ℕ), r = r_1 → OMA.S_mo_488874.q2 G r = OMA.S_mo_488874.q2 G_1 r_1",
+      "deps": [
+        "OMA.S_mo_488874.q2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q3",
+      "kind": "def",
+      "statement": "{I : Type u_1} → OMA.S_mo_488874.Part I",
+      "deps": [
+        "OMA.S_mo_488874.Part"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q5",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {K : Type u_3} → [Fintype V] → [DecidableEq K] → (V → K) → K → ℕ",
+      "deps": [
+        "OMA.S_mo_488874.pt"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q5.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {K : Type u_3} [inst : Fintype V] {inst_1 : DecidableEq K} [inst_2 : DecidableEq K] (l l_1 : V → K),\n  l = l_1 → ∀ (a a_1 : K), a = a_1 → OMA.S_mo_488874.q5 l a = OMA.S_mo_488874.q5 l_1 a_1",
+      "deps": [
+        "OMA.S_mo_488874.q5"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q7",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} → {K : Type u_3} → [Fintype E] → [DecidableEq K] → OMA.S_mo_488874.Multigraph V E → (V → K) → K → K → ℕ",
+      "deps": [
+        "OMA.S_mo_488874.pt"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q7.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype E] {inst_1 : DecidableEq K} [inst_2 : DecidableEq K]\n  (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 →\n    ∀ (l l_1 : V → K),\n      l = l_1 →\n        ∀ (a a_1 : K),\n          a = a_1 → ∀ (b b_1 : K), b = b_1 → OMA.S_mo_488874.q7 G l a b = OMA.S_mo_488874.q7 G_1 l_1 a_1 b_1",
+      "deps": [
+        "OMA.S_mo_488874.q7"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.q9",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {a b : ℕ},\n  0 < a →\n    0 < b →\n      G.maxDegree G.multiplicity = a + b →\n        ∀ (x y : E → ℕ),\n          (∀ (e : E), x e + y e = G.multiplicity e) → G.maxDegree x ≤ a → G.maxDegree y ≤ b → ¬G.indecomposable",
+      "deps": [
+        "OMA.S_mo_488874.Multigraph.degree_add",
+        "OMA.S_mo_488874.Multigraph.degree_le_max"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qA",
+      "kind": "def",
+      "statement": "OMA.S_mo_488874.Multigraph (Fin 3) (Fin 3)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.qB",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (c : OMA.S_mo_488874.qy ι) (edges : ℤ),\n  c.degree * ∑ i, c.vertices i + ∑ i, c.rightEdges i ≤ 2 * edges → (c.degree - 1) * (3 * c.degree + 1) ≤ 2 * edges",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.degree",
+        "OMA.S_mo_488874.qy.degree_ge",
+        "OMA.S_mo_488874.qy.rightEdges",
+        "OMA.S_mo_488874.qy.vertices",
+        "OMA.S_mo_488874.r7"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qE",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (c : OMA.S_mo_488874.LobeE k → ℕ) (i : Fin (2 * k)),\n  (OMA.S_mo_488874.lobes k).degree c (some (i, 0)) = c (i, 0) + c (i, 1) + c (i, 2)",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qF",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (c : OMA.S_mo_488874.LobeE k → ℕ) (i : Fin (2 * k)),\n  (OMA.S_mo_488874.lobes k).degree c (some (i, 1)) = c (i, 1) + c (i, 3)",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qG",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (c : OMA.S_mo_488874.LobeE k → ℕ) (i : Fin (2 * k)),\n  (OMA.S_mo_488874.lobes k).degree c (some (i, 2)) = c (i, 2) + c (i, 3)",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qH",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, 0 < k → (OMA.S_mo_488874.lobes k).indecomposable",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.Multigraph.degree_add",
+        "OMA.S_mo_488874.Multigraph.degree_le_max",
+        "OMA.S_mo_488874.Multigraph.maxDegree_pos",
+        "OMA.S_mo_488874.lobes",
+        "OMA.S_mo_488874.qE",
+        "OMA.S_mo_488874.qF",
+        "OMA.S_mo_488874.qG",
+        "OMA.S_mo_488874.qm",
+        "OMA.S_mo_488874.r2",
+        "OMA.S_mo_488874.ro"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qI",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype E] [inst_1 : DecidableEq K]\n  (G : OMA.S_mo_488874.Multigraph V E) (l : V → K) (a b : K), OMA.S_mo_488874.qa G l a b = OMA.S_mo_488874.qa G l b a",
+      "deps": [
+        "OMA.S_mo_488874.q7",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qJ",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_1} [inst : Fintype I] (f : OMA.S_mo_488874.Part I → ℕ),\n  ∑ p, f p = f OMA.S_mo_488874.q3 + f OMA.S_mo_488874.q0 + f OMA.S_mo_488874.qe + ∑ i, f (OMA.S_mo_488874.block i)",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.qe"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qK",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → OMA.S_mo_488874.Port G r → Option (OMA.S_mo_488874.Copy G)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qM",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E)\n  (P : OMA.S_mo_488874.Copy G → Prop) [inst_2 : DecidablePred P] (v : V),\n  #{p | OMA.S_mo_488874.q1 G p.1 p.2 = v ∧ P p.1} = G.degree (fun e => #{i | P ⟨e, i⟩}) v",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.qc"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qP",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) (k : ℕ) (c : OMA.S_mo_488874.qV G k → ℕ) (v : V) (b : Bool),\n  ∑ e,\n      (OMA.S_mo_488874.pt (v, b) (OMA.S_mo_488874.qq G k e) + OMA.S_mo_488874.pt (v, b) (OMA.S_mo_488874.qr G k e)) *\n        c e =\n    G.degree (fun e => ∑ i, c (Sum.inl (⟨e, i⟩, b))) v + ∑ i, c (Sum.inr ⟨v, i⟩)",
+      "deps": [
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.qV",
+        "OMA.S_mo_488874.qc",
+        "OMA.S_mo_488874.qq",
+        "OMA.S_mo_488874.qr"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qQ",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  [inst_3 : Fintype K] [inst_4 : DecidableEq K] (G : OMA.S_mo_488874.Multigraph V E) (l : V → K) (a : K),\n  ∑ b, OMA.S_mo_488874.qa G l a b = ∑ v, OMA.S_mo_488874.pt a (l v) * G.degree G.multiplicity v",
+      "deps": [
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q7",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qc"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qS",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {r : ℕ} (M : (OMA.S_mo_488874.qb G r).Subgraph),\n  M.IsPerfectMatching → ∀ (v : V), #{p | OMA.S_mo_488874.qx G M v p} = r - 2",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qx"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qT",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E) {r : ℕ}\n  (M : (OMA.S_mo_488874.qb G r).Subgraph),\n  M.IsPerfectMatching →\n    ∀ (e : OMA.S_mo_488874.Copy G) (b : Bool),\n      OMA.S_mo_488874.qx G M (OMA.S_mo_488874.q1 G e b) (Sum.inl (e, b)) ↔ ¬OMA.S_mo_488874.qo G M e",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qo",
+        "OMA.S_mo_488874.qx"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qU",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [Fintype V] [inst : Fintype E] [inst_1 : DecidableEq V] (s t : E → V) (k : ℕ),\n  0 < k →\n    (∀ (v : V), ∑ e, (OMA.S_mo_488874.pt v (s e) + OMA.S_mo_488874.pt v (t e)) = 2 * k) →\n      ∃ red,\n        (∀ (e : E), red e ≤ 1) ∧ ∀ (v : V), ∑ e, (OMA.S_mo_488874.pt v (s e) + OMA.S_mo_488874.pt v (t e)) * red e = 2",
+      "deps": [
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.pt.congr_simp",
+        "OMA.S_mo_488874.qu",
+        "OMA.S_mo_488874.rz"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qV",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} → [Fintype E] → [DecidableEq V] → OMA.S_mo_488874.Multigraph V E → ℕ → Type (max u_2 u_1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.qV.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V]\n  (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 → ∀ (k k_1 : ℕ), k = k_1 → OMA.S_mo_488874.qV G k = OMA.S_mo_488874.qV G_1 k_1",
+      "deps": [
+        "OMA.S_mo_488874.qV"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qW",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {r : ℕ},\n  G.maxDegree G.multiplicity ≤ r → ∀ (v : V), #{p | OMA.S_mo_488874.owner G r p = v} = r",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Multigraph.degree_le_max",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.ra"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qX",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {k : ℕ},\n  0 < k →\n    G.maxDegree G.multiplicity ≤ 2 * k →\n      ∃ x y, (∀ (e : E), x e + y e = G.multiplicity e) ∧ G.maxDegree x ≤ 2 ∧ G.maxDegree y ≤ 2 * k - 2",
+      "deps": [
+        "OMA.S_mo_488874.Multigraph.degree.congr_simp",
+        "OMA.S_mo_488874.Multigraph.degree_add",
+        "OMA.S_mo_488874.Multigraph.degree_le_max",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.qP",
+        "OMA.S_mo_488874.qU",
+        "OMA.S_mo_488874.qV",
+        "OMA.S_mo_488874.qq",
+        "OMA.S_mo_488874.qr"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qY",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {k : ℕ}, 2 ≤ k → G.maxDegree G.multiplicity = 2 * k → ¬G.indecomposable",
+      "deps": [
+        "OMA.S_mo_488874.q9",
+        "OMA.S_mo_488874.qX"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qa",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} → {K : Type u_3} → [Fintype E] → [DecidableEq K] → OMA.S_mo_488874.Multigraph V E → (V → K) → K → K → ℕ",
+      "deps": [
+        "OMA.S_mo_488874.q7"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qa.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype E] {inst_1 : DecidableEq K} [inst_2 : DecidableEq K]\n  (G G_1 : OMA.S_mo_488874.Multigraph V E),\n  G = G_1 →\n    ∀ (l l_1 : V → K),\n      l = l_1 →\n        ∀ (a a_1 : K),\n          a = a_1 → ∀ (b b_1 : K), b = b_1 → OMA.S_mo_488874.qa G l a b = OMA.S_mo_488874.qa G_1 l_1 a_1 b_1",
+      "deps": [
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qb",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] → (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → SimpleGraph (OMA.S_mo_488874.q2 G r)",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK",
+        "OMA.S_mo_488874.rN"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qc",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E)\n  (c : E → ℕ) (v : V), G.degree c v = ∑ e, (OMA.S_mo_488874.pt v (G.source e) + OMA.S_mo_488874.pt v (G.target e)) * c e",
+      "deps": [
+        "OMA.S_mo_488874.pt"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qe",
+      "kind": "def",
+      "statement": "{I : Type u_1} → OMA.S_mo_488874.Part I",
+      "deps": [
+        "OMA.S_mo_488874.Part"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qh",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) (f : E → ℕ), G.maxDegree f ≤ ∑ e, f e",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.qm",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (c : OMA.S_mo_488874.LobeE k → ℕ), (OMA.S_mo_488874.lobes k).degree c none = ∑ i, c (i, 0)",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qn",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  [inst_3 : Fintype K] [inst_4 : DecidableEq K] (G : OMA.S_mo_488874.Multigraph V E) (l : V → K) (a : K),\n  ∑ b, OMA.S_mo_488874.qa G l a b ≤ G.maxDegree G.multiplicity * OMA.S_mo_488874.q5 l a",
+      "deps": [
+        "OMA.S_mo_488874.Multigraph.degree_le_max",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qQ",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qo",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) →\n          {r : ℕ} → (OMA.S_mo_488874.qb G r).Subgraph → OMA.S_mo_488874.Copy G → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qp",
+      "kind": "theorem",
+      "statement": "(∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E)\n    {k : ℕ}, 0 < k → G.indecomposable → G.maxDegree G.multiplicity = 2 * k + 1 → 2 * k * (3 * k + 2) ≤ G.edges) →\n  ∀ (r : ℕ),\n    match OMA.S_mo_488874.minimum r with\n    | some m => IsLeast (OMA.S_mo_488874.counts r) m\n    | none => OMA.S_mo_488874.counts r = ∅",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes",
+        "OMA.S_mo_488874.qY",
+        "OMA.S_mo_488874.rH",
+        "OMA.S_mo_488874.rL",
+        "OMA.S_mo_488874.rM",
+        "OMA.S_mo_488874.rj"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qq",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] → (G : OMA.S_mo_488874.Multigraph V E) → (k : ℕ) → OMA.S_mo_488874.qV G k → V × Bool",
+      "deps": [
+        "OMA.S_mo_488874.qV"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qr",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] → (G : OMA.S_mo_488874.Multigraph V E) → (k : ℕ) → OMA.S_mo_488874.qV G k → V × Bool",
+      "deps": [
+        "OMA.S_mo_488874.qV"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qu",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (a : I → J → ℕ) (d : ℕ),\n  0 < d → (∀ (i : I), ∑ j, a i j = d) → (∀ (j : J), ∑ i, a i j = d) → ∃ p, ∀ (i : I), 0 < a i (p i)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.qv",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [Fintype V] →\n      [Fintype E] →\n        [DecidableEq V] →\n          OMA.S_mo_488874.Multigraph V E → ℕ → (I : Type u_3) → [Fintype I] → [DecidableEq I] → Type (max u_1 u_3)",
+      "deps": [
+        "OMA.S_mo_488874.qv.mk"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.deficient",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {I : Type u_3} [inst_3 : Fintype I] [inst_4 : DecidableEq I]\n  (self : OMA.S_mo_488874.qv G r I),\n  2 * OMA.S_mo_488874.q5 self.label OMA.S_mo_488874.q3 + (r - 2) * OMA.S_mo_488874.q5 self.label OMA.S_mo_488874.q0 <\n    OMA.S_mo_488874.qa G self.label OMA.S_mo_488874.q3 OMA.S_mo_488874.q0 + Fintype.card I",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.label"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.label",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype V] →\n      [inst_1 : Fintype E] →\n        [inst_2 : DecidableEq V] →\n          {G : OMA.S_mo_488874.Multigraph V E} →\n            {r : ℕ} →\n              {I : Type u_3} →\n                [inst_3 : Fintype I] → [inst_4 : DecidableEq I] → OMA.S_mo_488874.qv G r I → V → OMA.S_mo_488874.Part I",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.qv"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.mk",
+      "kind": "other",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype V] →\n      [inst_1 : Fintype E] →\n        [inst_2 : DecidableEq V] →\n          {G : OMA.S_mo_488874.Multigraph V E} →\n            {r : ℕ} →\n              {I : Type u_3} →\n                [inst_3 : Fintype I] →\n                  [inst_4 : DecidableEq I] →\n                    (label : V → OMA.S_mo_488874.Part I) →\n                      (∀ (i : I), 0 < OMA.S_mo_488874.q5 label (OMA.S_mo_488874.block i)) →\n                        (∀ (i : I) (v : V), label v = OMA.S_mo_488874.block i → G.degree G.multiplicity v = r) →\n                          (∀ (i : I), OMA.S_mo_488874.qa G label (OMA.S_mo_488874.block i) OMA.S_mo_488874.qe = 0) →\n                            (∀ (i j : I),\n                                j ≠ i →\n                                  OMA.S_mo_488874.qa G label (OMA.S_mo_488874.block i) (OMA.S_mo_488874.block j) = 0) →\n                              (∀ (i : I),\n                                  Odd (OMA.S_mo_488874.qa G label (OMA.S_mo_488874.block i) OMA.S_mo_488874.q0)) →\n                                2 * OMA.S_mo_488874.q5 label OMA.S_mo_488874.q3 +\n                                      (r - 2) * OMA.S_mo_488874.q5 label OMA.S_mo_488874.q0 <\n                                    OMA.S_mo_488874.qa G label OMA.S_mo_488874.q3 OMA.S_mo_488874.q0 + Fintype.card I →\n                                  OMA.S_mo_488874.qv G r I",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qe",
+        "OMA.S_mo_488874.qv"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.no_cross",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {I : Type u_3} [inst_3 : Fintype I] [inst_4 : DecidableEq I]\n  (self : OMA.S_mo_488874.qv G r I) (i j : I),\n  j ≠ i → OMA.S_mo_488874.qa G self.label (OMA.S_mo_488874.block i) (OMA.S_mo_488874.block j) = 0",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.label"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.no_rest",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {I : Type u_3} [inst_3 : Fintype I] [inst_4 : DecidableEq I]\n  (self : OMA.S_mo_488874.qv G r I) (i : I),\n  OMA.S_mo_488874.qa G self.label (OMA.S_mo_488874.block i) OMA.S_mo_488874.qe = 0",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qe",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.label"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.nonempty_block",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {I : Type u_3} [inst_3 : Fintype I] [inst_4 : DecidableEq I]\n  (self : OMA.S_mo_488874.qv G r I) (i : I), 0 < OMA.S_mo_488874.q5 self.label (OMA.S_mo_488874.block i)",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.label"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.odd_right",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {I : Type u_3} [inst_3 : Fintype I] [inst_4 : DecidableEq I]\n  (self : OMA.S_mo_488874.qv G r I) (i : I),\n  Odd (OMA.S_mo_488874.qa G self.label (OMA.S_mo_488874.block i) OMA.S_mo_488874.q0)",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.label"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qv.saturated",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ} {I : Type u_3} [inst_3 : Fintype I] [inst_4 : DecidableEq I]\n  (self : OMA.S_mo_488874.qv G r I) (i : I) (v : V),\n  self.label v = OMA.S_mo_488874.block i → G.degree G.multiplicity v = r",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.label"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qx",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) →\n          {r : ℕ} → (OMA.S_mo_488874.qb G r).Subgraph → V → OMA.S_mo_488874.Port G r → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy",
+      "kind": "other",
+      "statement": "(ι : Type u_1) → [Fintype ι] → Type u_1",
+      "deps": [
+        "OMA.S_mo_488874.qy.mk"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.between",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [inst : Fintype ι] → OMA.S_mo_488874.qy ι → ℤ",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.degree",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [inst : Fintype ι] → OMA.S_mo_488874.qy ι → ℤ",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.degree_ge",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι), 3 ≤ self.degree",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.degree"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.leftCount",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [inst : Fintype ι] → OMA.S_mo_488874.qy ι → ℤ",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.leftEdges",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [inst : Fintype ι] → OMA.S_mo_488874.qy ι → ι → ℤ",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.left_capacity",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι),\n  self.between + ∑ i, self.leftEdges i ≤ self.degree * self.leftCount",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.between",
+        "OMA.S_mo_488874.qy.degree",
+        "OMA.S_mo_488874.qy.leftCount",
+        "OMA.S_mo_488874.qy.leftEdges"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.left_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι) (i : ι), 0 ≤ self.leftEdges i",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.leftEdges"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.mk",
+      "kind": "other",
+      "statement": "{ι : Type u_1} →\n  [inst : Fintype ι] →\n    (degree : ℤ) →\n      3 ≤ degree →\n        (leftCount rightCount between : ℤ) →\n          (vertices leftEdges rightEdges : ι → ℤ) →\n            (∀ (i : ι), 1 ≤ vertices i) →\n              (∀ (i : ι), 0 ≤ leftEdges i) →\n                (∀ (i : ι), 1 ≤ rightEdges i) →\n                  (∀ (i : ι), vertices i = 1 → leftEdges i + rightEdges i = degree) →\n                    (∀ (i : ι), vertices i = 2 → 1 ≤ leftEdges i) →\n                      between + ∑ i, leftEdges i ≤ degree * leftCount →\n                        between + ∑ i, rightEdges i ≤ degree * rightCount →\n                          2 * leftCount + (degree - 2) * rightCount < between + ↑(Fintype.card ι) → OMA.S_mo_488874.qy ι",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.nonempty",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι) (i : ι), 1 ≤ self.vertices i",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.vertices"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.obstruction",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι),\n  2 * self.leftCount + (self.degree - 2) * self.rightCount < self.between + ↑(Fintype.card ι)",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.between",
+        "OMA.S_mo_488874.qy.degree",
+        "OMA.S_mo_488874.qy.leftCount",
+        "OMA.S_mo_488874.qy.rightCount"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.pair_left_edge",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι) (i : ι), self.vertices i = 2 → 1 ≤ self.leftEdges i",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.leftEdges",
+        "OMA.S_mo_488874.qy.vertices"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.rightCount",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [inst : Fintype ι] → OMA.S_mo_488874.qy ι → ℤ",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.rightEdges",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [inst : Fintype ι] → OMA.S_mo_488874.qy ι → ι → ℤ",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.right_capacity",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι),\n  self.between + ∑ i, self.rightEdges i ≤ self.degree * self.rightCount",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.between",
+        "OMA.S_mo_488874.qy.degree",
+        "OMA.S_mo_488874.qy.rightCount",
+        "OMA.S_mo_488874.qy.rightEdges"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.right_pos",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι) (i : ι), 1 ≤ self.rightEdges i",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.rightEdges"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.singleton_boundary",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (self : OMA.S_mo_488874.qy ι) (i : ι),\n  self.vertices i = 1 → self.leftEdges i + self.rightEdges i = self.degree",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.degree",
+        "OMA.S_mo_488874.qy.leftEdges",
+        "OMA.S_mo_488874.qy.rightEdges",
+        "OMA.S_mo_488874.qy.vertices"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qy.vertices",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [inst : Fintype ι] → OMA.S_mo_488874.qy ι → ι → ℤ",
+      "deps": [
+        "OMA.S_mo_488874.qy"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.qz",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V] {I : Type u_3}\n  [inst_3 : Fintype I] [inst_4 : DecidableEq I] {G : OMA.S_mo_488874.Multigraph V E} {r : ℕ},\n  3 ≤ r → G.maxDegree G.multiplicity = r → ∀ (C : OMA.S_mo_488874.qv G r I), (r - 1) * (3 * r + 1) ≤ 2 * G.edges",
+      "deps": [
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.q7",
+        "OMA.S_mo_488874.qB",
+        "OMA.S_mo_488874.qI",
+        "OMA.S_mo_488874.qJ",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qe",
+        "OMA.S_mo_488874.qn",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.deficient",
+        "OMA.S_mo_488874.qv.label",
+        "OMA.S_mo_488874.qv.no_cross",
+        "OMA.S_mo_488874.qv.no_rest",
+        "OMA.S_mo_488874.qv.nonempty_block",
+        "OMA.S_mo_488874.qv.odd_right",
+        "OMA.S_mo_488874.qv.saturated",
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.degree",
+        "OMA.S_mo_488874.qy.mk",
+        "OMA.S_mo_488874.qy.rightEdges",
+        "OMA.S_mo_488874.qy.vertices",
+        "OMA.S_mo_488874.r3",
+        "OMA.S_mo_488874.r4",
+        "OMA.S_mo_488874.rq"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.r1",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {r : ℕ},\n  3 ≤ r → G.indecomposable → G.maxDegree G.multiplicity = r → (r - 1) * (3 * r + 1) ≤ 2 * G.edges",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Normal.Core",
+        "OMA.S_mo_488874.Normal.Good",
+        "OMA.S_mo_488874.Normal.Index",
+        "OMA.S_mo_488874.Normal.S",
+        "OMA.S_mo_488874.Normal.T",
+        "OMA.S_mo_488874.Normal.q6",
+        "OMA.S_mo_488874.Normal.qO",
+        "OMA.S_mo_488874.Normal.qw",
+        "OMA.S_mo_488874.Normal.r9",
+        "OMA.S_mo_488874.Normal.rE",
+        "OMA.S_mo_488874.Normal.rF",
+        "OMA.S_mo_488874.Normal.rO",
+        "OMA.S_mo_488874.Normal.re",
+        "OMA.S_mo_488874.Normal.rm",
+        "OMA.S_mo_488874.Normal.rp",
+        "OMA.S_mo_488874.Normal.rt",
+        "OMA.S_mo_488874.Normal.tag",
+        "OMA.S_mo_488874.Part",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.TutteLib.exists_min_violator",
+        "OMA.S_mo_488874.TutteLib.rr",
+        "OMA.S_mo_488874.block",
+        "OMA.S_mo_488874.q0",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q3",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qa",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qe",
+        "OMA.S_mo_488874.qv",
+        "OMA.S_mo_488874.qv.mk",
+        "OMA.S_mo_488874.qz",
+        "OMA.S_mo_488874.rn"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.r2",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (i : Fin (2 * k)) (j : Fin 3),\n  (OMA.S_mo_488874.lobes k).degree (OMA.S_mo_488874.lobes k).multiplicity (some (i, j)) = 2 * k + 1",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes",
+        "OMA.S_mo_488874.qE",
+        "OMA.S_mo_488874.qF",
+        "OMA.S_mo_488874.qG"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.r3",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  [inst_3 : Fintype K] [inst_4 : DecidableEq K] (G : OMA.S_mo_488874.Multigraph V E) (l : V → K) (a : K) {r : ℕ},\n  (∀ (v : V), l v = a → G.degree G.multiplicity v = r) → ∑ b, OMA.S_mo_488874.qa G l a b = r * OMA.S_mo_488874.q5 l a",
+      "deps": [
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.qQ",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.r4",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq K]\n  (G : OMA.S_mo_488874.Multigraph V E) (l : V → K) (a : K), OMA.S_mo_488874.q5 l a = 1 → OMA.S_mo_488874.qa G l a a = 0",
+      "deps": [
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q5",
+        "OMA.S_mo_488874.q7",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.r7",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (c : OMA.S_mo_488874.qy ι),\n  3 * (c.degree - 1) ≤ ∑ i, c.vertices i ∧ c.degree - 1 ≤ ∑ i, c.rightEdges i",
+      "deps": [
+        "OMA.S_mo_488874.qy",
+        "OMA.S_mo_488874.qy.between",
+        "OMA.S_mo_488874.qy.degree",
+        "OMA.S_mo_488874.qy.degree_ge",
+        "OMA.S_mo_488874.qy.leftCount",
+        "OMA.S_mo_488874.qy.leftEdges",
+        "OMA.S_mo_488874.qy.left_capacity",
+        "OMA.S_mo_488874.qy.left_nonneg",
+        "OMA.S_mo_488874.qy.nonempty",
+        "OMA.S_mo_488874.qy.obstruction",
+        "OMA.S_mo_488874.qy.pair_left_edge",
+        "OMA.S_mo_488874.qy.rightCount",
+        "OMA.S_mo_488874.qy.rightEdges",
+        "OMA.S_mo_488874.qy.right_capacity",
+        "OMA.S_mo_488874.qy.right_pos",
+        "OMA.S_mo_488874.qy.singleton_boundary",
+        "OMA.S_mo_488874.qy.vertices"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rG",
+      "kind": "def",
+      "statement": "OMA.S_mo_488874.Multigraph (Fin 2) Unit",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.rH",
+      "kind": "theorem",
+      "statement": "IsLeast (OMA.S_mo_488874.counts 0) 0",
+      "deps": [
+        "OMA.S_mo_488874.ry"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rK",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E), G.indecomposable → G.maxDegree G.multiplicity = 2 → 3 ≤ G.edges",
+      "deps": [
+        "OMA.S_mo_488874.q9",
+        "OMA.S_mo_488874.qh"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rL",
+      "kind": "theorem",
+      "statement": "IsLeast (OMA.S_mo_488874.counts 1) 1",
+      "deps": [
+        "OMA.S_mo_488874.qh",
+        "OMA.S_mo_488874.rG"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rM",
+      "kind": "theorem",
+      "statement": "IsLeast (OMA.S_mo_488874.counts 2) 3",
+      "deps": [
+        "OMA.S_mo_488874.qA",
+        "OMA.S_mo_488874.rK",
+        "OMA.S_mo_488874.ri"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rN",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype E] →\n      [inst_1 : DecidableEq V] →\n        (G : OMA.S_mo_488874.Multigraph V E) → (r : ℕ) → OMA.S_mo_488874.q2 G r → OMA.S_mo_488874.q2 G r → Prop",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qK"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.ra",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E)\n  (v : V), #{p | OMA.S_mo_488874.q1 G p.1 p.2 = v} = G.degree G.multiplicity v",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.qc"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rh",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : DecidableEq V] (G : OMA.S_mo_488874.Multigraph V E) {r : ℕ}\n  (M : (OMA.S_mo_488874.qb G r).Subgraph) {v : V} {p : OMA.S_mo_488874.Port G r},\n  OMA.S_mo_488874.qx G M v p → OMA.S_mo_488874.owner G r p = v",
+      "deps": [
+        "OMA.S_mo_488874.Inner",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qx"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.ri",
+      "kind": "theorem",
+      "statement": "OMA.S_mo_488874.qA.indecomposable",
+      "deps": [
+        "OMA.S_mo_488874.qA"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rj",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ},\n  0 < k →\n    (OMA.S_mo_488874.lobes k).indecomposable ∧\n      (OMA.S_mo_488874.lobes k).maxDegree (OMA.S_mo_488874.lobes k).multiplicity = 2 * k + 1 ∧\n        (OMA.S_mo_488874.lobes k).edges = 2 * k * (3 * k + 2)",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes",
+        "OMA.S_mo_488874.qH",
+        "OMA.S_mo_488874.ro",
+        "OMA.S_mo_488874.ru"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rn",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V]\n  (G : OMA.S_mo_488874.Multigraph V E) {r : ℕ},\n  3 ≤ r → G.maxDegree G.multiplicity = r → (∃ M, M.IsPerfectMatching) → ¬G.indecomposable",
+      "deps": [
+        "OMA.S_mo_488874.Copy",
+        "OMA.S_mo_488874.Port",
+        "OMA.S_mo_488874.Slack",
+        "OMA.S_mo_488874.owner",
+        "OMA.S_mo_488874.q1",
+        "OMA.S_mo_488874.q2",
+        "OMA.S_mo_488874.q9",
+        "OMA.S_mo_488874.qM",
+        "OMA.S_mo_488874.qS",
+        "OMA.S_mo_488874.qT",
+        "OMA.S_mo_488874.qW",
+        "OMA.S_mo_488874.qb",
+        "OMA.S_mo_488874.qo",
+        "OMA.S_mo_488874.qx",
+        "OMA.S_mo_488874.rh"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.ro",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, 0 < k → (OMA.S_mo_488874.lobes k).maxDegree (OMA.S_mo_488874.lobes k).multiplicity = 2 * k + 1",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.Multigraph.degree_le_max",
+        "OMA.S_mo_488874.lobes",
+        "OMA.S_mo_488874.qm",
+        "OMA.S_mo_488874.r2"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.rq",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {E : Type u_2} {K : Type u_3} [inst : Fintype E] [inst_1 : Fintype K] [inst_2 : DecidableEq K]\n  (G : OMA.S_mo_488874.Multigraph V E) (l : V → K), ∑ a, ∑ b, OMA.S_mo_488874.qa G l a b = 2 * G.edges",
+      "deps": [
+        "OMA.S_mo_488874.pt",
+        "OMA.S_mo_488874.q7",
+        "OMA.S_mo_488874.qa"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.ru",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), (OMA.S_mo_488874.lobes k).edges = 2 * k * (3 * k + 2)",
+      "deps": [
+        "OMA.S_mo_488874.LobeE",
+        "OMA.S_mo_488874.LobeV",
+        "OMA.S_mo_488874.lobes"
+      ]
+    },
+    {
+      "id": "OMA.S_mo_488874.ry",
+      "kind": "def",
+      "statement": "OMA.S_mo_488874.Multigraph (Fin 1) (Fin 0)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_mo_488874.rz",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (v : V), ∑ w, OMA.S_mo_488874.pt v w = 1",
+      "deps": [
+        "OMA.S_mo_488874.pt"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ),\n  match OMA.S_mo_488874.minimum r with\n  | some m => IsLeast (OMA.S_mo_488874.counts r) m\n  | none => OMA.S_mo_488874.counts r = ∅",
+      "deps": [
+        "OMA.S_mo_488874.complete_formula"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddUnits",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.instFinite",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Classical.byContradiction",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_imp._simp_2",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toRing",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.not_not._simp_1",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.sum_comp",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "ExistsUnique",
+    "ExistsUnique.unique",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.elim0",
+    "Fin.fintype",
+    "Fin.instAdd",
+    "Fin.instCommMonoid",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Finite",
+    "Finite.Set.finite_diff",
+    "Finite.Set.finite_union",
+    "Finite.instProd",
+    "Finite.instSigma",
+    "Finite.instSum",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Subtype.fintype",
+    "Finset.all_card_le_biUnion_card_iff_exists_injective",
+    "Finset.biUnion",
+    "Finset.card",
+    "Finset.card_eq_one",
+    "Finset.card_eq_one_iff_existsUnique",
+    "Finset.card_eq_zero",
+    "Finset.card_eq_zero._simp_1",
+    "Finset.card_filter",
+    "Finset.card_filter_add_card_filter_not",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_singleton",
+    "Finset.coe_filter",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_eq_empty_iff._simp_1",
+    "Finset.filter_false",
+    "Finset.filter_true",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.le_sup",
+    "Finset.lt_sup_iff._simp_5",
+    "Finset.mem_biUnion",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.single_le_sum",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_card_fiberwise_eq_card_filter",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_eq_zero_iff._simp_1",
+    "Finset.sum_insert",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_ite_irrel",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset_of_nonneg",
+    "Finset.sum_mul",
+    "Finset.sum_nonneg",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_subset",
+    "Finset.sup",
+    "Finset.sup_le",
+    "Finset.univ",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.bijective_iff_injective_and_card",
+    "Fintype.card",
+    "Fintype.card_coe",
+    "Fintype.card_fin",
+    "Fintype.card_prod",
+    "Fintype.card_sigma",
+    "Fintype.card_subtype",
+    "Fintype.card_sum",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "Fintype.sum_bool",
+    "Fintype.sum_option",
+    "Fintype.sum_prod_type",
+    "Fintype.sum_sigma",
+    "Fintype.sum_sum_type",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Injective.eq_iff",
+    "Function.Injective.injOn",
+    "GT.gt",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeast",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedRing.toPosMulMono",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LT.lt",
+    "LT.lt.ne'",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.cons_val_fin_one",
+    "Matrix.cons_val_succ",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_comm",
+    "Nat.add_le_add",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul",
+    "Nat.add_sub_cancel",
+    "Nat.add_sub_of_le",
+    "Nat.add_zero",
+    "Nat.card",
+    "Nat.card_coe_set_eq",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_le_card_of_injective",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_sub",
+    "Nat.cast_sum._simp_1",
+    "Nat.cast_tsub",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.eq_zero_of_le_zero",
+    "Nat.even_iff",
+    "Nat.exists_eq_add_of_le",
+    "Nat.find",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommMonoidWithOne",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDecidablePredOdd",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instIsCancelMulZero",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le",
+    "Nat.le.casesOn",
+    "Nat.le.refl",
+    "Nat.le.step",
+    "Nat.le_of_lt",
+    "Nat.le_of_mul_le_mul_right",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_assoc",
+    "Nat.mul_div_cancel",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_one",
+    "Nat.mul_zero",
+    "Nat.not_odd_iff_even",
+    "Nat.odd_iff",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.succ",
+    "Nat.unique_addUnits",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Not",
+    "OMA.S_mo_488874.Multigraph",
+    "OMA.S_mo_488874.Multigraph.degree",
+    "OMA.S_mo_488874.Multigraph.edges",
+    "OMA.S_mo_488874.Multigraph.indecomposable",
+    "OMA.S_mo_488874.Multigraph.maxDegree",
+    "OMA.S_mo_488874.Multigraph.mk",
+    "OMA.S_mo_488874.Multigraph.multiplicity",
+    "OMA.S_mo_488874.Multigraph.no_loops",
+    "OMA.S_mo_488874.Multigraph.source",
+    "OMA.S_mo_488874.Multigraph.target",
+    "OMA.S_mo_488874.counts",
+    "OMA.S_mo_488874.main.match_1",
+    "OMA.S_mo_488874.minimum",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.pos",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.decidableNoneEq",
+    "Option.instDecidableEq",
+    "Option.none",
+    "Option.some",
+    "Option.some.inj",
+    "Option.some.injEq",
+    "Option.some_injective",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PUnit.casesOn",
+    "PUnit.fintype",
+    "PUnit.unit",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.instSubsingleton",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "RelHom.instFunLike",
+    "RelHom.mk",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.InjOn",
+    "Set.Subsingleton",
+    "Set.compl_eq_univ_sdiff",
+    "Set.decidableSetOf",
+    "Set.decidableUnion",
+    "Set.eq_empty_iff_forall_notMem",
+    "Set.ext",
+    "Set.fintype",
+    "Set.image",
+    "Set.instCompl",
+    "Set.instEmptyCollection",
+    "Set.instInsert",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSDiff",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.mem_image",
+    "Set.mem_insert_iff",
+    "Set.mem_insert_iff._simp_1",
+    "Set.mem_sdiff._simp_1",
+    "Set.mem_singleton_iff",
+    "Set.mem_singleton_iff._simp_1",
+    "Set.mem_univ._simp_1",
+    "Set.ncard",
+    "Set.ncard_add_ncard_compl",
+    "Set.ncard_coe_finset",
+    "Set.ncard_image_of_injective",
+    "Set.ncard_insert_of_notMem",
+    "Set.ncard_le_ncard",
+    "Set.ncard_le_ncard_of_injOn",
+    "Set.ncard_le_one_iff_subsingleton",
+    "Set.ncard_pair",
+    "Set.ncard_sdiff_singleton_add_one",
+    "Set.ncard_union_le",
+    "Set.ofPred",
+    "Set.toFinite",
+    "Set.two_lt_ncard_iff",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instDecidableEqSigma",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Adj.symm",
+    "SimpleGraph.ConnectedComponent",
+    "SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj",
+    "SimpleGraph.ConnectedComponent.exact",
+    "SimpleGraph.ConnectedComponent.ind",
+    "SimpleGraph.ConnectedComponent.instFinite",
+    "SimpleGraph.ConnectedComponent.lift",
+    "SimpleGraph.ConnectedComponent.map",
+    "SimpleGraph.ConnectedComponent.map_mk",
+    "SimpleGraph.ConnectedComponent.mem_supp_iff",
+    "SimpleGraph.ConnectedComponent.sound",
+    "SimpleGraph.ConnectedComponent.supp",
+    "SimpleGraph.Hom",
+    "SimpleGraph.IsTutteViolator",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.refl",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.Subgraph",
+    "SimpleGraph.Subgraph.Adj",
+    "SimpleGraph.Subgraph.Adj.symm",
+    "SimpleGraph.Subgraph.IsPerfectMatching",
+    "SimpleGraph.Subgraph.adj_sub",
+    "SimpleGraph.Subgraph.coe",
+    "SimpleGraph.Subgraph.coe_adj_sub",
+    "SimpleGraph.Subgraph.deleteVerts",
+    "SimpleGraph.Subgraph.deleteVerts_adj",
+    "SimpleGraph.Subgraph.induce_verts",
+    "SimpleGraph.Subgraph.instDecidableRel_deleteVerts_adj",
+    "SimpleGraph.Subgraph.instTop",
+    "SimpleGraph.Subgraph.isPerfectMatching_iff",
+    "SimpleGraph.Subgraph.verts",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.IsPath",
+    "SimpleGraph.Walk.rec",
+    "SimpleGraph.connectedComponentMk",
+    "SimpleGraph.instFintypeConnectedComponent",
+    "SimpleGraph.mk",
+    "SimpleGraph.oddComponents",
+    "SimpleGraph.odd_ncard_oddComponents",
+    "SimpleGraph.tutte",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Irrefl",
+    "Std.Irrefl.mk",
+    "Std.Symm",
+    "Std.Symm.mk",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.prop",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.inl",
+    "Sum.inl.inj",
+    "Sum.inl.injEq",
+    "Sum.inl_injective",
+    "Sum.inr",
+    "Sum.inr.inj",
+    "Sum.inr.injEq",
+    "Top.top",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Unit.unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "add_assoc",
+    "add_comm",
+    "add_mul",
+    "add_tsub_cancel_left",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "binderNameHint",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "dite_not",
+    "eq_comm",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_false._simp_1",
+    "false_and",
+    "false_or",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_of_false",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableEqSum",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeOption",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedTrue",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "instTransEq_1",
+    "ite",
+    "ite.congr_simp",
+    "ite_add_zero",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_mul",
+    "ite_self",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_refl",
+    "le_trans",
+    "lowerBounds",
+    "lt_of_not_ge",
+    "lt_self_iff_false._simp_1",
+    "mul_add",
+    "mul_comm",
+    "mul_eq_mul_left_iff._simp_1",
+    "mul_eq_mul_right_iff._simp_1",
+    "mul_eq_zero._simp_1",
+    "mul_ite",
+    "mul_le_mul_of_nonneg_left",
+    "mul_nonneg",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "trivial",
+    "true_and",
+    "true_or",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}
