@@ -227,6 +227,8 @@ describe('build', () => {
       const why = o.slice(o.indexOf('Why this is new'), o.indexOf('From LeftToSolve'));
       expect(why).toContain('The reviewer explains why this is new');
       expect(why).toContain('&lt;b&gt;here&lt;/b&gt;');
+      // Typed math in the note is shown as math: sub- and superscripts, comparison symbols.
+      expect(why).toContain('M<sub>n</sub> with P<sup>T</sup> ≤ 1');
       // A long note shows its opening; the rest is one click away, in a <details>.
       expect(why).toMatch(/<details class="why-full"/);
       expect(why).toContain("Read the reviewer’s full note");

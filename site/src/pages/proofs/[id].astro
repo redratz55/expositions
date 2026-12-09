@@ -4,7 +4,7 @@ import LeanBlock from '../../components/LeanBlock.astro';
 import PartActions from '../../components/PartActions.astro';
 import CommandBox from '../../components/CommandBox.astro';
 import { board, DESK_URL, isHttpUrl, proofs } from '../../lib/data';
-import { noteExcerpt } from '../../lib/note';
+import { noteExcerpt, noteMathHtml } from '../../lib/note';
 import { BIG_GRAPH, graphHeight } from '../../lib/graph';
 import { groupParts, partGraph } from '../../lib/parts';
 import { provenance, ratedText } from '../../lib/contributors';
@@ -131,11 +131,11 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
     <aside style="flex:1 1 360px;max-width:420px;min-width:0;display:flex;flex-direction:column;gap:28px">
       <div style="padding:20px 22px;background:var(--success-tint);color:#1F2E23">
         <h2 style="margin:0 0 8px;font-family:var(--font-display);font-weight:600;font-size:22px">Why this is new</h2>
-        {reviewerNote && !noteShort!.cut && <p class="why-note">{reviewerNote}</p>}
+        {reviewerNote && !noteShort!.cut && <p class="why-note" set:html={noteMathHtml(reviewerNote)} />}
         {reviewerNote && noteShort!.cut && (
           <details class="why-full">
-            <summary><span class="why-note">{noteShort!.text}</span> <span class="ui why-more">Read the reviewer’s full note</span></summary>
-            <p class="why-note">{reviewerNote}</p>
+            <summary><span class="why-note" set:html={noteMathHtml(noteShort!.text)} /> <span class="ui why-more">Read the reviewer’s full note</span></summary>
+            <p class="why-note" set:html={noteMathHtml(reviewerNote)} />
           </details>
         )}
         {notes.map((n) => <p style="margin:0 0 10px;font-size:16px;line-height:1.6;overflow-wrap:anywhere">{n}</p>)}
@@ -309,6 +309,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
   .simplify > summary:hover h2 { color: var(--ink); }
   .simplify[open] > summary { margin-bottom: 10px; }
   .why-note { display: block; margin: 0 0 12px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+  .why-note sub, .why-note sup { font-size: 0.75em; line-height: 0; }
   .why-full > summary { list-style: none; cursor: pointer; }
   .why-full > summary::-webkit-details-marker { display: none; }
   .why-full > summary .why-note { margin-bottom: 6px; }
