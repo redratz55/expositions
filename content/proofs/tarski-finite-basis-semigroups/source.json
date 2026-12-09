@@ -1,0 +1,26 @@
+{
+  "id": "tarski-finite-basis-semigroups",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "a4e10c75eff962e92a870b2acc40b2b39c11505f"
+  },
+  "proofPath": "proofs/tarski-finite-basis-semigroups.lean",
+  "statementPath": "statements/tarski-finite-basis-semigroups.lean",
+  "verdict": {
+    "status": "confirmed",
+    "pr": 29945,
+    "reviewed": "2026-11-28",
+    "evidence": [
+      "https://czupor.me/research/finite-semigroup-identity-bases/",
+      "https://arxiv.org/html/2602.18805",
+      "https://lefttosolve.com/p/tarski-finite-basis-semigroups",
+      "https://github.com/AbelCz/finite-semigroup-identity-bases",
+      "https://doi.org/10.5281/zenodo.24567351",
+      "https://arxiv.org/pdf/2602.18805",
+      "https://arxiv.org/pdf/2610.02500",
+      "https://arxiv.org/pdf/1911.05817"
+    ],
+    "note": "Major claim: no partial recursive procedure decides finite basedness of finite semigroup tables (Volkov 2001 Problem 2.1; still listed open in 2026 surveys, e.g. arXiv:2602.18805, Araujo et al. arXiv:2610.02500). The statement reads faithfully: semigroup tables, identities as magma terms with Holds over all assignments, Entails as equational consequence over all magmas (associativity is itself an identity of T), Partrec on tables. The 20k-line proof is the PR author's (Abel Czupor) own Turing-machine-to-finite-monoid reduction, which he published on his website on 26 Nov 2026 asking for review; no earlier proof by anyone else found. Lean settles correctness given the statement; independent human review of the reduction is still pending. Second review: At origin/main 9c65461c4, I compiled proofs/tarski-finite-basis-semigroups.lean (19,797 lines, merged in #29945 and fixed in 6b9bc6d59) together with the catalogue statement, using Lean v4.33.1 and the site's Mathlib build. It compiled with no errors. `#print axioms OMA.solution` gives only [propext, Classical.choice, Quot.sound]. A root-namespace guard (example : type_of% @_root_.OMA.S_tarski_finite_basis_semigroups.main := _root_.OMA.solution) also passed. The file contains no sorry, axiom, opaque, implemented_by, native_decide, extern or set_option. It assumes no external theorem: halting undecidability is proved inside the file by a diagonal argument (P455EffectiveMachine.no_self_decider), and Computable functions are linked to its machine model through Mathlib's TM2/Partrec compiler. McKenzie's theorem and tiling results are not used. The statement is faithful. FinitelyBased means a finite list R of binary-term identities whose semantic consequences over all magmas in Type are exactly the identities of the table (Birkhoff/completeness; associativity can go in R). Decidability means no Partrec p : List (List ℕ) →. Bool that halts correctly on every IsSemigroupTable (square, entries in range, associative, nonempty). This is the standard promise formulation over a genuine encoding, and it is not restricted to monoids or an extra signature. The images of the reduction happen to be monoids, which only strengthens the result. The problem was open in Volkov's survey and is still listed open in 2026 sources (arXiv 2602.18805, 2610.02500). I found no competing resolution. The manuscript's strategy is mathematically sensible: products of Jackson-style factor monoids of word sets that encode tile rectangles; halting gives isolated identities w0≈w1 that need unboundedly many variables; non-halting gives bounded-rank derivations plus the finite n-variable fragment. Human refereeing of the manuscript is still pending, but the Lean certificate is complete on its own."
+  },
+  "license": "Apache-2.0"
+}
