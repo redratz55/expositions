@@ -1,0 +1,1400 @@
+{
+  "proofId": "mo-314742",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "MorseBits.digitSum_block",
+      "kind": "theorem",
+      "statement": "∀ (a k z : ℕ), z < 2 ^ k → (Nat.digits 2 (a * 2 ^ k + z)).sum = (Nat.digits 2 a).sum + (Nat.digits 2 z).sum",
+      "deps": []
+    },
+    {
+      "id": "MorseBits.normalized_no_carry",
+      "kind": "theorem",
+      "statement": "∀ (a d : ℕ),\n  a % 128 + d < 128 → MorseBits.sTM (a + d) * MorseBits.sTM a = MorseBits.sTM (a % 128 + d) * MorseBits.sTM (a % 128)",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseBits.sTM_block",
+        "MorseBits.sTM_one_or_neg_one"
+      ]
+    },
+    {
+      "id": "MorseBits.row_factor",
+      "kind": "theorem",
+      "statement": "∀ (n k i j e : ℕ),\n  MorseBits.sTM (n * (k + i * 2 ^ e) + j) =\n    MorseBits.sTM (i * n + (n * k + j) / 2 ^ e) * MorseBits.sTM ((n * k + j) % 2 ^ e)",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseBits.sTM_block"
+      ]
+    },
+    {
+      "id": "MorseBits.row_pair",
+      "kind": "theorem",
+      "statement": "∀ (n k e a a' b len : ℕ),\n  (∀ j < n, b ≤ (n * k + j) / 2 ^ e ∧ (n * k + j) / 2 ^ e < b + len) →\n    (a * n + b) % 128 + len ≤ 128 →\n      (a' * n + b) % 128 + len ≤ 128 →\n        (∀ d < len,\n            MorseBits.sTM ((a * n + b) % 128 + d) * MorseBits.sTM ((a * n + b) % 128) =\n              MorseBits.sTM ((a' * n + b) % 128 + d) * MorseBits.sTM ((a' * n + b) % 128)) →\n          (∀ j < n, tm (n * (k + a * 2 ^ e) + j) = tm (n * (k + a' * 2 ^ e) + j)) ∨\n            ∀ j < n, tm (n * (k + a * 2 ^ e) + j) + tm (n * (k + a' * 2 ^ e) + j) = 1",
+      "deps": [
+        "MorseBits.normalized_no_carry",
+        "MorseBits.row_factor",
+        "MorseBits.sTM",
+        "MorseBits.sTM_one_or_neg_one"
+      ]
+    },
+    {
+      "id": "MorseBits.sTM",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseBits.sTM_block",
+      "kind": "theorem",
+      "statement": "∀ (a k z : ℕ), z < 2 ^ k → MorseBits.sTM (a * 2 ^ k + z) = MorseBits.sTM a * MorseBits.sTM z",
+      "deps": [
+        "MorseBits.digitSum_block",
+        "MorseBits.sTM"
+      ]
+    },
+    {
+      "id": "MorseBits.sTM_one_or_neg_one",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), MorseBits.sTM m = 1 ∨ MorseBits.sTM m = -1",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseBits.tm_zero_or_one"
+      ]
+    },
+    {
+      "id": "MorseBits.tm_even_add_odd",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), tm (2 * m) + tm (2 * m + 1) = 1",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseBits.sTM_block"
+      ]
+    },
+    {
+      "id": "MorseBits.tm_zero_or_one",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), tm m = 0 ∨ tm m = 1",
+      "deps": []
+    },
+    {
+      "id": "MorseCover.Hit",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "MorseCover.high",
+        "MorseCover.last",
+        "MorseCover.low",
+        "MorseCover.rows",
+        "MorseCover.shortSign",
+        "MorseCover.start"
+      ]
+    },
+    {
+      "id": "MorseCover.all_checked",
+      "kind": "theorem",
+      "statement": "∀ c < 64, MorseCover.rowCheck c = true",
+      "deps": [
+        "MorseCover.rowCheck"
+      ]
+    },
+    {
+      "id": "MorseCover.bits",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseCover.certOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "MorseCover.offsetOK"
+      ]
+    },
+    {
+      "id": "MorseCover.covered",
+      "kind": "theorem",
+      "statement": "∀ {h t r : ℕ},\n  4 ≤ h → h < 8 → t < 16 → r < 128 → r % 2 = 1 → ∃ k l, k < l ∧ l < 32 ∧ MorseCover.Hit h t r k ∧ MorseCover.Hit h t r l",
+      "deps": [
+        "MorseCover.Hit",
+        "MorseCover.all_checked",
+        "MorseCover.certOK",
+        "MorseCover.data",
+        "MorseCover.split_cert"
+      ]
+    },
+    {
+      "id": "MorseCover.data",
+      "kind": "def",
+      "statement": "ℕ → Array ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseCover.high",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseCover.hit_of_ok",
+      "kind": "theorem",
+      "statement": "∀ {h t r k w : ℕ}, MorseCover.offsetOK h t r k w = true → MorseCover.Hit h t r k",
+      "deps": [
+        "MorseCover.Hit",
+        "MorseCover.high",
+        "MorseCover.last",
+        "MorseCover.low",
+        "MorseCover.matchSigns",
+        "MorseCover.offsetOK",
+        "MorseCover.pairOK",
+        "MorseCover.rows",
+        "MorseCover.shortSign",
+        "MorseCover.start"
+      ]
+    },
+    {
+      "id": "MorseCover.last",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseCover.low",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseCover.matchSigns",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "MorseCover.shortSign"
+      ]
+    },
+    {
+      "id": "MorseCover.offsetOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "MorseCover.high",
+        "MorseCover.low",
+        "MorseCover.pairOK"
+      ]
+    },
+    {
+      "id": "MorseCover.pairOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "MorseCover.last",
+        "MorseCover.matchSigns",
+        "MorseCover.rows",
+        "MorseCover.start"
+      ]
+    },
+    {
+      "id": "MorseCover.rowCheck",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "MorseCover.certOK",
+        "MorseCover.data"
+      ]
+    },
+    {
+      "id": "MorseCover.rows",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseCover.shortSign",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "MorseCover.bits"
+      ]
+    },
+    {
+      "id": "MorseCover.shortSign_eq",
+      "kind": "theorem",
+      "statement": "∀ x < 128, MorseCover.shortSign x = MorseBits.sTM x",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseCover.shortSign"
+      ]
+    },
+    {
+      "id": "MorseCover.split_cert",
+      "kind": "theorem",
+      "statement": "∀ {h t r w : ℕ},\n  MorseCover.certOK h t r w = true → ∃ k l, k < l ∧ l < 32 ∧ MorseCover.Hit h t r k ∧ MorseCover.Hit h t r l",
+      "deps": [
+        "MorseCover.Hit",
+        "MorseCover.certOK",
+        "MorseCover.hit_of_ok",
+        "MorseCover.offsetOK"
+      ]
+    },
+    {
+      "id": "MorseCover.start",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert1",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert11",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert13",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert19",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert2",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert23",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert5",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert61",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.cert67",
+      "kind": "def",
+      "statement": "Array ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.exceptional",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  n ∈ {1, 2, 5, 11, 13, 19, 23, 61, 67} → ((Matrix.of fun i j => tm (n * ↑i + ↑j)).det ≠ 0 ↔ n ∈ {2, 11, 13, 19, 23})",
+      "deps": [
+        "MorseExceptions.nonzero11",
+        "MorseExceptions.nonzero13",
+        "MorseExceptions.nonzero19",
+        "MorseExceptions.nonzero2",
+        "MorseExceptions.nonzero23",
+        "MorseExceptions.zero1",
+        "MorseExceptions.zero5",
+        "MorseExceptions.zero61",
+        "MorseExceptions.zero67"
+      ]
+    },
+    {
+      "id": "MorseExceptions.mat",
+      "kind": "def",
+      "statement": "(n : ℕ) → Matrix (Fin n) (Fin n) ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseExceptions.nonzero11",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 11).det ≠ 0",
+      "deps": [
+        "MorseExceptions.cert11",
+        "MorseExceptions.mat",
+        "MorseLinear.det_ne_zero_of_mul_eq_smul_one"
+      ]
+    },
+    {
+      "id": "MorseExceptions.nonzero13",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 13).det ≠ 0",
+      "deps": [
+        "MorseExceptions.cert13",
+        "MorseExceptions.mat",
+        "MorseLinear.det_ne_zero_of_mul_eq_smul_one"
+      ]
+    },
+    {
+      "id": "MorseExceptions.nonzero19",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 19).det ≠ 0",
+      "deps": [
+        "MorseExceptions.cert19",
+        "MorseExceptions.mat",
+        "MorseLinear.det_ne_zero_of_mul_eq_smul_one"
+      ]
+    },
+    {
+      "id": "MorseExceptions.nonzero2",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 2).det ≠ 0",
+      "deps": [
+        "MorseExceptions.cert2",
+        "MorseExceptions.mat",
+        "MorseLinear.det_ne_zero_of_mul_eq_smul_one"
+      ]
+    },
+    {
+      "id": "MorseExceptions.nonzero23",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 23).det ≠ 0",
+      "deps": [
+        "MorseExceptions.cert23",
+        "MorseExceptions.mat",
+        "MorseLinear.det_ne_zero_of_mul_eq_smul_one"
+      ]
+    },
+    {
+      "id": "MorseExceptions.zero1",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 1).det = 0",
+      "deps": [
+        "MorseExceptions.cert1",
+        "MorseExceptions.mat",
+        "MorseLinear.det_zero_of_mulVec"
+      ]
+    },
+    {
+      "id": "MorseExceptions.zero5",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 5).det = 0",
+      "deps": [
+        "MorseExceptions.cert5",
+        "MorseExceptions.mat",
+        "MorseLinear.det_zero_of_mulVec"
+      ]
+    },
+    {
+      "id": "MorseExceptions.zero61",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 61).det = 0",
+      "deps": [
+        "MorseExceptions.cert61",
+        "MorseExceptions.mat",
+        "MorseLinear.det_zero_of_mulVec"
+      ]
+    },
+    {
+      "id": "MorseExceptions.zero67",
+      "kind": "theorem",
+      "statement": "(MorseExceptions.mat 67).det = 0",
+      "deps": [
+        "MorseExceptions.cert67",
+        "MorseExceptions.mat",
+        "MorseLinear.det_zero_of_mulVec"
+      ]
+    },
+    {
+      "id": "MorseLift.array",
+      "kind": "def",
+      "statement": "(n : ℕ) → Matrix (Fin n) (Fin n) ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseLift.large_odd_of_cover",
+      "kind": "theorem",
+      "statement": "(∀ {h t r : ℕ},\n    4 ≤ h →\n      h < 8 → t < 16 → r < 128 → r % 2 = 1 → ∃ k l, k < l ∧ l < 32 ∧ MorseCover.Hit h t r k ∧ MorseCover.Hit h t r l) →\n  ∀ (n : ℕ), 512 ≤ n → n % 2 = 1 → (MorseLift.array n).det = 0",
+      "deps": [
+        "MorseCover.Hit",
+        "MorseLift.array",
+        "MorseLift.lift_hit",
+        "MorseLinear.det_zero_of_pairs",
+        "MorseWindow.Scale",
+        "MorseWindow.Scale.mk",
+        "MorseWindow.choose_scale",
+        "MorseWindow.small_parameters"
+      ]
+    },
+    {
+      "id": "MorseLift.lift_hit",
+      "kind": "theorem",
+      "statement": "∀ {n e h t r k : ℕ},\n  MorseWindow.Scale n (2 ^ e) h t r →\n    k < 32 →\n      MorseCover.Hit h t r k →\n        ∃ i i',\n          i < i' ∧\n            ↑i % 2 ^ e = k ∧\n              ↑i' % 2 ^ e = k ∧\n                ∃ c,\n                  ∀ (j : Fin n),\n                    if c = true then MorseLift.array n i j + MorseLift.array n i' j = 1\n                    else MorseLift.array n i j = MorseLift.array n i' j",
+      "deps": [
+        "MorseBits.row_pair",
+        "MorseBits.sTM",
+        "MorseCover.Hit",
+        "MorseCover.high",
+        "MorseCover.last",
+        "MorseCover.low",
+        "MorseCover.rows",
+        "MorseCover.shortSign",
+        "MorseCover.shortSign_eq",
+        "MorseCover.start",
+        "MorseLift.array",
+        "MorseLift.start_residue",
+        "MorseWindow.Scale",
+        "MorseWindow.Scale.large",
+        "MorseWindow.Scale.residue",
+        "MorseWindow.row_lt",
+        "MorseWindow.start_bounds",
+        "MorseWindow.window"
+      ]
+    },
+    {
+      "id": "MorseLift.start_residue",
+      "kind": "theorem",
+      "statement": "∀ {a r n b : ℕ}, r = n % 128 → MorseCover.start a r b = (a * n + b) % 128",
+      "deps": [
+        "MorseCover.start"
+      ]
+    },
+    {
+      "id": "MorseLinear.det_even_zero",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ → ℤ),\n  (∀ (m : ℕ), t (2 * m) + t (2 * m + 1) = 1) →\n    ∀ (n : ℕ), 4 ≤ n → Even n → (Matrix.of fun i j => t (n * ↑i + ↑j)).det = 0",
+      "deps": [
+        "MorseLinear.det_zero_of_pair_sums"
+      ]
+    },
+    {
+      "id": "MorseLinear.det_ne_zero_of_mul_eq_smul_one",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℤ) (d : ℤ), d ≠ 0 → A * B = d • 1 → A.det ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "MorseLinear.det_zero_of_mulVec",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (x : Fin n → ℤ), x ≠ 0 → A.mulVec x = 0 → A.det = 0",
+      "deps": []
+    },
+    {
+      "id": "MorseLinear.det_zero_of_pair_sums",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (i j k l : Fin n),\n  i ≠ j → k ≠ l → i ≠ k → i ≠ l → (∀ (t : Fin n), A i t + A j t = A k t + A l t) → A.det = 0",
+      "deps": []
+    },
+    {
+      "id": "MorseLinear.det_zero_of_pairs",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (i j k l : Fin n),\n  i ≠ j →\n    k ≠ l →\n      i ≠ k →\n        i ≠ l →\n          ∀ (c d : Bool),\n            (∀ (t : Fin n), if c = true then A i t + A j t = 1 else A i t = A j t) →\n              (∀ (t : Fin n), if d = true then A k t + A l t = 1 else A k t = A l t) → A.det = 0",
+      "deps": [
+        "MorseLinear.det_zero_of_pair_sums"
+      ]
+    },
+    {
+      "id": "MorseOrigin.blockCheck",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "MorseOrigin.unitCheck"
+      ]
+    },
+    {
+      "id": "MorseOrigin.checked_block",
+      "kind": "theorem",
+      "statement": "∀ b < 32, MorseOrigin.blockCheck b = true",
+      "deps": [
+        "MorseOrigin.blockCheck"
+      ]
+    },
+    {
+      "id": "MorseOrigin.comp_row",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  n < 512 →\n    ∀ (i j : Fin n),\n      MorseOrigin.rowWord n ↑i ^^^ MorseOrigin.rowWord n ↑j = MorseOrigin.mask n →\n        ∀ (t : Fin n), tm (n * ↑i + ↑t) + tm (n * ↑j + ↑t) = 1",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseOrigin.mask",
+        "MorseOrigin.rowWord",
+        "MorseOrigin.row_sign",
+        "MorseOrigin.sign"
+      ]
+    },
+    {
+      "id": "MorseOrigin.det_of_small_ok",
+      "kind": "theorem",
+      "statement": "∀ {n w : ℕ}, n < 512 → MorseOrigin.smallOK n w = true → (Matrix.of fun i j => tm (n * ↑i + ↑j)).det = 0",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseLinear.det_zero_of_pair_sums",
+        "MorseOrigin.comp_row",
+        "MorseOrigin.mask",
+        "MorseOrigin.rowWord",
+        "MorseOrigin.row_sign",
+        "MorseOrigin.sign",
+        "MorseOrigin.smallOK"
+      ]
+    },
+    {
+      "id": "MorseOrigin.finite_singular",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n < 512 → n % 2 = 1 → n ∉ {1, 2, 5, 11, 13, 19, 23, 61, 67} → (Matrix.of fun i j => tm (n * ↑i + ↑j)).det = 0",
+      "deps": [
+        "MorseOrigin.checked_block",
+        "MorseOrigin.det_of_small_ok",
+        "MorseOrigin.smallData",
+        "MorseOrigin.smallOK",
+        "MorseOrigin.unitCheck"
+      ]
+    },
+    {
+      "id": "MorseOrigin.mask",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseOrigin.rowWord",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "MorseOrigin.word"
+      ]
+    },
+    {
+      "id": "MorseOrigin.row_sign",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  n < 512 → ∀ (i j : Fin n), MorseOrigin.sign ((MorseOrigin.rowWord n ↑i).testBit ↑j) = MorseBits.sTM (n * ↑i + ↑j)",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseOrigin.rowWord",
+        "MorseOrigin.sign",
+        "MorseOrigin.word",
+        "MorseOrigin.word_sign"
+      ]
+    },
+    {
+      "id": "MorseOrigin.sign",
+      "kind": "def",
+      "statement": "Bool → ℤ",
+      "deps": []
+    },
+    {
+      "id": "MorseOrigin.smallData",
+      "kind": "def",
+      "statement": "Array ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseOrigin.smallOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "MorseOrigin.mask",
+        "MorseOrigin.rowWord"
+      ]
+    },
+    {
+      "id": "MorseOrigin.unitCheck",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "MorseOrigin.smallData",
+        "MorseOrigin.smallOK"
+      ]
+    },
+    {
+      "id": "MorseOrigin.word",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MorseOrigin.word_sign",
+      "kind": "theorem",
+      "statement": "∀ (e x : ℕ), x < 2 ^ e → MorseOrigin.sign ((MorseOrigin.word e).testBit x) = MorseBits.sTM x",
+      "deps": [
+        "MorseBits.sTM",
+        "MorseBits.sTM_block",
+        "MorseOrigin.sign",
+        "MorseOrigin.word"
+      ]
+    },
+    {
+      "id": "MorseWindow.Scale",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "MorseWindow.Scale.mk"
+      ]
+    },
+    {
+      "id": "MorseWindow.Scale.divides",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ}, MorseWindow.Scale n L h t r → 128 ∣ L",
+      "deps": [
+        "MorseWindow.Scale"
+      ]
+    },
+    {
+      "id": "MorseWindow.Scale.fraction",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ}, MorseWindow.Scale n L h t r → t = 16 * (n % L) / L",
+      "deps": [
+        "MorseWindow.Scale"
+      ]
+    },
+    {
+      "id": "MorseWindow.Scale.large",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ}, MorseWindow.Scale n L h t r → 128 ≤ L",
+      "deps": [
+        "MorseWindow.Scale"
+      ]
+    },
+    {
+      "id": "MorseWindow.Scale.mk",
+      "kind": "other",
+      "statement": "∀ {n L h t r : ℕ}, 128 ≤ L → 128 ∣ L → h = n / L → t = 16 * (n % L) / L → r = n % 128 → MorseWindow.Scale n L h t r",
+      "deps": [
+        "MorseWindow.Scale"
+      ]
+    },
+    {
+      "id": "MorseWindow.Scale.quotient",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ}, MorseWindow.Scale n L h t r → h = n / L",
+      "deps": [
+        "MorseWindow.Scale"
+      ]
+    },
+    {
+      "id": "MorseWindow.Scale.residue",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ}, MorseWindow.Scale n L h t r → r = n % 128",
+      "deps": [
+        "MorseWindow.Scale"
+      ]
+    },
+    {
+      "id": "MorseWindow.choose_scale",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 512 ≤ n → ∃ e, 128 ≤ 2 ^ e ∧ 128 ∣ 2 ^ e ∧ 4 * 2 ^ e ≤ n ∧ n < 8 * 2 ^ e",
+      "deps": []
+    },
+    {
+      "id": "MorseWindow.floor_le_from_scaled",
+      "kind": "theorem",
+      "statement": "∀ {x y L : ℕ}, 0 < L → x * L ≤ 16 * y → x / 16 ≤ y / L",
+      "deps": []
+    },
+    {
+      "id": "MorseWindow.floor_lt_from_scaled",
+      "kind": "theorem",
+      "statement": "∀ {x y L : ℕ}, 16 * x < y * L → x / L ≤ (y - 1) / 16",
+      "deps": []
+    },
+    {
+      "id": "MorseWindow.row_lt",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ}, MorseWindow.Scale n L h t r → ∀ {k a : ℕ}, k < 32 → a < MorseCover.rows h t r k → k + a * L < n",
+      "deps": [
+        "MorseCover.rows",
+        "MorseWindow.Scale",
+        "MorseWindow.Scale.mk"
+      ]
+    },
+    {
+      "id": "MorseWindow.scaled",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ}, MorseWindow.Scale n L h t r → (16 * h + t) * L ≤ 16 * n ∧ 16 * n < (16 * h + t + 1) * L",
+      "deps": [
+        "MorseWindow.Scale",
+        "MorseWindow.Scale.mk"
+      ]
+    },
+    {
+      "id": "MorseWindow.small_parameters",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ},\n  MorseWindow.Scale n L h t r → 4 * L ≤ n → n < 8 * L → n % 2 = 1 → 4 ≤ h ∧ h < 8 ∧ t < 16 ∧ r < 128 ∧ r % 2 = 1",
+      "deps": [
+        "MorseWindow.Scale",
+        "MorseWindow.Scale.mk"
+      ]
+    },
+    {
+      "id": "MorseWindow.start_bounds",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ},\n  MorseWindow.Scale n L h t r → ∀ (k : ℕ), MorseCover.low h t k ≤ n * k / L ∧ n * k / L ≤ MorseCover.high h t k",
+      "deps": [
+        "MorseCover.high",
+        "MorseCover.low",
+        "MorseWindow.Scale",
+        "MorseWindow.Scale.large",
+        "MorseWindow.floor_le_from_scaled",
+        "MorseWindow.floor_lt_from_scaled",
+        "MorseWindow.scaled"
+      ]
+    },
+    {
+      "id": "MorseWindow.window",
+      "kind": "theorem",
+      "statement": "∀ {n L h t r : ℕ},\n  MorseWindow.Scale n L h t r →\n    ∀ (k j : ℕ),\n      j < n → n * k / L ≤ (n * k + j) / L ∧ (n * k + j) / L < n * k / L + (MorseCover.last h t k - n * k / L + 1)",
+      "deps": [
+        "MorseCover.last",
+        "MorseWindow.Scale",
+        "MorseWindow.floor_lt_from_scaled",
+        "MorseWindow.scaled"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < n → ((Matrix.of fun i j => tm (n * ↑i + ↑j)).det ≠ 0 ↔ n ∈ {2, 11, 13, 19, 23})",
+      "deps": [
+        "MorseBits.tm_even_add_odd",
+        "MorseCover.covered",
+        "MorseExceptions.exceptional",
+        "MorseLift.large_odd_of_cover",
+        "MorseLinear.det_even_zero",
+        "MorseOrigin.finite_singular"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Array",
+    "Array.instGetElem?NatLtSize",
+    "Array.size",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true_iff",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_eq_false",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_false",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_bne",
+    "Bool.xor",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.ne_of_lt",
+    "Fin.val",
+    "Finset",
+    "Finset.decidableMem",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_insert",
+    "Finset.mem_singleton",
+    "Fintype.card",
+    "GE.ge",
+    "GT.gt",
+    "GetElem?.getElem!",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftLeft.hShiftLeft",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "HXor.hXor",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.ctorIdx",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instInhabited",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLawfulBEq",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instNormMulClass",
+    "Int.instNormedCommRing",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "IsFormallyReal.instIsReduced",
+    "IsFormallyReal.instOfIsStrictOrderedRing",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.ne",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.append_assoc",
+    "List.cons",
+    "List.decidableBAll",
+    "List.instAppend",
+    "List.instMembership",
+    "List.length",
+    "List.mem_range",
+    "List.nil",
+    "List.range",
+    "List.replicate",
+    "List.sum",
+    "List.sum_append",
+    "List.sum_replicate",
+    "List.toArray",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix",
+    "Matrix.addGroup",
+    "Matrix.det",
+    "Matrix.det_mul",
+    "Matrix.det_one",
+    "Matrix.det_smul",
+    "Matrix.det_transpose",
+    "Matrix.det_updateRow_add_self",
+    "Matrix.det_zero_of_row_eq",
+    "Matrix.eq_zero_of_mulVec_eq_zero",
+    "Matrix.ext",
+    "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+    "Matrix.mulVec",
+    "Matrix.of",
+    "Matrix.one",
+    "Matrix.smul",
+    "Matrix.transpose",
+    "Matrix.updateRow",
+    "Matrix.updateRow_ne",
+    "Matrix.updateRow_self",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mod",
+    "Nat.add_mul_mod_self_right",
+    "Nat.add_sub_of_le",
+    "Nat.add_zero",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.decidable_dvd",
+    "Nat.digits",
+    "Nat.digits_append_zeroes_append_digits",
+    "Nat.digits_length_le_iff",
+    "Nat.digits_zero",
+    "Nat.div_add_mod",
+    "Nat.div_le_div_right",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.div_mul_le_self",
+    "Nat.eq_zero_or_pos",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instXorOp",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_log_iff_pow_le",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_gt",
+    "Nat.le_of_not_lt",
+    "Nat.log",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_pow_succ_log_self",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_le",
+    "Nat.mod_lt",
+    "Nat.mod_mod_of_dvd",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_lt_mul_of_pos_right",
+    "Nat.mul_mod",
+    "Nat.mul_two",
+    "Nat.ne_of_lt",
+    "Nat.noConfusion",
+    "Nat.not_le",
+    "Nat.pow",
+    "Nat.pow_log_le_self",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.testBit_mod_two_pow",
+    "Nat.testBit_or",
+    "Nat.testBit_shiftLeft",
+    "Nat.testBit_shiftRight",
+    "Nat.testBit_two_pow_sub_one",
+    "Nat.testBit_xor",
+    "Nat.zero_div",
+    "Nat.zero_le",
+    "Nat.zero_lt_succ",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_mo_314742.tm",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instAdd",
+    "Pi.instZero",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "ZSMul.toSMul",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "beq_iff_eq",
+    "bne_self_eq_false",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "dotProduct",
+    "dvd_refl._simp_1",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHShiftLeftOfShiftLeft",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instHXorOfXorOp",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLawfulBEqBool",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "max_le",
+    "mul_ite",
+    "mul_neg",
+    "mul_neg_one",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_lt._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "nsmul_zero",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_false",
+    "or_true",
+    "pow_dvd_pow",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "sub_eq_zero_of_eq",
+    "sub_zero",
+    "zero_add",
+    "zero_tsub"
+  ]
+}
