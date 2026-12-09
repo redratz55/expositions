@@ -352,6 +352,13 @@ describe('build', () => {
     const sb = item('s:Lbbbbbbbbbbbb');
     expect(sb).toContain('data-graph-src=');
     expect(sb.indexOf('data-graph-src=')).toBeLessThan(sb.indexOf('<ol'));
+    // A big structure, or one with parts, is compared as an outline: part headings, then each claim's
+    // title, its statement and Lean one click away. A small one without parts lists every claim in full.
+    const sa = item('s:Laaaaaaaaaaaa');
+    expect(sa).toMatch(/<h3 class="outline-part[^"]*"[^>]*>Part 1 · (Arithmetic facts|Definitions)<\/h3>/);
+    expect(sa).toMatch(/<details class="claim[^"]*"[^>]*>\s*<summary[^>]*>[\s\S]*?(Adding zero|Doubling)[\s\S]*?<\/summary>[\s\S]*?<details class="lean" open/);
+    expect(sb).not.toContain('class="claim');
+    expect(sb).not.toContain('outline-part');
     // Nobody is named while comparing.
     expect(compare).not.toMatch(/@alice|@bob|\balice\b|\bbob\b/);
     // Claims and lemmas show their Lean open, not behind a toggle.

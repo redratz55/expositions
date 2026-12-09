@@ -84,7 +84,9 @@ export function drawGraph(el: HTMLElement, data: GraphData): void {
   cy.on('tap', (e) => e.target === cy && hide());
 }
 
-const href0 = (d: GraphData) => d.nodes.some((n) => n.href);
+function href0(d: GraphData): boolean {
+  return d.nodes.some((n) => n.href);
+}
 
 /** Zoom in, zoom out and fit-to-box buttons in the graph's top-right corner. */
 function addZoomButtons(el: HTMLElement, cy: cytoscape.Core): void {

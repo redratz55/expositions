@@ -4,6 +4,8 @@
 import Base from '../../../layouts/Base.astro';
 import LeanBlock from '../../../components/LeanBlock.astro';
 import { DESK_URL, proofs } from '../../../lib/data';
+import { BIG_GRAPH, graphHeight } from '../../../lib/graph';
+import { groupParts } from '../../../lib/parts';
 import type { ProofView } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -24,21 +26,36 @@ for (const key of Object.keys(proof.wordings)) pools[`t:${id}:${key}`] = `How �
 for (const [key, levels] of Object.entries(proof.drafts))
   for (const level of Object.keys(levels)) pools[`d:${id}:${key}:${level}`] = `${level === 'summary' ? 'Summary of' : 'Explanation of'} “${titleOf(key)}”`;
 const KIND = (k: string) => k.charAt(0).toUpperCase() + k.slice(1);
-const structItems = live.map((sv) => ({
+const structItems = live.map((sv) => {
+  const nodeOf = (nid: string) => sv.structure.nodes.find((x) => x.id === nid)!;
+  const steps = sv.order.filter((nid) => nid !== sv.rootId);
+  const parts = groupParts(steps, (nid) => nodeOf(nid).part);
+  // Numbered as listed: through the parts when there are parts, the theorem last.
+  const listed = [...(parts ? parts.flatMap((g) => g.ids) : steps), ...(sv.rootId ? [sv.rootId] : [])];
+  const no = new Map(listed.map((nid, i) => [nid, i + 1]));
+  const claim = (nid: string) => {
+    const n = nodeOf(nid);
+    return { no: no.get(nid)!, kind: n.kind, title: n.title, html: sv.statementHtml[nid], lean: sv.lean[nid] };
+  };
+  // A big structure, or one with parts, is compared as an outline: titles first, each claim opened on click.
+  const outline = parts !== null || sv.order.length > BIG_GRAPH;
+  return {
   id: `s:${sv.leaseId}`,
+  outline,
+  sections: [
+    ...(parts ?? [{ no: 0, title: '', ids: steps }]).map((g) => ({ heading: g.no ? `Part ${g.no} · ${g.title}` : '', claims: g.ids.map(claim) })),
+    ...(sv.rootId ? [{ heading: '', claims: [claim(sv.rootId)] }] : []),
+  ],
   // This version's own graph, numbered like its list of lemmas. No author: votes are blind.
   graph: {
     root: sv.rootId,
-    nodes: sv.order.map((nid, i) => {
+    nodes: sv.order.map((nid) => {
       const n = sv.structure.nodes.find((x) => x.id === nid)!;
-      return { id: nid, deps: sv.deps[nid] ?? [], drafted: false, label: nid === sv.rootId ? 'Theorem' : String(i + 1), hover: `${nid === sv.rootId ? 'Theorem' : KIND(n.kind)} (${n.title})` };
+      return { id: nid, deps: sv.deps[nid] ?? [], drafted: false, label: nid === sv.rootId ? 'Theorem' : String(no.get(nid)), hover: `${nid === sv.rootId ? 'Theorem' : KIND(n.kind)} (${n.title})` };
     }),
   },
-  nodes: sv.order.map((nid) => {
-    const n = sv.structure.nodes.find((x) => x.id === nid)!;
-    return { kind: n.kind, title: n.title, html: sv.statementHtml[nid], lean: sv.lean[nid] };
-  }),
-}));
+};
+});
 const wordingItems = Object.entries(proof.wordings).flatMap(([key, w]) =>
   w.all.map((v) => ({ id: `t:${v.leaseId}:${key}`, kind: v.kind, title: v.title, html: v.statementHtml, lean: v.lean })));
 // An explanation pair opens with the claim both versions explain, and its Lean.
@@ -73,12 +90,35 @@ const draftItems = Object.values(proof.drafts).flatMap((levels) =>
 
   {structItems.map((it) => (
     <div data-item={it.id} hidden>
-      <div data-graph-src={JSON.stringify(it.graph)} style="width:100%;height:260px;margin-bottom:16px;border-bottom:1px solid var(--rule)" role="img" aria-label={`Structure with ${it.graph.nodes.length} steps`}></div>
+      <div data-graph-src={JSON.stringify(it.graph)} data-big={it.graph.nodes.length > BIG_GRAPH ? '' : undefined}
+        style={`width:100%;height:${it.graph.nodes.length > BIG_GRAPH ? graphHeight(it.graph.nodes.length) : 260}px;margin-bottom:16px;border-bottom:1px solid var(--rule)`}
+        role="img" aria-label={`Structure with ${it.graph.nodes.length} steps`}></div>
+      {it.outline ? (
+        <div class="outline">
+          <p class="ui outline-hint">Click a claim to see its statement and Lean.</p>
+          {it.sections.map((sec) => (
+            <Fragment>
+              {sec.heading && <h3 class="outline-part ui">{sec.heading}</h3>}
+              <ol class="prose outline-list" start={sec.claims[0]?.no}>
+                {sec.claims.map((n) => (
+                  <li>
+                    <details class="claim">
+                      <summary><strong style="text-transform:capitalize">{n.kind}</strong> ({n.title})</summary>
+                      <div set:html={n.html} /><LeanBlock decls={n.lean} open />
+                    </details>
+                  </li>
+                ))}
+              </ol>
+            </Fragment>
+          ))}
+        </div>
+      ) : (
       <ol class="prose" style="margin:0;padding-left:22px">
-        {it.nodes.map((n) => (
+        {it.sections.flatMap((sec) => sec.claims).map((n) => (
           <li style="margin-bottom:10px"><strong style="text-transform:capitalize">{n.kind}</strong> <strong>({n.title}).</strong><div set:html={n.html} /><LeanBlock decls={n.lean} open /></li>
         ))}
       </ol>
+      )}
     </div>
   ))}
   {wordingItems.map((it) => (
@@ -94,4 +134,13 @@ const draftItems = Object.values(proof.drafts).flatMap((levels) =>
   ))}
   {draftItems.map((it) => <div data-item={it.id} hidden><div class="prose" set:html={it.html} /></div>)}
   <script>import '../../../components/Compare.ts';</script>
+  <style>
+    .outline-hint { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .outline-part { margin: 18px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .outline-list { margin: 0; padding-left: 26px; }
+    .outline-list > li { margin: 0 0 4px; }
+    .claim > summary { cursor: pointer; padding: 3px 0; }
+    .claim > summary:hover { color: var(--accent); }
+    .claim[open] { padding-bottom: 10px; }
+  </style>
 </Base>
