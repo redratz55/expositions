@@ -1,0 +1,3745 @@
+{
+  "proofId": "arxiv-2606.14687",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (θ : ℝ),\n    1 < θ →\n      ∀ (k : ℕ → ℕ) (A : (n : ℕ) → Fin (k n) → Mat (n + 1)) (v : (n : ℕ) → Vec (n + 1))\n        (w : (n : ℕ) → Vec (k n) → Vec (n + 1)),\n        (∀ (n : ℕ) (j : Fin (k n)), IsSymm (A n j)) →\n          (∀ (n : ℕ), ∑ j, A n j * A n j = 1) →\n            (∃ b,\n                (∀ (n : ℕ), boundsCovariance (A n) (b n)) ∧\n                  Tendsto (fun n => b n * Real.log (↑n + 1) ^ (3 / 2)) atTop (nhds 0)) →\n              (∀ (n : ℕ), realDot (v n) (v n) = 1) →\n                (∀ (n : ℕ), AEMeasurable (w n) (standardInputs (k n))) →\n                  (∀ (n : ℕ),\n                      ∀ᵐ (g : Vec (k n)) ∂standardInputs (k n),\n                        isTopUnitVector (θ • projector (v n) + ∑ j, g j • A n j) (w n g) ∧ 0 < realDot (w n g) (v n)) →\n                    (∀ (n : ℕ), ∃! S, dualOptimizer (θ • projector (v n)) (A n) S) →\n                      ∀ (S : (n : ℕ) → CMat (n + 1)),\n                        ((∀ (n : ℕ), dualOptimizer (θ • projector (v n)) (A n) (S n)) ∨\n                            ∀ (n : ℕ), certificateHypotheses (A n) ∧ estimatedCertificate θ (v n) (A n) (S n)) →\n                          ∀ (r : ℕ),\n                            0 < r →\n                              ∀ (R : (n : ℕ) → Matrix (Fin r) (Fin (n + 1)) ℝ) (Γ : Mat r),\n                                IsSymm Γ →\n                                  (∀ (n : ℕ), R n *ᵥ v n = 0) →\n                                    (∃ C,\n                                        ∀ (n : ℕ) (x : Fin (n + 1) → ℝ),\n                                          realDot (R n *ᵥ x) (R n *ᵥ x) ≤ C ^ 2 * realDot x x) →\n                                      (∀ (i j : Fin r),\n                                          Tendsto (fun n => (↑n + 1) * (R n * predictedCov θ (v n) (S n) * (R n)ᵀ) i j)\n                                            atTop (nhds (Γ i j))) →\n                                        ∀ (t : Vec r),\n                                          Tendsto\n                                            (fun n =>\n                                              ∫ (g : Vec (k n)),\n                                                Complex.exp\n                                                  (Complex.I *\n                                                    (↑√(↑n + 1) *\n                                                      ↑(realDot t\n                                                          (R n *ᵥ\n                                                            (w n g - √(1 - θ⁻¹ ^ 2) • v n))))) ∂standardInputs (k n))\n                                            atTop (nhds (Complex.exp ↑(-realDot t (Γ *ᵥ t) / 2)))",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.R",
+        "SpikePhase.Cov.Witness.S",
+        "SpikePhase.Cov.Witness.cov",
+        "SpikePhase.Cov.Witness.iso",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.kill",
+        "SpikePhase.Cov.Witness.meas",
+        "SpikePhase.Cov.Witness.normBound",
+        "SpikePhase.Cov.Witness.opt",
+        "SpikePhase.Cov.Witness.sym",
+        "SpikePhase.Cov.Witness.top",
+        "SpikePhase.Cov.Witness.unique",
+        "SpikePhase.Cov.Witness.unit",
+        "SpikePhase.Cov.Witness.v",
+        "SpikePhase.Cov.Witness.variance",
+        "SpikePhase.Cov.Witness.w",
+        "SpikePhase.Cov.characteristic_on_phase",
+        "SpikePhase.Cov.dimensionWitness",
+        "SpikePhase.covariance_log_decay",
+        "SpikePhase.even_cf_obstruction"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.actual_dual_certificate",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} (A : Fin k → Mat d) (P : Fin d → Fin d → ℝ),\n  (∀ (i j : Fin d), 0 ≤ P i j) →\n    (∀ (i j : Fin d), P i j = P j i) →\n      (∀ (i : Fin d), ∑ j, P i j = 1) →\n        (∀ (i j : Fin d), ∃ l, 0 < P i l ∧ 0 < P l j) →\n          (∀ (s : Fin d → ℝ),\n              covarianceMap A (PhaseOptimizer.diagReal s) = PhaseOptimizer.diagReal (PhaseOptimizer.mix P s)) →\n            (∀ (U : CMat d) (i : Fin d), (covarianceMap A U i i).re = PhaseOptimizer.mix P (fun j => (U j j).re) i) →\n              ∀ (a : Fin d) {θ : ℝ},\n                0 ≤ θ →\n                  ∃ s z,\n                    s ∈ stdSimplex ℝ (Fin d) ∧\n                      (∀ (i : Fin d), 0 < s i) ∧\n                        (∀ (i : Fin d), 0 < z i ∧ 1 / (θ + 2) ≤ z i) ∧\n                          (∀ (i : Fin d), s i = z i ^ 2 * PhaseOptimizer.mix P s i) ∧\n                            dualOptimizer (θ • projector (Pi.single a 1)) A (PhaseOptimizer.diagReal s) ∧\n                              ∀ (U : CMat d),\n                                dualOptimizer (θ • projector (Pi.single a 1)) A U →\n                                  U = PhaseOptimizer.diagReal z * covarianceMap A U * PhaseOptimizer.diagReal z",
+      "deps": [
+        "PhaseOptimizer.actual_dual_certificate_with_multiplier",
+        "PhaseOptimizer.diagReal",
+        "PhaseOptimizer.mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.actual_dual_certificate_with_multiplier",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} (A : Fin k → Mat d) (P : Fin d → Fin d → ℝ),\n  (∀ (i j : Fin d), 0 ≤ P i j) →\n    (∀ (i j : Fin d), P i j = P j i) →\n      (∀ (i : Fin d), ∑ j, P i j = 1) →\n        (∀ (i j : Fin d), ∃ l, 0 < P i l ∧ 0 < P l j) →\n          (∀ (s : Fin d → ℝ),\n              covarianceMap A (PhaseOptimizer.diagReal s) = PhaseOptimizer.diagReal (PhaseOptimizer.mix P s)) →\n            (∀ (U : CMat d) (i : Fin d), (covarianceMap A U i i).re = PhaseOptimizer.mix P (fun j => (U j j).re) i) →\n              ∀ (a : Fin d) {θ : ℝ},\n                0 ≤ θ →\n                  ∃ s z,\n                    s ∈ stdSimplex ℝ (Fin d) ∧\n                      (∀ (i : Fin d), 0 < s i) ∧\n                        (∀ (i : Fin d), 0 < z i ∧ 1 / (θ + 2) ≤ z i) ∧\n                          (∀ (i : Fin d), s i = z i ^ 2 * PhaseOptimizer.mix P s i) ∧\n                            (∃ c, ∀ (i : Fin d), c = (if i = a then θ else 0) + (z i)⁻¹ + PhaseOptimizer.mix P z i) ∧\n                              dualOptimizer (θ • projector (Pi.single a 1)) A (PhaseOptimizer.diagReal s) ∧\n                                ∀ (U : CMat d),\n                                  dualOptimizer (θ • projector (Pi.single a 1)) A U →\n                                    U = PhaseOptimizer.diagReal z * covarianceMap A U * PhaseOptimizer.diagReal z",
+      "deps": [
+        "PhaseOptimizer.certificate_identity",
+        "PhaseOptimizer.diagReal",
+        "PhaseOptimizer.diagonal_block_feasible",
+        "PhaseOptimizer.exists_certificate",
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.mix_nonneg",
+        "PhaseOptimizer.objective_eq",
+        "SpikePhase.block_dual_inequality",
+        "SpikePhase.fixed_of_block_dual_equality"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.affine_deriv",
+      "kind": "theorem",
+      "statement": "∀ (u v : ℝ), HasDerivAt (fun t => u + t * v) v 0",
+      "deps": []
+    },
+    {
+      "id": "PhaseOptimizer.certificate_identity",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : ι → ι → ℝ),\n  (∀ (i j : ι), P i j = P j i) →\n    ∀ (z u : ι → ℝ),\n      ∑ i, u i = 1 →\n        ∀ (a : ι) (θ c : ℝ),\n          (∀ (i : ι), c = (if i = a then θ else 0) + (z i)⁻¹ + PhaseOptimizer.mix P z i) →\n            ∑ i, (u i / z i + z i * PhaseOptimizer.mix P u i) = c - θ * u a",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.weighted_mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.cone_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (P : ι → ι → ℝ) (a : ι) (θ : ℝ) (s : ι → ℝ),\n  (∀ x ∈ stdSimplex ℝ ι, PhaseOptimizer.value P a θ x ≤ PhaseOptimizer.value P a θ s) →\n    ∀ (x : ι → ℝ),\n      (∀ (i : ι), 0 ≤ x i) → 0 < ∑ i, x i → PhaseOptimizer.value P a θ x ≤ (∑ i, x i) * PhaseOptimizer.value P a θ s",
+      "deps": [
+        "PhaseOptimizer.value",
+        "PhaseOptimizer.value_scale"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.delta",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → ι → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "PhaseOptimizer.delta.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] (i i_1 : ι),\n  i = i_1 → ∀ (j j_1 : ι), j = j_1 → PhaseOptimizer.delta i j = PhaseOptimizer.delta i_1 j_1",
+      "deps": [
+        "PhaseOptimizer.delta"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.delta_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] (i j : ι), 0 ≤ PhaseOptimizer.delta i j",
+      "deps": [
+        "PhaseOptimizer.delta"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.diagReal",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → (ι → ℝ) → Matrix ι ι ℂ",
+      "deps": []
+    },
+    {
+      "id": "PhaseOptimizer.diagReal.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] (s s_1 : ι → ℝ),\n  s = s_1 →\n    ∀ (a a_1 : ι),\n      a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → PhaseOptimizer.diagReal s a a_2 = PhaseOptimizer.diagReal s_1 a_1 a_3",
+      "deps": [
+        "PhaseOptimizer.diagReal"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.diagReal_mul",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s z : ι → ℝ),\n  PhaseOptimizer.diagReal s * PhaseOptimizer.diagReal z = PhaseOptimizer.diagReal fun i => s i * z i",
+      "deps": [
+        "PhaseOptimizer.diagReal"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.diagReal_star",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] (s : ι → ℝ),\n  (PhaseOptimizer.diagReal s)ᴴ = PhaseOptimizer.diagReal s",
+      "deps": [
+        "PhaseOptimizer.diagReal"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.diagonal_block_feasible",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] (s z p : ι → ℝ),\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (i : ι), s i = z i ^ 2 * p i) →\n      (fromBlocks (PhaseOptimizer.diagReal s) (-PhaseOptimizer.diagReal fun i => z i * p i)\n          (-(PhaseOptimizer.diagReal fun i => z i * p i)ᴴ) (PhaseOptimizer.diagReal p)).PosSemidef",
+      "deps": [
+        "PhaseOptimizer.diagReal",
+        "PhaseOptimizer.diagReal_mul",
+        "PhaseOptimizer.diagReal_star"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.exists_certificate",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ P i j) →\n    (∀ (i j : ι), P i j = P j i) →\n      (∀ (i : ι), ∑ j, P i j = 1) →\n        (∀ (i j : ι), ∃ k, 0 < P i k ∧ 0 < P k j) →\n          ∀ (a : ι) {θ : ℝ},\n            0 ≤ θ →\n              ∃ s z c,\n                s ∈ stdSimplex ℝ ι ∧\n                  (∀ (i : ι), 0 < s i) ∧\n                    (∀ (i : ι), 0 < z i) ∧\n                      (∀ (i : ι), s i = z i ^ 2 * PhaseOptimizer.mix P s i) ∧\n                        (∀ (i : ι), c = (if i = a then θ else 0) + (z i)⁻¹ + PhaseOptimizer.mix P z i) ∧\n                          c ≤ θ + 2 ∧ ∀ (i : ι), 1 / (θ + 2) ≤ z i",
+      "deps": [
+        "PhaseOptimizer.delta",
+        "PhaseOptimizer.max_positive",
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.mix_nonneg",
+        "PhaseOptimizer.stationary_coordinate",
+        "PhaseOptimizer.value",
+        "PhaseOptimizer.value_continuous",
+        "PhaseOptimizer.weight"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.max_positive",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {P : ι → ι → ℝ},\n  (∀ (i j : ι), 0 ≤ P i j) →\n    (∀ (i j : ι), ∃ k, 0 < P i k ∧ 0 < P k j) →\n      ∀ (a : ι) {θ : ℝ},\n        0 ≤ θ →\n          ∀ {s : ι → ℝ},\n            s ∈ stdSimplex ℝ ι →\n              (∀ x ∈ stdSimplex ℝ ι, PhaseOptimizer.value P a θ x ≤ PhaseOptimizer.value P a θ s) → ∀ (i : ι), 0 < s i",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.value",
+        "PhaseOptimizer.zero_support_closed"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.mix",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → (ι → ℝ) → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "PhaseOptimizer.mix_add_atom",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : ι → ι → ℝ) (s : ι → ℝ) (i : ι) (t : ℝ) (j : ι),\n  PhaseOptimizer.mix P (fun k => s k + t * PhaseOptimizer.delta i k) j = PhaseOptimizer.mix P s j + t * P j i",
+      "deps": [
+        "PhaseOptimizer.delta",
+        "PhaseOptimizer.mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.mix_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {P : ι → ι → ℝ},\n  (∀ (i j : ι), 0 ≤ P i j) → ∀ {x : ι → ℝ}, (∀ (i : ι), 0 ≤ x i) → ∀ (i : ι), 0 ≤ PhaseOptimizer.mix P x i",
+      "deps": [
+        "PhaseOptimizer.mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.mix_scale",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (P : ι → ι → ℝ) (x : ι → ℝ) (t : ℝ) (i : ι),\n  PhaseOptimizer.mix P (fun j => t * x j) i = t * PhaseOptimizer.mix P x i",
+      "deps": [
+        "PhaseOptimizer.mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.objective_eq",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (a : Fin d) (θ : ℝ) (U T : CMat d),\n  dualObjective (θ • projector (Pi.single a 1)) U T = θ * (U a a).re + 2 * ∑ i, (T i i).re",
+      "deps": []
+    },
+    {
+      "id": "PhaseOptimizer.stationary_coordinate",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {P : ι → ι → ℝ},\n  (∀ (j k : ι), 0 ≤ P j k) →\n    (∀ (j k : ι), P j k = P k j) →\n      ∀ (a : ι) (θ : ℝ) {s : ι → ℝ},\n        s ∈ stdSimplex ℝ ι →\n          (∀ (j : ι), 0 < s j) →\n            (∀ (j : ι), 0 < PhaseOptimizer.mix P s j) →\n              (∀ x ∈ stdSimplex ℝ ι, PhaseOptimizer.value P a θ x ≤ PhaseOptimizer.value P a θ s) →\n                ∀ (i : ι),\n                  PhaseOptimizer.value P a θ s =\n                    θ * PhaseOptimizer.delta i a + (PhaseOptimizer.weight P s i)⁻¹ +\n                      PhaseOptimizer.mix P (PhaseOptimizer.weight P s) i",
+      "deps": [
+        "PhaseOptimizer.affine_deriv",
+        "PhaseOptimizer.cone_bound",
+        "PhaseOptimizer.delta",
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.mix_add_atom",
+        "PhaseOptimizer.total_add_atom",
+        "PhaseOptimizer.value",
+        "PhaseOptimizer.weight"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.total_add_atom",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (s : ι → ℝ),\n  ∑ i, s i = 1 → ∀ (i : ι) (t : ℝ), ∑ k, (s k + t * PhaseOptimizer.delta i k) = 1 + t",
+      "deps": [
+        "PhaseOptimizer.delta"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.value",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → ι → ℝ → (ι → ℝ) → ℝ",
+      "deps": [
+        "PhaseOptimizer.mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.value_continuous",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (P : ι → ι → ℝ) (a : ι) (θ : ℝ),\n  Continuous (PhaseOptimizer.value P a θ)",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.value"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.value_scale",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (P : ι → ι → ℝ) (a : ι) (θ t : ℝ),\n  0 ≤ t → ∀ (x : ι → ℝ), (PhaseOptimizer.value P a θ fun i => t * x i) = t * PhaseOptimizer.value P a θ x",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.mix_scale",
+        "PhaseOptimizer.value"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.weight",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → (ι → ℝ) → ι → ℝ",
+      "deps": [
+        "PhaseOptimizer.mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.weighted_mix",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (P : ι → ι → ℝ),\n  (∀ (i j : ι), P i j = P j i) →\n    ∀ (z u : ι → ℝ), ∑ i, z i * PhaseOptimizer.mix P u i = ∑ i, u i * PhaseOptimizer.mix P z i",
+      "deps": [
+        "PhaseOptimizer.mix"
+      ]
+    },
+    {
+      "id": "PhaseOptimizer.zero_support_closed",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {P : ι → ι → ℝ},\n  (∀ (i j : ι), 0 ≤ P i j) →\n    ∀ (a : ι) {θ : ℝ},\n      0 ≤ θ →\n        ∀ {s : ι → ℝ},\n          s ∈ stdSimplex ℝ ι →\n            (∀ x ∈ stdSimplex ℝ ι, PhaseOptimizer.value P a θ x ≤ PhaseOptimizer.value P a θ s) →\n              ∀ (i : ι), s i = 0 → PhaseOptimizer.mix P s i = 0",
+      "deps": [
+        "PhaseOptimizer.cone_bound",
+        "PhaseOptimizer.delta",
+        "PhaseOptimizer.delta_nonneg",
+        "PhaseOptimizer.mix",
+        "PhaseOptimizer.mix_add_atom",
+        "PhaseOptimizer.mix_nonneg",
+        "PhaseOptimizer.total_add_atom",
+        "PhaseOptimizer.value"
+      ]
+    },
+    {
+      "id": "SpikeGOE.goeEdge",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → ι → ι → Matrix ι ι ℂ",
+      "deps": []
+    },
+    {
+      "id": "SpikeGOE.goeEdge.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] (i i_1 : ι),\n  i = i_1 →\n    ∀ (j j_1 : ι),\n      j = j_1 →\n        ∀ (a a_1 : ι),\n          a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → SpikeGOE.goeEdge i j a a_2 = SpikeGOE.goeEdge i_1 j_1 a_1 a_3",
+      "deps": [
+        "SpikeGOE.goeEdge"
+      ]
+    },
+    {
+      "id": "SpikeGOE.goe_covariance_formula",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (S : Matrix ι ι ℂ),\n  ∑ i, ∑ j, SpikeGOE.goeEdge i j * S * SpikeGOE.goeEdge i j = 2 • (Sᵀ + diagonal fun x => S.trace)",
+      "deps": [
+        "SpikeGOE.goeEdge",
+        "SpikeGOE.goe_sandwich_expansion"
+      ]
+    },
+    {
+      "id": "SpikeGOE.goe_sandwich_expansion",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (i j : ι) (S : Matrix ι ι ℂ),\n  SpikeGOE.goeEdge i j * S * SpikeGOE.goeEdge i j =\n    single i j (S j i) + single i i (S j j) + (single j i (S i j) + single j j (S i i))",
+      "deps": [
+        "SpikeGOE.goeEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Directions",
+      "kind": "def",
+      "statement": "Type u_2 → Type u_2",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.Witness",
+      "kind": "other",
+      "statement": "ℕ → Prop → Type",
+      "deps": [
+        "SpikePhase.Cov.Witness.mk"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.A",
+      "kind": "def",
+      "statement": "{d : ℕ} → {silent : Prop} → (self : Witness d silent) → Fin self.k → Mat d",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.k"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.R",
+      "kind": "def",
+      "statement": "{d : ℕ} → {silent : Prop} → Witness d silent → Matrix (Fin 1) (Fin d) ℝ",
+      "deps": [
+        "SpikePhase.Cov.Witness"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.S",
+      "kind": "def",
+      "statement": "{d : ℕ} → {silent : Prop} → Witness d silent → CMat d",
+      "deps": [
+        "SpikePhase.Cov.Witness"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.cov",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent), boundsCovariance self.A (2 / √↑d)",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.k"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.iso",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent), ∑ j, self.A j * self.A j = 1",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.k"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.k",
+      "kind": "def",
+      "statement": "{d : ℕ} → {silent : Prop} → Witness d silent → ℕ",
+      "deps": [
+        "SpikePhase.Cov.Witness"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.kill",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent), self.R *ᵥ self.v = 0",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.R",
+        "SpikePhase.Cov.Witness.v"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.meas",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent), Measurable self.w",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.w"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.mk",
+      "kind": "other",
+      "statement": "{d : ℕ} →\n  {silent : Prop} →\n    (k : ℕ) →\n      (A : Fin k → Mat d) →\n        (v : Vec d) →\n          (w : Vec k → Vec d) →\n            (S : CMat d) →\n              (R : Matrix (Fin 1) (Fin d) ℝ) →\n                (∀ (j : Fin k), IsSymm (A j)) →\n                  ∑ j, A j * A j = 1 →\n                    boundsCovariance A (2 / √↑d) →\n                      realDot v v = 1 →\n                        Measurable w →\n                          (∀ᵐ (g : Vec k) ∂standardInputs k,\n                              isTopUnitVector (2 • projector v + ∑ j, g j • A j) (w g) ∧ 0 < realDot (w g) v) →\n                            dualOptimizer (2 • projector v) A S →\n                              (∀ (U : CMat d), dualOptimizer (2 • projector v) A U → U = S) →\n                                R *ᵥ v = 0 →\n                                  (∀ (x : Fin d → ℝ), realDot (R *ᵥ x) (R *ᵥ x) ≤ 32 ^ 2 * realDot x x) →\n                                    (2 ≤ d → ∀ (i j : Fin 1), ↑d * (R * predictedCov 2 v S * Rᵀ) i j = 1) →\n                                      (silent → ∀ᵐ (g : Vec k) ∂standardInputs k, R *ᵥ w g = 0) → Witness d silent",
+      "deps": [
+        "SpikePhase.Cov.Witness"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.normBound",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent) (x : Fin d → ℝ),\n  realDot (self.R *ᵥ x) (self.R *ᵥ x) ≤ 32 ^ 2 * realDot x x",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.R"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.opt",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent), dualOptimizer (2 • projector self.v) self.A self.S",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.S",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.v"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.sym",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent) (j : Fin self.k), IsSymm (self.A j)",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.k"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.top",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent),\n  ∀ᵐ (g : Vec self.k) ∂standardInputs self.k,\n    isTopUnitVector (2 • projector self.v + ∑ j, g j • self.A j) (self.w g) ∧ 0 < realDot (self.w g) self.v",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.v",
+        "SpikePhase.Cov.Witness.w"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.unique",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent) (U : CMat d),\n  dualOptimizer (2 • projector self.v) self.A U → U = self.S",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.S",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.v"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.unit",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent), realDot self.v self.v = 1",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.v"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.v",
+      "kind": "def",
+      "statement": "{d : ℕ} → {silent : Prop} → Witness d silent → Vec d",
+      "deps": [
+        "SpikePhase.Cov.Witness"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.vanish",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent),\n  silent → ∀ᵐ (g : Vec self.k) ∂standardInputs self.k, self.R *ᵥ self.w g = 0",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.R",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.w"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.variance",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {silent : Prop} (self : Witness d silent),\n  2 ≤ d → ∀ (i j : Fin 1), ↑d * (self.R * predictedCov 2 self.v self.S * self.Rᵀ) i j = 1",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.R",
+        "SpikePhase.Cov.Witness.S",
+        "SpikePhase.Cov.Witness.v"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.w",
+      "kind": "def",
+      "statement": "{d : ℕ} → {silent : Prop} → (self : Witness d silent) → Vec self.k → Vec d",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.k"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.Witness.weaken",
+      "kind": "def",
+      "statement": "{d : ℕ} → {P Q : Prop} → Witness d P → (Q → P) → Witness d Q",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.A",
+        "SpikePhase.Cov.Witness.R",
+        "SpikePhase.Cov.Witness.S",
+        "SpikePhase.Cov.Witness.cov",
+        "SpikePhase.Cov.Witness.iso",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.kill",
+        "SpikePhase.Cov.Witness.meas",
+        "SpikePhase.Cov.Witness.mk",
+        "SpikePhase.Cov.Witness.normBound",
+        "SpikePhase.Cov.Witness.opt",
+        "SpikePhase.Cov.Witness.sym",
+        "SpikePhase.Cov.Witness.top",
+        "SpikePhase.Cov.Witness.unique",
+        "SpikePhase.Cov.Witness.unit",
+        "SpikePhase.Cov.Witness.v",
+        "SpikePhase.Cov.Witness.vanish",
+        "SpikePhase.Cov.Witness.variance",
+        "SpikePhase.Cov.Witness.w"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.block_sandwich",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (X Y V T : Matrix ι ι ℂ) (i j : ι),\n  have E := symEdge i j;\n  have K := skewEdge i j;\n  realEdge i j * fromBlocks X Y V T * realEdge i j = fromBlocks (E * X * E) (E * Y * E) (E * V * E) (E * T * E) ∧\n    imagEdge i j * fromBlocks X Y V T * imagEdge i j = fromBlocks (-(K * T * K)) (K * V * K) (K * Y * K) (-(K * X * K))",
+      "deps": [
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.realEdge",
+        "SpikePhase.Cov.skewEdge",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.characteristic_on_phase",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {P : Prop} (D : Witness d P),\n  P →\n    ∀ (c a : ℝ) (t : Vec 1),\n      ∫ (g : Vec D.k), Complex.exp (Complex.I * ↑(c * realDot t (D.R *ᵥ (D.w g - a • D.v)))) ∂standardInputs D.k = 1",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.R",
+        "SpikePhase.Cov.Witness.k",
+        "SpikePhase.Cov.Witness.kill",
+        "SpikePhase.Cov.Witness.v",
+        "SpikePhase.Cov.Witness.vanish",
+        "SpikePhase.Cov.Witness.w"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.coefficient",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → {R : Type u_2} → [Ring R] → Directions ι → Matrix (ι ⊕ ι) (ι ⊕ ι) R",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.realEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.coefficient.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : Ring R]\n  (u u_1 : Directions ι),\n  u = u_1 → ∀ (a a_1 : ι ⊕ ι), a = a_1 → ∀ (a_2 a_3 : ι ⊕ ι), a_2 = a_3 → coefficient u a a_2 = coefficient u_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.coefficient_commutes",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (u : Directions ι),\n  phase * gaussianCoefficient u = gaussianCoefficient u * phase",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.scale",
+        "SpikePhase.Cov.skewEdge",
+        "SpikePhase.Cov.symEdge",
+        "SpikePhase.phase"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.coefficient_symmetric",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (u : Directions ι), (gaussianCoefficient u).IsSymm",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.scale",
+        "SpikePhase.Cov.skewEdge",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.coefficients_isotropic",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι],\n  ∑ u, gaussianCoefficient u * gaussianCoefficient u = 1",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.Cov.normalized_diagonal",
+        "SpikePhase.profile",
+        "SpikePhase.profile_stochastic"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.dimensionWitness",
+      "kind": "def",
+      "statement": "(n : ℕ) → Witness (n + 1) (∃ m, n = 2 * m + 3)",
+      "deps": [
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.weaken",
+        "SpikePhase.Cov.phase_witness",
+        "SpikePhase.Cov.real_witness"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.fixed_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι] (z : ι ⊕ ι → ℝ),\n  (∀ (i : ι ⊕ ι), 0 < z i) →\n    (∀ (i : ι ⊕ ι), 2 * z i ^ 2 < ↑(Fintype.card (ι ⊕ ι))) →\n      ∑ i, 2 * z (Sum.inl i) * z (Sum.inr i) < ↑(Fintype.card (ι ⊕ ι)) →\n        ∀ (X Y V T : Matrix ι ι ℂ),\n          X.trace + T.trace = 0 →\n            fromBlocks X Y V T = PhaseOptimizer.diagReal z * noiseCov (fromBlocks X Y V T) * PhaseOptimizer.diagReal z →\n              fromBlocks X Y V T = 0",
+      "deps": [
+        "PhaseOptimizer.diagReal",
+        "SpikePhase.Cov.minus",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.Cov.normalized_covariance",
+        "SpikePhase.Cov.plus",
+        "SpikePhase.Cov.raw",
+        "SpikePhase.Cov.raw_blocks",
+        "SpikePhase.Cov.scale",
+        "SpikePhase.Cov.weight_prefactor",
+        "SpikePhase.edgeWeight",
+        "SpikePhase.zero_of_block_relations"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.fourSq",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : ℝ), (a + b + (c + d)) ^ 2 ≤ 4 * (a ^ 2 + b ^ 2 + (c ^ 2 + d ^ 2))",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.frobenius_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ),\n  ∑ u, pairing (gaussianCoefficient u) B ^ 2 ≤ 8 * scale ι ^ 2 * ∑ i, ∑ j, B i j ^ 2",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient",
+        "SpikePhase.Cov.fourSq",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.pairImag",
+        "SpikePhase.Cov.pairReal",
+        "SpikePhase.Cov.pairing",
+        "SpikePhase.Cov.scale"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.gaussianCoefficient",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → Directions ι → Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient",
+        "SpikePhase.Cov.scale"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.gaussianCoefficient.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {inst_1 : DecidableEq ι} [inst_2 : DecidableEq ι] (u u_1 : Directions ι),\n  u = u_1 →\n    ∀ (a a_1 : ι ⊕ ι),\n      a = a_1 → ∀ (a_2 a_3 : ι ⊕ ι), a_2 = a_3 → gaussianCoefficient u a a_2 = gaussianCoefficient u_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.gaussian_oriented_top",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) [Nonempty (Fin n)] (r : Fin k ≃ Directions (Fin n)) (θ : ℝ),\n  0 < θ →\n    have e := fun i => if ↑i = 0 then 1 else 0;\n    have v := e ⊕ᵥ 0;\n    have W := fun x => ∑ j, x j • gaussianCoefficient (r j);\n    have u := fun x => selectSpike θ v (W x);\n    Measurable u ∧\n      ∀ᵐ (x : Fin k → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1,\n        u x ⬝ᵥ u x = 1 ∧\n          0 < v ⬝ᵥ u x ∧\n            u x ⬝ᵥ phase *ᵥ v = 0 ∧\n              ∃ b,\n                (θ • vecMulVec v v + W x) *ᵥ u x = b • u x ∧\n                  ∀ (y : Fin n ⊕ Fin n → ℝ), y ⬝ᵥ (θ • vecMulVec v v + W x) *ᵥ y ≤ b * y ⬝ᵥ y",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient_symmetric",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.gaussian_phase_vanishes",
+        "SpikePhase.exists_oriented_top",
+        "SpikePhase.exists_top_unit",
+        "SpikePhase.matBorel",
+        "SpikePhase.matMeasurable",
+        "SpikePhase.measurable_selectSpike",
+        "SpikePhase.phase",
+        "SpikePhase.selectSpike",
+        "SpikePhase.selectSpike_eq"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.gaussian_phase_vanishes",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) [Nonempty (Fin n)] (r : Fin k ≃ Directions (Fin n)),\n  have e := fun i => if ↑i = 0 then 1 else 0;\n  have v := e ⊕ᵥ 0;\n  ∀ᵐ (x : Fin k → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1,\n    have W := ∑ j, x j • gaussianCoefficient (r j);\n    ∀ (a b θ : ℝ) (z u : Fin n ⊕ Fin n → ℝ),\n      0 < θ →\n        W *ᵥ z = a • z →\n          z ⬝ᵥ z = 1 →\n            u ⬝ᵥ u = 1 →\n              (θ • vecMulVec v v + W) *ᵥ u = b • u →\n                (∀ (y : Fin n ⊕ Fin n → ℝ), y ⬝ᵥ W *ᵥ y ≤ a * y ⬝ᵥ y) →\n                  (∀ (y : Fin n ⊕ Fin n → ℝ), y ⬝ᵥ (θ • vecMulVec v v + W) *ᵥ y ≤ b * y ⬝ᵥ y) →\n                    a < b ∧ v ⬝ᵥ u ≠ 0 ∧ u ⬝ᵥ phase *ᵥ v = 0",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient_commutes",
+        "SpikePhase.Cov.coefficient_symmetric",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.hermitian_realification_cyclic",
+        "SpikePhase.joint_cyclic_phase_zero",
+        "SpikePhase.pairedSeed",
+        "SpikePhase.pathPower",
+        "SpikePhase.phase",
+        "SpikePhase.phase_skew"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.hermitian_realification_cyclic",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) [Nonempty (Fin n)] (r : Fin k ≃ Directions (Fin n)),\n  ∀ᵐ (x : Fin k → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1,\n    (of fun i j => ((∑ h, x h • gaussianCoefficient (r h)) ^ pathPower j *ᵥ pairedSeed j) i).det ≠ 0",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.realize_real_block",
+        "SpikePhase.gaussian_paired_path_spans",
+        "SpikePhase.pairedSeed",
+        "SpikePhase.pathMatrix",
+        "SpikePhase.pathPower"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.imagEdge",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → {R : Type u_2} → [Ring R] → ι → ι → Matrix (ι ⊕ ι) (ι ⊕ ι) R",
+      "deps": [
+        "SpikePhase.Cov.skewEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.imagEdge.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : Ring R] (i i_1 : ι),\n  i = i_1 →\n    ∀ (j j_1 : ι),\n      j = j_1 →\n        ∀ (a a_1 : ι ⊕ ι), a = a_1 → ∀ (a_2 a_3 : ι ⊕ ι), a_2 = a_3 → imagEdge i j a a_2 = imagEdge i_1 j_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.imagEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.map_coeff",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (j : Directions ι), (coefficient j).map Complex.ofReal = coefficient j",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient",
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.realEdge",
+        "SpikePhase.Cov.skewEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.map_scaled",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (j : Directions ι),\n  (gaussianCoefficient j).map Complex.ofReal = ↑(scale ι) • coefficient j",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.map_coeff",
+        "SpikePhase.Cov.scale"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.minus",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → [Fintype ι] → Matrix ι ι ℂ → Matrix ι ι ℂ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.minus.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] [inst_2 : Fintype ι] (S S_1 : Matrix ι ι ℂ),\n  S = S_1 → ∀ (a a_1 : ι), a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → minus S a a_2 = minus S_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.minus"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.noiseCov",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ → Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.noiseCov.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {inst_1 : DecidableEq ι} [inst_2 : DecidableEq ι]\n  (U U_1 : Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ),\n  U = U_1 → ∀ (a a_1 : ι ⊕ ι), a = a_1 → ∀ (a_2 a_3 : ι ⊕ ι), a_2 = a_3 → noiseCov U a a_2 = noiseCov U_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.noiseCov"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.normalized_covariance",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ),\n  noiseCov U = ↑(scale ι) ^ 2 • raw U",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.map_scaled",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.Cov.raw",
+        "SpikePhase.Cov.realEdge",
+        "SpikePhase.Cov.scale"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.normalized_diagonal",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι] (s : ι ⊕ ι → ℝ),\n  noiseCov (diagonal fun i => ↑(s i)) = diagonal fun i => ↑(PhaseOptimizer.mix (profile (Equiv.sumComm ι ι)) s i)",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.Cov.normalized_covariance",
+        "SpikePhase.Cov.raw",
+        "SpikePhase.Cov.raw_diagonal",
+        "SpikePhase.Cov.scale",
+        "SpikePhase.Cov.scale_identity",
+        "SpikePhase.Cov.swap",
+        "SpikePhase.profile",
+        "SpikePhase.profile_mix",
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.normalized_entry",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι] (S : Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ) (i : ι ⊕ ι),\n  (noiseCov S i i).re = PhaseOptimizer.mix (profile (Equiv.sumComm ι ι)) (fun j => (S j j).re) i",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.Cov.normalized_covariance",
+        "SpikePhase.Cov.raw",
+        "SpikePhase.Cov.raw_diagonal_entry",
+        "SpikePhase.Cov.scale",
+        "SpikePhase.Cov.scale_identity",
+        "SpikePhase.Cov.swap",
+        "SpikePhase.profile",
+        "SpikePhase.profile_mix",
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.normalized_fixed_trace_unique",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nontrivial ι] (s z : ι ⊕ ι → ℝ),\n  (∀ (i : ι ⊕ ι), 0 < s i) →\n    ∑ i, s i = 1 →\n      (∀ (i : ι ⊕ ι), 0 < z i) →\n        (∀ (i : ι ⊕ ι), s i = z i ^ 2 * transition (Equiv.sumComm ι ι) s i) →\n          ∀ (a : ι),\n            z (Sum.inl a) ≠ z (Sum.inr a) →\n              ∀ (U V : Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ),\n                U = PhaseOptimizer.diagReal z * noiseCov U * PhaseOptimizer.diagReal z →\n                  V = PhaseOptimizer.diagReal z * noiseCov V * PhaseOptimizer.diagReal z → U.trace = V.trace → U = V",
+      "deps": [
+        "PhaseOptimizer.diagReal",
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.fixed_zero",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.strict_phase_contraction",
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.pairImag",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) (i j : ι),\n  pairing (imagEdge i j) B =\n    -(B (Sum.inl i) (Sum.inr j) - B (Sum.inl j) (Sum.inr i)) + (B (Sum.inr i) (Sum.inl j) - B (Sum.inr j) (Sum.inl i))",
+      "deps": [
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.pairSkew",
+        "SpikePhase.Cov.pairing",
+        "SpikePhase.Cov.skewEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.pairReal",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) (i j : ι),\n  pairing (realEdge i j) B =\n    B (Sum.inl i) (Sum.inl j) + B (Sum.inl j) (Sum.inl i) + (B (Sum.inr i) (Sum.inr j) + B (Sum.inr j) (Sum.inr i))",
+      "deps": [
+        "SpikePhase.Cov.pairSym",
+        "SpikePhase.Cov.pairing",
+        "SpikePhase.Cov.realEdge",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.pairSingle",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (B : Matrix ι ι ℝ) (i j : ι),\n  pairing (single i j 1) B = B i j",
+      "deps": [
+        "SpikePhase.Cov.pairing"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.pairSkew",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (B : Matrix ι ι ℝ) (i j : ι),\n  pairing (skewEdge i j) B = B i j - B j i",
+      "deps": [
+        "SpikePhase.Cov.pairSingle",
+        "SpikePhase.Cov.pairing",
+        "SpikePhase.Cov.skewEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.pairSym",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (B : Matrix ι ι ℝ) (i j : ι),\n  pairing (symEdge i j) B = B i j + B j i",
+      "deps": [
+        "SpikePhase.Cov.pairSingle",
+        "SpikePhase.Cov.pairing",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.pairing",
+      "kind": "def",
+      "statement": "{j : Type u_2} → [Fintype j] → Matrix j j ℝ → Matrix j j ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.phase_witness",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), Nonempty (Witness (2 * m + 4) True)",
+      "deps": [
+        "PhaseOptimizer.diagReal",
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.mk",
+        "SpikePhase.Cov.projectFamily",
+        "SpikePhase.Cov.project_covariance_bound",
+        "SpikePhase.Cov.project_isotropic",
+        "SpikePhase.Cov.project_oriented_top",
+        "SpikePhase.Cov.project_symmetric",
+        "SpikePhase.Cov.project_unique_optimizer",
+        "SpikePhase.Cov.signal_unit",
+        "SpikePhase.varianceRow",
+        "SpikePhase.varianceRow_action",
+        "SpikePhase.varianceRow_bound",
+        "SpikePhase.varianceRow_covariance",
+        "SpikePhase.varianceRow_signal"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.plus",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → [Fintype ι] → Matrix ι ι ℂ → Matrix ι ι ℂ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.plus.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] [inst_2 : Fintype ι] (S S_1 : Matrix ι ι ℂ),\n  S = S_1 → ∀ (a a_1 : ι), a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → plus S a a_2 = plus S_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.plus"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.projectFamily",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → {d k : ℕ} → ι ⊕ ι ≃ Fin d → Fin k ≃ Directions ι → Fin k → Mat d",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.projectFamily.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {inst_1 : DecidableEq ι} [inst_2 : DecidableEq ι] {d k : ℕ} (e e_1 : ι ⊕ ι ≃ Fin d),\n  e = e_1 →\n    ∀ (r r_1 : Fin k ≃ Directions ι),\n      r = r_1 →\n        ∀ (j j_1 : Fin k),\n          j = j_1 →\n            ∀ (a a_1 : Fin d),\n              a = a_1 → ∀ (a_2 a_3 : Fin d), a_2 = a_3 → projectFamily e r j a a_2 = projectFamily e_1 r_1 j_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.projectFamily"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.project_covariance",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d k : ℕ} (e : ι ⊕ ι ≃ Fin d) (r : Fin k ≃ Directions ι)\n  (U : CMat d), submatrix (covarianceMap (projectFamily e r) U) ⇑e ⇑e = noiseCov (submatrix U ⇑e ⇑e)",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.gaussianCoefficient.congr_simp",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.Cov.projectFamily"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.project_covariance_bound",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d k : ℕ} [Nonempty ι] (e : ι ⊕ ι ≃ Fin d)\n  (r : Fin k ≃ Directions ι), boundsCovariance (projectFamily e r) (2 / √↑d)",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.frobenius_bound",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.gaussianCoefficient.congr_simp",
+        "SpikePhase.Cov.pairing",
+        "SpikePhase.Cov.projectFamily",
+        "SpikePhase.Cov.pull_sum",
+        "SpikePhase.Cov.scale"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.project_isotropic",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d k : ℕ} [Nonempty ι] (e : ι ⊕ ι ≃ Fin d)\n  (r : Fin k ≃ Directions ι), ∑ j, projectFamily e r j * projectFamily e r j = 1",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficients_isotropic",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.projectFamily"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.project_oriented_top",
+      "kind": "theorem",
+      "statement": "∀ {m d k : ℕ} [inst : NeZero m] (e : Fin m ⊕ Fin m ≃ Fin d) (r : Fin k ≃ Directions (Fin m)) {θ : ℝ},\n  0 < θ →\n    have a := e (Sum.inl 0);\n    have b := e (Sum.inr 0);\n    have v := Pi.single a 1;\n    ∃ w,\n      Measurable w ∧\n        ∀ᵐ (x : Vec k) ∂standardInputs k,\n          isTopUnitVector (θ • projector v + ∑ j, x j • projectFamily e r j) (w x) ∧ 0 < realDot (w x) v ∧ w x b = 0",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.gaussian_oriented_top",
+        "SpikePhase.Cov.projectFamily",
+        "SpikePhase.Cov.top_reindex",
+        "SpikePhase.phase",
+        "SpikePhase.selectSpike"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.project_symmetric",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d k : ℕ} (e : ι ⊕ ι ≃ Fin d) (r : Fin k ≃ Directions ι)\n  (j : Fin k), IsSymm (projectFamily e r j)",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.coefficient_symmetric",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.projectFamily"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.project_unique_optimizer",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d k : ℕ} [Nontrivial ι] (e : ι ⊕ ι ≃ Fin d)\n  (r : Fin k ≃ Directions ι) (a : ι) {θ : ℝ},\n  0 < θ →\n    ∃ s ∈ stdSimplex ℝ (Fin d),\n      (∀ (j : Fin d), (1 / (θ + 2)) ^ 4 / 2 ≤ ↑d * s j) ∧\n        dualOptimizer (θ • projector (Pi.single (e (Sum.inl a)) 1)) (projectFamily e r) (PhaseOptimizer.diagReal s) ∧\n          ∀ (U : CMat d),\n            dualOptimizer (θ • projector (Pi.single (e (Sum.inl a)) 1)) (projectFamily e r) U →\n              U = PhaseOptimizer.diagReal s",
+      "deps": [
+        "PhaseOptimizer.actual_dual_certificate_with_multiplier",
+        "PhaseOptimizer.diagReal",
+        "PhaseOptimizer.mix",
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.noiseCov",
+        "SpikePhase.Cov.normalized_diagonal",
+        "SpikePhase.Cov.normalized_entry",
+        "SpikePhase.Cov.normalized_fixed_trace_unique",
+        "SpikePhase.Cov.projectFamily",
+        "SpikePhase.Cov.project_covariance",
+        "SpikePhase.Cov.pull_inj",
+        "SpikePhase.Cov.transport_diagonal",
+        "SpikePhase.distinguished_weights_differ",
+        "SpikePhase.profile",
+        "SpikePhase.profile.congr_simp",
+        "SpikePhase.profile_mix",
+        "SpikePhase.profile_nonneg",
+        "SpikePhase.profile_paths",
+        "SpikePhase.profile_stochastic",
+        "SpikePhase.profile_symmetric",
+        "SpikePhase.transition",
+        "SpikePhase.variance_lower"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.pull_inj",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {d : ℕ} {R : Type u_2} (e : ι ⊕ ι ≃ Fin d), Function.Injective fun U => U.submatrix ⇑e ⇑e",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.pull_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} {α : Type u_2} [inst_1 : AddCommMonoid α] (e : ι ⊕ ι ≃ Fin d)\n  (F : Fin d → Fin d → α), ∑ i, ∑ j, F (e i) (e j) = ∑ i, ∑ j, F i j",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.raw",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → [Fintype ι] → Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ → Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ",
+      "deps": [
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.realEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.raw.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] [inst_2 : Fintype ι]\n  (U U_1 : Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ),\n  U = U_1 → ∀ (a a_1 : ι ⊕ ι), a = a_1 → ∀ (a_2 a_3 : ι ⊕ ι), a_2 = a_3 → raw U a a_2 = raw U_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.raw"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.raw_blocks",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (X Y V T : Matrix ι ι ℂ),\n  raw (fromBlocks X Y V T) = fromBlocks (plus X - minus T) (plus Y + minus V) (plus V + minus Y) (plus T - minus X)",
+      "deps": [
+        "SpikeGOE.goe_covariance_formula",
+        "SpikePhase.Cov.block_sandwich",
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.minus",
+        "SpikePhase.Cov.plus",
+        "SpikePhase.Cov.raw",
+        "SpikePhase.Cov.realEdge",
+        "SpikePhase.Cov.skewEdge",
+        "SpikePhase.Cov.skew_cov",
+        "SpikePhase.Cov.sum_blocks",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.raw_diagonal",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (s : ι ⊕ ι → ℂ),\n  raw (diagonal s) = diagonal fun a => 2 * (∑ j, s j + s a - s (Cov.swap a))",
+      "deps": [
+        "SpikePhase.Cov.minus",
+        "SpikePhase.Cov.plus",
+        "SpikePhase.Cov.raw",
+        "SpikePhase.Cov.raw_blocks",
+        "SpikePhase.Cov.raw_diagonal_entry",
+        "SpikePhase.Cov.swap"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.raw_diagonal_entry",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S : Matrix (ι ⊕ ι) (ι ⊕ ι) ℂ) (a : ι ⊕ ι),\n  raw S a a = 2 * (S.trace + S a a - S (Cov.swap a) (Cov.swap a))",
+      "deps": [
+        "SpikePhase.Cov.minus",
+        "SpikePhase.Cov.plus",
+        "SpikePhase.Cov.raw",
+        "SpikePhase.Cov.raw_blocks",
+        "SpikePhase.Cov.swap"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realEdge",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → {R : Type u_2} → [Ring R] → ι → ι → Matrix (ι ⊕ ι) (ι ⊕ ι) R",
+      "deps": [
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realEdge.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : Ring R] (i i_1 : ι),\n  i = i_1 →\n    ∀ (j j_1 : ι),\n      j = j_1 →\n        ∀ (a a_1 : ι ⊕ ι), a = a_1 → ∀ (a_2 a_3 : ι ⊕ ι), a_2 = a_3 → realEdge i j a a_2 = realEdge i_1 j_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.realEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoiseCoeff",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → ι × ι → Matrix ι ι ℝ",
+      "deps": [
+        "SpikePhase.Cov.realNoiseScale",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoiseCoeff.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {inst_1 : DecidableEq ι} [inst_2 : DecidableEq ι] (j j_1 : ι × ι),\n  j = j_1 → ∀ (a a_1 : ι), a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → realNoiseCoeff j a a_2 = realNoiseCoeff j_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.realNoiseCoeff"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoiseScale",
+      "kind": "def",
+      "statement": "(ι : Type u_2) → [Fintype ι] → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.realNoise_covariance",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : Matrix ι ι ℂ),\n  ∑ j, (realNoiseCoeff j).map Complex.ofReal * U * (realNoiseCoeff j).map Complex.ofReal =\n    (↑(Fintype.card ι) + 1)⁻¹ • (Uᵀ + diagonal fun x => U.trace)",
+      "deps": [
+        "SpikeGOE.goeEdge",
+        "SpikeGOE.goe_covariance_formula",
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoiseScale"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoise_covariance_bound",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} (r : Fin k ≃ Fin d × Fin d), boundsCovariance (fun j => realNoiseCoeff (r j)) (2 * realNoiseScale (Fin d))",
+      "deps": [
+        "SpikePhase.Cov.pairSym",
+        "SpikePhase.Cov.pairing",
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoiseScale",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoise_cyclic",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (r : Fin k ≃ Fin n × Fin n),\n  have v := fun a => if ↑a = 0 then 1 else 0;\n  ∀ᵐ (x : Fin k → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1,\n    (of fun i j => ((∑ h, x h • realNoiseCoeff (r h)) ^ ↑j *ᵥ v) i).det ≠ 0",
+      "deps": [
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoise_realizes",
+        "SpikePhase.gaussian_krylov_nonzero",
+        "SpikePhase.pathMatrix",
+        "SpikePhase.path_krylov_det"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoise_isotropic",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} (r : Fin k ≃ Fin d × Fin d), ∑ j, realNoiseCoeff (r j) * realNoiseCoeff (r j) = 1",
+      "deps": [
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoise_covariance"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoise_oriented_top",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) [Nonempty (Fin n)] (r : Fin k ≃ Fin n × Fin n) (θ : ℝ),\n  0 < θ →\n    have v := fun a => if ↑a = 0 then 1 else 0;\n    have W := fun x => ∑ j, x j • realNoiseCoeff (r j);\n    have u := fun x => selectSpike θ v (W x);\n    Measurable u ∧\n      ∀ᵐ (x : Fin k → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1,\n        u x ⬝ᵥ u x = 1 ∧\n          0 < v ⬝ᵥ u x ∧\n            ∃ b,\n              (θ • vecMulVec v v + W x) *ᵥ u x = b • u x ∧\n                ∀ (y : Fin n → ℝ), y ⬝ᵥ (θ • vecMulVec v v + W x) *ᵥ y ≤ b * y ⬝ᵥ y",
+      "deps": [
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoiseScale",
+        "SpikePhase.Cov.realNoise_cyclic",
+        "SpikePhase.Cov.symEdge",
+        "SpikePhase.eigenvector_hits_seed",
+        "SpikePhase.exists_oriented_top",
+        "SpikePhase.exists_top_unit",
+        "SpikePhase.matBorel",
+        "SpikePhase.matMeasurable",
+        "SpikePhase.measurable_selectSpike",
+        "SpikePhase.selectSpike",
+        "SpikePhase.selectSpike_eq",
+        "SpikePhase.spiked_top_overlap"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realNoise_realizes",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (H : Matrix ι ι ℝ),\n  Hᵀ = H → ∃ g, ∑ j, g j • realNoiseCoeff j = H",
+      "deps": [
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoiseScale",
+        "SpikePhase.Cov.sum_sym",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.real_fixed_unique",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} (r : Fin k ≃ Fin d × Fin d) (z : Fin d → ℝ),\n  (∀ (i : Fin d), 0 < z i) →\n    (∀ (i : Fin d), z i ^ 2 < ↑d + 1) →\n      ∀ (U V : CMat d),\n        Matrix.trace U = Matrix.trace V →\n          U = PhaseOptimizer.diagReal z * covarianceMap (fun j => realNoiseCoeff (r j)) U * PhaseOptimizer.diagReal z →\n            V =\n                PhaseOptimizer.diagReal z * covarianceMap (fun j => realNoiseCoeff (r j)) V *\n                  PhaseOptimizer.diagReal z →\n              U = V",
+      "deps": [
+        "PhaseOptimizer.diagReal",
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.real_project_covariance"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.real_project_covariance",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} (r : Fin k ≃ Fin d × Fin d) (U : CMat d),\n  covarianceMap (fun j => realNoiseCoeff (r j)) U = (↑d + 1)⁻¹ • (Uᵀ + diagonal fun x => Matrix.trace U)",
+      "deps": [
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoise_covariance"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.real_project_optimizer",
+      "kind": "theorem",
+      "statement": "∀ {d k : ℕ} (r : Fin k ≃ Fin d × Fin d) (a : Fin d) {θ : ℝ},\n  0 ≤ θ →\n    have A := fun j => realNoiseCoeff (r j);\n    ∃ s ∈ stdSimplex ℝ (Fin d),\n      (∀ (i : Fin d), (1 / (θ + 2)) ^ 2 / (↑d + 1) ≤ s i) ∧\n        dualOptimizer (θ • projector (Pi.single a 1)) A (PhaseOptimizer.diagReal s) ∧\n          ∀ (U : CMat d), dualOptimizer (θ • projector (Pi.single a 1)) A U → U = PhaseOptimizer.diagReal s",
+      "deps": [
+        "PhaseOptimizer.actual_dual_certificate_with_multiplier",
+        "PhaseOptimizer.diagReal",
+        "PhaseOptimizer.mix",
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.real_fixed_unique",
+        "SpikePhase.Cov.real_project_covariance"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.real_witness",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nonempty (Witness (n + 1) False)",
+      "deps": [
+        "PhaseOptimizer.diagReal",
+        "SpikePhase.Cov.Witness",
+        "SpikePhase.Cov.Witness.mk",
+        "SpikePhase.Cov.realNoiseCoeff",
+        "SpikePhase.Cov.realNoiseScale",
+        "SpikePhase.Cov.realNoise_covariance_bound",
+        "SpikePhase.Cov.realNoise_isotropic",
+        "SpikePhase.Cov.realNoise_oriented_top",
+        "SpikePhase.Cov.real_project_optimizer",
+        "SpikePhase.Cov.signal_unit",
+        "SpikePhase.Cov.symEdge",
+        "SpikePhase.selectSpike",
+        "SpikePhase.varianceRow",
+        "SpikePhase.varianceRow_bound",
+        "SpikePhase.varianceRow_covariance",
+        "SpikePhase.varianceRow_signal"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.realize_real_block",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι] (H : Matrix ι ι ℝ),\n  Hᵀ = H → ∃ g, ∑ j, g j • gaussianCoefficient j = fromBlocks H 0 0 H",
+      "deps": [
+        "SpikePhase.Cov.Directions",
+        "SpikePhase.Cov.gaussianCoefficient",
+        "SpikePhase.Cov.imagEdge",
+        "SpikePhase.Cov.realEdge",
+        "SpikePhase.Cov.scale",
+        "SpikePhase.Cov.sum_sym",
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.scale",
+      "kind": "def",
+      "statement": "(ι : Type u_2) → [Fintype ι] → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.scale_identity",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι], scale ι ^ 2 * 2 = 1 / ↑(Fintype.card (ι ⊕ ι))",
+      "deps": [
+        "SpikePhase.Cov.scale"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.signal_unit",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (a : Fin d), realDot (Pi.single a 1) (Pi.single a 1) = 1",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.skewEdge",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → {R : Type u_2} → [Ring R] → ι → ι → Matrix ι ι R",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.skewEdge.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : Ring R] (i i_1 : ι),\n  i = i_1 →\n    ∀ (j j_1 : ι),\n      j = j_1 → ∀ (a a_1 : ι), a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → skewEdge i j a a_2 = skewEdge i_1 j_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.skewEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.skew_cov",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S : Matrix ι ι ℂ),\n  ∑ i, ∑ j, skewEdge i j * S * skewEdge i j = 2 • (Sᵀ - diagonal fun x => S.trace)",
+      "deps": [
+        "SpikePhase.Cov.skewEdge",
+        "SpikePhase.Cov.skew_sandwich"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.skew_sandwich",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (i j : ι) (S : Matrix ι ι ℂ),\n  skewEdge i j * S * skewEdge i j = single i j (S j i) - single i i (S j j) - (single j j (S i i) - single j i (S i j))",
+      "deps": [
+        "SpikePhase.Cov.skewEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.sum_blocks",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [DecidableEq ι] [Fintype ι] {τ : Type u_2} [inst : Fintype τ] (X Y V T : τ → Matrix ι ι ℂ),\n  ∑ j, fromBlocks (X j) (Y j) (V j) (T j) = fromBlocks (∑ j, X j) (∑ j, Y j) (∑ j, V j) (∑ j, T j)",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.sum_sym",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (H : Matrix ι ι ℝ),\n  Hᵀ = H → ∑ i, ∑ j, (H i j / 2) • symEdge i j = H",
+      "deps": [
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.swap",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → ι ⊕ ι → ι ⊕ ι",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.symEdge",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → {R : Type u_2} → [Ring R] → ι → ι → Matrix ι ι R",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.symEdge.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : Ring R] (i i_1 : ι),\n  i = i_1 →\n    ∀ (j j_1 : ι),\n      j = j_1 → ∀ (a a_1 : ι), a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → symEdge i j a a_2 = symEdge i_1 j_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.Cov.symEdge"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.top_reindex",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} (e : ι ≃ Fin d) (M : Matrix ι ι ℝ) (u : ι → ℝ) (b : ℝ),\n  u ⬝ᵥ u = 1 →\n    M *ᵥ u = b • u →\n      (∀ (x : ι → ℝ), x ⬝ᵥ M *ᵥ x ≤ b * x ⬝ᵥ x) → isTopUnitVector (M.submatrix ⇑e.symm ⇑e.symm) (u ∘ ⇑e.symm)",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.Cov.transport_diagonal",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] {d : ℕ} (e : ι ⊕ ι ≃ Fin d) (s : Fin d → ℝ),\n  (PhaseOptimizer.diagReal s).submatrix ⇑e ⇑e = PhaseOptimizer.diagReal (s ∘ ⇑e)",
+      "deps": [
+        "PhaseOptimizer.diagReal"
+      ]
+    },
+    {
+      "id": "SpikePhase.Cov.weight_prefactor",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (z : ι ⊕ ι → ℝ) (i j : ι ⊕ ι),\n  ↑(z i) * ↑(scale ι) ^ 2 * 2 * ↑(z j) = ↑(edgeWeight (↑(Fintype.card (ι ⊕ ι))) z i j)",
+      "deps": [
+        "SpikePhase.Cov.scale",
+        "SpikePhase.edgeWeight"
+      ]
+    },
+    {
+      "id": "SpikePhase.block_commutes",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B : Matrix ι ι ℝ),\n  phase * realBlock A B = realBlock A B * phase",
+      "deps": [
+        "SpikePhase.phase",
+        "SpikePhase.realBlock"
+      ]
+    },
+    {
+      "id": "SpikePhase.block_dual_inequality",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (U T H : Matrix ι ι ℂ),\n  (fromBlocks U (-T) (-Tᴴ) H).PosSemidef →\n    ∀ (z : ι → ℝ), (∀ (i : ι), 0 < z i) → 2 * ∑ i, (T i i).re ≤ ∑ i, ((U i i).re / z i + z i * (H i i).re)",
+      "deps": [
+        "SpikePhase.graphColumns",
+        "SpikePhase.graph_gram_diag",
+        "SpikePhase.weighted_gram_nonneg"
+      ]
+    },
+    {
+      "id": "SpikePhase.block_symmetric",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (A B : Matrix ι ι ℝ), Aᵀ = A → Bᵀ = -B → (realBlock A B)ᵀ = realBlock A B",
+      "deps": [
+        "SpikePhase.realBlock"
+      ]
+    },
+    {
+      "id": "SpikePhase.centered_phase_eq_zero",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (J W : Mat d) (v w : Vec d),\n  Jᵀ = -J →\n    Wᵀ = W →\n      J * W = W * J →\n        ∀ {θ : ℝ},\n          θ ≠ 0 →\n            ∀ (a : ℝ), isTopUnitVector (θ • projector v + W) w → 0 < realDot w v → realDot (J *ᵥ v) (w - a • v) = 0",
+      "deps": [
+        "SpikePhase.phase_coordinate_zero",
+        "SpikePhase.skew_quadratic"
+      ]
+    },
+    {
+      "id": "SpikePhase.continuous_rayleighTop",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι], Continuous rayleighTop",
+      "deps": [
+        "SpikePhase.continuous_rayleigh_form",
+        "SpikePhase.rayleighTop"
+      ]
+    },
+    {
+      "id": "SpikePhase.continuous_rayleigh_form",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι], Continuous fun q => q.2.ofLp ⬝ᵥ q.1 *ᵥ q.2.ofLp",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.covariance_log_decay",
+      "kind": "theorem",
+      "statement": "Tendsto (fun n => 2 / √(↑n + 1) * Real.log (↑n + 1) ^ (3 / 2)) atTop (nhds 0)",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.distinguished_weights_differ",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (f : ι ≃ ι),\n  Function.Involutive ⇑f →\n    ∀ (a : ι),\n      f a ≠ a →\n        ∀ (θ c : ℝ),\n          θ ≠ 0 →\n            ∀ (z : ι → ℝ),\n              (∀ (i : ι), c = (if i = a then θ else 0) + (z i)⁻¹ + PhaseOptimizer.mix (profile f) z i) → z a ≠ z (f a)",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "SpikePhase.profile",
+        "SpikePhase.profile_mix",
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.edgeWeight",
+      "kind": "def",
+      "statement": "{ι : Type u_2} → ℝ → (ι → ℝ) → ι → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.eigenvector_hits_seed",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (H : Matrix ι ι ℝ),\n  Hᵀ = H →\n    ∀ (power : ι → ℕ) (seed : ι → ι → ℝ),\n      (of fun i j => (H ^ power j *ᵥ seed j) i).det ≠ 0 →\n        ∀ (u : ι → ℝ), u ≠ 0 → ∀ (ev : ℝ), H *ᵥ u = ev • u → ∃ j, u ⬝ᵥ seed j ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.even_cf_obstruction",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ → ℂ), (∀ (n : ℕ), F (2 * n + 3) = 1) → ¬Tendsto F atTop (nhds (Complex.exp ↑(-1 / 2)))",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.exists_oriented_top",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] [Nonempty ι] (M : Matrix ι ι ℝ),\n  M.IsSymm →\n    ∀ (v : ι → ℝ),\n      (∀ (b : ℝ) (u : ι → ℝ), u ⬝ᵥ u = 1 → M *ᵥ u = b • u → (∀ (y : ι → ℝ), y ⬝ᵥ M *ᵥ y ≤ b * y ⬝ᵥ y) → v ⬝ᵥ u ≠ 0) →\n        ∃ b u, u ⬝ᵥ u = 1 ∧ M *ᵥ u = b • u ∧ (∀ (y : ι → ℝ), y ⬝ᵥ M *ᵥ y ≤ b * y ⬝ᵥ y) ∧ 0 < v ⬝ᵥ u",
+      "deps": [
+        "SpikePhase.exists_top_unit"
+      ]
+    },
+    {
+      "id": "SpikePhase.exists_top_unit",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] [Nonempty ι] (W : Matrix ι ι ℝ),\n  W.IsSymm → ∃ a z, z ⬝ᵥ z = 1 ∧ W *ᵥ z = a • z ∧ ∀ (y : ι → ℝ), y ⬝ᵥ W *ᵥ y ≤ a * y ⬝ᵥ y",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.fixed_of_block_dual_equality",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U T H : Matrix ι ι ℂ),\n  (fromBlocks U (-T) (-Tᴴ) H).PosSemidef →\n    H.IsHermitian →\n      ∀ (z : ι → ℝ),\n        (∀ (i : ι), 0 < z i) →\n          2 * ∑ i, (T i i).re = ∑ i, ((U i i).re / z i + z i * (H i i).re) →\n            have Z := diagonal fun i => ↑(z i);\n            U = Z * H * Z",
+      "deps": [
+        "SpikePhase.graphColumns",
+        "SpikePhase.graph_gram_diag",
+        "SpikePhase.mul_eq_zero_of_weighted_gram_zero"
+      ]
+    },
+    {
+      "id": "SpikePhase.gaussian_determinant_nonzero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (n : ℕ) (A : Matrix ι ι (MvPolynomial (Fin n) ℝ))\n  (v : Fin n → ℝ),\n  (A.map ⇑(MvPolynomial.eval v)).det ≠ 0 →\n    ∀ᵐ (x : Fin n → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1, (A.map ⇑(MvPolynomial.eval x)).det ≠ 0",
+      "deps": [
+        "SpikePhase.polynomial_nonzero_ae"
+      ]
+    },
+    {
+      "id": "SpikePhase.gaussian_krylov_nonzero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (n : ℕ) (A : Fin n → Matrix ι ι ℝ) (power : ι → ℕ)\n  (seed : ι → ι → ℝ) (v : Fin n → ℝ),\n  (of fun i j => ((∑ h, v h • A h) ^ power j *ᵥ seed j) i).det ≠ 0 →\n    ∀ᵐ (x : Fin n → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1,\n      (of fun i j => ((∑ h, x h • A h) ^ power j *ᵥ seed j) i).det ≠ 0",
+      "deps": [
+        "SpikePhase.gaussian_determinant_nonzero"
+      ]
+    },
+    {
+      "id": "SpikePhase.gaussian_paired_path_spans",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (A : Fin k → Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) (g : Fin k → ℝ),\n  ∑ h, g h • A h = fromBlocks (pathMatrix n) 0 0 (pathMatrix n) →\n    ∀ᵐ (x : Fin k → ℝ) ∂Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1,\n      (of fun i j => ((∑ h, x h • A h) ^ pathPower j *ᵥ pairedSeed j) i).det ≠ 0",
+      "deps": [
+        "SpikePhase.gaussian_krylov_nonzero",
+        "SpikePhase.pairedSeed",
+        "SpikePhase.paired_path_witness",
+        "SpikePhase.pathMatrix",
+        "SpikePhase.pathPower"
+      ]
+    },
+    {
+      "id": "SpikePhase.gram_diagonal",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype κ] (M : Matrix κ κ ℂ) (G : Matrix κ ι ℂ) (i : ι),\n  (Gᴴ * M * G) i i = star (G.col i) ⬝ᵥ M *ᵥ G.col i",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.graphColumns",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → (ι → ℝ) → Matrix (ι ⊕ ι) ι ℂ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.graphColumns.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] (z z_1 : ι → ℝ),\n  z = z_1 → ∀ (a a_1 : ι ⊕ ι), a = a_1 → ∀ (a_2 a_3 : ι), a_2 = a_3 → graphColumns z a a_2 = graphColumns z_1 a_1 a_3",
+      "deps": [
+        "SpikePhase.graphColumns"
+      ]
+    },
+    {
+      "id": "SpikePhase.graph_gram_diag",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U T H : Matrix ι ι ℂ) (z : ι → ℝ) (i : ι),\n  have G := graphColumns z;\n  have M := fromBlocks U (-T) (-Tᴴ) H;\n  ((Gᴴ * M * G) i i).re = (U i i).re - 2 * z i * (T i i).re + z i ^ 2 * (H i i).re",
+      "deps": [
+        "SpikePhase.graphColumns"
+      ]
+    },
+    {
+      "id": "SpikePhase.hessenberg_krylov_det",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ),\n  (∀ (i j : Fin n), ↑j + 1 < ↑i → H i j = 0) →\n    (∀ (i j : Fin n), ↑j + 1 = ↑i → H i j = 1) → (of fun i j => (H ^ ↑j *ᵥ fun a => if ↑a = 0 then 1 else 0) i).det = 1",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.joint_cyclic_phase_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (W J : Matrix ι ι ℝ) (a b θ : ℝ) (z u v : ι → ℝ)\n  (power : ι → ℕ) (seed : ι → ι → ℝ),\n  (∀ (j : ι), seed j = v ∨ seed j = J *ᵥ v) →\n    (of fun i j => (W ^ power j *ᵥ seed j) i).det ≠ 0 →\n      Wᵀ = W →\n        J * W = W * J →\n          Jᵀ = -J →\n            Jᵀ * J = 1 →\n              0 < θ →\n                W *ᵥ z = a • z →\n                  z ⬝ᵥ z = 1 →\n                    u ⬝ᵥ u = 1 →\n                      (θ • vecMulVec v v + W) *ᵥ u = b • u →\n                        (∀ (x : ι → ℝ), x ⬝ᵥ W *ᵥ x ≤ a * x ⬝ᵥ x) →\n                          (∀ (x : ι → ℝ), x ⬝ᵥ (θ • vecMulVec v v + W) *ᵥ x ≤ b * x ⬝ᵥ x) →\n                            a < b ∧ v ⬝ᵥ u ≠ 0 ∧ u ⬝ᵥ J *ᵥ v = 0",
+      "deps": [
+        "SpikePhase.eigenvector_hits_seed",
+        "SpikePhase.phase_coordinate_zero",
+        "SpikePhase.rotate_to_signal",
+        "SpikePhase.spiked_top_overlap"
+      ]
+    },
+    {
+      "id": "SpikePhase.matBorel",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1}, BorelSpace (Matrix ι ι ℝ)",
+      "deps": [
+        "SpikePhase.matMeasurable"
+      ]
+    },
+    {
+      "id": "SpikePhase.matMeasurable",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → MeasurableSpace (Matrix ι ι ℝ)",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.measurable_orientedResolvent",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (v : ι → ℝ), Measurable fun D => orientedResolvent D v",
+      "deps": [
+        "SpikePhase.matBorel",
+        "SpikePhase.matMeasurable",
+        "SpikePhase.orientedResolvent"
+      ]
+    },
+    {
+      "id": "SpikePhase.measurable_selectSpike",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (θ : ℝ) (v : ι → ℝ), Measurable (selectSpike θ v)",
+      "deps": [
+        "SpikePhase.continuous_rayleighTop",
+        "SpikePhase.matBorel",
+        "SpikePhase.matMeasurable",
+        "SpikePhase.measurable_orientedResolvent",
+        "SpikePhase.orientedResolvent",
+        "SpikePhase.rayleighTop",
+        "SpikePhase.selectSpike"
+      ]
+    },
+    {
+      "id": "SpikePhase.mul_eq_zero_of_weighted_gram_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (M : Matrix κ κ ℂ),\n  M.PosSemidef →\n    ∀ (G : Matrix κ ι ℂ) (z : ι → ℝ), (∀ (i : ι), 0 < z i) → ∑ i, ((Gᴴ * M * G) i i).re / z i = 0 → M * G = 0",
+      "deps": [
+        "SpikePhase.gram_diagonal"
+      ]
+    },
+    {
+      "id": "SpikePhase.orientedResolvent",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → Matrix ι ι ℝ → (ι → ℝ) → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.orientedResolvent_eq_unit",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (D : Matrix ι ι ℝ) (v u : ι → ℝ) (c : ℝ),\n  IsUnit D.det → 0 < c → u ⬝ᵥ u = 1 → D *ᵥ u = c • v → orientedResolvent D v = u",
+      "deps": [
+        "SpikePhase.orientedResolvent"
+      ]
+    },
+    {
+      "id": "SpikePhase.pair_gap",
+      "kind": "theorem",
+      "statement": "∀ {d x y z w : ℝ},\n  z ^ 2 * (1 + x - y) = d * x →\n    w ^ 2 * (1 + y - x) = d * y →\n      ((d * (x + y)) ^ 2 - (2 * z * w) ^ 2) * (1 + x - y) * (1 + y - x) = d ^ 2 * (x - y) ^ 2 * (1 - (x + y) ^ 2)",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.pairedSeed",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ⊕ Fin n → Fin n ⊕ Fin n → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.paired_path_witness",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  have W := fromBlocks (pathMatrix n) 0 0 (pathMatrix n);\n  (of fun i j => (W ^ pathPower j *ᵥ pairedSeed j) i).det = 1",
+      "deps": [
+        "SpikePhase.pairedSeed",
+        "SpikePhase.pathMatrix",
+        "SpikePhase.pathPower",
+        "SpikePhase.path_krylov_det"
+      ]
+    },
+    {
+      "id": "SpikePhase.paired_weights",
+      "kind": "theorem",
+      "statement": "∀ {d x y z w : ℝ},\n  0 < d →\n    0 < x →\n      0 < y →\n        x + y < 1 →\n          0 < z →\n            0 < w →\n              z ^ 2 * (1 + x - y) = d * x →\n                w ^ 2 * (1 + y - x) = d * y →\n                  2 * z ^ 2 < d ∧ 2 * w ^ 2 < d ∧ 2 * z * w ≤ d * (x + y) ∧ (x ≠ y → 2 * z * w < d * (x + y))",
+      "deps": [
+        "SpikePhase.pair_gap"
+      ]
+    },
+    {
+      "id": "SpikePhase.pathMatrix",
+      "kind": "def",
+      "statement": "(n : ℕ) → Matrix (Fin n) (Fin n) ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.pathPower",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n ⊕ Fin n → ℕ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.path_krylov_det",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  have H := fun i j => if ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i then 1 else 0;\n  (of fun i j => (H ^ ↑j *ᵥ fun a => if ↑a = 0 then 1 else 0) i).det = 1",
+      "deps": [
+        "SpikePhase.hessenberg_krylov_det"
+      ]
+    },
+    {
+      "id": "SpikePhase.phase",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [DecidableEq ι] → Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.phase.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {inst : DecidableEq ι} [inst_1 : DecidableEq ι] (a a_1 : ι ⊕ ι),\n  a = a_1 → ∀ (a_2 a_3 : ι ⊕ ι), a_2 = a_3 → phase a a_2 = phase a_1 a_3",
+      "deps": [
+        "SpikePhase.phase"
+      ]
+    },
+    {
+      "id": "SpikePhase.phase_characteristic_eq_one",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (J : Mat d) (v : Vec d)\n  (W : Ω → Mat d) (w : Ω → Vec d),\n  Jᵀ = -J →\n    ∀ {θ : ℝ},\n      θ ≠ 0 →\n        ∀ (scale a : ℝ),\n          (∀ᵐ (g : Ω) ∂μ,\n              (W g)ᵀ = W g ∧ J * W g = W g * J ∧ isTopUnitVector (θ • projector v + W g) (w g) ∧ 0 < realDot (w g) v) →\n            ∫ (g : Ω), Complex.exp (Complex.I * ↑(scale * realDot (J *ᵥ v) (w g - a • v))) ∂μ = 1",
+      "deps": [
+        "SpikePhase.centered_phase_eq_zero"
+      ]
+    },
+    {
+      "id": "SpikePhase.phase_coordinate_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (J W : Matrix ι ι ℝ),\n  Jᵀ = -J →\n    Wᵀ = W →\n      J * W = W * J →\n        ∀ {θ eig : ℝ}, θ ≠ 0 → ∀ (v w : ι → ℝ), v ⬝ᵥ w ≠ 0 → (θ • vecMulVec v v + W) *ᵥ w = eig • w → w ⬝ᵥ J *ᵥ v = 0",
+      "deps": [
+        "SpikePhase.skew_quadratic"
+      ]
+    },
+    {
+      "id": "SpikePhase.phase_skew",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι], phaseᵀ = -phase",
+      "deps": [
+        "SpikePhase.phase"
+      ]
+    },
+    {
+      "id": "SpikePhase.polynomial_nonzero_ae",
+      "kind": "theorem",
+      "statement": "∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] (n : ℕ) (P : MvPolynomial (Fin n) ℝ) (v : Fin n → ℝ),\n  (MvPolynomial.eval v) P ≠ 0 → ∀ᵐ (x : Fin n → ℝ) ∂Measure.pi fun x => μ, (MvPolynomial.eval x) P ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.profile",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → ι ≃ ι → ι → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.profile.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] {inst_1 : DecidableEq ι} [inst_2 : DecidableEq ι] (f f_1 : ι ≃ ι),\n  f = f_1 → ∀ (i i_1 : ι), i = i_1 → ∀ (j j_1 : ι), j = j_1 → profile f i j = profile f_1 i_1 j_1",
+      "deps": [
+        "SpikePhase.profile"
+      ]
+    },
+    {
+      "id": "SpikePhase.profile_mix",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (f : ι ≃ ι) (u : ι → ℝ),\n  PhaseOptimizer.mix (profile f) u = transition f u",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "SpikePhase.profile",
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.profile_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (f : ι ≃ ι) (i j : ι), 0 ≤ profile f i j",
+      "deps": [
+        "SpikePhase.profile"
+      ]
+    },
+    {
+      "id": "SpikePhase.profile_paths",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (f : ι ≃ ι),\n  Function.Involutive ⇑f → 2 < Fintype.card ι → ∀ (i j : ι), ∃ k, 0 < profile f i k ∧ 0 < profile f k j",
+      "deps": [
+        "SpikePhase.profile"
+      ]
+    },
+    {
+      "id": "SpikePhase.profile_stochastic",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι] (f : ι ≃ ι) (i : ι), ∑ j, profile f i j = 1",
+      "deps": [
+        "PhaseOptimizer.mix",
+        "SpikePhase.profile",
+        "SpikePhase.profile_mix",
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.profile_symmetric",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (f : ι ≃ ι),\n  Function.Involutive ⇑f → ∀ (i j : ι), profile f i j = profile f j i",
+      "deps": [
+        "SpikePhase.profile"
+      ]
+    },
+    {
+      "id": "SpikePhase.rayleighTop",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → Matrix ι ι ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.rayleighTop_eq",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (W : Matrix ι ι ℝ) (u : ι → ℝ) (b : ℝ),\n  u ⬝ᵥ u = 1 → W *ᵥ u = b • u → (∀ (y : ι → ℝ), y ⬝ᵥ W *ᵥ y ≤ b * y ⬝ᵥ y) → rayleighTop W = b",
+      "deps": [
+        "SpikePhase.rayleighTop"
+      ]
+    },
+    {
+      "id": "SpikePhase.realBlock",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → Matrix ι ι ℝ → Matrix ι ι ℝ → Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.realBlock_phase_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B : Matrix ι ι ℝ),\n  Aᵀ = A →\n    Bᵀ = -B →\n      ∀ {θ eig : ℝ},\n        θ ≠ 0 →\n          ∀ (v w : ι ⊕ ι → ℝ), v ⬝ᵥ w ≠ 0 → (θ • vecMulVec v v + realBlock A B) *ᵥ w = eig • w → w ⬝ᵥ phase *ᵥ v = 0",
+      "deps": [
+        "SpikePhase.block_commutes",
+        "SpikePhase.block_symmetric",
+        "SpikePhase.phase",
+        "SpikePhase.phase_coordinate_zero",
+        "SpikePhase.phase_skew",
+        "SpikePhase.realBlock"
+      ]
+    },
+    {
+      "id": "SpikePhase.resolvent_above_spectrum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (W : Matrix ι ι ℝ) {a b : ℝ},\n  a < b → (∀ (x : ι → ℝ), x ⬝ᵥ W *ᵥ x ≤ a * x ⬝ᵥ x) → IsUnit (b • 1 - W).det",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.rotate_to_signal",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (W J : Matrix ι ι ℝ) (a : ℝ) (z v : ι → ℝ),\n  J * W = W * J →\n    Jᵀ = -J →\n      Jᵀ * J = 1 →\n        W *ᵥ z = a • z → z ⬝ᵥ z = 1 → z ⬝ᵥ v ≠ 0 ∨ z ⬝ᵥ J *ᵥ v ≠ 0 → ∃ y, W *ᵥ y = a • y ∧ y ⬝ᵥ y = 1 ∧ v ⬝ᵥ y ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.selectSpike",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → ℝ → (ι → ℝ) → Matrix ι ι ℝ → ι → ℝ",
+      "deps": [
+        "SpikePhase.orientedResolvent",
+        "SpikePhase.rayleighTop"
+      ]
+    },
+    {
+      "id": "SpikePhase.selectSpike_eq",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (W : Matrix ι ι ℝ) (u v : ι → ℝ) (θ a b : ℝ),\n  0 < θ →\n    0 < v ⬝ᵥ u →\n      u ⬝ᵥ u = 1 →\n        a < b →\n          (θ • vecMulVec v v + W) *ᵥ u = b • u →\n            (∀ (y : ι → ℝ), y ⬝ᵥ W *ᵥ y ≤ a * y ⬝ᵥ y) →\n              (∀ (y : ι → ℝ), y ⬝ᵥ (θ • vecMulVec v v + W) *ᵥ y ≤ b * y ⬝ᵥ y) → selectSpike θ v W = u",
+      "deps": [
+        "SpikePhase.orientedResolvent",
+        "SpikePhase.orientedResolvent_eq_unit",
+        "SpikePhase.rayleighTop",
+        "SpikePhase.rayleighTop_eq",
+        "SpikePhase.resolvent_above_spectrum",
+        "SpikePhase.selectSpike"
+      ]
+    },
+    {
+      "id": "SpikePhase.skew_quadratic",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (J : Matrix ι ι ℝ), Jᵀ = -J → ∀ (u : ι → ℝ), u ⬝ᵥ J *ᵥ u = 0",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.spiked_top_overlap",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (W : Matrix ι ι ℝ) (v z u : ι → ℝ) (θ a b : ℝ),\n  0 < θ →\n    z ⬝ᵥ z = 1 →\n      u ⬝ᵥ u = 1 →\n        v ⬝ᵥ z ≠ 0 →\n          W *ᵥ z = a • z →\n            (θ • vecMulVec v v + W) *ᵥ u = b • u →\n              (∀ (x : ι → ℝ), x ⬝ᵥ W *ᵥ x ≤ a * x ⬝ᵥ x) →\n                (∀ (x : ι → ℝ), x ⬝ᵥ (θ • vecMulVec v v + W) *ᵥ x ≤ b * x ⬝ᵥ x) → a < b ∧ v ⬝ᵥ u ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.strict_phase_contraction",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] [Nontrivial ι] (s z : ι ⊕ ι → ℝ),\n  (∀ (i : ι ⊕ ι), 0 < s i) →\n    ∑ i, s i = 1 →\n      (∀ (i : ι ⊕ ι), 0 < z i) →\n        (∀ (i : ι ⊕ ι), s i = z i ^ 2 * transition (Equiv.sumComm ι ι) s i) →\n          ∀ (a : ι),\n            z (Sum.inl a) ≠ z (Sum.inr a) →\n              (∀ (i : ι ⊕ ι), 2 * z i ^ 2 < ↑(Fintype.card (ι ⊕ ι))) ∧\n                ∑ i, 2 * z (Sum.inl i) * z (Sum.inr i) < ↑(Fintype.card (ι ⊕ ι))",
+      "deps": [
+        "SpikePhase.paired_weights",
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.swap_zero",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (f : ι → ι → ℂ) (r : ι → ι → ℝ),\n  (∀ (i j : ι), 0 ≤ r i j ∧ r i j < 1) →\n    (∀ (i j : ι), r i j = r j i) → (∀ (i j : ι), f i j = ↑(r i j) * f j i) → ∀ (i j : ι), f i j = 0",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.transition",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → [Fintype ι] → ι ≃ ι → (ι → ℝ) → ι → ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.transition_mono",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (e : ι ≃ ι) {s t : ι → ℝ},\n  (∀ (i : ι), s i ≤ t i) → ∀ (i : ι), transition e s i ≤ transition e t i",
+      "deps": [
+        "SpikePhase.transition",
+        "SpikePhase.transition_nonneg"
+      ]
+    },
+    {
+      "id": "SpikePhase.transition_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (e : ι ≃ ι) {s : ι → ℝ}, (∀ (i : ι), 0 ≤ s i) → ∀ (i : ι), 0 ≤ transition e s i",
+      "deps": [
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.transition_smul",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (e : ι ≃ ι) (c : ℝ) (s : ι → ℝ) (i : ι),\n  transition e (fun j => c * s j) i = c * transition e s i",
+      "deps": [
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.transition_sum",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (e : ι ≃ ι) (s : ι → ℝ), ∑ i, transition e s i = ∑ i, s i",
+      "deps": [
+        "SpikePhase.transition"
+      ]
+    },
+    {
+      "id": "SpikePhase.varianceRow",
+      "kind": "def",
+      "statement": "{d : ℕ} → Fin d → (Fin d → ℝ) → Matrix (Fin 1) (Fin d) ℝ",
+      "deps": []
+    },
+    {
+      "id": "SpikePhase.varianceRow_action",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (b : Fin d) (s x : Fin d → ℝ) (i : Fin 1), (varianceRow b s *ᵥ x) i = (√(↑d * s b))⁻¹ * x b",
+      "deps": [
+        "SpikePhase.varianceRow"
+      ]
+    },
+    {
+      "id": "SpikePhase.varianceRow_bound",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (b : Fin d) (s x : Fin d → ℝ),\n  1 / 512 ≤ ↑d * s b → realDot (varianceRow b s *ᵥ x) (varianceRow b s *ᵥ x) ≤ 32 ^ 2 * realDot x x",
+      "deps": [
+        "SpikePhase.varianceRow",
+        "SpikePhase.varianceRow_action"
+      ]
+    },
+    {
+      "id": "SpikePhase.varianceRow_covariance",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (a b : Fin d),\n  b ≠ a →\n    ∀ (s : Fin d → ℝ),\n      0 < ↑d * s b →\n        ∀ (θ : ℝ) (i j : Fin 1),\n          ↑d * (varianceRow b s * predictedCov θ (Pi.single a 1) (PhaseOptimizer.diagReal s) * (varianceRow b s)ᵀ) i j =\n            1",
+      "deps": [
+        "PhaseOptimizer.diagReal",
+        "SpikePhase.varianceRow"
+      ]
+    },
+    {
+      "id": "SpikePhase.varianceRow_signal",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} (a b : Fin d), b ≠ a → ∀ (s : Fin d → ℝ), varianceRow b s *ᵥ Pi.single a 1 = 0",
+      "deps": [
+        "SpikePhase.varianceRow",
+        "SpikePhase.varianceRow_action"
+      ]
+    },
+    {
+      "id": "SpikePhase.variance_lower",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (e : ι ≃ ι),\n  (∀ (i : ι), e (e i) = i) →\n    4 ≤ Fintype.card ι →\n      ∀ (s z : ι → ℝ),\n        (∀ (i : ι), 0 ≤ s i) →\n          ∑ i, s i = 1 →\n            ∀ (c : ℝ),\n              0 ≤ c →\n                (∀ (i : ι), c ≤ z i) →\n                  (∀ (i : ι), s i = z i ^ 2 * transition e s i) → ∀ (i : ι), c ^ 4 / 2 ≤ ↑(Fintype.card ι) * s i",
+      "deps": [
+        "SpikePhase.transition",
+        "SpikePhase.transition_mono",
+        "SpikePhase.transition_nonneg",
+        "SpikePhase.transition_smul",
+        "SpikePhase.transition_sum"
+      ]
+    },
+    {
+      "id": "SpikePhase.weight_half",
+      "kind": "theorem",
+      "statement": "∀ {τ : Type u_2} (d : ℝ),\n  0 < d →\n    ∀ (z : τ → ℝ),\n      (∀ (i : τ), 0 < z i) →\n        (∀ (i : τ), 2 * z i ^ 2 < d) → ∀ (i j : τ), 0 ≤ edgeWeight d z i j ∧ edgeWeight d z i j < 1 / 2",
+      "deps": [
+        "SpikePhase.edgeWeight"
+      ]
+    },
+    {
+      "id": "SpikePhase.weight_sym",
+      "kind": "theorem",
+      "statement": "∀ {τ : Type u_2} (d : ℝ) (z : τ → ℝ) (i j : τ), edgeWeight d z i j = edgeWeight d z j i",
+      "deps": [
+        "SpikePhase.edgeWeight"
+      ]
+    },
+    {
+      "id": "SpikePhase.weighted_gram_nonneg",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (M : Matrix κ κ ℂ),\n  M.PosSemidef → ∀ (G : Matrix κ ι ℂ) (z : ι → ℝ), (∀ (i : ι), 0 < z i) → 0 ≤ ∑ i, ((Gᴴ * M * G) i i).re / z i",
+      "deps": [
+        "SpikePhase.gram_diagonal"
+      ]
+    },
+    {
+      "id": "SpikePhase.zero_of_block_relations",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (X Y V T : Matrix ι ι ℂ) (d : ℝ),\n  0 < d →\n    ∀ (z : ι ⊕ ι → ℝ),\n      (∀ (i : ι ⊕ ι), 0 < z i) →\n        (∀ (i : ι ⊕ ι), 2 * z i ^ 2 < d) →\n          ∑ i, 2 * z (Sum.inl i) * z (Sum.inr i) < d →\n            (∀ (i j : ι), X i j = ↑(edgeWeight d z (Sum.inl i) (Sum.inl j)) * (X j i - T j i)) →\n              (∀ (i j : ι), T i j = ↑(edgeWeight d z (Sum.inr i) (Sum.inr j)) * (T j i - X j i)) →\n                (∀ (i j : ι),\n                    Y i j =\n                      ↑(edgeWeight d z (Sum.inl i) (Sum.inr j)) *\n                        (Y j i + V j i + if i = j then Y.trace - V.trace else 0)) →\n                  (∀ (i j : ι),\n                      V i j =\n                        ↑(edgeWeight d z (Sum.inr i) (Sum.inl j)) *\n                          (Y j i + V j i - if i = j then Y.trace - V.trace else 0)) →\n                    X = 0 ∧ Y = 0 ∧ V = 0 ∧ T = 0",
+      "deps": [
+        "SpikePhase.edgeWeight",
+        "SpikePhase.swap_zero",
+        "SpikePhase.weight_half",
+        "SpikePhase.weight_sym"
+      ]
+    }
+  ],
+  "premises": [
+    "AEMeasurable",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidAlgebra.algebra",
+    "AddMonoidAlgebra.commRing",
+    "AddMonoidAlgebra.instAddCommMonoid",
+    "AddMonoidAlgebra.instMul",
+    "AddMonoidAlgebra.nonAssocSemiring",
+    "AddMonoidAlgebra.nonUnitalNonAssocSemiring",
+    "AddMonoidAlgebra.semiring",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgEquiv",
+    "AlgEquiv.instFunLike",
+    "AlgEquivClass.toAlgHomClass",
+    "AlgHomClass.toRingHomClass",
+    "Algebra.id",
+    "Algebra.mul_smul_comm",
+    "Algebra.smul_mul_assoc",
+    "Algebra.toSMul",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Asymptotics.IsLittleO.tendsto_div_nhds_zero",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BorelSpace",
+    "BorelSpace.mk",
+    "BorelSpace.opensMeasurable",
+    "CStarAlgebra.toNormedRing",
+    "CharZero",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommCStarAlgebra.toCStarAlgebra",
+    "CommCStarAlgebra.toNormedCommRing",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toSemiring",
+    "CompTriple.comp_eq",
+    "CompTriple.instId_comp",
+    "CompTriple.instIsIdId",
+    "CompletelyRegularSpace.instRegularSpace",
+    "Complex",
+    "Complex.I",
+    "Complex.addCommGroup",
+    "Complex.addGroupWithOne",
+    "Complex.add_re",
+    "Complex.commRing",
+    "Complex.conj_ofReal",
+    "Complex.exp",
+    "Complex.exp_zero",
+    "Complex.ext",
+    "Complex.im",
+    "Complex.instAdd",
+    "Complex.instAddCommMonoid",
+    "Complex.instCharZero",
+    "Complex.instCommSemiring",
+    "Complex.instCompleteSpace",
+    "Complex.instDivInvMonoid",
+    "Complex.instField",
+    "Complex.instInv",
+    "Complex.instMul",
+    "Complex.instNatCast",
+    "Complex.instNeg",
+    "Complex.instNonUnitalCommRing",
+    "Complex.instNormedAddCommGroup",
+    "Complex.instNormedField",
+    "Complex.instOne",
+    "Complex.instRCLike",
+    "Complex.instRing",
+    "Complex.instSemiring",
+    "Complex.instStarRing",
+    "Complex.instSub",
+    "Complex.instT2Space",
+    "Complex.instZero",
+    "Complex.mul_im",
+    "Complex.mul_re",
+    "Complex.nonneg_iff",
+    "Complex.ofReal",
+    "Complex.ofReal_add",
+    "Complex.ofReal_div",
+    "Complex.ofReal_eq_one._simp_1",
+    "Complex.ofReal_exp",
+    "Complex.ofReal_im",
+    "Complex.ofReal_inj._simp_1",
+    "Complex.ofReal_injective",
+    "Complex.ofReal_inv",
+    "Complex.ofReal_mul",
+    "Complex.ofReal_mul._simp_1",
+    "Complex.ofReal_neg",
+    "Complex.ofReal_ofNat",
+    "Complex.ofReal_pow",
+    "Complex.ofReal_pow._simp_1",
+    "Complex.ofReal_re",
+    "Complex.ofReal_sub",
+    "Complex.ofReal_sub._simp_1",
+    "Complex.ofReal_sum",
+    "Complex.partialOrder",
+    "Complex.re",
+    "Complex.re_sum",
+    "Complex.sub_re",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toCompactIccSpace",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConjAct",
+    "ConjAct.instDivInvMonoid",
+    "ConjAct.ofConjAct",
+    "ConjAct.toConjAct",
+    "Continuous",
+    "Continuous.add",
+    "Continuous.comp",
+    "Continuous.comp'",
+    "Continuous.const_mul",
+    "Continuous.continuousOn",
+    "Continuous.fst",
+    "Continuous.fun_smul",
+    "Continuous.matrix_adjugate",
+    "Continuous.matrix_det",
+    "Continuous.matrix_mulVec",
+    "Continuous.measurable",
+    "Continuous.prodMk",
+    "Continuous.smul",
+    "Continuous.snd",
+    "Continuous.sqrt",
+    "Continuous.sub",
+    "ContinuousAdd.measurableMul₂",
+    "ContinuousInv₀.measurableInv",
+    "ContinuousMul.measurableMul₂",
+    "ContinuousMul.to_continuousSMul",
+    "ContinuousSMul",
+    "ContinuousSMul.measurableSMul₂",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.not_not._simp_1",
+    "DecidableEq",
+    "DenselyNormedField.toNontriviallyNormedField",
+    "DenselyNormedField.toNormedField",
+    "Dist.dist",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulAction.toMulAction",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionMonoid.toInvolutiveInv",
+    "DivisionRing.isSimpleRing",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EMetric.instIsCountablyGeneratedUniformity",
+    "EMetricSpace.metrizableSpace",
+    "EMetricSpace.toPseudoEMetricSpace",
+    "ENNReal",
+    "ENNReal.instAddCommMonoidWithOne",
+    "ENNReal.instZero",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_ne",
+    "Equiv",
+    "Equiv.apply_symm_apply",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.sumComm",
+    "Equiv.sumComm_apply",
+    "Equiv.sum_comp",
+    "Equiv.surjective",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.symm_apply_eq",
+    "Equiv.symm_comp_self",
+    "EquivLike.toFunLike",
+    "EuclideanSpace",
+    "EuclideanSpace.real_norm_sq_eq",
+    "Even.pow_nonneg",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "ExistsUnique",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Filter",
+    "Filter.Eventually",
+    "Filter.Eventually.of_forall",
+    "Filter.EventuallyEq",
+    "Filter.Tendsto",
+    "Filter.Tendsto.comp",
+    "Filter.Tendsto.congr'",
+    "Filter.Tendsto.const_mul",
+    "Filter.atTop",
+    "Filter.atTop_neBot",
+    "Filter.eventually_ge_atTop",
+    "Filter.mp_mem",
+    "Filter.tendsto_atTop_add_const_right",
+    "Filter.univ_mem'",
+    "Fin",
+    "Fin.cases",
+    "Fin.cons",
+    "Fin.cons_self_tail",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.instLinearOrder",
+    "Fin.instNontrivial",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.subsingleton_one",
+    "Fin.succ",
+    "Fin.succAbove",
+    "Fin.sum_univ_one",
+    "Fin.tail",
+    "Fin.val",
+    "Fin.val_eq_zero_iff._simp_1",
+    "Finite.instSum",
+    "Finite.of_fintype",
+    "Finite.to_countable",
+    "FiniteDimensional.finiteDimensional_pi'",
+    "FiniteDimensional.proper_real",
+    "FiniteDimensional.rclike_to_real",
+    "Finset",
+    "Finset.add_sum_erase",
+    "Finset.card",
+    "Finset.card_le_two",
+    "Finset.card_singleton",
+    "Finset.card_univ",
+    "Finset.decidableMem",
+    "Finset.erase",
+    "Finset.exists_max_image",
+    "Finset.exists_mem_notMem_of_card_lt_card",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.measurable_sum",
+    "Finset.mem_erase",
+    "Finset.mem_insert",
+    "Finset.mem_singleton",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_eq_one",
+    "Finset.single_le_sum",
+    "Finset.smul_sum",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_div",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero_iff_of_nonneg",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_eq'",
+    "Finset.sum_ite_irrel",
+    "Finset.sum_le_sum",
+    "Finset.sum_lt_sum",
+    "Finset.sum_mul",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_nonneg",
+    "Finset.sum_pos'",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Finset.univ_nonempty",
+    "Finset.univ_unique",
+    "Finsupp",
+    "Finsupp.instAdd",
+    "Finsupp.instAddCommMonoid",
+    "Finsupp.instAddMonoid",
+    "Finsupp.instAddZeroClass",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_ne_zero",
+    "Fintype.card_ne_zero._simp_1",
+    "Fintype.card_pos",
+    "Fintype.card_sum",
+    "Fintype.decidableExistsFintype",
+    "Fintype.equivFin",
+    "Fintype.equivOfCardEq",
+    "Fintype.one_lt_card",
+    "Fintype.sum_prod_type",
+    "Fintype.sum_sum_type",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "Function.Injective.eq_iff",
+    "Function.Involutive",
+    "Function.comp",
+    "Function.hasSMul",
+    "GT.gt",
+    "Group.toDivInvMonoid",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.casesOn",
+    "HEq.refl",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDerivAt",
+    "HasDerivAt.add",
+    "HasDerivAt.congr_simp",
+    "HasDerivAt.const_mul",
+    "HasDerivAt.fun_sum",
+    "HasDerivAt.mul",
+    "HasDerivAt.mul_const",
+    "HasDerivAt.sqrt",
+    "HasDerivAt.sub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "HasSolidNorm.orderClosedTopology",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inner.inner",
+    "InnerProductSpace.toInner",
+    "InnerProductSpace.toNormedSpace",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSub",
+    "Int.mul",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "InvolutiveStar.toStar",
+    "Ioi_mem_nhds",
+    "IsBoundedSMul.continuousSMul",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCompact.continuous_sSup",
+    "IsCompact.exists_isMaxOn",
+    "IsDomain.of_isSimpleRing",
+    "IsDomain.toIsCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsLocalMax",
+    "IsLocalMax.hasDerivAt_eq_zero",
+    "IsMaxOn",
+    "IsModuleTopology.toContinuousSMul",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsScalarTower.right",
+    "IsSemitopologicalRing.toIsSemitopologicalSemiring",
+    "IsSemitopologicalSemiring.toContinuousAdd",
+    "IsSemitopologicalSemiring.toSeparatelyContinuousMul",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "IsTopologicalAddGroup.to_continuousSub",
+    "IsTopologicalDivisionRing.toContinuousInv₀",
+    "IsTopologicalRing.toIsSemitopologicalRing",
+    "IsTopologicalRing.toIsTopologicalSemiring",
+    "IsTopologicalSemiring.toContinuousMul",
+    "IsTopologicalSemiring.toIsModuleTopology",
+    "IsUnit",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Left.neg_pos_iff._simp_1",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_lt_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_eq_true",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNNRat_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_div",
+    "Mathlib.Meta.NormNum.isRat_lt_true",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.div_nonneg_of_pos_of_nonneg",
+    "Mathlib.Meta.Positivity.nonneg_of_isNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.cons_pos",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.pow_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.le_eq_cancel_le",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.subst_sub",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_eq_of_eq",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_eq_of_le",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.mul_zero_eq",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.mul_assoc_rev",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Matrix",
+    "Matrix.IsHermitian",
+    "Matrix.IsHermitian.eigenvalues",
+    "Matrix.IsHermitian.eigenvectorBasis",
+    "Matrix.IsHermitian.eigenvectorUnitary",
+    "Matrix.IsHermitian.eq",
+    "Matrix.IsHermitian.mulVec_eigenvectorBasis",
+    "Matrix.IsHermitian.spectral_theorem",
+    "Matrix.IsHermitian.submatrix",
+    "Matrix.IsSymm",
+    "Matrix.IsSymm.eq",
+    "Matrix.IsSymm.smul",
+    "Matrix.IsSymm.submatrix",
+    "Matrix.IsUpperTriangular",
+    "Matrix.PosSemidef",
+    "Matrix.PosSemidef.dotProduct_mulVec_nonneg",
+    "Matrix.PosSemidef.dotProduct_mulVec_zero_iff",
+    "Matrix.PosSemidef.isHermitian",
+    "Matrix.PosSemidef.mul_mul_conjTranspose_same",
+    "Matrix.PosSemidef.re_dotProduct_nonneg",
+    "Matrix.add",
+    "Matrix.addCommGroup",
+    "Matrix.addCommMonoid",
+    "Matrix.addCommSemigroup",
+    "Matrix.addGroup",
+    "Matrix.addMonoid",
+    "Matrix.addSemigroup",
+    "Matrix.addZeroClass",
+    "Matrix.add_mulVec",
+    "Matrix.adjugate",
+    "Matrix.col",
+    "Matrix.conjTranspose",
+    "Matrix.conjTranspose_conjTranspose",
+    "Matrix.conjTranspose_fromRows_eq_fromCols_conjTranspose",
+    "Matrix.conjTranspose_mul",
+    "Matrix.conjTranspose_one",
+    "Matrix.det",
+    "Matrix.det.congr_simp",
+    "Matrix.det_fromBlocks_zero₂₁",
+    "Matrix.det_of_isUpperTriangular",
+    "Matrix.diag",
+    "Matrix.diagonal",
+    "Matrix.diagonal.congr_simp",
+    "Matrix.diagonal_add",
+    "Matrix.diagonal_apply_eq",
+    "Matrix.diagonal_apply_ne",
+    "Matrix.diagonal_conjTranspose",
+    "Matrix.diagonal_mul",
+    "Matrix.diagonal_mul_diagonal",
+    "Matrix.diagonal_neg",
+    "Matrix.diagonal_smul",
+    "Matrix.diagonal_transpose",
+    "Matrix.distribMulAction",
+    "Matrix.dotProduct_mulVec",
+    "Matrix.dotProduct_star_self_pos_iff",
+    "Matrix.dotProduct_transpose_mulVec",
+    "Matrix.exists_mulVec_eq_zero_iff",
+    "Matrix.ext",
+    "Matrix.fromBlocks",
+    "Matrix.fromBlocks_add",
+    "Matrix.fromBlocks_diagonal_pow",
+    "Matrix.fromBlocks_mulVec",
+    "Matrix.fromBlocks_mul_fromRows",
+    "Matrix.fromBlocks_multiply",
+    "Matrix.fromBlocks_one",
+    "Matrix.fromBlocks_toBlocks",
+    "Matrix.fromBlocks_transpose",
+    "Matrix.fromCols",
+    "Matrix.fromCols_mul_fromRows",
+    "Matrix.fromRows",
+    "Matrix.fromRows_mul_fromCols",
+    "Matrix.instAddCommMagma",
+    "Matrix.instAlgebra",
+    "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+    "Matrix.instMulOfFintypeOfAddCommMonoid",
+    "Matrix.instStarRing",
+    "Matrix.inv",
+    "Matrix.involutiveNeg",
+    "Matrix.isHermitian_iff_isSymm",
+    "Matrix.isSymm_one",
+    "Matrix.isUnit_iff_isUnit_det",
+    "Matrix.map",
+    "Matrix.map_pow",
+    "Matrix.module",
+    "Matrix.mulAction",
+    "Matrix.mulVec",
+    "Matrix.mulVec_add",
+    "Matrix.mulVec_mulVec",
+    "Matrix.mulVec_neg",
+    "Matrix.mulVec_smul",
+    "Matrix.mulVec_sub",
+    "Matrix.mulVec_zero",
+    "Matrix.mul_assoc",
+    "Matrix.mul_diagonal",
+    "Matrix.mul_neg",
+    "Matrix.mul_one",
+    "Matrix.mul_smul",
+    "Matrix.mul_sum",
+    "Matrix.neg",
+    "Matrix.neg_mul",
+    "Matrix.neg_mulVec",
+    "Matrix.nonAssocSemiring",
+    "Matrix.nonUnitalNonAssocRing",
+    "Matrix.nonUnitalNonAssocSemiring",
+    "Matrix.nonUnitalSemiring",
+    "Matrix.nonsing_inv_mul",
+    "Matrix.of",
+    "Matrix.one",
+    "Matrix.one_apply_eq",
+    "Matrix.one_apply_ne",
+    "Matrix.one_mulVec",
+    "Matrix.posSemidef_diagonal_iff",
+    "Matrix.posSemidef_self_mul_conjTranspose",
+    "Matrix.semiring",
+    "Matrix.single",
+    "Matrix.single.congr_simp",
+    "Matrix.single_apply_of_ne",
+    "Matrix.single_apply_same",
+    "Matrix.single_mul_mul_single",
+    "Matrix.smul",
+    "Matrix.smul_apply",
+    "Matrix.smul_mul",
+    "Matrix.smul_mulVec",
+    "Matrix.smul_single",
+    "Matrix.sub",
+    "Matrix.sub_mulVec",
+    "Matrix.submatrix",
+    "Matrix.submatrix_diagonal_equiv",
+    "Matrix.submatrix_mulVec_equiv",
+    "Matrix.submatrix_mul_equiv",
+    "Matrix.sum_apply",
+    "Matrix.sum_mul",
+    "Matrix.toBlocks₁₁",
+    "Matrix.toBlocks₁₂",
+    "Matrix.toBlocks₂₁",
+    "Matrix.toBlocks₂₂",
+    "Matrix.trace",
+    "Matrix.trace_diagonal",
+    "Matrix.trace_one",
+    "Matrix.trace_single_mul",
+    "Matrix.trace_sub",
+    "Matrix.transpose",
+    "Matrix.transpose_add",
+    "Matrix.transpose_mul",
+    "Matrix.transpose_one",
+    "Matrix.transpose_single",
+    "Matrix.transpose_smul",
+    "Matrix.transpose_sub",
+    "Matrix.transpose_sum",
+    "Matrix.transpose_vecMulVec",
+    "Matrix.vecMul",
+    "Matrix.vecMulVec",
+    "Matrix.vecMul_injective_of_isUnit",
+    "Matrix.vecMul_transpose",
+    "Matrix.zero",
+    "Matrix.zero_mulVec",
+    "Matrix.zero_vecMul",
+    "Measurable",
+    "Measurable.aemeasurable",
+    "Measurable.comp",
+    "Measurable.fun_comp",
+    "Measurable.fun_inv",
+    "Measurable.fun_mul",
+    "Measurable.fun_smul",
+    "Measurable.inv",
+    "Measurable.smul",
+    "Measurable.sqrt",
+    "MeasurableEquiv",
+    "MeasurableEquiv.instEquivLike",
+    "MeasurableEquiv.piFinSuccAbove",
+    "MeasurableSet",
+    "MeasurableSet.compl",
+    "MeasurableSpace",
+    "MeasurableSpace.pi",
+    "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure",
+    "MeasureTheory.Measure",
+    "MeasureTheory.Measure.InnerRegularCompactLTTop.instRegularOfBorelSpaceOfR1SpaceOfIsFiniteMeasure",
+    "MeasureTheory.Measure.QuasiMeasurePreserving.ae",
+    "MeasureTheory.Measure.Regular.toIsFiniteMeasureOnCompacts",
+    "MeasureTheory.Measure.ae_ae_comm",
+    "MeasureTheory.Measure.ae_prod_iff_ae_ae",
+    "MeasureTheory.Measure.instFunLike",
+    "MeasureTheory.Measure.instOuterMeasureClass",
+    "MeasureTheory.Measure.pi",
+    "MeasureTheory.Measure.pi.instIsProbabilityMeasure",
+    "MeasureTheory.Measure.pi.sigmaFinite",
+    "MeasureTheory.Measure.prod",
+    "MeasureTheory.Measure.real",
+    "MeasureTheory.MeasurePreserving",
+    "MeasureTheory.MeasurePreserving.quasiMeasurePreserving",
+    "MeasureTheory.NullSingletonClass",
+    "MeasureTheory.OuterMeasureClass",
+    "MeasureTheory.ae",
+    "MeasureTheory.ae_iff",
+    "MeasureTheory.instInnerRegularCompactLTTopOfIsCompletelyPseudoMetrizableSpace",
+    "MeasureTheory.instIsZeroOrProbabilityMeasureOfIsProbabilityMeasure",
+    "MeasureTheory.instSFiniteOfSigmaFinite",
+    "MeasureTheory.integral",
+    "MeasureTheory.integral_congr_ae",
+    "MeasureTheory.integral_const",
+    "MeasureTheory.isLocallyFiniteMeasure_of_isFiniteMeasureOnCompacts",
+    "MeasureTheory.measurePreserving_piFinSuccAbove",
+    "MeasureTheory.probReal_univ",
+    "MeasureTheory.sigmaFinite_of_locallyFinite",
+    "Membership.mem",
+    "Metric.mem_sphere",
+    "Metric.sphere",
+    "MetricSpace.toEMetricSpace",
+    "Module",
+    "Module.toDistribMulAction",
+    "Module.toMulActionWithZero",
+    "Monoid",
+    "Monoid.toMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.id",
+    "MonoidHom.instFunLike",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "Mul",
+    "MulAction",
+    "MulAction.toSemigroupAction",
+    "MulActionWithZero.toSMulWithZero",
+    "MulEquiv",
+    "MulEquiv.instEquivLike",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPolynomial",
+    "MvPolynomial.C",
+    "MvPolynomial.X",
+    "MvPolynomial.continuous_eval",
+    "MvPolynomial.eval",
+    "MvPolynomial.eval_C",
+    "MvPolynomial.eval_X",
+    "MvPolynomial.eval_eq_eval_mv_eval'",
+    "MvPolynomial.finSuccEquiv",
+    "NNRat.rawCast",
+    "NNReal",
+    "NNReal.instFloorSemiring",
+    "NNReal.instOne",
+    "NNReal.instPartialOrder",
+    "NNReal.instSemiring",
+    "NNReal.instZero",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.ble",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add_one_ne_zero",
+    "Nat.cast_eq_zero._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_ne_zero",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalAlgHomClass.instLinearMapClass",
+    "NonUnitalAlgSemiHomClass.toDistribMulActionSemiHomClass",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommRing.toNonUnitalRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalNormedCommRing.toNonUnitalNormedRing",
+    "NonUnitalNormedRing.toNonUnitalSeminormedRing",
+    "NonUnitalNormedRing.toNormedAddCommGroup",
+    "NonUnitalRing.toNonUnitalNonAssocRing",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing",
+    "NonUnitalSeminormedRing.toSeminormedAddCommGroup",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty",
+    "Nonempty.intro",
+    "Nonempty.some",
+    "Nontrivial",
+    "Nontrivial.to_nonempty",
+    "NontriviallyNormedField",
+    "NontriviallyNormedField.toNormedField",
+    "Norm.norm",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedAddCommGroup.toAddCommGroup",
+    "NormedAddCommGroup.toSeminormedAddCommGroup",
+    "NormedAlgebra.toNormedSpace",
+    "NormedCommRing.toNonUnitalNormedCommRing",
+    "NormedCommRing.toNormedRing",
+    "NormedCommRing.toSeminormedCommRing",
+    "NormedDivisionRing.toDivisionRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedDivisionRing.toNormedRing",
+    "NormedField.toField",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "NormedRing.toNonUnitalNormedRing",
+    "NormedRing.toRing",
+    "NormedRing.toSeminormedRing",
+    "NormedSpace.toIsBoundedSMul",
+    "NormedSpace.toModule",
+    "Not",
+    "Not.intro",
+    "OMA.S_arxiv_2606_14687.CMat",
+    "OMA.S_arxiv_2606_14687.Mat",
+    "OMA.S_arxiv_2606_14687.Vec",
+    "OMA.S_arxiv_2606_14687.boundsCovariance",
+    "OMA.S_arxiv_2606_14687.certificateHypotheses",
+    "OMA.S_arxiv_2606_14687.complexMatrix",
+    "OMA.S_arxiv_2606_14687.covarianceMap",
+    "OMA.S_arxiv_2606_14687.dualFeasible",
+    "OMA.S_arxiv_2606_14687.dualObjective",
+    "OMA.S_arxiv_2606_14687.dualObjective._proof_1",
+    "OMA.S_arxiv_2606_14687.dualOptimizer",
+    "OMA.S_arxiv_2606_14687.estimatedCertificate",
+    "OMA.S_arxiv_2606_14687.isTopUnitVector",
+    "OMA.S_arxiv_2606_14687.predictedCov",
+    "OMA.S_arxiv_2606_14687.projector",
+    "OMA.S_arxiv_2606_14687.realDot",
+    "OMA.S_arxiv_2606_14687.standardInputs",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "Or.resolve_right",
+    "OrthonormalBasis",
+    "OrthonormalBasis.instFunLike",
+    "OrthonormalBasis.orthonormal",
+    "Pairwise",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.addCommGroup",
+    "Pi.addGroup",
+    "Pi.addZeroClass",
+    "Pi.borelSpace",
+    "Pi.distribSMul",
+    "Pi.instAdd",
+    "Pi.instInv",
+    "Pi.instMul",
+    "Pi.instNeg",
+    "Pi.instStarForall",
+    "Pi.instSub",
+    "Pi.instSubsingleton",
+    "Pi.instTrivialStarForall",
+    "Pi.instZero",
+    "Pi.module",
+    "Pi.mulAction",
+    "Pi.opensMeasurableSpace",
+    "Pi.single",
+    "Pi.single_apply",
+    "Pi.single_eq_of_ne",
+    "Pi.single_eq_same",
+    "Pi.smul'",
+    "Pi.smulZeroClass",
+    "Pi.topologicalSpace",
+    "Pi.uniqueOfIsEmpty",
+    "PiLp.continuous_apply",
+    "PiLp.innerProductSpace",
+    "PiLp.innerProductSpace._proof_1",
+    "PiLp.instNorm",
+    "PiLp.instPseudoMetricSpace",
+    "PiLp.normedAddCommGroup",
+    "PiLp.normedSpace",
+    "PiLp.seminormedAddCommGroup",
+    "PiLp.topologicalSpace",
+    "Polynomial",
+    "Polynomial.IsRoot",
+    "Polynomial.IsRoot.def._simp_1",
+    "Polynomial.algebraOfAlgebra",
+    "Polynomial.coeff",
+    "Polynomial.coeff_map",
+    "Polynomial.eval",
+    "Polynomial.eval_zero",
+    "Polynomial.ext",
+    "Polynomial.finite_setOfPred_isRoot",
+    "Polynomial.instZero",
+    "Polynomial.map",
+    "Polynomial.semiring",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulReflectLT",
+    "PosMulStrictMono.toPosMulMono",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "ProbabilityTheory.gaussianReal",
+    "ProbabilityTheory.instIsProbabilityMeasureGaussianReal",
+    "ProbabilityTheory.nullSingletonClass_gaussianReal",
+    "Prod",
+    "Prod.fst",
+    "Prod.instMeasurableSpace",
+    "Prod.mk",
+    "Prod.snd",
+    "PseudoMetricSpace.toDist",
+    "PseudoMetricSpace.toUniformSpace",
+    "RCLike.innerProductSpace",
+    "RCLike.ofReal",
+    "RCLike.toDenselyNormedField",
+    "RCLike.toInnerProductSpaceReal",
+    "RCLike.toNormedAlgebra",
+    "RCLike.toPosMulReflectLT",
+    "RCLike.toStarOrderedRing",
+    "RCLike.toStarRing",
+    "Real",
+    "Real.borelSpace",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLT",
+    "Real.denselyNormedField",
+    "Real.exp",
+    "Real.exp_lt_one_iff",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoid",
+    "Real.instCommSemigroup",
+    "Real.instCommSemiring",
+    "Real.instCompleteSpace",
+    "Real.instConditionallyCompleteLinearOrder",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInv",
+    "Real.instIsDomain",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedCancelAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPow",
+    "Real.instPreorder",
+    "Real.instRCLike",
+    "Real.instRing",
+    "Real.instSemigroup",
+    "Real.instStarOrderedRing",
+    "Real.instSub",
+    "Real.instSupSet",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.measurableSpace",
+    "Real.metricSpace",
+    "Real.mul_self_sqrt",
+    "Real.norm",
+    "Real.normedAddCommGroup",
+    "Real.normedCommRing",
+    "Real.normedField",
+    "Real.partialOrder",
+    "Real.pseudoMetricSpace",
+    "Real.semiring",
+    "Real.sq_sqrt",
+    "Real.sqrt",
+    "Real.sqrt_div",
+    "Real.sqrt_eq_rpow",
+    "Real.sqrt_le_sqrt",
+    "Real.sqrt_monotone",
+    "Real.sqrt_mul",
+    "Real.sqrt_nonneg",
+    "Real.sqrt_nonneg._simp_1",
+    "Real.sqrt_pos",
+    "Real.sqrt_pos_of_pos",
+    "Real.sqrt_sq",
+    "Real.sqrt_sq_eq_abs",
+    "Real.sqrt_zero",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.inverse",
+    "Ring.inverse_eq_inv",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toNonAssocRing",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHom.map_det",
+    "RingHom.map_mulVec",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemigroupAction.toSMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.toMulActionSemiHomClass",
+    "SeminormedAddCommGroup.toAddCommGroup",
+    "SeminormedAddCommGroup.toNorm",
+    "SeminormedAddCommGroup.toPseudoMetricSpace",
+    "SeminormedAddCommGroup.toSeminormedAddGroup",
+    "SeminormedAddGroup.toAddGroup",
+    "SeminormedAddGroup.toNorm",
+    "SeminormedAddGroup.toPseudoMetricSpace",
+    "SeminormedCommRing.toNonUnitalSeminormedCommRing",
+    "SeminormedCommRing.toSeminormedRing",
+    "SeminormedRing.toPseudoMetricSpace",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "Set",
+    "Set.Finite.measure_zero",
+    "Set.Ioi",
+    "Set.Nonempty",
+    "Set.image",
+    "Set.instMembership",
+    "Set.ofPred",
+    "Set.univ",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StandardBorelSpace.instMeasurableEq",
+    "Star.star",
+    "StarAddMonoid.toInvolutiveStar",
+    "StarAlgEquiv",
+    "StarAlgEquiv.aut",
+    "StarAlgEquiv.instEquivLike",
+    "StarAlgEquiv.instFunLike",
+    "StarAlgEquiv.instNonUnitalAlgEquivClass",
+    "StarMul.toInvolutiveStar",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "StarRing.toStarAddMonoid",
+    "StarRing.toStarMul",
+    "StrictMono",
+    "StrictMono.tendsto_atTop",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "Submonoid",
+    "Submonoid.instSetLike",
+    "Submonoid.toMulOneClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.elim",
+    "Sum.inl",
+    "Sum.inl.injEq",
+    "Sum.inr",
+    "Sum.inr.injEq",
+    "Sum.nonemptyRight",
+    "Sum.swap",
+    "SupSet.sSup",
+    "T35Space.toT0Space",
+    "T4Space.instT35Space",
+    "T5Space.toT1Space",
+    "T6Space.toT5Space",
+    "TopologicalSpace",
+    "TopologicalSpace.IsCompletelyMetrizableSpace.of_completeSpace_metrizable",
+    "TopologicalSpace.IsCompletelyMetrizableSpace.toIsCompletelyPseudoMetrizableSpace",
+    "TopologicalSpace.SecondCountableTopology.to_separableSpace",
+    "TopologicalSpace.instSecondCountableTopologyForallOfCountable",
+    "Trans.trans",
+    "TrivialStar.star_trivial",
+    "True",
+    "UniformSpace.toCompletelyRegularSpace",
+    "UniformSpace.toTopologicalSpace",
+    "Unique.instSubsingleton",
+    "Unitary.conjStarAlgAut",
+    "Unitary.toUnits",
+    "Units",
+    "Units.instDivInvMonoid",
+    "Units.instMulOneClass",
+    "Units.val",
+    "WithLp.instAddCommGroup",
+    "WithLp.instModuleFinite",
+    "WithLp.ofLp",
+    "WithLp.toLp",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_of_pos",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_comm",
+    "add_left_comm",
+    "add_mul",
+    "add_nonneg",
+    "add_pos",
+    "add_pos'",
+    "add_self_eq_zero._simp_1",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_comm",
+    "and_false",
+    "and_self",
+    "and_true",
+    "apply_ite",
+    "binderNameHint",
+    "borel",
+    "cast",
+    "comp_equiv_dotProduct_comp_equiv",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "continuous_add",
+    "continuous_apply",
+    "continuous_const",
+    "continuous_finsetSum",
+    "continuous_id",
+    "continuous_id'",
+    "continuous_mul",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "csSup_le",
+    "dist_zero_right",
+    "dite",
+    "div_eq_iff",
+    "div_eq_inv_mul",
+    "div_eq_mul_inv",
+    "div_eq_zero_iff",
+    "div_le_iff₀",
+    "div_lt_iff₀",
+    "div_lt_one",
+    "div_mul_cancel₀",
+    "div_mul_eq_mul_div",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "div_pow",
+    "div_self",
+    "dotProduct",
+    "dotProduct_add",
+    "dotProduct_comm",
+    "dotProduct_comp_equiv_symm",
+    "dotProduct_neg",
+    "dotProduct_single",
+    "dotProduct_smul",
+    "dotProduct_sub",
+    "dotProduct_zero",
+    "eq_comm",
+    "eq_div_iff",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "exists_ne",
+    "fact_one_le_two_ennreal",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "gt_iff_lt._simp_1",
+    "hasDerivAt_const",
+    "hasDerivAt_id",
+    "heq_of_eq",
+    "id",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instAlgEquivClassOfNonUnitalAlgEquivClass",
+    "instArchimedeanNat",
+    "instClosedIciTopology",
+    "instClosedIicTopology",
+    "instCommCStarAlgebraComplex",
+    "instContinuousAddMatrix",
+    "instContinuousSMulForall",
+    "instContinuousSMulMatrix",
+    "instCountableFin",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqSum",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasSolidNormReal",
+    "instInhabitedNat",
+    "instInnerProductSpaceRealComplex",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsDirectedOrder",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instIsTopologicalAddGroupMatrix",
+    "instIsTopologicalAddGroupReal",
+    "instIsTopologicalDivisionRingReal",
+    "instIsTopologicalRingReal",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonUnitalAlgHomClassOfNonUnitalAlgEquivClass",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrderTopologyReal",
+    "instPolishSpaceOfSeparableSpaceOfIsCompletelyMetrizableSpace",
+    "instProperSpaceReal",
+    "instR1Space",
+    "instSMulOfMul",
+    "instSecondCountableTopologyReal",
+    "instStarRingReal",
+    "instSubsingletonDecidable",
+    "instT4SpaceOfMetrizableSpace",
+    "instT6SpaceOfMetrizableSpace",
+    "instTopologicalSpaceMatrix",
+    "instTopologicalSpaceProd",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "instTrivialStarReal",
+    "instWeaklyLocallyCompactSpaceOfLocallyCompactSpace",
+    "inv_anti₀",
+    "inv_eq_zero._simp_1",
+    "inv_inv",
+    "inv_le_comm₀",
+    "inv_mul_cancel₀",
+    "inv_nonneg",
+    "inv_pos_of_pos",
+    "inv_pow",
+    "inv_smul_smul₀",
+    "isCompact_sphere",
+    "isCompact_stdSimplex",
+    "isLittleO_log_rpow_rpow_atTop",
+    "isUnit_iff_ne_zero",
+    "ite",
+    "ite.congr_simp",
+    "ite_and",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_div",
+    "ite_mul",
+    "ite_self",
+    "le_antisymm",
+    "le_csSup",
+    "le_div_iff₀",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_rfl",
+    "le_trans",
+    "locallyCompact_of_proper",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_or_gt_of_ne",
+    "lt_trans",
+    "map_mul",
+    "map_one",
+    "map_smul",
+    "map_sub",
+    "map_sum",
+    "measurableSet_eq_fun",
+    "measurable_const",
+    "measurable_fst",
+    "measurable_id'",
+    "measurable_pi_apply",
+    "measurable_pi_iff",
+    "measurable_pi_lambda",
+    "measurable_snd",
+    "mem_Icc_of_mem_stdSimplex",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_eq_mul_left_iff._simp_1",
+    "mul_eq_zero",
+    "mul_eq_zero._simp_1",
+    "mul_inv_rev",
+    "mul_ite",
+    "mul_le_mul",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_left_comm",
+    "mul_lt_mul_of_pos_right",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_nonneg_iff_of_pos_left._simp_1",
+    "mul_nonneg_iff_of_pos_right",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pos",
+    "mul_pos_iff_of_pos_right",
+    "mul_pos_of_neg_of_neg",
+    "mul_pow",
+    "mul_self_nonneg",
+    "mul_sub",
+    "ne_of_gt",
+    "neg_add_eq_zero",
+    "neg_dotProduct",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "neg_sq",
+    "neg_sub",
+    "neg_zero",
+    "nhds",
+    "noConfusion_of_Nat",
+    "norm_nonneg",
+    "not_false_eq_true",
+    "not_lt._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "one_smul",
+    "or_comm",
+    "or_false",
+    "outParam",
+    "pow_le_pow_left₀",
+    "pow_one",
+    "pow_pos",
+    "pow_succ'",
+    "pow_succ_pos._simp_1",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "secondCountableTopologyEither_of_left",
+    "secondCountableTopologyEither_of_right",
+    "single_dotProduct",
+    "single_mem_stdSimplex",
+    "smul_add",
+    "smul_dotProduct",
+    "smul_eq_mul",
+    "smul_inv_smul₀",
+    "smul_neg",
+    "smul_smul",
+    "smul_zero",
+    "sq",
+    "sq_eq_sq₀",
+    "sq_le_sq₀",
+    "sq_lt_sq₀",
+    "sq_nonneg",
+    "sq_pos_of_ne_zero",
+    "sq_pos_of_pos",
+    "standardBorel_of_polish",
+    "starRingEnd",
+    "stdSimplex",
+    "sub_eq_add_neg",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_mul",
+    "sub_ne_zero",
+    "sub_neg_eq_add",
+    "sub_nonneg",
+    "sub_nonneg._simp_1",
+    "sub_nonpos",
+    "sub_pos",
+    "sub_right_inj._simp_1",
+    "sub_self",
+    "sub_zero",
+    "tendsto_const_nhds",
+    "tendsto_natCast_atTop_atTop",
+    "tendsto_nhds_unique",
+    "trivial",
+    "tsub_le_iff_right._simp_1",
+    "two_mul",
+    "unitary",
+    "upperBounds",
+    "zero_add",
+    "zero_div",
+    "zero_le",
+    "zero_lt_one",
+    "zero_ne_one._simp_1",
+    "zero_pow",
+    "zero_smul",
+    "zero_sub"
+  ]
+}

@@ -1,0 +1,4014 @@
+{
+  "proofId": "mo-136929",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "MO136929.BlockVert",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Type u_1",
+      "deps": [
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.BlockVert.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V] (G G_1 : SimpleGraph V),\n  G = G_1 →\n    ∀ {inst_3 : DecidableRel G.Adj} [inst_4 : DecidableRel G_1.Adj], MO136929.BlockVert G = MO136929.BlockVert G_1",
+      "deps": [
+        "MO136929.BlockVert"
+      ]
+    },
+    {
+      "id": "MO136929.EdgeTrans",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO136929.GirthGe",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "deps": [
+        "MO136929.HasCycleOfLen"
+      ]
+    },
+    {
+      "id": "MO136929.HasCycleOfLen",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO136929.InternallyFourEC",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Prop",
+      "deps": [
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArc",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → (s : ℕ) → (Fin (s + 1) → V) → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO136929.IsSArc.extend",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {s : ℕ} (hs : 1 ≤ s) {p : Fin (s + 1) → V},\n  MO136929.IsSArc G s p →\n    ∀ {w : V},\n      G.Adj (p ⟨s, ⋯⟩) w → w ≠ p ⟨s - 1, ⋯⟩ → MO136929.IsSArc G (s + 1) fun i => if hi : ↑i ≤ s then p ⟨↑i, ⋯⟩ else w",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArc.extend_to",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {m s : ℕ},\n      1 ≤ m →\n        ∀ (hms : m ≤ s) {p : Fin (m + 1) → V},\n          MO136929.IsSArc G m p → ∃ q, MO136929.IsSArc G s q ∧ ∀ (i : Fin (m + 1)), q ⟨↑i, ⋯⟩ = p i",
+      "deps": [
+        "MO136929.IsSArc",
+        "MO136929.IsSArc.extend",
+        "MO136929.exists_other_neighbor"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArc.map",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {s : ℕ} {p : Fin (s + 1) → V},\n  MO136929.IsSArc G s p → ∀ (g : G ≃g G), MO136929.IsSArc G s fun i => g (p i)",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArc.restrict",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {m s : ℕ} (hms : m ≤ s) {p : Fin (s + 1) → V},\n  MO136929.IsSArc G s p → MO136929.IsSArc G m fun i => p ⟨↑i, ⋯⟩",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArc.reverse",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {s : ℕ} {p : Fin (s + 1) → V},\n  MO136929.IsSArc G s p → MO136929.IsSArc G s fun i => p ⟨s - ↑i, ⋯⟩",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArc.shift_bwd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {s : ℕ} (hs : 1 ≤ s) {p : Fin (s + 1) → V},\n  MO136929.IsSArc G s p →\n    ∀ {a : V},\n      G.Adj a (p ⟨0, ⋯⟩) → a ≠ p ⟨1, ⋯⟩ → MO136929.IsSArc G s fun i => if _hi : ↑i = 0 then a else p ⟨↑i - 1, ⋯⟩",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArc.shift_fwd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {s : ℕ} (hs : 1 ≤ s) {p : Fin (s + 1) → V},\n  MO136929.IsSArc G s p →\n    ∀ {w : V},\n      G.Adj (p ⟨s, ⋯⟩) w → w ≠ p ⟨s - 1, ⋯⟩ → MO136929.IsSArc G s fun i => if hi : ↑i < s then p ⟨↑i + 1, ⋯⟩ else w",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArcTrans",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.IsSArcTrans.mono",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ {m s : ℕ}, 1 ≤ m → m ≤ s → MO136929.IsSArcTrans G s → MO136929.IsSArcTrans G m",
+      "deps": [
+        "MO136929.IsSArc",
+        "MO136929.IsSArc.extend_to",
+        "MO136929.IsSArcTrans"
+      ]
+    },
+    {
+      "id": "MO136929.K23Free",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO136929.K3Free",
+      "kind": "def",
+      "statement": "{V : Type u_1} → SimpleGraph V → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO136929.MainBound",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Prop",
+      "deps": [
+        "MO136929.setStab"
+      ]
+    },
+    {
+      "id": "MO136929.NonTriv3Cut",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Prop",
+      "deps": [
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.NonTriv3Cut.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V] (G G_1 : SimpleGraph V),\n  G = G_1 →\n    ∀ {inst_3 : DecidableRel G.Adj} [inst_4 : DecidableRel G_1.Adj] (U U_1 : Finset V),\n      U = U_1 → MO136929.NonTriv3Cut G U = MO136929.NonTriv3Cut G_1 U_1",
+      "deps": [
+        "MO136929.NonTriv3Cut"
+      ]
+    },
+    {
+      "id": "MO136929.ThreeConnected",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → SimpleGraph V → Prop",
+      "deps": []
+    },
+    {
+      "id": "MO136929.ThreeEdgeConnected",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Prop",
+      "deps": [
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.arcStab",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (G : SimpleGraph V) → V → V → Subgroup (G ≃g G)",
+      "deps": [
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.arcStab_bound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.K3Free G →\n        MO136929.K23Free G →\n          ∀ {v w : V},\n            G.Adj v w →\n              ∀ H ≤ MO136929.arcStab G v w, ∃ k, Nat.card ↥H = 2 ^ k ∧ 4 * k + #(MO136929.fixSet H) ≤ Fintype.card V",
+      "deps": [
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.arcStab_two_group_and_bfs",
+        "MO136929.compOrbs",
+        "MO136929.fixSet",
+        "MO136929.invariant_bound",
+        "MO136929.slots",
+        "MO136929.threeEdgeConnected_connected",
+        "MO136929.two_mul_cstar_le_slots"
+      ]
+    },
+    {
+      "id": "MO136929.arcStab_girth7_strict",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.GirthGe G 7 →\n        ∀ {v w : V},\n          G.Adj v w → ∀ H ≤ MO136929.arcStab G v w, ∀ {k : ℕ}, Nat.card ↥H = 2 ^ k → 1 ≤ k → 4 * k + 4 ≤ Fintype.card V",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.compOrbs",
+        "MO136929.fixSet",
+        "MO136929.girthGe_imp_k23Free",
+        "MO136929.girthGe_imp_k3Free",
+        "MO136929.invariant_girth7",
+        "MO136929.mem_fixSet",
+        "MO136929.slots",
+        "MO136929.stab",
+        "MO136929.two_mul_cstar_le_slots"
+      ]
+    },
+    {
+      "id": "MO136929.arcStab_two_group_and_bfs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    G.Connected →\n      ∀ {v w : V}, G.Adj v w → ∀ H ≤ MO136929.arcStab G v w, ∃ k, Nat.card ↥H = 2 ^ k ∧ 2 * k + 2 ≤ Fintype.card V",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.cubic_fix_third_neighbor",
+        "MO136929.cubic_orbit_two_of_fixed_edge",
+        "MO136929.fixSet",
+        "MO136929.mem_fixSet",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.arcTrans_mainBound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.InternallyFourEC G →\n      (MO136929.K3Free G →\n          MO136929.K23Free G →\n            ∀ {v w : V},\n              G.Adj v w →\n                ∀ H ≤ MO136929.arcStab G v w,\n                  ∃ k, Nat.card ↥H = 2 ^ k ∧ 4 * k + #(MO136929.fixSet H) ≤ Fintype.card V) →\n        (∀ (v : V), 3 ∣ Nat.card ↥(MO136929.stab G v)) →\n          ∀ {v0 w0 : V}, G.Adj v0 w0 → (∃ ρ, ρ v0 = w0 ∧ ρ w0 = v0) → MO136929.MainBound G",
+      "deps": [
+        "MO136929.EdgeTrans",
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.InternallyFourEC",
+        "MO136929.IsSArc",
+        "MO136929.IsSArcTrans",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.MainBound",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.arcStab_two_group_and_bfs",
+        "MO136929.arcTrans_no_n12_s3",
+        "MO136929.arcTrans_no_n16_18_s4",
+        "MO136929.arcTrans_sRegular",
+        "MO136929.card_aut_eq_orbit_mul_stab",
+        "MO136929.card_aut_le_factorial",
+        "MO136929.card_nbhdStab_map",
+        "MO136929.card_top_eq",
+        "MO136929.cubic_card_even",
+        "MO136929.cutSize",
+        "MO136929.edgeTrans_kv_eq_kw_imp_le_two",
+        "MO136929.edgeTrans_no_c4",
+        "MO136929.edgeTrans_of_forall_three_dvd",
+        "MO136929.exists_adj_of_cubic",
+        "MO136929.finite_aut",
+        "MO136929.fixSet",
+        "MO136929.four_mul_add_three_le_two_pow_sub_two",
+        "MO136929.i4ec_k23Free",
+        "MO136929.i4ec_k3Free",
+        "MO136929.k3Free_imp_girthGe_four",
+        "MO136929.mem_fixSet",
+        "MO136929.moore_bound_even",
+        "MO136929.nbhdStab",
+        "MO136929.sArcTrans_girth_ge",
+        "MO136929.setStab",
+        "MO136929.stab",
+        "MO136929.stab_trans_nbhd_of_three_dvd",
+        "MO136929.subgroup_eq_of_le_of_card_eq",
+        "MO136929.threeEdgeConnected_connected",
+        "MO136929.two_mul_card_le_of_lt"
+      ]
+    },
+    {
+      "id": "MO136929.arcTrans_no_n12_s3",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      Fintype.card V = 12 → MO136929.GirthGe G 5 → MO136929.IsSArcTrans G 3 → ∀ (v0 : V), False",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.IsSArc",
+        "MO136929.IsSArcTrans",
+        "MO136929.IsSArcTrans.mono",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.bfs_layer2_props",
+        "MO136929.card_neighbor_inter_map",
+        "MO136929.cutSize",
+        "MO136929.cutSize_compl",
+        "MO136929.cutSize_eq_sum_card_inter",
+        "MO136929.sum_degree_eq_internal_plus_cut"
+      ]
+    },
+    {
+      "id": "MO136929.arcTrans_no_n16_18_s4",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      16 ≤ Fintype.card V → Fintype.card V ≤ 18 → MO136929.GirthGe G 6 → MO136929.IsSArcTrans G 4 → ∀ (v0 : V), False",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.IsSArc",
+        "MO136929.IsSArcTrans",
+        "MO136929.IsSArcTrans.mono",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.bfs_layer2_props",
+        "MO136929.card_neighbor_inter_map",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter",
+        "MO136929.sum_card_neighbor_inter_comm"
+      ]
+    },
+    {
+      "id": "MO136929.arcTrans_sRegular",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    G.Connected →\n      MO136929.IsSArcTrans G 1 →\n        ∀ {v0 w0 : V},\n          G.Adj v0 w0 → ∀ {k : ℕ}, Nat.card (G ≃g G) = Fintype.card V * 3 * 2 ^ k → MO136929.IsSArcTrans G (k + 1)",
+      "deps": [
+        "MO136929.IsSArc",
+        "MO136929.IsSArc.extend_to",
+        "MO136929.IsSArc.map",
+        "MO136929.IsSArc.restrict",
+        "MO136929.IsSArcTrans",
+        "MO136929.card_eq_card_orbit_mul_card_stab",
+        "MO136929.card_sArcs",
+        "MO136929.exists_fixed_sArc_with_moved_nbhd",
+        "MO136929.exists_third_neighbor",
+        "MO136929.finite_aut",
+        "MO136929.mem_sArcs",
+        "MO136929.sArcs"
+      ]
+    },
+    {
+      "id": "MO136929.autCongr",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {W : Type u_2} → {G : SimpleGraph V} → {H : SimpleGraph W} → G ≃g H → G ≃g G ≃* H ≃g H",
+      "deps": []
+    },
+    {
+      "id": "MO136929.aut_map_mem_minCuts",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (g : G ≃g G) {U : Finset V}, U ∈ MO136929.minCuts G → map g.toEmbedding U ∈ MO136929.minCuts G",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.aut_map_nonTriv3Cut",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.aut_map_nonTriv3Cut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (g : G ≃g G) {U : Finset V}, MO136929.NonTriv3Cut G U → MO136929.NonTriv3Cut G (map g.toEmbedding U)",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.cutSize",
+        "MO136929.iso_cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.bfs_layer2_props",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.GirthGe G 5 →\n      ∀ (v0 : V),\n        have V0 := {v0};\n        have V1 := G.neighborFinset v0;\n        have V2 := (V1.biUnion fun a => G.neighborFinset a) \\ V0;\n        #V0 = 1 ∧\n          #V1 = 3 ∧\n            #V2 = 6 ∧\n              Disjoint V0 V1 ∧\n                Disjoint V0 V2 ∧\n                  Disjoint V1 V2 ∧\n                    (∀ x ∈ V2, ¬G.Adj v0 x) ∧\n                      (∀ x ∈ V2, ∃ a ∈ V1, G.Adj a x) ∧\n                        (∀ x ∈ V2, ∀ a1 ∈ V1, ∀ a2 ∈ V1, G.Adj a1 x → G.Adj a2 x → a1 = a2) ∧\n                          (∀ x ∈ V2, #(G.neighborFinset x ∩ V1) = 1) ∧\n                            (∀ (σ : G ≃g G),\n                                σ v0 = v0 → (∀ (x : V), σ x ∈ V1 ↔ x ∈ V1) ∧ ∀ (x : V), σ x ∈ V2 ↔ x ∈ V2) ∧\n                              (MO136929.GirthGe G 6 → ∀ x ∈ V2, ∀ y ∈ V2, ¬G.Adj x y)",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.K3Free"
+      ]
+    },
+    {
+      "id": "MO136929.bipartite_cycle_even",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (X : Finset V),\n  (∀ (u v : V), G.Adj u v → (u ∈ X ↔ v ∉ X)) → ∀ {L : ℕ}, MO136929.HasCycleOfLen G L → Even L",
+      "deps": [
+        "MO136929.HasCycleOfLen"
+      ]
+    },
+    {
+      "id": "MO136929.block",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] → (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → MO136929.BlockVert G → Finset V",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.block_biUnion_univ",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  univ.biUnion (MO136929.block G) = univ",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.block",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.block_cutSize",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ (w : MO136929.BlockVert G), MO136929.cutSize G (MO136929.block G w) = 3",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.NonTriv3Cut",
+        "MO136929.block",
+        "MO136929.cutSize",
+        "MO136929.cutSize_singleton",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.block_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  MO136929.ThreeEdgeConnected G →\n    ∀ {w1 w2 : MO136929.BlockVert G}, w1 ≠ w2 → Disjoint (MO136929.block G w1) (MO136929.block G w2)",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.block",
+        "MO136929.minCuts",
+        "MO136929.minCuts_disjoint"
+      ]
+    },
+    {
+      "id": "MO136929.block_mapBlock",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (g : G ≃g G) (w : MO136929.BlockVert G),\n  MO136929.block G (MO136929.mapBlock G g w) = map g.toEmbedding (MO136929.block G w)",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.block",
+        "MO136929.mapBlock",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.block_nonempty",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (w : MO136929.BlockVert G), (MO136929.block G w).Nonempty",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.NonTriv3Cut",
+        "MO136929.block",
+        "MO136929.cutSize",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.boundary",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Finset V",
+      "deps": []
+    },
+    {
+      "id": "MO136929.boundary.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G G_1 : SimpleGraph V),\n  G = G_1 →\n    ∀ {inst_2 : DecidableRel G.Adj} [inst_3 : DecidableRel G_1.Adj] (U U_1 : Finset V),\n      U = U_1 → MO136929.boundary G U = MO136929.boundary G_1 U_1",
+      "deps": [
+        "MO136929.boundary"
+      ]
+    },
+    {
+      "id": "MO136929.card_arcStab_eq_two_mul_nbhdStab_of_ne",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {v w : V},\n      G.Adj v w →\n        MO136929.nbhdStab G v ≠ MO136929.arcStab G v w →\n          Nat.card ↥(MO136929.arcStab G v w) = 2 * Nat.card ↥(MO136929.nbhdStab G v)",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.cubic_orbit_two_of_fixed_edge",
+        "MO136929.exists_other_neighbor",
+        "MO136929.nbhdStab",
+        "MO136929.nbhdStab_eq_arcStab_inf_stab",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.card_arcStab_le_two_mul_nbhdStab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {v w : V}, G.Adj v w → Nat.card ↥(MO136929.arcStab G v w) ≤ 2 * Nat.card ↥(MO136929.nbhdStab G v)",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.cubic_orbit_two_of_fixed_edge",
+        "MO136929.exists_other_neighbor",
+        "MO136929.nbhdStab",
+        "MO136929.nbhdStab_eq_arcStab_inf_stab",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.card_aut_eq_orbit_mul_stab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (v : V),\n  ∃ O, (∀ (y : V), y ∈ O ↔ ∃ g, g v = y) ∧ Nat.card (G ≃g G) = #O * Nat.card ↥(MO136929.stab G v)",
+      "deps": [
+        "MO136929.card_eq_card_orbit_mul_card_stab",
+        "MO136929.card_top_eq",
+        "MO136929.finite_aut",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.card_aut_le_factorial",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V), Nat.card (G ≃g G) ≤ (Fintype.card V).factorial",
+      "deps": [
+        "MO136929.finite_aut"
+      ]
+    },
+    {
+      "id": "MO136929.card_boundary_eq_three",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G → ∀ {U : Finset V}, MO136929.NonTriv3Cut G U → #(MO136929.boundary G U) = 3",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.boundary",
+        "MO136929.card_sdiff_eq_ite_boundary",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter"
+      ]
+    },
+    {
+      "id": "MO136929.card_edgeNbhdStab_map",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (φ : G ≃g G) (u v : V),\n  Nat.card ↥(MO136929.nbhdStab G (φ u) ⊓ MO136929.nbhdStab G (φ v)) =\n    Nat.card ↥(MO136929.nbhdStab G u ⊓ MO136929.nbhdStab G v)",
+      "deps": [
+        "MO136929.mem_nbhdStab_conj",
+        "MO136929.nbhdStab"
+      ]
+    },
+    {
+      "id": "MO136929.card_eq_card_orbit_mul_card_stab",
+      "kind": "theorem",
+      "statement": "∀ {Γ : Type u_1} {α : Type u_2} [inst : Group Γ] [Finite Γ] [DecidableEq α] (act : Γ → α → α),\n  (∀ (x : α), act 1 x = x) →\n    (∀ (g h : Γ) (x : α), act (g * h) x = act g (act h x)) →\n      ∀ (H : Subgroup Γ) (x : α),\n        ∃ O K,\n          (∀ (y : α), y ∈ O ↔ ∃ g ∈ H, act g x = y) ∧\n            (∀ (g : Γ), g ∈ K ↔ g ∈ H ∧ act g x = x) ∧ Nat.card ↥H = #O * Nat.card ↥K",
+      "deps": []
+    },
+    {
+      "id": "MO136929.card_eq_two_mul_invol_pairs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (A : Finset V) (f : V → V),\n  (∀ z ∈ A, f z ∈ A) → (∀ z ∈ A, f (f z) = z) → (∀ z ∈ A, f z ≠ z) → #A = 2 * #(image (fun z => {z, f z}) A)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.card_fixSet_nbhdStab_ge_four",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ (p : V), 4 ≤ #(MO136929.fixSet (MO136929.nbhdStab G p))",
+      "deps": [
+        "MO136929.fixSet",
+        "MO136929.mem_fixSet",
+        "MO136929.nbhdStab"
+      ]
+    },
+    {
+      "id": "MO136929.card_nbhdStab_map",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (φ : G ≃g G) (u : V),\n  Nat.card ↥(MO136929.nbhdStab G (φ u)) = Nat.card ↥(MO136929.nbhdStab G u)",
+      "deps": [
+        "MO136929.mem_nbhdStab_conj",
+        "MO136929.nbhdStab"
+      ]
+    },
+    {
+      "id": "MO136929.card_neighbor_inter_map",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (σ : G ≃g G) (A : Finset V),\n  (∀ (x : V), σ x ∈ A ↔ x ∈ A) → ∀ (u : V), #(G.neighborFinset (σ u) ∩ A) = #(G.neighborFinset u ∩ A)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.card_orb_mul_card_stab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (K : Subgroup (G ≃g G)) (x : V),\n  Nat.card ↥K = #(MO136929.orb K x) * Nat.card ↥(K ⊓ MO136929.stab G x)",
+      "deps": [
+        "MO136929.mem_orb",
+        "MO136929.orb",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.card_orb_ne_three_of_two_pow",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {K : Subgroup (G ≃g G)} {k : ℕ},\n  Nat.card ↥K = 2 ^ k → ∀ (x : V), #(MO136929.orb K x) ≠ 3",
+      "deps": [
+        "MO136929.card_orb_mul_card_stab",
+        "MO136929.orb",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.card_sArcs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ {s : ℕ}, 1 ≤ s → #(MO136929.sArcs G s) = Fintype.card V * 3 * 2 ^ (s - 1)",
+      "deps": [
+        "MO136929.IsSArc",
+        "MO136929.IsSArc.extend",
+        "MO136929.IsSArc.restrict",
+        "MO136929.mem_sArcs",
+        "MO136929.sArcs"
+      ]
+    },
+    {
+      "id": "MO136929.card_sdiff_eq_ite_boundary",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ∀ {U : Finset V},\n        MO136929.NonTriv3Cut G U →\n          ∀ {u : V}, u ∈ U → #(G.neighborFinset u \\ U) = if u ∈ MO136929.boundary G U then 1 else 0",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.boundary",
+        "MO136929.nonTriv3Cut_matching_left"
+      ]
+    },
+    {
+      "id": "MO136929.card_slotFiber_le_two",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.K23Free G →\n      ∀ {K : Subgroup (G ≃g G)} {k : ℕ},\n        Nat.card ↥K = 2 ^ k → ∀ {P : Finset V}, P ∈ MO136929.slots G K → #(MO136929.slotFiber G K P) ≤ 2",
+      "deps": [
+        "MO136929.K23Free",
+        "MO136929.fixSet",
+        "MO136929.frontier",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.slotFiber",
+        "MO136929.slot_props",
+        "MO136929.slots"
+      ]
+    },
+    {
+      "id": "MO136929.card_slots_touching_compOrb_ge_two",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.K3Free G →\n        MO136929.K23Free G →\n          ∀ {v w : V},\n            ∀ K ≤ MO136929.arcStab G v w,\n              ∀ {k : ℕ},\n                Nat.card ↥K = 2 ^ k →\n                  ∀ {D : Finset (Finset V)},\n                    D ∈ MO136929.compOrbs G K → 2 ≤ #({P ∈ MO136929.slots G K | MO136929.slotToCompOrb G K P = D})",
+      "deps": [
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.card_slotFiber_le_two",
+        "MO136929.compOf",
+        "MO136929.compOf_subset_compl",
+        "MO136929.compOrb",
+        "MO136929.compOrb_eq_of_mem_compOf",
+        "MO136929.compOrbs",
+        "MO136929.cutEdges",
+        "MO136929.cutEdges_compOf_snd_mem",
+        "MO136929.cutSize",
+        "MO136929.fixSet",
+        "MO136929.frontier",
+        "MO136929.mem_compOf_of_adj",
+        "MO136929.mem_fixSet",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.self_mem_compOf",
+        "MO136929.slotFiber",
+        "MO136929.slotToCompOrb",
+        "MO136929.slotToCompOrb_eq_compOrb",
+        "MO136929.slot_props",
+        "MO136929.slots",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.card_stab_eq_orbit_mul_arcStab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (v w : V),\n  ∃ O,\n    (∀ (y : V), y ∈ O ↔ ∃ g ∈ MO136929.stab G v, g w = y) ∧\n      Nat.card ↥(MO136929.stab G v) = #O * Nat.card ↥(MO136929.arcStab G v w)",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.card_eq_card_orbit_mul_card_stab",
+        "MO136929.finite_aut",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.card_subgroup_le",
+      "kind": "theorem",
+      "statement": "∀ {Γ : Type u_1} [inst : Group Γ] [Finite Γ] {K H : Subgroup Γ}, K ≤ H → Nat.card ↥K ≤ Nat.card ↥H",
+      "deps": []
+    },
+    {
+      "id": "MO136929.card_subgroup_le_factorial_compl_fixSet",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} (H : Subgroup (G ≃g G)),\n  Nat.card ↥H ≤ (Fintype.card V - #(MO136929.fixSet H)).factorial",
+      "deps": [
+        "MO136929.finite_aut",
+        "MO136929.fixSet",
+        "MO136929.mem_fixSet"
+      ]
+    },
+    {
+      "id": "MO136929.card_top_eq",
+      "kind": "theorem",
+      "statement": "∀ {Γ : Type u_1} [inst : Group Γ], Nat.card ↥⊤ = Nat.card Γ",
+      "deps": []
+    },
+    {
+      "id": "MO136929.caseIa_aut_bound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ∀ {U1 U2 : Finset V},\n        U1 ≠ U2 →\n          MO136929.minCuts G = {U1, U2} →\n            U1 ∪ U2 = univ →\n              Nat.card (G ≃g G) ≤\n                12 * Nat.card ↥(MO136929.nbhdStab (MO136929.pieceGraph G U1) none) *\n                  Nat.card ↥(MO136929.nbhdStab (MO136929.pieceGraph G U2) none)",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.aut_map_mem_minCuts",
+        "MO136929.boundary",
+        "MO136929.card_boundary_eq_three",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.minCuts_disjoint",
+        "MO136929.modD_finiteGraphIso",
+        "MO136929.nbhdStab",
+        "MO136929.nonTriv3Cut_matching_left",
+        "MO136929.pieceGraph",
+        "MO136929.restrictToPiece"
+      ]
+    },
+    {
+      "id": "MO136929.caseIa_mainBound",
+      "kind": "theorem",
+      "statement": "(∀ (m : ℕ) (H : SimpleGraph (Fin m)) [inst : DecidableRel H.Adj],\n    H.IsRegularOfDegree 3 →\n      MO136929.InternallyFourEC H →\n        ∀ (p : Fin m),\n          Nat.card ↥(MO136929.nbhdStab H p) ^ 4 ≤ 2 ^ (m - 2) ∧ (m = 4 → Nat.card ↥(MO136929.nbhdStab H p) = 1)) →\n  ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n    G.IsRegularOfDegree 3 →\n      MO136929.ThreeEdgeConnected G →\n        #(MO136929.minCuts G) = 2 → (MO136929.minCuts G).biUnion id = univ → MO136929.MainBound G",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.MainBound",
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.caseIa_aut_bound",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.minCuts_disjoint",
+        "MO136929.modD_card_subgroup_le",
+        "MO136929.modD_finiteGraphIso",
+        "MO136929.modD_le_of_pow_four_le",
+        "MO136929.nbhdStab",
+        "MO136929.nonTriv3Cut_card_bounds",
+        "MO136929.pieceGraph",
+        "MO136929.pieceGraph_nbhd_bound",
+        "MO136929.setStab"
+      ]
+    },
+    {
+      "id": "MO136929.caseIb_arith",
+      "kind": "theorem",
+      "statement": "∀ {n n' s k4 a r k : ℕ},\n  Even n →\n    Even n' →\n      4 ≤ n' →\n        n' < n →\n          1 ≤ s →\n            s ≤ n' →\n              k4 ≤ s →\n                2 * k4 + 4 * (s - k4) ≤ n - n' →\n                  a = r * k →\n                    k ^ 4 * 4 ^ k4 ≤ 2 ^ (n - n') →\n                      (16 ≤ n' → r ^ 4 < n' ^ 4 * 2 ^ n') →\n                        (n' = 4 → r ≤ 24) →\n                          (n' = 6 → r ≤ 72 ∧ (s < 6 → r ≤ 36)) →\n                            (n' = 8 → r ≤ 48) →\n                              (n' = 10 → r ≤ 120 ∧ (s < 10 → r ≤ 72)) →\n                                (n' = 12 → r ≤ 102) →\n                                  (n' = 14 → r ≤ 336 ∧ (s < 14 → r ≤ 168)) →\n                                    (16 ≤ n → a ^ 4 < n ^ 4 * 2 ^ n) ∧\n                                      (n = 4 → a ≤ 24) ∧\n                                        (n = 6 → a ≤ 36) ∧\n                                          (n = 8 → a ≤ 48) ∧ (n = 10 → a ≤ 72) ∧ (n = 12 → a ≤ 102) ∧ (n = 14 → a ≤ 168)",
+      "deps": [
+        "MO136929.caseIb_arith_ge16",
+        "MO136929.caseIb_arith_small"
+      ]
+    },
+    {
+      "id": "MO136929.caseIb_arith_ge16",
+      "kind": "theorem",
+      "statement": "∀ {n n' s k4 a r k : ℕ},\n  Even n →\n    Even n' →\n      4 ≤ n' →\n        n' < n →\n          s ≤ n' →\n            k4 ≤ s →\n              2 * k4 + 4 * (s - k4) ≤ n - n' →\n                a = r * k →\n                  k ^ 4 * 4 ^ k4 ≤ 2 ^ (n - n') →\n                    (16 ≤ n' → r ^ 4 < n' ^ 4 * 2 ^ n') →\n                      (n' = 4 → r ≤ 24) →\n                        (n' = 6 → r ≤ 72 ∧ (s < 6 → r ≤ 36)) →\n                          (n' = 8 → r ≤ 48) →\n                            (n' = 10 → r ≤ 120 ∧ (s < 10 → r ≤ 72)) →\n                              (n' = 12 → r ≤ 102) →\n                                (n' = 14 → r ≤ 336 ∧ (s < 14 → r ≤ 168)) → 16 ≤ n → a ^ 4 < n ^ 4 * 2 ^ n",
+      "deps": [
+        "MO136929.caseIb_arith_ge16_n6",
+        "MO136929.pow_four_lt_of_const"
+      ]
+    },
+    {
+      "id": "MO136929.caseIb_arith_ge16_n6",
+      "kind": "theorem",
+      "statement": "∀ {n s k4 a r k : ℕ},\n  Even n →\n    16 ≤ n →\n      s ≤ 6 →\n        k4 ≤ s →\n          2 * k4 + 4 * (s - k4) ≤ n - 6 →\n            a = r * k → k ^ 4 * 4 ^ k4 ≤ 2 ^ (n - 6) → r ≤ 72 → (s < 6 → r ≤ 36) → a ^ 4 < n ^ 4 * 2 ^ n",
+      "deps": [
+        "MO136929.pow_four_lt_of_const"
+      ]
+    },
+    {
+      "id": "MO136929.caseIb_arith_small",
+      "kind": "theorem",
+      "statement": "∀ {n n' s k4 a r k : ℕ},\n  Even n' →\n    4 ≤ n' →\n      n' < n →\n        1 ≤ s →\n          k4 ≤ s →\n            2 * k4 + 4 * (s - k4) ≤ n - n' →\n              a = r * k →\n                k ^ 4 * 4 ^ k4 ≤ 2 ^ (n - n') →\n                  (n' = 4 → r ≤ 24) →\n                    (n' = 6 → r ≤ 72 ∧ (s < 6 → r ≤ 36)) →\n                      (n' = 8 → r ≤ 48) →\n                        (n' = 10 → r ≤ 120 ∧ (s < 10 → r ≤ 72)) →\n                          (n' = 12 → r ≤ 102) →\n                            (n = 4 → a ≤ 24) ∧\n                              (n = 6 → a ≤ 36) ∧\n                                (n = 8 → a ≤ 48) ∧ (n = 10 → a ≤ 72) ∧ (n = 12 → a ≤ 102) ∧ (n = 14 → a ≤ 168)",
+      "deps": [
+        "MO136929.modD_le_of_pow_four_le"
+      ]
+    },
+    {
+      "id": "MO136929.compOf",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset V → V → Finset V",
+      "deps": []
+    },
+    {
+      "id": "MO136929.compOf_eq_of_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {S : Finset V} {x y : V},\n  y ∈ MO136929.compOf G S x → MO136929.compOf G S y = MO136929.compOf G S x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.mem_compOf"
+      ]
+    },
+    {
+      "id": "MO136929.compOf_eq_of_subset_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {S S' : Finset V},\n  S ⊆ S' → ∀ {x : V}, Disjoint (MO136929.compOf G S x) (S' \\ S) → MO136929.compOf G S' x = MO136929.compOf G S x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.mem_compOf",
+        "MO136929.mem_compOf_of_adj",
+        "MO136929.self_mem_compOf"
+      ]
+    },
+    {
+      "id": "MO136929.compOf_image_iso",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {S : Finset V} (g : G ≃g G),\n  (∀ (z : V), g z ∈ S ↔ z ∈ S) → ∀ (x : V), image (⇑g) (MO136929.compOf G S x) = MO136929.compOf G S (g x)",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.mem_compOf",
+        "MO136929.walk_map_iso_induce"
+      ]
+    },
+    {
+      "id": "MO136929.compOf_image_mem_K",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {K : Subgroup (G ≃g G)} {g : G ≃g G},\n  g ∈ K → ∀ (x : V), image (⇑g) (MO136929.compOf G (MO136929.fixSet K) x) = MO136929.compOf G (MO136929.fixSet K) (g x)",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.compOf_image_iso",
+        "MO136929.fixSet",
+        "MO136929.iso_mem_fixSet_iff"
+      ]
+    },
+    {
+      "id": "MO136929.compOf_mem_compOrb",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {x : V},\n  x ∉ MO136929.fixSet K → MO136929.compOf G (MO136929.fixSet K) x ∈ MO136929.compOrb G K x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.compOrb",
+        "MO136929.fixSet",
+        "MO136929.mem_compOrb_iff"
+      ]
+    },
+    {
+      "id": "MO136929.compOf_subset_compl",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (S : Finset V) (x : V),\n  MO136929.compOf G S x ⊆ Sᶜ",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.mem_compOf"
+      ]
+    },
+    {
+      "id": "MO136929.compOrb",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → Subgroup (G ≃g G) → V → Finset (Finset V)",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.comps",
+        "MO136929.fixSet"
+      ]
+    },
+    {
+      "id": "MO136929.compOrb_eq_of_mem_K",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {g : G ≃g G},\n  g ∈ K → ∀ {x : V}, x ∉ MO136929.fixSet K → MO136929.compOrb G K (g x) = MO136929.compOrb G K x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.compOrb",
+        "MO136929.fixSet",
+        "MO136929.iso_mem_fixSet_iff",
+        "MO136929.mem_compOrb_iff"
+      ]
+    },
+    {
+      "id": "MO136929.compOrb_eq_of_mem_compOf",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {x y : V},\n  y ∈ MO136929.compOf G (MO136929.fixSet K) x → MO136929.compOrb G K y = MO136929.compOrb G K x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.compOf_eq_of_mem",
+        "MO136929.compOf_image_mem_K",
+        "MO136929.compOrb",
+        "MO136929.fixSet",
+        "MO136929.mem_compOf",
+        "MO136929.mem_compOrb_iff"
+      ]
+    },
+    {
+      "id": "MO136929.compOrb_eq_of_mem_compOrb",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {x y : V}\n  {C : Finset V},\n  x ∉ MO136929.fixSet K → C ∈ MO136929.compOrb G K x → y ∈ C → MO136929.compOrb G K y = MO136929.compOrb G K x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.compOrb",
+        "MO136929.compOrb_eq_of_mem_K",
+        "MO136929.compOrb_eq_of_mem_compOf",
+        "MO136929.fixSet",
+        "MO136929.mem_compOrb_iff"
+      ]
+    },
+    {
+      "id": "MO136929.compOrbs",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → Subgroup (G ≃g G) → Finset (Finset (Finset V))",
+      "deps": [
+        "MO136929.compOrb",
+        "MO136929.fixSet"
+      ]
+    },
+    {
+      "id": "MO136929.comps",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset V → Finset (Finset V)",
+      "deps": [
+        "MO136929.compOf"
+      ]
+    },
+    {
+      "id": "MO136929.contractHom",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) →\n        [inst_2 : DecidableRel G.Adj] → G ≃g G →* MO136929.contractedGraph G ≃g MO136929.contractedGraph G",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.block",
+        "MO136929.block_mapBlock",
+        "MO136929.contractedGraph",
+        "MO136929.mapBlock",
+        "MO136929.mapBlock_mul",
+        "MO136929.mapBlock_one"
+      ]
+    },
+    {
+      "id": "MO136929.contractHom_ker_bound",
+      "kind": "theorem",
+      "statement": "(∀ (m : ℕ) (H : SimpleGraph (Fin m)) [inst : DecidableRel H.Adj],\n    H.IsRegularOfDegree 3 →\n      MO136929.InternallyFourEC H →\n        ∀ (p : Fin m),\n          Nat.card ↥(MO136929.nbhdStab H p) ^ 4 ≤ 2 ^ (m - 2) ∧ (m = 4 → Nat.card ↥(MO136929.nbhdStab H p) = 1)) →\n  ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n    G.IsRegularOfDegree 3 →\n      MO136929.ThreeEdgeConnected G →\n        ¬(#(MO136929.minCuts G) = 2 ∧ (MO136929.minCuts G).biUnion id = univ) →\n          have M := MO136929.minCuts G;\n          have M3 := {U ∈ M | #U = 3};\n          Nat.card ↥(MO136929.contractHom G).ker ^ 4 * 4 ^ #M3 ≤\n            2 ^ (Fintype.card V - Fintype.card (MO136929.BlockVert G))",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.InternallyFourEC",
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.aut_map_mem_minCuts",
+        "MO136929.block",
+        "MO136929.block_mapBlock",
+        "MO136929.boundary",
+        "MO136929.contractHom",
+        "MO136929.contractedGraph",
+        "MO136929.cutSize",
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_blocks_le_one",
+        "MO136929.exists_block_mem",
+        "MO136929.mapBlock",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.minCuts_disjoint",
+        "MO136929.modD_finiteGraphIso",
+        "MO136929.nbhdStab",
+        "MO136929.pieceGraph",
+        "MO136929.pieceGraph_nbhd_bound",
+        "MO136929.restrictToPiece"
+      ]
+    },
+    {
+      "id": "MO136929.contractHom_range_le_setStab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  (MO136929.contractHom G).range ≤ MO136929.setStab (MO136929.contractedGraph G) {w | Sum.isLeft w = true}",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.contractHom",
+        "MO136929.contractedGraph",
+        "MO136929.minCuts",
+        "MO136929.setStab"
+      ]
+    },
+    {
+      "id": "MO136929.contractedGraph",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] → (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → SimpleGraph (MO136929.BlockVert G)",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.block"
+      ]
+    },
+    {
+      "id": "MO136929.contractedGraphDecidableRel",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → DecidableRel (MO136929.contractedGraph G).Adj",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.contractedGraph"
+      ]
+    },
+    {
+      "id": "MO136929.contractedGraph_isRegular",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ¬(#(MO136929.minCuts G) = 2 ∧ (MO136929.minCuts G).biUnion id = univ) →\n        (MO136929.contractedGraph G).IsRegularOfDegree 3",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.block",
+        "MO136929.block_cutSize",
+        "MO136929.contractedGraph",
+        "MO136929.contractedGraphDecidableRel",
+        "MO136929.cutSize",
+        "MO136929.cutSize_contracted",
+        "MO136929.cutSize_singleton",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.contractedGraph_threeEdgeConnected",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      (MO136929.minCuts G).Nonempty →\n        ¬(#(MO136929.minCuts G) = 2 ∧ (MO136929.minCuts G).biUnion id = univ) →\n          MO136929.ThreeEdgeConnected (MO136929.contractedGraph G)",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.block",
+        "MO136929.block_nonempty",
+        "MO136929.contractedGraph",
+        "MO136929.contractedGraphDecidableRel",
+        "MO136929.contractedGraph_isRegular",
+        "MO136929.cutSize",
+        "MO136929.cutSize_contracted",
+        "MO136929.lift_compl_eq",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.cubic_card_even",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → Even (Fintype.card V)",
+      "deps": [
+        "MO136929.cutEdges",
+        "MO136929.cutSize",
+        "MO136929.even_internal_degree_sum",
+        "MO136929.sum_degree_eq_internal_plus_cut"
+      ]
+    },
+    {
+      "id": "MO136929.cubic_cutSize_parity",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ (U : Finset V), #U % 2 = MO136929.cutSize G U % 2",
+      "deps": [
+        "MO136929.cutSize",
+        "MO136929.even_internal_degree_sum",
+        "MO136929.sum_degree_eq_internal_plus_cut"
+      ]
+    },
+    {
+      "id": "MO136929.cubic_fix_third_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ (g : G ≃g G) {u x y z : V},\n      G.Adj u x → G.Adj u y → G.Adj u z → x ≠ y → x ≠ z → y ≠ z → g u = u → g x = x → g y = y → g z = z",
+      "deps": []
+    },
+    {
+      "id": "MO136929.cubic_neighborFinset_eq_triple",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {v w : V},\n      G.Adj v w → ∃ a1 a2, G.Adj v a1 ∧ G.Adj v a2 ∧ w ≠ a1 ∧ w ≠ a2 ∧ a1 ≠ a2 ∧ G.neighborFinset v = {w, a1, a2}",
+      "deps": [
+        "MO136929.exists_other_neighbor",
+        "MO136929.exists_third_neighbor"
+      ]
+    },
+    {
+      "id": "MO136929.cubic_orbit_two_of_fixed_edge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ (H : Subgroup (G ≃g G)) {u w x : V},\n      G.Adj u w →\n        G.Adj u x →\n          w ≠ x →\n            (∀ g ∈ H, g u = u) →\n              (∀ g ∈ H, g w = w) →\n                (∃ g ∈ H, g x ≠ x) →\n                  ∃ y,\n                    G.Adj u y ∧\n                      y ≠ w ∧\n                        y ≠ x ∧\n                          (∀ g ∈ H, g x = x ∨ g x = y) ∧\n                            Nat.card ↥H = 2 * Nat.card ↥(H ⊓ MO136929.stab G x) ∧ ∀ g ∈ H ⊓ MO136929.stab G x, g y = y",
+      "deps": [
+        "MO136929.cubic_fix_third_neighbor",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.cutEdges",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Finset (V × V)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.cutEdges_compOf_snd_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (S : Finset V) (x : V) {p : V × V}, p ∈ MO136929.cutEdges G (MO136929.compOf G S x) → p.2 ∈ S",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.cutEdges",
+        "MO136929.mem_compOf_of_adj"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → ℕ",
+      "deps": [
+        "MO136929.cutEdges"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V] (G G_1 : SimpleGraph V),\n  G = G_1 →\n    ∀ {inst_3 : DecidableRel G.Adj} [inst_4 : DecidableRel G_1.Adj] (U U_1 : Finset V),\n      U = U_1 → MO136929.cutSize G U = MO136929.cutSize G_1 U_1",
+      "deps": [
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize_compl",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V), MO136929.cutSize G Uᶜ = MO136929.cutSize G U",
+      "deps": [
+        "MO136929.cutEdges",
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize_contracted",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ¬(#(MO136929.minCuts G) = 2 ∧ (MO136929.minCuts G).biUnion id = univ) →\n        ∀ (S : Finset (MO136929.BlockVert G)),\n          MO136929.cutSize (MO136929.contractedGraph G) S = MO136929.cutSize G (S.biUnion (MO136929.block G))",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.block",
+        "MO136929.block_disjoint",
+        "MO136929.contractedGraph",
+        "MO136929.contractedGraphDecidableRel",
+        "MO136929.cutEdges",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_edgeCount",
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_biUnion_left",
+        "MO136929.edgeCount_biUnion_right",
+        "MO136929.edgeCount_blocks_eq_ite",
+        "MO136929.lift_compl_eq",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize_disjoint_union",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  {A B : Finset V},\n  Disjoint A B → MO136929.cutSize G (A ∪ B) + 2 * MO136929.edgeCount G A B = MO136929.cutSize G A + MO136929.cutSize G B",
+      "deps": [
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_edgeCount",
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_symm",
+        "MO136929.edgeCount_union_left",
+        "MO136929.edgeCount_union_right"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize_eq_edgeCount",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V), MO136929.cutSize G U = MO136929.edgeCount G U Uᶜ",
+      "deps": [
+        "MO136929.cutSize",
+        "MO136929.edgeCount"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize_eq_sum_card_inter",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V), MO136929.cutSize G U = ∑ u ∈ U, #(G.neighborFinset u \\ U)",
+      "deps": [
+        "MO136929.cutEdges",
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.cutSize_singleton",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (u : V),\n  MO136929.cutSize G {u} = G.degree u",
+      "deps": [
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_edgeCount",
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_singleton_left"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Finset V → ℕ",
+      "deps": []
+    },
+    {
+      "id": "MO136929.edgeCount.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {inst_1 : DecidableEq V} [inst_2 : DecidableEq V] (G G_1 : SimpleGraph V),\n  G = G_1 →\n    ∀ {inst_3 : DecidableRel G.Adj} [inst_4 : DecidableRel G_1.Adj] (X X_1 : Finset V),\n      X = X_1 → ∀ (Y Y_1 : Finset V), Y = Y_1 → MO136929.edgeCount G X Y = MO136929.edgeCount G_1 X_1 Y_1",
+      "deps": [
+        "MO136929.edgeCount"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_biUnion_left",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {ι : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [DecidableEq ι] (G : SimpleGraph V)\n  [inst_3 : DecidableRel G.Adj] (S : Finset ι) (f : ι → Finset V),\n  (↑S).PairwiseDisjoint f →\n    ∀ (Y : Finset V), MO136929.edgeCount G (S.biUnion f) Y = ∑ i ∈ S, MO136929.edgeCount G (f i) Y",
+      "deps": [
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_empty_left",
+        "MO136929.edgeCount_union_left"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_biUnion_right",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {ι : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [DecidableEq ι] (G : SimpleGraph V)\n  [inst_3 : DecidableRel G.Adj] (X : Finset V) (T : Finset ι) (f : ι → Finset V),\n  (↑T).PairwiseDisjoint f → MO136929.edgeCount G X (T.biUnion f) = ∑ j ∈ T, MO136929.edgeCount G X (f j)",
+      "deps": [
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_biUnion_left",
+        "MO136929.edgeCount_symm"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_blocks_eq_ite",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ¬(#(MO136929.minCuts G) = 2 ∧ (MO136929.minCuts G).biUnion id = univ) →\n        ∀ {w1 w2 : MO136929.BlockVert G},\n          w1 ≠ w2 →\n            MO136929.edgeCount G (MO136929.block G w1) (MO136929.block G w2) =\n              if (MO136929.contractedGraph G).Adj w1 w2 then 1 else 0",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.block",
+        "MO136929.contractedGraph",
+        "MO136929.contractedGraphDecidableRel",
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_blocks_le_one",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_blocks_le_one",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ¬(#(MO136929.minCuts G) = 2 ∧ (MO136929.minCuts G).biUnion id = univ) →\n        ∀ {w1 w2 : MO136929.BlockVert G}, w1 ≠ w2 → MO136929.edgeCount G (MO136929.block G w1) (MO136929.block G w2) ≤ 1",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.block",
+        "MO136929.block_cutSize",
+        "MO136929.block_disjoint",
+        "MO136929.block_nonempty",
+        "MO136929.cutSize",
+        "MO136929.cutSize_disjoint_union",
+        "MO136929.edgeCount",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.minCuts_disjoint"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_empty_left",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (Y : Finset V), MO136929.edgeCount G ∅ Y = 0",
+      "deps": [
+        "MO136929.edgeCount"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_singleton_left",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (u : V)\n  (Y : Finset V), MO136929.edgeCount G {u} Y = #(G.neighborFinset u ∩ Y)",
+      "deps": [
+        "MO136929.edgeCount"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_symm",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (X Y : Finset V), MO136929.edgeCount G X Y = MO136929.edgeCount G Y X",
+      "deps": [
+        "MO136929.edgeCount"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_union_left",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  {X1 X2 : Finset V},\n  Disjoint X1 X2 →\n    ∀ (Y : Finset V), MO136929.edgeCount G (X1 ∪ X2) Y = MO136929.edgeCount G X1 Y + MO136929.edgeCount G X2 Y",
+      "deps": [
+        "MO136929.edgeCount"
+      ]
+    },
+    {
+      "id": "MO136929.edgeCount_union_right",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (X : Finset V) {Y1 Y2 : Finset V},\n  Disjoint Y1 Y2 → MO136929.edgeCount G X (Y1 ∪ Y2) = MO136929.edgeCount G X Y1 + MO136929.edgeCount G X Y2",
+      "deps": [
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_symm",
+        "MO136929.edgeCount_union_left"
+      ]
+    },
+    {
+      "id": "MO136929.edgeTrans_kv_eq_kw_imp_le_two",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    G.Connected →\n      MO136929.EdgeTrans G →\n        ∀ {v0 w0 : V},\n          G.Adj v0 w0 → MO136929.nbhdStab G v0 = MO136929.nbhdStab G w0 → Nat.card ↥(MO136929.arcStab G v0 w0) ≤ 2",
+      "deps": [
+        "MO136929.EdgeTrans",
+        "MO136929.arcStab",
+        "MO136929.card_arcStab_le_two_mul_nbhdStab",
+        "MO136929.mem_nbhdStab_conj",
+        "MO136929.nbhdStab"
+      ]
+    },
+    {
+      "id": "MO136929.edgeTrans_no_c4",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      8 ≤ Fintype.card V →\n        MO136929.EdgeTrans G →\n          ∀ {v0 w0 : V},\n            G.Adj v0 w0 →\n              (∃ α ∈ MO136929.nbhdStab G w0, α ∉ MO136929.nbhdStab G v0) →\n                (∃ β ∈ MO136929.nbhdStab G v0, β ∉ MO136929.nbhdStab G w0) → ¬MO136929.HasCycleOfLen G 4",
+      "deps": [
+        "MO136929.EdgeTrans",
+        "MO136929.HasCycleOfLen",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.cubic_neighborFinset_eq_triple",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter",
+        "MO136929.nbhdStab",
+        "MO136929.stab",
+        "MO136929.swap_of_mem_arcStab_not_nbhdStab"
+      ]
+    },
+    {
+      "id": "MO136929.edgeTrans_of_forall_three_dvd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → G.Connected → (∀ (v : V), 3 ∣ Nat.card ↥(MO136929.stab G v)) → MO136929.EdgeTrans G",
+      "deps": [
+        "MO136929.EdgeTrans",
+        "MO136929.arcStab",
+        "MO136929.stab",
+        "MO136929.stab_trans_nbhd_of_three_dvd"
+      ]
+    },
+    {
+      "id": "MO136929.even_internal_degree_sum",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V), Even (∑ u ∈ U, #(G.neighborFinset u ∩ U))",
+      "deps": []
+    },
+    {
+      "id": "MO136929.exists_adj_of_cubic",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ (v : V), ∃ w, G.Adj v w",
+      "deps": []
+    },
+    {
+      "id": "MO136929.exists_block_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v : V),\n  ∃ w, v ∈ MO136929.block G w",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.block",
+        "MO136929.block_biUnion_univ",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.exists_fixed_sArc_with_moved_nbhd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    G.Connected →\n      ∀ {g : G ≃g G},\n        g ≠ 1 →\n          ∀ {s : ℕ},\n            1 ≤ s →\n              ∀ {P : Fin (s + 1) → V},\n                MO136929.IsSArc G s P →\n                  (∀ (i : Fin (s + 1)), g (P i) = P i) →\n                    ∃ Q,\n                      MO136929.IsSArc G s Q ∧ (∀ (i : Fin (s + 1)), g (Q i) = Q i) ∧ ∃ z, G.Adj (Q ⟨s, ⋯⟩) z ∧ g z ≠ z",
+      "deps": [
+        "MO136929.IsSArc",
+        "MO136929.IsSArc.reverse",
+        "MO136929.IsSArc.shift_bwd",
+        "MO136929.IsSArc.shift_fwd",
+        "MO136929.exists_other_neighbor"
+      ]
+    },
+    {
+      "id": "MO136929.exists_index_two_step",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    G.Connected →\n      ∀ {v w : V} {K : Subgroup (G ≃g G)},\n        K ≤ MO136929.arcStab G v w →\n          ∀ {k' : ℕ},\n            Nat.card ↥K = 2 ^ (k' + 1) →\n              ∃ K' γ,\n                K' ≤ K ∧\n                  Nat.card ↥K' = 2 ^ k' ∧\n                    γ ∈ K ∧\n                      γ ∉ K' ∧\n                        (∀ g ∈ K, g ∈ K' ∨ γ⁻¹ * g ∈ K') ∧\n                          (∀ k ∈ K', γ * k * γ⁻¹ ∈ K') ∧\n                            (∀ k ∈ K', γ⁻¹ * k * γ ∈ K') ∧\n                              γ * γ ∈ K' ∧ (MO136929.fixSet K' \\ MO136929.fixSet K).Nonempty",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.fixSet",
+        "MO136929.frontier",
+        "MO136929.mem_fixSet",
+        "MO136929.mem_frontier_card_two",
+        "MO136929.mem_orb",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.exists_minCut_subset",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  {U : Finset V}, MO136929.NonTriv3Cut G U → ∃ W ∈ MO136929.minCuts G, W ⊆ U",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.cutSize",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.exists_other_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ {u x : V}, G.Adj u x → ∃ y, G.Adj u y ∧ y ≠ x",
+      "deps": []
+    },
+    {
+      "id": "MO136929.exists_third_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ {u x y : V}, G.Adj u x → G.Adj u y → x ≠ y → ∃ z, G.Adj u z ∧ z ≠ x ∧ z ≠ y",
+      "deps": []
+    },
+    {
+      "id": "MO136929.finite_aut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V), Finite (G ≃g G)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.fixSet",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → {G : SimpleGraph V} → Subgroup (G ≃g G) → Finset V",
+      "deps": []
+    },
+    {
+      "id": "MO136929.fixSet_has_fixed_neighbor",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {K : Subgroup (G ≃g G)} {k : ℕ},\n      Nat.card ↥K = 2 ^ k → ∀ {u : V}, u ∈ MO136929.fixSet K → ∃ w' ∈ G.neighborFinset u, w' ∈ MO136929.fixSet K",
+      "deps": [
+        "MO136929.card_orb_ne_three_of_two_pow",
+        "MO136929.fixSet",
+        "MO136929.mem_fixSet",
+        "MO136929.mem_orb",
+        "MO136929.orb",
+        "MO136929.orb_eq_of_mem",
+        "MO136929.self_mem_orb"
+      ]
+    },
+    {
+      "id": "MO136929.fixSet_neighbor_dichotomy",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {K : Subgroup (G ≃g G)} {k : ℕ},\n      Nat.card ↥K = 2 ^ k →\n        ∀ {u : V},\n          u ∈ MO136929.fixSet K →\n            MO136929.outPair G K u = ∅ ∨\n              #(MO136929.outPair G K u) = 2 ∧\n                ∀ x ∈ MO136929.outPair G K u,\n                  MO136929.orb K x = MO136929.outPair G K u ∧ Nat.card ↥K = 2 * Nat.card ↥(K ⊓ MO136929.stab G x)",
+      "deps": [
+        "MO136929.cubic_fix_third_neighbor",
+        "MO136929.cubic_orbit_two_of_fixed_edge",
+        "MO136929.fixSet",
+        "MO136929.fixSet_has_fixed_neighbor",
+        "MO136929.mem_fixSet",
+        "MO136929.mem_orb",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.four_mul_add_three_le_two_pow_sub_two",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 5 ≤ s → 4 * s + 3 ≤ 2 ^ s - 2",
+      "deps": []
+    },
+    {
+      "id": "MO136929.frontier",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Subgroup (G ≃g G) → Finset V",
+      "deps": [
+        "MO136929.fixSet",
+        "MO136929.outPair"
+      ]
+    },
+    {
+      "id": "MO136929.frontier.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {inst_2 : DecidableRel G.Adj}\n  [inst_3 : DecidableRel G.Adj] (K K_1 : Subgroup (G ≃g G)), K = K_1 → MO136929.frontier G K = MO136929.frontier G K_1",
+      "deps": [
+        "MO136929.frontier"
+      ]
+    },
+    {
+      "id": "MO136929.girth7_base_case",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.GirthGe G 7 →\n        ∀ {v w : V},\n          ∀ K ≤ MO136929.arcStab G v w,\n            Nat.card ↥K = 2 ^ 1 →\n              4 + #(MO136929.fixSet K) + 2 * #(MO136929.slots G K) + 2 ≤ Fintype.card V + 4 * #(MO136929.compOrbs G K)",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.card_eq_two_mul_invol_pairs",
+        "MO136929.compOrb",
+        "MO136929.compOrbs",
+        "MO136929.exists_index_two_step",
+        "MO136929.fixSet",
+        "MO136929.frontier",
+        "MO136929.girthGe_imp_k3Free",
+        "MO136929.girthGe_imp_no_c4",
+        "MO136929.iso_mem_fixSet_iff",
+        "MO136929.mem_fixSet",
+        "MO136929.mem_orb",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.slot_props",
+        "MO136929.slots",
+        "MO136929.threeEdgeConnected_connected"
+      ]
+    },
+    {
+      "id": "MO136929.girthGe_imp_k23Free",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ {g : ℕ}, 5 ≤ g → MO136929.GirthGe G g → MO136929.K23Free G",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.K23Free",
+        "MO136929.girthGe_imp_no_c4"
+      ]
+    },
+    {
+      "id": "MO136929.girthGe_imp_k3Free",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) {g : ℕ}, 4 ≤ g → MO136929.GirthGe G g → MO136929.K3Free G",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.K3Free"
+      ]
+    },
+    {
+      "id": "MO136929.girthGe_imp_no_c4",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) {g : ℕ},\n  5 ≤ g → MO136929.GirthGe G g → ∀ {a b c d : V}, G.Adj a b → G.Adj b c → G.Adj c d → G.Adj d a → a ≠ c → b ≠ d → False",
+      "deps": [
+        "MO136929.GirthGe"
+      ]
+    },
+    {
+      "id": "MO136929.hasCycleOfLen4_of_quad",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) {a b c d : V},\n  G.Adj a b → G.Adj b c → G.Adj c d → G.Adj d a → a ≠ c → b ≠ d → MO136929.HasCycleOfLen G 4",
+      "deps": [
+        "MO136929.HasCycleOfLen"
+      ]
+    },
+    {
+      "id": "MO136929.hasCycleOfLen_of_path_and_vertex",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) {u v z : V},\n  u ≠ v → G.Adj z u → G.Adj z v → ∀ (P : G.Walk u v), P.IsPath → z ∉ P.support → MO136929.HasCycleOfLen G (P.length + 2)",
+      "deps": [
+        "MO136929.HasCycleOfLen"
+      ]
+    },
+    {
+      "id": "MO136929.i4ec_k23Free",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → MO136929.InternallyFourEC G → 8 ≤ Fintype.card V → MO136929.K23Free G",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.K23Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter"
+      ]
+    },
+    {
+      "id": "MO136929.i4ec_k3Free",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → MO136929.InternallyFourEC G → 6 ≤ Fintype.card V → MO136929.K3Free G",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.sum_degree_eq_internal_plus_cut"
+      ]
+    },
+    {
+      "id": "MO136929.i4ec_mainBound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.InternallyFourEC G →\n      (MO136929.K3Free G →\n          MO136929.K23Free G →\n            ∀ {v w : V},\n              G.Adj v w →\n                ∀ H ≤ MO136929.arcStab G v w,\n                  ∃ k, Nat.card ↥H = 2 ^ k ∧ 4 * k + #(MO136929.fixSet H) ≤ Fintype.card V) →\n        (MO136929.GirthGe G 7 →\n            ∀ {v w : V},\n              G.Adj v w →\n                ∀ H ≤ MO136929.arcStab G v w, ∀ {k : ℕ}, Nat.card ↥H = 2 ^ k → 1 ≤ k → 4 * k + 4 ≤ Fintype.card V) →\n          MO136929.MainBound G",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.InternallyFourEC",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.MainBound",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.arcTrans_mainBound",
+        "MO136929.cutSize",
+        "MO136929.exists_adj_of_cubic",
+        "MO136929.fixSet",
+        "MO136929.nonEdgeTrans_mainBound",
+        "MO136929.semisym_mainBound",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.i4ec_nbhdStab_bound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.InternallyFourEC G →\n      (MO136929.K3Free G →\n          MO136929.K23Free G →\n            ∀ {v w : V},\n              G.Adj v w →\n                ∀ H ≤ MO136929.arcStab G v w,\n                  ∃ k, Nat.card ↥H = 2 ^ k ∧ 4 * k + #(MO136929.fixSet H) ≤ Fintype.card V) →\n        ∀ (p : V),\n          Nat.card ↥(MO136929.nbhdStab G p) ^ 4 ≤ 2 ^ (Fintype.card V - 2) ∧\n            (Fintype.card V = 4 → Nat.card ↥(MO136929.nbhdStab G p) = 1)",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.card_fixSet_nbhdStab_ge_four",
+        "MO136929.card_subgroup_le_factorial_compl_fixSet",
+        "MO136929.cubic_card_even",
+        "MO136929.cutSize",
+        "MO136929.exists_adj_of_cubic",
+        "MO136929.finite_aut",
+        "MO136929.fixSet",
+        "MO136929.i4ec_k23Free",
+        "MO136929.i4ec_k3Free",
+        "MO136929.nbhdStab",
+        "MO136929.nbhdStab_le_arcStab"
+      ]
+    },
+    {
+      "id": "MO136929.invariant_bound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.K3Free G →\n        MO136929.K23Free G →\n          ∀ {v w : V} (k : ℕ),\n            ∀ K ≤ MO136929.arcStab G v w,\n              Nat.card ↥K = 2 ^ k →\n                4 * k + #(MO136929.fixSet K) + 2 * #(MO136929.slots G K) ≤ Fintype.card V + 4 * #(MO136929.compOrbs G K)",
+      "deps": [
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.compOrbs",
+        "MO136929.fixSet",
+        "MO136929.frontier",
+        "MO136929.mem_fixSet",
+        "MO136929.outPair",
+        "MO136929.single_step_descent",
+        "MO136929.slots"
+      ]
+    },
+    {
+      "id": "MO136929.invariant_girth7",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.GirthGe G 7 →\n        ∀ {v w : V} (m : ℕ),\n          ∀ K ≤ MO136929.arcStab G v w,\n            Nat.card ↥K = 2 ^ (m + 1) →\n              4 * (m + 1) + #(MO136929.fixSet K) + 2 * #(MO136929.slots G K) + 2 ≤\n                Fintype.card V + 4 * #(MO136929.compOrbs G K)",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.compOrbs",
+        "MO136929.fixSet",
+        "MO136929.girth7_base_case",
+        "MO136929.girthGe_imp_k23Free",
+        "MO136929.girthGe_imp_k3Free",
+        "MO136929.single_step_descent",
+        "MO136929.slots"
+      ]
+    },
+    {
+      "id": "MO136929.iso_card_aut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} (φ : G ≃g H),\n  Nat.card (G ≃g G) = Nat.card (H ≃g H)",
+      "deps": [
+        "MO136929.autCongr"
+      ]
+    },
+    {
+      "id": "MO136929.iso_card_nbhdStab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} (φ : G ≃g H) (v : V),\n  Nat.card ↥(MO136929.nbhdStab G v) = Nat.card ↥(MO136929.nbhdStab H (φ v))",
+      "deps": [
+        "MO136929.autCongr",
+        "MO136929.nbhdStab"
+      ]
+    },
+    {
+      "id": "MO136929.iso_card_setStab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [DecidableEq V] [DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} (φ : G ≃g H)\n  (S : Finset V), Nat.card ↥(MO136929.setStab G S) = Nat.card ↥(MO136929.setStab H (map φ.toEmbedding S))",
+      "deps": [
+        "MO136929.autCongr",
+        "MO136929.setStab"
+      ]
+    },
+    {
+      "id": "MO136929.iso_cutSize",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]\n  [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]\n  [inst_5 : DecidableRel H.Adj] (φ : G ≃g H) (U : Finset V),\n  MO136929.cutSize H (map φ.toEmbedding U) = MO136929.cutSize G U",
+      "deps": [
+        "MO136929.cutEdges",
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.iso_internallyFourEC",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]\n  [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]\n  [inst_5 : DecidableRel H.Adj] (φ : G ≃g H), MO136929.InternallyFourEC G → MO136929.InternallyFourEC H",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.iso_cutSize",
+        "MO136929.iso_threeEdgeConnected"
+      ]
+    },
+    {
+      "id": "MO136929.iso_isRegularOfDegree",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] {G : SimpleGraph V} {H : SimpleGraph W}\n  [inst_2 : DecidableRel G.Adj] [inst_3 : DecidableRel H.Adj] (φ : G ≃g H) {d : ℕ},\n  G.IsRegularOfDegree d → H.IsRegularOfDegree d",
+      "deps": []
+    },
+    {
+      "id": "MO136929.iso_mainBound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]\n  [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} (φ : G ≃g H),\n  MO136929.MainBound H → MO136929.MainBound G",
+      "deps": [
+        "MO136929.MainBound",
+        "MO136929.iso_card_aut",
+        "MO136929.iso_card_setStab",
+        "MO136929.setStab"
+      ]
+    },
+    {
+      "id": "MO136929.iso_mem_fixSet_iff",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {g : G ≃g G},\n  g ∈ K → ∀ (x : V), g x ∈ MO136929.fixSet K ↔ x ∈ MO136929.fixSet K",
+      "deps": [
+        "MO136929.fixSet",
+        "MO136929.mem_fixSet"
+      ]
+    },
+    {
+      "id": "MO136929.iso_threeEdgeConnected",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] [inst_2 : DecidableEq V]\n  [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]\n  [inst_5 : DecidableRel H.Adj] (φ : G ≃g H), MO136929.ThreeEdgeConnected G → MO136929.ThreeEdgeConnected H",
+      "deps": [
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.iso_cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.k3Free_imp_girthGe_four",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V), MO136929.K3Free G → MO136929.GirthGe G 4",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.K3Free"
+      ]
+    },
+    {
+      "id": "MO136929.laminar_three_cuts",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  MO136929.ThreeEdgeConnected G →\n    ∀ {A B : Finset V},\n      MO136929.NonTriv3Cut G A → MO136929.NonTriv3Cut G B → A ⊆ B ∨ B ⊆ A ∨ Disjoint A B ∨ A ∪ B = univ",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_edgeCount",
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_symm",
+        "MO136929.edgeCount_union_left",
+        "MO136929.edgeCount_union_right"
+      ]
+    },
+    {
+      "id": "MO136929.lift_compl_eq",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  MO136929.ThreeEdgeConnected G →\n    ∀ (S : Finset (MO136929.BlockVert G)), (S.biUnion (MO136929.block G))ᶜ = Sᶜ.biUnion (MO136929.block G)",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.block",
+        "MO136929.block_disjoint",
+        "MO136929.exists_block_mem",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.mapBlock",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → G ≃g G → MO136929.BlockVert G → MO136929.BlockVert G",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.aut_map_mem_minCuts",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.mapBlock_mul",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (g1 g2 : G ≃g G) (w : MO136929.BlockVert G),\n  MO136929.mapBlock G (g1 * g2) w = MO136929.mapBlock G g1 (MO136929.mapBlock G g2 w)",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.aut_map_mem_minCuts",
+        "MO136929.mapBlock",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.mapBlock_one",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (w : MO136929.BlockVert G), MO136929.mapBlock G 1 w = w",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.aut_map_mem_minCuts",
+        "MO136929.mapBlock",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.mem_compOf",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {S : Finset V} {x y : V},\n  y ∈ MO136929.compOf G S x ↔ ∃ (hx : x ∉ S) (hy : y ∉ S), (induce {z | z ∉ S} G).Reachable ⟨x, hx⟩ ⟨y, hy⟩",
+      "deps": [
+        "MO136929.compOf"
+      ]
+    },
+    {
+      "id": "MO136929.mem_compOf_of_adj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {S : Finset V} {x y z : V},\n  y ∈ MO136929.compOf G S x → G.Adj y z → z ∉ S → z ∈ MO136929.compOf G S x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.mem_compOf"
+      ]
+    },
+    {
+      "id": "MO136929.mem_compOrb_iff",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {x : V},\n  x ∉ MO136929.fixSet K →\n    ∀ {C : Finset V}, C ∈ MO136929.compOrb G K x ↔ ∃ g ∈ K, C = MO136929.compOf G (MO136929.fixSet K) (g x)",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.compOrb",
+        "MO136929.fixSet",
+        "MO136929.iso_mem_fixSet_iff"
+      ]
+    },
+    {
+      "id": "MO136929.mem_fixSet",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {H : Subgroup (G ≃g G)} {x : V},\n  x ∈ MO136929.fixSet H ↔ ∀ g ∈ H, g x = x",
+      "deps": [
+        "MO136929.fixSet"
+      ]
+    },
+    {
+      "id": "MO136929.mem_frontier_card_two",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {K : Subgroup (G ≃g G)} {k : ℕ},\n      Nat.card ↥K = 2 ^ k →\n        ∀ {u : V},\n          u ∈ MO136929.frontier G K →\n            #(MO136929.outPair G K u) = 2 ∧\n              ∀ x ∈ MO136929.outPair G K u,\n                MO136929.orb K x = MO136929.outPair G K u ∧ Nat.card ↥K = 2 * Nat.card ↥(K ⊓ MO136929.stab G x)",
+      "deps": [
+        "MO136929.fixSet",
+        "MO136929.fixSet_neighbor_dichotomy",
+        "MO136929.frontier",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.mem_minCuts",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  {U : Finset V},\n  U ∈ MO136929.minCuts G ↔ MO136929.NonTriv3Cut G U ∧ ∀ (W : Finset V), MO136929.NonTriv3Cut G W → W ⊆ U → W = U",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.mem_nbhdStab_conj",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} (φ g : G ≃g G) (u : V),\n  φ * g * φ⁻¹ ∈ MO136929.nbhdStab G (φ u) ↔ g ∈ MO136929.nbhdStab G u",
+      "deps": [
+        "MO136929.nbhdStab"
+      ]
+    },
+    {
+      "id": "MO136929.mem_orb",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {x y : V},\n  y ∈ MO136929.orb K x ↔ ∃ g ∈ K, g x = y",
+      "deps": [
+        "MO136929.orb"
+      ]
+    },
+    {
+      "id": "MO136929.mem_sArcs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {s : ℕ} {p : Fin (s + 1) → V},\n  p ∈ MO136929.sArcs G s ↔ MO136929.IsSArc G s p",
+      "deps": [
+        "MO136929.IsSArc",
+        "MO136929.sArcs"
+      ]
+    },
+    {
+      "id": "MO136929.minCuts",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset (Finset V)",
+      "deps": [
+        "MO136929.NonTriv3Cut"
+      ]
+    },
+    {
+      "id": "MO136929.minCuts.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G G_1 : SimpleGraph V),\n  G = G_1 → ∀ {inst_2 : DecidableRel G.Adj} [inst_3 : DecidableRel G_1.Adj], MO136929.minCuts G = MO136929.minCuts G_1",
+      "deps": [
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.minCuts_disjoint",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  MO136929.ThreeEdgeConnected G →\n    ∀ {A B : Finset V}, A ∈ MO136929.minCuts G → B ∈ MO136929.minCuts G → A ≠ B → Disjoint A B",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.laminar_three_cuts",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.nonTriv3Cut_compl"
+      ]
+    },
+    {
+      "id": "MO136929.minCuts_nonempty_of_not_i4ec",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  MO136929.ThreeEdgeConnected G → ¬MO136929.InternallyFourEC G → (MO136929.minCuts G).Nonempty",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.exists_minCut_subset",
+        "MO136929.minCuts"
+      ]
+    },
+    {
+      "id": "MO136929.modD_card_eq_range_mul_ker",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} [inst : Group A] [inst_1 : Group B] (f : A →* B),\n  Nat.card A = Nat.card ↥f.range * Nat.card ↥f.ker",
+      "deps": []
+    },
+    {
+      "id": "MO136929.modD_card_subgroup_le",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : Group α] [Finite α] (H : Subgroup α), Nat.card ↥H ≤ Nat.card α",
+      "deps": []
+    },
+    {
+      "id": "MO136929.modD_card_subgroup_le_of_le",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : Group α] [Finite α] {H K : Subgroup α}, H ≤ K → Nat.card ↥H ≤ Nat.card ↥K",
+      "deps": []
+    },
+    {
+      "id": "MO136929.modD_finiteGraphIso",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [Finite V] [Finite W] (G : SimpleGraph V) (H : SimpleGraph W), Finite (G ≃g H)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.modD_le_of_pow_four_le",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, a ^ 4 ≤ b ^ 4 → a ≤ b",
+      "deps": []
+    },
+    {
+      "id": "MO136929.moore_bound_even",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {v0 w0 : V}, G.Adj v0 w0 → ∀ {r : ℕ}, MO136929.GirthGe G (2 * r) → 2 ^ (r + 1) - 2 ≤ Fintype.card V",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.IsSArc",
+        "MO136929.IsSArc.extend",
+        "MO136929.IsSArc.restrict",
+        "MO136929.mem_sArcs",
+        "MO136929.sArc_injective_of_girth",
+        "MO136929.sArcs",
+        "MO136929.sum_two_pow_succ",
+        "MO136929.two_injective_arcs_cycle"
+      ]
+    },
+    {
+      "id": "MO136929.nat_fourth_pow_to_real",
+      "kind": "theorem",
+      "statement": "∀ (a n : ℕ), a ^ 4 < n ^ 4 * 2 ^ n → ↑a < ↑n * 2 ^ (↑n / 4)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.nbhdStab",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (G : SimpleGraph V) → V → Subgroup (G ≃g G)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.nbhdStab_eq_arcStab_inf_stab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {v w a1 : V},\n      G.Adj v w → G.Adj v a1 → w ≠ a1 → MO136929.nbhdStab G v = MO136929.arcStab G v w ⊓ MO136929.stab G a1",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.cubic_fix_third_neighbor",
+        "MO136929.exists_third_neighbor",
+        "MO136929.nbhdStab",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.nbhdStab_le_arcStab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) {p w : V}, G.Adj p w → MO136929.nbhdStab G p ≤ MO136929.arcStab G p w",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.nbhdStab",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.nonEdgeTrans_mainBound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.InternallyFourEC G →\n      (MO136929.K3Free G →\n          MO136929.K23Free G →\n            ∀ {v w : V},\n              G.Adj v w →\n                ∀ H ≤ MO136929.arcStab G v w,\n                  ∃ k, Nat.card ↥H = 2 ^ k ∧ 4 * k + #(MO136929.fixSet H) ≤ Fintype.card V) →\n        ∀ {v : V}, ¬3 ∣ Nat.card ↥(MO136929.stab G v) → MO136929.MainBound G",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.MainBound",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.arcStab_two_group_and_bfs",
+        "MO136929.card_aut_eq_orbit_mul_stab",
+        "MO136929.card_aut_le_factorial",
+        "MO136929.card_stab_eq_orbit_mul_arcStab",
+        "MO136929.card_subgroup_le",
+        "MO136929.card_top_eq",
+        "MO136929.cutSize",
+        "MO136929.exists_adj_of_cubic",
+        "MO136929.finite_aut",
+        "MO136929.fixSet",
+        "MO136929.i4ec_k23Free",
+        "MO136929.i4ec_k3Free",
+        "MO136929.mem_fixSet",
+        "MO136929.setStab",
+        "MO136929.stab",
+        "MO136929.subgroup_eq_of_le_of_card_eq",
+        "MO136929.threeEdgeConnected_connected"
+      ]
+    },
+    {
+      "id": "MO136929.nonTriv3Cut_card_bounds",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ {U : Finset V}, MO136929.NonTriv3Cut G U → 3 ≤ #U ∧ #U + 3 ≤ Fintype.card V",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.cubic_card_even",
+        "MO136929.cutSize",
+        "MO136929.nonTriv3Cut_card_odd"
+      ]
+    },
+    {
+      "id": "MO136929.nonTriv3Cut_card_odd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → ∀ {U : Finset V}, MO136929.NonTriv3Cut G U → #U % 2 = 1",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.cubic_cutSize_parity",
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.nonTriv3Cut_compl",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  {U : Finset V}, MO136929.NonTriv3Cut G U → MO136929.NonTriv3Cut G Uᶜ",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.cutSize",
+        "MO136929.cutSize_compl"
+      ]
+    },
+    {
+      "id": "MO136929.nonTriv3Cut_matching_left",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ∀ {U : Finset V}, MO136929.NonTriv3Cut G U → ∀ {u : V}, u ∈ U → #(G.neighborFinset u \\ U) ≤ 1",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.cutSize_disjoint_union",
+        "MO136929.cutSize_eq_edgeCount",
+        "MO136929.cutSize_singleton",
+        "MO136929.edgeCount",
+        "MO136929.edgeCount_singleton_left",
+        "MO136929.edgeCount_union_right"
+      ]
+    },
+    {
+      "id": "MO136929.orb",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → {G : SimpleGraph V} → Subgroup (G ≃g G) → V → Finset V",
+      "deps": []
+    },
+    {
+      "id": "MO136929.orb_eq_of_mem",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {K : Subgroup (G ≃g G)} {x y : V},\n  y ∈ MO136929.orb K x → MO136929.orb K y = MO136929.orb K x",
+      "deps": [
+        "MO136929.mem_orb",
+        "MO136929.orb"
+      ]
+    },
+    {
+      "id": "MO136929.outPair",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Subgroup (G ≃g G) → V → Finset V",
+      "deps": [
+        "MO136929.fixSet"
+      ]
+    },
+    {
+      "id": "MO136929.outPair.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {inst_2 : DecidableRel G.Adj}\n  [inst_3 : DecidableRel G.Adj] (K K_1 : Subgroup (G ≃g G)),\n  K = K_1 → ∀ (u u_1 : V), u = u_1 → MO136929.outPair G K u = MO136929.outPair G K_1 u_1",
+      "deps": [
+        "MO136929.outPair"
+      ]
+    },
+    {
+      "id": "MO136929.outPair_image_iso",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  {K' : Subgroup (G ≃g G)} (g : G ≃g G),\n  (∀ (z : V), g z ∈ MO136929.fixSet K' ↔ z ∈ MO136929.fixSet K') →\n    ∀ (u : V), image (⇑g) (MO136929.outPair G K' u) = MO136929.outPair G K' (g u)",
+      "deps": [
+        "MO136929.fixSet",
+        "MO136929.outPair"
+      ]
+    },
+    {
+      "id": "MO136929.pieceGraph",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (U : Finset V) → SimpleGraph (Option ↥U)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.pieceGraphDecidableRel",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) → [inst_2 : DecidableRel G.Adj] → (U : Finset V) → DecidableRel (MO136929.pieceGraph G U).Adj",
+      "deps": [
+        "MO136929.pieceGraph"
+      ]
+    },
+    {
+      "id": "MO136929.pieceGraph_card",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] (U : Finset V), Fintype.card (Option ↥U) = #U + 1",
+      "deps": []
+    },
+    {
+      "id": "MO136929.pieceGraph_cutSize_of_notMem_none",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ∀ {U : Finset V},\n        MO136929.NonTriv3Cut G U →\n          ∀ (W : Finset (Option ↥U)),\n            none ∉ W →\n              have W' := {u ∈ U | ∃ (hu : u ∈ U), some ⟨u, hu⟩ ∈ W};\n              W' ⊆ U ∧ #W' = #W ∧ MO136929.cutSize (MO136929.pieceGraph G U) W = MO136929.cutSize G W'",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.boundary",
+        "MO136929.card_sdiff_eq_ite_boundary",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter",
+        "MO136929.pieceGraph",
+        "MO136929.pieceGraphDecidableRel"
+      ]
+    },
+    {
+      "id": "MO136929.pieceGraph_internallyFourEC",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ∀ {U : Finset V}, U ∈ MO136929.minCuts G → MO136929.InternallyFourEC (MO136929.pieceGraph G U)",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutSize",
+        "MO136929.cutSize_compl",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.nonTriv3Cut_card_bounds",
+        "MO136929.pieceGraph",
+        "MO136929.pieceGraphDecidableRel",
+        "MO136929.pieceGraph_card",
+        "MO136929.pieceGraph_cutSize_of_notMem_none"
+      ]
+    },
+    {
+      "id": "MO136929.pieceGraph_isRegular",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      ∀ {U : Finset V}, MO136929.NonTriv3Cut G U → (MO136929.pieceGraph G U).IsRegularOfDegree 3",
+      "deps": [
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.boundary",
+        "MO136929.card_boundary_eq_three",
+        "MO136929.card_sdiff_eq_ite_boundary",
+        "MO136929.pieceGraph",
+        "MO136929.pieceGraphDecidableRel"
+      ]
+    },
+    {
+      "id": "MO136929.pieceGraph_nbhd_bound",
+      "kind": "theorem",
+      "statement": "(∀ (m : ℕ) (H : SimpleGraph (Fin m)) [inst : DecidableRel H.Adj],\n    H.IsRegularOfDegree 3 →\n      MO136929.InternallyFourEC H →\n        ∀ (p : Fin m),\n          Nat.card ↥(MO136929.nbhdStab H p) ^ 4 ≤ 2 ^ (m - 2) ∧ (m = 4 → Nat.card ↥(MO136929.nbhdStab H p) = 1)) →\n  ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n    G.IsRegularOfDegree 3 →\n      MO136929.ThreeEdgeConnected G →\n        ∀ {U : Finset V},\n          U ∈ MO136929.minCuts G →\n            Nat.card ↥(MO136929.nbhdStab (MO136929.pieceGraph G U) none) ^ 4 ≤ 2 ^ (#U - 1) ∧\n              (#U = 3 → Nat.card ↥(MO136929.nbhdStab (MO136929.pieceGraph G U) none) = 1)",
+      "deps": [
+        "MO136929.InternallyFourEC",
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.iso_card_nbhdStab",
+        "MO136929.iso_internallyFourEC",
+        "MO136929.iso_isRegularOfDegree",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.nbhdStab",
+        "MO136929.pieceGraph",
+        "MO136929.pieceGraphDecidableRel",
+        "MO136929.pieceGraph_card",
+        "MO136929.pieceGraph_internallyFourEC",
+        "MO136929.pieceGraph_isRegular",
+        "MO136929.transportGraph",
+        "MO136929.transportGraphDecidableRel",
+        "MO136929.transportIso"
+      ]
+    },
+    {
+      "id": "MO136929.pow_four_lt_of_const",
+      "kind": "theorem",
+      "statement": "∀ {n n' a r c m : ℕ},\n  n' < n → m ≤ n → r ≤ c → a ^ 4 ≤ r ^ 4 * 2 ^ (n - n') → c ^ 4 < m ^ 4 * 2 ^ n' → a ^ 4 < n ^ 4 * 2 ^ n",
+      "deps": []
+    },
+    {
+      "id": "MO136929.restrictToPiece",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      (G : SimpleGraph V) →\n        [inst_2 : DecidableRel G.Adj] →\n          (U : Finset V) →\n            (g : G ≃g G) →\n              (∀ (x : V), g x ∈ U ↔ x ∈ U) →\n                (∀ u ∈ MO136929.boundary G U, g u = u) → ↥(MO136929.nbhdStab (MO136929.pieceGraph G U) none)",
+      "deps": [
+        "MO136929.boundary",
+        "MO136929.nbhdStab",
+        "MO136929.pieceGraph"
+      ]
+    },
+    {
+      "id": "MO136929.sArcTrans_girth_ge",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.K3Free G → ∀ {s : ℕ}, 3 ≤ s → MO136929.IsSArcTrans G s → MO136929.GirthGe G (2 * s - 2)",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.IsSArc",
+        "MO136929.IsSArcTrans",
+        "MO136929.IsSArcTrans.mono",
+        "MO136929.K3Free",
+        "MO136929.exists_third_neighbor",
+        "MO136929.hasCycleOfLen_of_path_and_vertex",
+        "MO136929.k3Free_imp_girthGe_four"
+      ]
+    },
+    {
+      "id": "MO136929.sArc_injective_of_girth",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {g s : ℕ},\n  MO136929.GirthGe G g → s < g → ∀ {p : Fin (s + 1) → V}, MO136929.IsSArc G s p → Function.Injective p",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.sArcs",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → SimpleGraph V → (s : ℕ) → Finset (Fin (s + 1) → V)",
+      "deps": [
+        "MO136929.IsSArc"
+      ]
+    },
+    {
+      "id": "MO136929.self_mem_compOf",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {S : Finset V} {x : V},\n  x ∉ S → x ∈ MO136929.compOf G S x",
+      "deps": [
+        "MO136929.compOf",
+        "MO136929.mem_compOf"
+      ]
+    },
+    {
+      "id": "MO136929.self_mem_orb",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} (K : Subgroup (G ≃g G)) (x : V),\n  x ∈ MO136929.orb K x",
+      "deps": [
+        "MO136929.mem_orb",
+        "MO136929.orb"
+      ]
+    },
+    {
+      "id": "MO136929.semisym_bipartition",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    G.Connected →\n      (∀ (v : V), 3 ∣ Nat.card ↥(MO136929.stab G v)) →\n        ∀ {v0 w0 : V},\n          G.Adj v0 w0 →\n            (¬∃ ρ, ρ v0 = w0 ∧ ρ w0 = v0) →\n              ∃ X,\n                (∀ (u v : V), G.Adj u v → (u ∈ X ↔ v ∉ X)) ∧\n                  2 * #X = Fintype.card V ∧\n                    2 * Nat.card (G ≃g G) = Fintype.card V * 3 * Nat.card ↥(MO136929.arcStab G v0 w0)",
+      "deps": [
+        "MO136929.EdgeTrans",
+        "MO136929.arcStab",
+        "MO136929.card_aut_eq_orbit_mul_stab",
+        "MO136929.cutSize",
+        "MO136929.cutSize_compl",
+        "MO136929.edgeTrans_of_forall_three_dvd",
+        "MO136929.stab",
+        "MO136929.stab_trans_nbhd_of_three_dvd",
+        "MO136929.sum_degree_eq_internal_plus_cut"
+      ]
+    },
+    {
+      "id": "MO136929.semisym_mainBound",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.InternallyFourEC G →\n      (MO136929.K3Free G →\n          MO136929.K23Free G →\n            ∀ {v w : V},\n              G.Adj v w →\n                ∀ H ≤ MO136929.arcStab G v w,\n                  ∃ k, Nat.card ↥H = 2 ^ k ∧ 4 * k + #(MO136929.fixSet H) ≤ Fintype.card V) →\n        (MO136929.GirthGe G 7 →\n            ∀ {v w : V},\n              G.Adj v w →\n                ∀ H ≤ MO136929.arcStab G v w, ∀ {k : ℕ}, Nat.card ↥H = 2 ^ k → 1 ≤ k → 4 * k + 4 ≤ Fintype.card V) →\n          (∀ (v : V), 3 ∣ Nat.card ↥(MO136929.stab G v)) →\n            ∀ {v0 w0 : V}, G.Adj v0 w0 → (¬∃ ρ, ρ v0 = w0 ∧ ρ w0 = v0) → MO136929.MainBound G",
+      "deps": [
+        "MO136929.EdgeTrans",
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.InternallyFourEC",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.MainBound",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.arcStab_two_group_and_bfs",
+        "MO136929.bipartite_cycle_even",
+        "MO136929.card_arcStab_eq_two_mul_nbhdStab_of_ne",
+        "MO136929.card_aut_le_factorial",
+        "MO136929.card_fixSet_nbhdStab_ge_four",
+        "MO136929.card_subgroup_le",
+        "MO136929.card_top_eq",
+        "MO136929.cutSize",
+        "MO136929.edgeTrans_kv_eq_kw_imp_le_two",
+        "MO136929.edgeTrans_no_c4",
+        "MO136929.edgeTrans_of_forall_three_dvd",
+        "MO136929.finite_aut",
+        "MO136929.fixSet",
+        "MO136929.i4ec_k23Free",
+        "MO136929.i4ec_k3Free",
+        "MO136929.mem_fixSet",
+        "MO136929.nbhdStab",
+        "MO136929.semisym_bipartition",
+        "MO136929.semisym_no_c6_of_k_ge_4",
+        "MO136929.setStab",
+        "MO136929.stab",
+        "MO136929.subgroup_eq_of_le_of_card_eq",
+        "MO136929.threeEdgeConnected_connected"
+      ]
+    },
+    {
+      "id": "MO136929.semisym_no_c6_of_k_ge_4",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      18 ≤ Fintype.card V →\n        (∀ (v : V), 3 ∣ Nat.card ↥(MO136929.stab G v)) →\n          ∀ {v0 w0 : V},\n            G.Adj v0 w0 →\n              MO136929.GirthGe G 6 →\n                Nat.card ↥(MO136929.nbhdStab G v0) = Nat.card ↥(MO136929.nbhdStab G w0) →\n                  (∃ α ∈ MO136929.nbhdStab G w0, α ∉ MO136929.nbhdStab G v0) →\n                    (∃ β ∈ MO136929.nbhdStab G v0, β ∉ MO136929.nbhdStab G w0) →\n                      5 ≤ Nat.card ↥(MO136929.arcStab G v0 w0) → MO136929.HasCycleOfLen G 6 → False",
+      "deps": [
+        "MO136929.EdgeTrans",
+        "MO136929.GirthGe",
+        "MO136929.HasCycleOfLen",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.card_arcStab_le_two_mul_nbhdStab",
+        "MO136929.card_edgeNbhdStab_map",
+        "MO136929.card_neighbor_inter_map",
+        "MO136929.card_subgroup_le",
+        "MO136929.cubic_orbit_two_of_fixed_edge",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter",
+        "MO136929.edgeTrans_of_forall_three_dvd",
+        "MO136929.exists_adj_of_cubic",
+        "MO136929.exists_third_neighbor",
+        "MO136929.finite_aut",
+        "MO136929.hasCycleOfLen4_of_quad",
+        "MO136929.mem_nbhdStab_conj",
+        "MO136929.nbhdStab",
+        "MO136929.nbhdStab_eq_arcStab_inf_stab",
+        "MO136929.stab",
+        "MO136929.stab_trans_nbhd_of_three_dvd",
+        "MO136929.subgroup_eq_of_le_of_card_eq",
+        "MO136929.sum_card_neighbor_inter_comm",
+        "MO136929.sum_eq_two_mul_card_imp_eq_two",
+        "MO136929.swap_of_mem_arcStab_not_nbhdStab",
+        "MO136929.threeEdgeConnected_connected"
+      ]
+    },
+    {
+      "id": "MO136929.setStab",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (G : SimpleGraph V) → Finset V → Subgroup (G ≃g G)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.single_step_descent",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.K3Free G →\n        MO136929.K23Free G →\n          ∀ {v w : V},\n            ∀ K ≤ MO136929.arcStab G v w,\n              ∀ {k' : ℕ},\n                Nat.card ↥K = 2 ^ (k' + 1) →\n                  ∃ K' ≤ K,\n                    Nat.card ↥K' = 2 ^ k' ∧\n                      #(MO136929.fixSet K) + 2 * #(MO136929.slots G K) + 4 + 4 * #(MO136929.compOrbs G K') ≤\n                        #(MO136929.fixSet K') + 2 * #(MO136929.slots G K') + 4 * #(MO136929.compOrbs G K)",
+      "deps": [
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.card_eq_two_mul_invol_pairs",
+        "MO136929.card_slotFiber_le_two",
+        "MO136929.card_slots_touching_compOrb_ge_two",
+        "MO136929.compOf",
+        "MO136929.compOf_eq_of_mem",
+        "MO136929.compOf_eq_of_subset_disjoint",
+        "MO136929.compOf_image_iso",
+        "MO136929.compOf_image_mem_K",
+        "MO136929.compOf_mem_compOrb",
+        "MO136929.compOf_subset_compl",
+        "MO136929.compOrb",
+        "MO136929.compOrb_eq_of_mem_compOf",
+        "MO136929.compOrb_eq_of_mem_compOrb",
+        "MO136929.compOrbs",
+        "MO136929.cutEdges",
+        "MO136929.cutEdges_compOf_snd_mem",
+        "MO136929.cutSize",
+        "MO136929.exists_index_two_step",
+        "MO136929.fixSet",
+        "MO136929.frontier",
+        "MO136929.iso_mem_fixSet_iff",
+        "MO136929.mem_compOf",
+        "MO136929.mem_compOf_of_adj",
+        "MO136929.mem_compOrb_iff",
+        "MO136929.mem_fixSet",
+        "MO136929.mem_frontier_card_two",
+        "MO136929.mem_orb",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.outPair_image_iso",
+        "MO136929.self_mem_compOf",
+        "MO136929.slotFiber",
+        "MO136929.slotToCompOrb",
+        "MO136929.slotToCompOrb_eq_compOrb",
+        "MO136929.slotToCompOrb_mem_compOrbs",
+        "MO136929.slot_props",
+        "MO136929.slots",
+        "MO136929.stab",
+        "MO136929.threeEdgeConnected_connected"
+      ]
+    },
+    {
+      "id": "MO136929.slotFiber",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Subgroup (G ≃g G) → Finset V → Finset V",
+      "deps": [
+        "MO136929.frontier",
+        "MO136929.outPair"
+      ]
+    },
+    {
+      "id": "MO136929.slotFiber.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {inst_2 : DecidableRel G.Adj}\n  [inst_3 : DecidableRel G.Adj] (K K_1 : Subgroup (G ≃g G)),\n  K = K_1 → ∀ (P P_1 : Finset V), P = P_1 → MO136929.slotFiber G K P = MO136929.slotFiber G K_1 P_1",
+      "deps": [
+        "MO136929.slotFiber"
+      ]
+    },
+    {
+      "id": "MO136929.slotToCompOrb",
+      "kind": "def",
+      "statement": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → Subgroup (G ≃g G) → Finset V → Finset (Finset V)",
+      "deps": [
+        "MO136929.compOrb"
+      ]
+    },
+    {
+      "id": "MO136929.slotToCompOrb_eq_compOrb",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {K : Subgroup (G ≃g G)} {k : ℕ},\n      Nat.card ↥K = 2 ^ k →\n        ∀ {P : Finset V},\n          P ∈ MO136929.slots G K → ∀ {y : V}, y ∈ P → MO136929.slotToCompOrb G K P = MO136929.compOrb G K y",
+      "deps": [
+        "MO136929.compOrb",
+        "MO136929.compOrb_eq_of_mem_K",
+        "MO136929.fixSet",
+        "MO136929.mem_orb",
+        "MO136929.orb",
+        "MO136929.slotToCompOrb",
+        "MO136929.slot_props",
+        "MO136929.slots"
+      ]
+    },
+    {
+      "id": "MO136929.slotToCompOrb_mem_compOrbs",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {K : Subgroup (G ≃g G)} {k : ℕ},\n      Nat.card ↥K = 2 ^ k →\n        ∀ {P : Finset V}, P ∈ MO136929.slots G K → MO136929.slotToCompOrb G K P ∈ MO136929.compOrbs G K",
+      "deps": [
+        "MO136929.compOrb",
+        "MO136929.compOrbs",
+        "MO136929.fixSet",
+        "MO136929.orb",
+        "MO136929.slotToCompOrb",
+        "MO136929.slotToCompOrb_eq_compOrb",
+        "MO136929.slot_props",
+        "MO136929.slots"
+      ]
+    },
+    {
+      "id": "MO136929.slot_props",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {K : Subgroup (G ≃g G)} {k : ℕ},\n      Nat.card ↥K = 2 ^ k →\n        ∀ {P : Finset V}, P ∈ MO136929.slots G K → #P = 2 ∧ P ⊆ (MO136929.fixSet K)ᶜ ∧ ∀ x ∈ P, MO136929.orb K x = P",
+      "deps": [
+        "MO136929.fixSet",
+        "MO136929.frontier",
+        "MO136929.mem_frontier_card_two",
+        "MO136929.orb",
+        "MO136929.outPair",
+        "MO136929.slots",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.slots",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Subgroup (G ≃g G) → Finset (Finset V)",
+      "deps": [
+        "MO136929.frontier",
+        "MO136929.outPair"
+      ]
+    },
+    {
+      "id": "MO136929.slots.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {inst_2 : DecidableRel G.Adj}\n  [inst_3 : DecidableRel G.Adj] (K K_1 : Subgroup (G ≃g G)), K = K_1 → MO136929.slots G K = MO136929.slots G K_1",
+      "deps": [
+        "MO136929.slots"
+      ]
+    },
+    {
+      "id": "MO136929.stab",
+      "kind": "def",
+      "statement": "{V : Type u_1} → (G : SimpleGraph V) → V → Subgroup (G ≃g G)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.stab_trans_nbhd_of_three_dvd",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    G.Connected →\n      ∀ {v : V},\n        3 ∣ Nat.card ↥(MO136929.stab G v) →\n          ∀ {w1 : V},\n            G.Adj v w1 →\n              (∀ (w2 : V), G.Adj v w2 → ∃ g ∈ MO136929.stab G v, g w1 = w2) ∧\n                Nat.card ↥(MO136929.stab G v) = 3 * Nat.card ↥(MO136929.arcStab G v w1)",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.arcStab_two_group_and_bfs",
+        "MO136929.card_stab_eq_orbit_mul_arcStab",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.subgroup_eq_of_le_of_card_eq",
+      "kind": "theorem",
+      "statement": "∀ {Γ : Type u_1} [inst : Group Γ] [Finite Γ] {K H : Subgroup Γ}, K ≤ H → Nat.card ↥K = Nat.card ↥H → K = H",
+      "deps": []
+    },
+    {
+      "id": "MO136929.sum_card_neighbor_inter_comm",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (A B : Finset V), ∑ a ∈ A, #(G.neighborFinset a ∩ B) = ∑ b ∈ B, #(G.neighborFinset b ∩ A)",
+      "deps": []
+    },
+    {
+      "id": "MO136929.sum_degree_eq_internal_plus_cut",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (U : Finset V), ∑ u ∈ U, G.degree u = ∑ u ∈ U, #(G.neighborFinset u ∩ U) + MO136929.cutSize G U",
+      "deps": [
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter"
+      ]
+    },
+    {
+      "id": "MO136929.sum_eq_two_mul_card_imp_eq_two",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] (S : Finset α) (f : α → ℕ),\n  (∀ x ∈ S, f x ≤ 2) → ∑ x ∈ S, f x = 2 * #S → ∀ x ∈ S, f x = 2",
+      "deps": []
+    },
+    {
+      "id": "MO136929.sum_two_pow_succ",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), ∑ d, 2 ^ (↑d + 1) = 2 ^ (r + 1) - 2",
+      "deps": []
+    },
+    {
+      "id": "MO136929.swap_of_mem_arcStab_not_nbhdStab",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    ∀ {v w a1 a2 : V},\n      G.Adj v w →\n        G.Adj v a1 →\n          G.Adj v a2 →\n            w ≠ a1 →\n              w ≠ a2 →\n                a1 ≠ a2 → ∀ {g : G ≃g G}, g ∈ MO136929.arcStab G v w → g ∉ MO136929.nbhdStab G v → g a1 = a2 ∧ g a2 = a1",
+      "deps": [
+        "MO136929.arcStab",
+        "MO136929.nbhdStab",
+        "MO136929.nbhdStab_eq_arcStab_inf_stab",
+        "MO136929.stab"
+      ]
+    },
+    {
+      "id": "MO136929.threeConnected_imp_threeEdgeConnected",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 → MO136929.ThreeConnected G → MO136929.ThreeEdgeConnected G",
+      "deps": [
+        "MO136929.ThreeConnected",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutEdges",
+        "MO136929.cutSize",
+        "MO136929.cutSize_eq_sum_card_inter"
+      ]
+    },
+    {
+      "id": "MO136929.threeEdgeConnected_connected",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  MO136929.ThreeEdgeConnected G → G.Connected",
+      "deps": [
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.cutEdges",
+        "MO136929.cutSize"
+      ]
+    },
+    {
+      "id": "MO136929.threeEdgeConnected_mainBound",
+      "kind": "theorem",
+      "statement": "(∀ (m : ℕ) (H : SimpleGraph (Fin m)) [inst : DecidableRel H.Adj],\n    H.IsRegularOfDegree 3 →\n      MO136929.InternallyFourEC H →\n        ∀ (p : Fin m),\n          Nat.card ↥(MO136929.nbhdStab H p) ^ 4 ≤ 2 ^ (m - 2) ∧ (m = 4 → Nat.card ↥(MO136929.nbhdStab H p) = 1)) →\n  (∀ (m : ℕ) (H : SimpleGraph (Fin m)) [inst : DecidableRel H.Adj],\n      H.IsRegularOfDegree 3 → MO136929.InternallyFourEC H → MO136929.MainBound H) →\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],\n      G.IsRegularOfDegree 3 → MO136929.ThreeEdgeConnected G → MO136929.MainBound G",
+      "deps": [
+        "MO136929.BlockVert",
+        "MO136929.InternallyFourEC",
+        "MO136929.MainBound",
+        "MO136929.NonTriv3Cut",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.caseIa_mainBound",
+        "MO136929.caseIb_arith",
+        "MO136929.contractHom",
+        "MO136929.contractHom_ker_bound",
+        "MO136929.contractHom_range_le_setStab",
+        "MO136929.contractedGraph",
+        "MO136929.contractedGraphDecidableRel",
+        "MO136929.contractedGraph_isRegular",
+        "MO136929.contractedGraph_threeEdgeConnected",
+        "MO136929.cubic_card_even",
+        "MO136929.cutSize",
+        "MO136929.iso_isRegularOfDegree",
+        "MO136929.iso_mainBound",
+        "MO136929.iso_threeEdgeConnected",
+        "MO136929.mem_minCuts",
+        "MO136929.minCuts",
+        "MO136929.minCuts_disjoint",
+        "MO136929.minCuts_nonempty_of_not_i4ec",
+        "MO136929.modD_card_eq_range_mul_ker",
+        "MO136929.modD_card_subgroup_le",
+        "MO136929.modD_card_subgroup_le_of_le",
+        "MO136929.modD_finiteGraphIso",
+        "MO136929.nbhdStab",
+        "MO136929.nonTriv3Cut_card_bounds",
+        "MO136929.nonTriv3Cut_card_odd",
+        "MO136929.setStab",
+        "MO136929.transportGraph",
+        "MO136929.transportGraphDecidableRel",
+        "MO136929.transportIso"
+      ]
+    },
+    {
+      "id": "MO136929.transportGraph",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {W : Type u_2} → SimpleGraph V → V ≃ W → SimpleGraph W",
+      "deps": []
+    },
+    {
+      "id": "MO136929.transportGraphDecidableRel",
+      "kind": "def",
+      "statement": "{V : Type u_1} →\n  {W : Type u_2} →\n    (G : SimpleGraph V) → [DecidableRel G.Adj] → (e : V ≃ W) → DecidableRel (MO136929.transportGraph G e).Adj",
+      "deps": [
+        "MO136929.transportGraph"
+      ]
+    },
+    {
+      "id": "MO136929.transportIso",
+      "kind": "def",
+      "statement": "{V : Type u_1} → {W : Type u_2} → (G : SimpleGraph V) → (e : V ≃ W) → G ≃g MO136929.transportGraph G e",
+      "deps": [
+        "MO136929.transportGraph"
+      ]
+    },
+    {
+      "id": "MO136929.two_injective_arcs_cycle",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) {L1 L2 : ℕ} (hL1 : 1 ≤ L1) (hL2 : 1 ≤ L2) {a1 : Fin (L1 + 1) → V}\n  {a2 : Fin (L2 + 1) → V},\n  Function.Injective a1 →\n    Function.Injective a2 →\n      (∀ (i : ℕ) (hi : i < L1), G.Adj (a1 ⟨i, ⋯⟩) (a1 ⟨i + 1, ⋯⟩)) →\n        (∀ (i : ℕ) (hi : i < L2), G.Adj (a2 ⟨i, ⋯⟩) (a2 ⟨i + 1, ⋯⟩)) →\n          a1 ⟨0, ⋯⟩ = a2 ⟨0, ⋯⟩ →\n            a1 ⟨1, ⋯⟩ ≠ a2 ⟨1, ⋯⟩ → a1 ⟨L1, ⋯⟩ = a2 ⟨L2, ⋯⟩ → ∃ L, 3 ≤ L ∧ L ≤ L1 + L2 ∧ MO136929.HasCycleOfLen G L",
+      "deps": [
+        "MO136929.HasCycleOfLen"
+      ]
+    },
+    {
+      "id": "MO136929.two_mul_card_le_of_lt",
+      "kind": "theorem",
+      "statement": "∀ {Γ : Type u_1} [inst : Group Γ] [Finite Γ] {K H : Subgroup Γ}, K < H → 2 * Nat.card ↥K ≤ Nat.card ↥H",
+      "deps": [
+        "MO136929.card_subgroup_le",
+        "MO136929.subgroup_eq_of_le_of_card_eq"
+      ]
+    },
+    {
+      "id": "MO136929.two_mul_cstar_le_slots",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.IsRegularOfDegree 3 →\n    MO136929.ThreeEdgeConnected G →\n      MO136929.K3Free G →\n        MO136929.K23Free G →\n          ∀ {v w : V},\n            ∀ K ≤ MO136929.arcStab G v w,\n              ∀ {k : ℕ}, Nat.card ↥K = 2 ^ k → 2 * #(MO136929.compOrbs G K) ≤ #(MO136929.slots G K)",
+      "deps": [
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.card_slots_touching_compOrb_ge_two",
+        "MO136929.compOrbs",
+        "MO136929.slotToCompOrb",
+        "MO136929.slotToCompOrb_mem_compOrbs",
+        "MO136929.slots"
+      ]
+    },
+    {
+      "id": "MO136929.walk_map_iso_induce",
+      "kind": "theorem",
+      "statement": "∀ {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {S : Finset V} (g : G ≃g G)\n  (hgS : ∀ (z : V), g z ∈ S ↔ z ∈ S) {a b : ↑{z | z ∉ S}} (p : (induce {z | z ∉ S} G).Walk a b),\n  (induce {z | z ∉ S} G).Reachable ⟨g ↑a, ⋯⟩ ⟨g ↑b, ⋯⟩",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  16 ≤ n →\n    ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],\n      G.IsRegularOfDegree 3 → OMA.S_mo_136929.ThreeConnected G → ↑(Nat.card (G ≃g G)) < ↑n * 2 ^ (↑n / 4)",
+      "deps": [
+        "MO136929.GirthGe",
+        "MO136929.InternallyFourEC",
+        "MO136929.K23Free",
+        "MO136929.K3Free",
+        "MO136929.MainBound",
+        "MO136929.ThreeEdgeConnected",
+        "MO136929.arcStab",
+        "MO136929.arcStab_bound",
+        "MO136929.arcStab_girth7_strict",
+        "MO136929.cutSize",
+        "MO136929.i4ec_mainBound",
+        "MO136929.i4ec_nbhdStab_bound",
+        "MO136929.nat_fourth_pow_to_real",
+        "MO136929.nbhdStab",
+        "MO136929.setStab",
+        "MO136929.threeConnected_imp_threeEdgeConnected",
+        "MO136929.threeEdgeConnected_mainBound"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BiheytingAlgebra.toHeytingAlgebra",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.instFinite",
+    "Bool.true",
+    "BooleanAlgebra.toBiheytingAlgebra",
+    "BooleanAlgebra.toCompl",
+    "Bot.bot",
+    "BoundedOrder.toOrderTop",
+    "CancelMonoid.toLeftCancelMonoid",
+    "Classical.byContradiction",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not",
+    "Classical.not_not._simp_2",
+    "Classical.or_iff_not_imp_left",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "CompleteLattice.toBoundedOrder",
+    "CompleteLattice.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.iff_iff_and_or_not_and_not",
+    "Decidable.isFalse",
+    "Decidable.not_and_iff_not_or_not'",
+    "Decidable.not_not._simp_1",
+    "Decidable.not_or_of_imp",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "DecidablePred",
+    "DecidableRel",
+    "Disjoint",
+    "Disjoint.mono_left",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvMonoid.toZPow",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionMonoid.toInvolutiveInv",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmbeddingLike.apply_eq_iff_eq._simp_1",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_not",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.congr_fun",
+    "Equiv.ext",
+    "Equiv.finite_left",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.mk",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.toEmbedding",
+    "Equiv.trans",
+    "EquivLike.toEmbeddingLike",
+    "EquivLike.toEquiv",
+    "EquivLike.toFunLike",
+    "Even",
+    "Even.zero._simp_1",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.mk.inj",
+    "Fin.sum_univ_castSucc",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_eq_zero_iff._simp_1",
+    "Finite",
+    "Finite.injective_iff_surjective_of_equiv",
+    "Finite.instProd",
+    "Finite.instSum",
+    "Finite.of_fintype",
+    "Finite.of_injective",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Nonempty",
+    "Finset.Nonempty.mono",
+    "Finset.Subset.antisymm",
+    "Finset.Subset.refl",
+    "Finset.Subset.rfl",
+    "Finset.Subtype.fintype",
+    "Finset.add_sum_erase",
+    "Finset.attach",
+    "Finset.biUnion",
+    "Finset.biUnion_insert",
+    "Finset.booleanAlgebra",
+    "Finset.card",
+    "Finset.card_add_card_compl",
+    "Finset.card_biUnion",
+    "Finset.card_bij",
+    "Finset.card_compl",
+    "Finset.card_empty",
+    "Finset.card_eq_one",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_eq_two",
+    "Finset.card_eq_zero",
+    "Finset.card_eq_zero._simp_1",
+    "Finset.card_erase_add_one",
+    "Finset.card_erase_of_mem",
+    "Finset.card_filter",
+    "Finset.card_image_le",
+    "Finset.card_image_of_injOn",
+    "Finset.card_image_of_injective",
+    "Finset.card_insert_le",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_inter_add_card_sdiff",
+    "Finset.card_le_card",
+    "Finset.card_le_one",
+    "Finset.card_le_univ",
+    "Finset.card_lt_card",
+    "Finset.card_map",
+    "Finset.card_pair",
+    "Finset.card_pos",
+    "Finset.card_product",
+    "Finset.card_sdiff_add_card_eq_card",
+    "Finset.card_sdiff_of_subset",
+    "Finset.card_sigma",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.card_union_of_disjoint",
+    "Finset.card_univ",
+    "Finset.coe_insert",
+    "Finset.compl_filter",
+    "Finset.compl_union",
+    "Finset.compl_univ",
+    "Finset.decidableDisjoint",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.disjoint_biUnion_right",
+    "Finset.disjoint_left",
+    "Finset.disjoint_of_subset_left",
+    "Finset.disjoint_of_subset_right",
+    "Finset.disjoint_right",
+    "Finset.disjoint_sdiff",
+    "Finset.disjoint_singleton",
+    "Finset.disjoint_singleton_left",
+    "Finset.disjoint_singleton_left._simp_1",
+    "Finset.disjoint_singleton_right",
+    "Finset.disjoint_union_left",
+    "Finset.disjoint_union_right",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.eq_univ_of_card",
+    "Finset.erase",
+    "Finset.erase_eq_of_notMem",
+    "Finset.erase_subset",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.filter_false",
+    "Finset.filter_subset",
+    "Finset.fintype",
+    "Finset.image",
+    "Finset.image_subset_iff",
+    "Finset.image_union",
+    "Finset.induction_on",
+    "Finset.insert_union",
+    "Finset.instDecidableLE",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_subset_left",
+    "Finset.inter_subset_right",
+    "Finset.le_max'",
+    "Finset.map",
+    "Finset.map_singleton",
+    "Finset.max'",
+    "Finset.max'_mem",
+    "Finset.mem_Icc",
+    "Finset.mem_biUnion",
+    "Finset.mem_coe",
+    "Finset.mem_compl",
+    "Finset.mem_compl._simp_1",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_inter",
+    "Finset.mem_inter._simp_1",
+    "Finset.mem_map",
+    "Finset.mem_map_mk._simp_1",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_product",
+    "Finset.mem_sdiff",
+    "Finset.mem_sdiff._simp_1",
+    "Finset.mem_sigma",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_singleton_self",
+    "Finset.mem_union",
+    "Finset.mem_union._simp_1",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.nonempty_iff_ne_empty",
+    "Finset.notMem_empty._simp_1",
+    "Finset.not_disjoint_iff",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.not_subset",
+    "Finset.one_lt_card",
+    "Finset.prod",
+    "Finset.prod_coe_sort",
+    "Finset.prod_const",
+    "Finset.prod_const_one",
+    "Finset.prod_ite",
+    "Finset.prod_le_prod'",
+    "Finset.prod_mul_distrib",
+    "Finset.prod_pow",
+    "Finset.prod_pow_eq_pow_sum",
+    "Finset.product_empty",
+    "Finset.sdiff_eq_empty_iff_subset",
+    "Finset.sdiff_eq_empty_iff_subset._simp_1",
+    "Finset.sdiff_subset_sdiff",
+    "Finset.sigma",
+    "Finset.singleton_biUnion",
+    "Finset.singleton_nonempty",
+    "Finset.singleton_product",
+    "Finset.ssubset_iff_subset_ne",
+    "Finset.ssubset_univ_iff",
+    "Finset.subset_union_left",
+    "Finset.subset_union_right",
+    "Finset.subset_univ",
+    "Finset.subset_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_attach",
+    "Finset.sum_bij",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_eq_zero",
+    "Finset.sum_insert",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_product",
+    "Finset.sum_sdiff",
+    "Finset.union_assoc",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "FinsetCoe.fintype",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_bool",
+    "Fintype.card_coe",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_option",
+    "Fintype.card_perm",
+    "Fintype.card_pos_iff",
+    "Fintype.card_sum",
+    "Fintype.card_unique",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidableInjectiveFintype",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.equivFin",
+    "Fintype.equivFinOfCardEq",
+    "Fintype.equivOfCardEq",
+    "Fintype.ofFinite",
+    "Fintype.subtypeEq",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.Embedding.subtype",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.instFunLikeEmbedding",
+    "Function.onFun",
+    "Function.onFun.eq_1",
+    "GT.gt",
+    "GetElem.getElem",
+    "Group",
+    "Group.instTorsor",
+    "Group.toCancelMonoid",
+    "Group.toDivInvMonoid",
+    "Group.toDivisionMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasEquiv.Equiv",
+    "HasQuotient.Quotient",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Iff.trans",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveInv.toInv",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.lt_or_gt_of_ne",
+    "Lean.Omega.Fin.ofNat_val_natCast",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LeftCancelMonoid.toLeftCancelSemigroup",
+    "LeftCancelSemigroup.toIsLeftCancelMul",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.Nodup.getElem_inj_iff",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.instAppend",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.map",
+    "List.mem_append",
+    "List.mem_cons",
+    "List.mem_map",
+    "List.mem_of_mem_tail",
+    "List.mem_reverse",
+    "List.mem_singleton",
+    "List.nil",
+    "List.nodup_cons",
+    "List.reverse",
+    "List.tail",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_factorial",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Group._zpow_trick_one",
+    "Mathlib.Tactic.Group._zpow_trick_one'",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.instFunLike",
+    "MonoidHom.ker",
+    "MonoidHom.mk",
+    "MonoidHom.normal_ker",
+    "MonoidHom.range",
+    "MulEquiv",
+    "MulEquiv.instEquivLike",
+    "MulEquiv.mk",
+    "MulEquiv.symm",
+    "MulEquiv.toEquiv",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.dvd_mul_right",
+    "Nat.Coprime.pow_right",
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.add_eq_zero_iff",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_le_add",
+    "Nat.add_le_add_right",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.add_sub_of_le",
+    "Nat.ble",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_eq_one_iff_unique",
+    "Nat.card_le_card_of_injective",
+    "Nat.card_pi",
+    "Nat.card_pos",
+    "Nat.card_prod",
+    "Nat.card_unique",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_lt",
+    "Nat.cast_mul",
+    "Nat.cast_nonneg'",
+    "Nat.cast_pow",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsLE'",
+    "Nat.decidable_dvd",
+    "Nat.even_add_one",
+    "Nat.even_or_odd",
+    "Nat.factorial",
+    "Nat.factorial_le",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_min'",
+    "Nat.find_spec",
+    "Nat.gcd",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instDecidableCoprime",
+    "Nat.instDecidablePredEven",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulLeftMono",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransLe",
+    "Nat.instTransLeLt",
+    "Nat.instTransLtLe",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_add_right",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_add_one_of_le",
+    "Nat.lt_of_mul_lt_mul_left",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_self",
+    "Nat.mod_succ",
+    "Nat.mul",
+    "Nat.mul_le_mul",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.mul_left_cancel",
+    "Nat.mul_lt_mul_of_pos_left",
+    "Nat.mul_lt_mul_of_pos_right",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.one_le_pow",
+    "Nat.one_mod",
+    "Nat.pow",
+    "Nat.pow_le_one_iff._simp_1",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_lt_pow_left",
+    "Nat.pow_lt_pow_right",
+    "Nat.prime_three",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.sub_le",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.two_pow_pos",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Nonempty",
+    "Nonempty.casesOn",
+    "Nonempty.intro",
+    "Not",
+    "Not.intro",
+    "OMA.S_mo_136929.ThreeConnected",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One",
+    "One.toOfNat1",
+    "OneHom.mk",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.instDecidableEq",
+    "Option.none",
+    "Option.some",
+    "Option.some.inj",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.resolve_left",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.finite",
+    "Pi.instFintype",
+    "Pi.instSubsingleton",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.mk_right_injective",
+    "Prod.snd",
+    "Quotient.inductionOn₂",
+    "Quotient.lift",
+    "Quotient.mk",
+    "QuotientGroup.Quotient.group",
+    "QuotientGroup.eq",
+    "QuotientGroup.instHasQuotientSubgroup",
+    "QuotientGroup.leftRel",
+    "QuotientGroup.leftRel_apply",
+    "QuotientGroup.mk",
+    "QuotientGroup.quotientKerEquivRange",
+    "Real",
+    "Real.commRing",
+    "Real.decidableLT",
+    "Real.instAddCommMonoid",
+    "Real.instAddMonoid",
+    "Real.instCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNontrivial",
+    "Real.instPow",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.rpow_mul",
+    "Real.rpow_natCast",
+    "Real.rpow_pos_of_pos",
+    "Real.semiring",
+    "RelHom.instFunLike",
+    "RelIso",
+    "RelIso.apply_symm_apply",
+    "RelIso.ext",
+    "RelIso.injective",
+    "RelIso.instEquivLike",
+    "RelIso.instFunLike",
+    "RelIso.instGroup",
+    "RelIso.map_rel_iff",
+    "RelIso.mk",
+    "RelIso.symm",
+    "RelIso.symm_apply_apply",
+    "RelIso.toEquiv",
+    "RelIso.trans",
+    "RelIso.trans_apply",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "SProd.sprod",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.InjOn",
+    "Set.PairwiseDisjoint",
+    "Set.PairwiseDisjoint.subset",
+    "Set.decidableSetOf",
+    "Set.fintypeMemFinset",
+    "Set.instInsert",
+    "Set.instMembership",
+    "Set.mem_insert_iff._simp_1",
+    "Set.ofPred",
+    "Set.subset_univ",
+    "Set.univ",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "SetLike.mem_coe._simp_1",
+    "Setoid.r",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.ext",
+    "Sigma.fst",
+    "Sigma.instDecidableEqSigma",
+    "Sigma.mk",
+    "Sigma.snd",
+    "SimpleGraph",
+    "SimpleGraph.Adj",
+    "SimpleGraph.Adj.reachable",
+    "SimpleGraph.Connected",
+    "SimpleGraph.Connected.mk",
+    "SimpleGraph.Connected.preconnected",
+    "SimpleGraph.Hom",
+    "SimpleGraph.IsRegularOfDegree",
+    "SimpleGraph.IsRegularOfDegree.degree_eq",
+    "SimpleGraph.Iso",
+    "SimpleGraph.Iso.symm",
+    "SimpleGraph.Iso.toHom",
+    "SimpleGraph.Reachable",
+    "SimpleGraph.Reachable.refl",
+    "SimpleGraph.Reachable.rfl._simp_1",
+    "SimpleGraph.Reachable.symm",
+    "SimpleGraph.Reachable.trans",
+    "SimpleGraph.Walk",
+    "SimpleGraph.Walk.IsPath",
+    "SimpleGraph.Walk.IsPath.support_nodup",
+    "SimpleGraph.Walk.Nil",
+    "SimpleGraph.Walk.adj_getVert_succ",
+    "SimpleGraph.Walk.append",
+    "SimpleGraph.Walk.bypass",
+    "SimpleGraph.Walk.bypass_isPath",
+    "SimpleGraph.Walk.casesOn",
+    "SimpleGraph.Walk.cons",
+    "SimpleGraph.Walk.copy",
+    "SimpleGraph.Walk.getVert",
+    "SimpleGraph.Walk.getVert_eq_support_getElem",
+    "SimpleGraph.Walk.getVert_length",
+    "SimpleGraph.Walk.getVert_zero",
+    "SimpleGraph.Walk.length",
+    "SimpleGraph.Walk.length_append",
+    "SimpleGraph.Walk.length_bypass_le_length",
+    "SimpleGraph.Walk.length_copy",
+    "SimpleGraph.Walk.length_eq_zero_iff._simp_1",
+    "SimpleGraph.Walk.length_map",
+    "SimpleGraph.Walk.length_reverse",
+    "SimpleGraph.Walk.length_support",
+    "SimpleGraph.Walk.map",
+    "SimpleGraph.Walk.nil",
+    "SimpleGraph.Walk.rec",
+    "SimpleGraph.Walk.reverse",
+    "SimpleGraph.Walk.support",
+    "SimpleGraph.Walk.support_append",
+    "SimpleGraph.Walk.support_bypass_subset_support",
+    "SimpleGraph.Walk.support_copy",
+    "SimpleGraph.Walk.support_map",
+    "SimpleGraph.Walk.support_reverse",
+    "SimpleGraph.adj_symm",
+    "SimpleGraph.card_neighborFinset_eq_degree",
+    "SimpleGraph.degree",
+    "SimpleGraph.edgeFinset",
+    "SimpleGraph.fintypeEdgeSet",
+    "SimpleGraph.induce",
+    "SimpleGraph.instDecidableComapAdj",
+    "SimpleGraph.instDecidableRelReachable",
+    "SimpleGraph.irrefl._simp_1",
+    "SimpleGraph.mem_neighborFinset",
+    "SimpleGraph.mem_neighborFinset._simp_1",
+    "SimpleGraph.mk",
+    "SimpleGraph.ne_of_adj",
+    "SimpleGraph.neighborFinset",
+    "SimpleGraph.neighborSet",
+    "SimpleGraph.neighborSet.memDecidable",
+    "SimpleGraph.sum_degrees_eq_twice_card_edges",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Irrefl",
+    "Std.Irrefl.mk",
+    "Std.Symm",
+    "Std.Symm.mk",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subgroup",
+    "Subgroup.card_eq_one._simp_2",
+    "Subgroup.card_mul_index",
+    "Subgroup.card_subgroup_dvd_card",
+    "Subgroup.ext",
+    "Subgroup.inclusion",
+    "Subgroup.inclusion_injective",
+    "Subgroup.index",
+    "Subgroup.index_eq_card",
+    "Subgroup.instBot",
+    "Subgroup.instCompleteLattice",
+    "Subgroup.instFiniteSubtypeMem",
+    "Subgroup.instMin",
+    "Subgroup.instPartialOrder",
+    "Subgroup.instSetLike",
+    "Subgroup.instTop",
+    "Subgroup.instUniqueSubtypeMemBot",
+    "Subgroup.inv_mem",
+    "Subgroup.mem_bot",
+    "Subgroup.mem_bot._simp_2",
+    "Subgroup.mem_top",
+    "Subgroup.mem_top._simp_2",
+    "Subgroup.mk",
+    "Subgroup.mul",
+    "Subgroup.mul_mem",
+    "Subgroup.one_mem",
+    "Subgroup.subgroupOf",
+    "Subgroup.toGroup",
+    "Subgroup.toSubmonoid",
+    "Submonoid",
+    "Submonoid.instSetLike",
+    "Submonoid.mk",
+    "Subsemigroup.mk",
+    "Subsingleton",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.instDecidableEq",
+    "Subtype.mk",
+    "Subtype.mk.congr_simp",
+    "Subtype.mk.inj",
+    "Subtype.mk.injEq",
+    "Subtype.mk.noConfusion",
+    "Subtype.property",
+    "Subtype.val",
+    "Subtype.val_injective",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.inl",
+    "Sum.inl.inj",
+    "Sum.inr",
+    "Sum.inr.inj",
+    "Sum.isLeft",
+    "Sym2",
+    "Sym2.instFintype",
+    "Top.top",
+    "Torsor.nonempty",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unique.instInhabited",
+    "Unique.instSubsingleton",
+    "Unique.subtypeEq",
+    "Unit",
+    "Unit.unit",
+    "ZPow.toPow",
+    "Zero",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_comm",
+    "add_le_add_iff_left._simp_1",
+    "add_le_add_iff_right._simp_1",
+    "add_le_iff_nonpos_right._simp_1",
+    "add_neg_cancel",
+    "add_zero",
+    "and_false",
+    "and_iff_left_iff_imp",
+    "and_iff_right_iff_imp",
+    "and_self",
+    "and_self_left._simp_1",
+    "and_true",
+    "binderNameHint",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dif_neg",
+    "dif_pos",
+    "disjoint_compl_right",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_two_mul",
+    "exists_const._simp_1",
+    "exists_prop_congr",
+    "exists_prop_decidable",
+    "false_and",
+    "false_or",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "heq_of_eq",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "iff_true",
+    "implies_congr",
+    "inf_comm",
+    "inf_le_left",
+    "inf_le_right",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableEqSum",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFiniteOption",
+    "instFintypeOption",
+    "instFintypeSum",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instHasEquivOfSetoid",
+    "instInhabitedTrue",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "instTransEq_1",
+    "inv_inv",
+    "inv_mul_cancel",
+    "inv_mul_cancel_left",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_inf",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "le_top",
+    "le_trans",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_self_iff_false._simp_1",
+    "min_le_left",
+    "min_le_right",
+    "min_self",
+    "mul_assoc",
+    "mul_comm",
+    "mul_inv_cancel",
+    "mul_inv_cancel_left",
+    "mul_inv_rev",
+    "mul_left_cancel",
+    "mul_mul_inv_mul_cancel",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "mul_pow",
+    "neg_add_cancel",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_or._simp_2",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_add",
+    "pow_le_pow_left₀",
+    "pow_mul",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "smul_eq_mul",
+    "sub_eq_zero_of_eq",
+    "true_and",
+    "true_or",
+    "tsub_self",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1",
+    "zpow_add_one",
+    "zpow_neg_one",
+    "zpow_one_add",
+    "zpow_zero"
+  ]
+}
