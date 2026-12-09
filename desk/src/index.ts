@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { z } from 'zod';
 import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, AGENT_NOTE_KINDS, NOTE_KINDS, TaskType, normalizeModel } from '@expositions/schema';
-import { freezeProof, ingestProof, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
+import { freezeProof, ingestProof, ingestProofs, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
 import { gateResult, hideNote, listNotes, notesSince, postNote, team, tips } from './team';
 import { auth, requireSiteOrigin, sessionUser, type AuthEnv, type Voter } from './auth';
@@ -288,6 +288,13 @@ app.post('/api/admin/proofs', async (c) => {
   const b = await body(c, z.object({ proof_id: ProofId }));
   await ingestProof(c.env.DB, b.proof_id);
   return c.json({ ok: true }, 201);
+});
+
+// The sync's whole view in one request (one SQL statement), so a run costs a few Worker requests, not one per proof.
+app.post('/api/admin/proofs/bulk', async (c) => {
+  const b = await body(c, z.object({ proof_ids: z.array(ProofId).min(1).max(1000) }));
+  await ingestProofs(c.env.DB, b.proof_ids);
+  return c.json({ ok: true, count: b.proof_ids.length }, 201);
 });
 
 // Called by extract.yml once declarations.json is committed.

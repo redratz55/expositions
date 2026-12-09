@@ -188,6 +188,18 @@ describe('admin desk API', () => {
     expect((await post('/api/admin/proofs', { proof_id: 'p1' }, admin)).status).toBe(201);
   });
 
+  it('bulk ingest adds many proofs in one request and leaves existing ones alone', async () => {
+    expect((await post('/api/admin/proofs/bulk', { proof_ids: ['b1'] })).status).toBe(401);
+    await post('/api/admin/proofs', { proof_id: 'b1' }, admin);
+    await post('/api/admin/proofs/b1/declarations', { sha: SHA }, admin);
+    const ids = ['b1', ...Array.from({ length: 999 }, (_, i) => `bulk-${i}`)];
+    expect((await post('/api/admin/proofs/bulk', { proof_ids: ids }, admin)).status).toBe(201);
+    expect((await env.DB.prepare(`SELECT COUNT(*) AS n FROM proofs`).first<{ n: number }>())?.n).toBe(1000);
+    expect((await env.DB.prepare(`SELECT status FROM proofs WHERE id = 'b1'`).first<{ status: string }>())?.status).toBe('open');
+    expect((await post('/api/admin/proofs/bulk', { proof_ids: [...ids, 'one-too-many'] }, admin)).status).toBe(400);
+    expect((await post('/api/admin/proofs/bulk', { proof_ids: ['bad id!'] }, admin)).status).toBe(400);
+  });
+
   it('ingest, declarations, freeze, unfreeze and withdraw', async () => {
     await post('/api/admin/proofs', { proof_id: 'p1' }, admin);
     expect((await post('/api/admin/proofs/p1/declarations', { sha: SHA }, admin)).status).toBe(200);

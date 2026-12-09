@@ -103,12 +103,17 @@ export function planSync(i: {
  * Every desk call for the content's current state. Both endpoints are idempotent, so sending them all
  * on each run retries any call a previous run lost.
  */
+// Live proofs go to the desk 1000 at a time: Cloudflare's free plan allows 100,000 Worker requests a day,
+// and one request per proof per run used them all up.
+const BULK = 1000;
+const chunks = <T>(xs: T[], n: number): T[][] => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
+
 export function deskCalls(ingested: Record<string, SourceRecord>): { route: string; body: unknown }[] {
   const ids = Object.keys(ingested).sort();
   return [
     ...ids
       .filter((id) => ingested[id].withdrawn)
       .map((id) => ({ route: `/api/admin/proofs/${encodeURIComponent(id)}/withdraw`, body: { reason: ingested[id].withdrawn!.reason } })),
-    ...ids.filter((id) => !ingested[id].withdrawn).map((id) => ({ route: '/api/admin/proofs', body: { proof_id: id } })),
+    ...chunks(ids.filter((id) => !ingested[id].withdrawn), BULK).map((proof_ids) => ({ route: '/api/admin/proofs/bulk', body: { proof_ids } })),
   ];
 }

@@ -110,7 +110,14 @@ describe('deskCalls', () => {
     const calls = deskCalls(ingested);
     expect(calls).toEqual([
       { route: '/api/admin/proofs/gone/withdraw', body: { reason: 'verdict changed to known' } },
-      { route: '/api/admin/proofs', body: { proof_id: 'live' } },
+      { route: '/api/admin/proofs/bulk', body: { proof_ids: ['live'] } },
     ]);
+  });
+
+  it('sends live proofs in batches of 1000, not one request each', () => {
+    const ingested = Object.fromEntries(Array.from({ length: 2500 }, (_, i) => [`p${String(i).padStart(4, '0')}`, rec(`p${i}`)]));
+    const calls = deskCalls(ingested);
+    expect(calls.map((c) => (c.body as { proof_ids: string[] }).proof_ids.length)).toEqual([1000, 1000, 500]);
+    expect(calls.every((c) => c.route === '/api/admin/proofs/bulk')).toBe(true);
   });
 });

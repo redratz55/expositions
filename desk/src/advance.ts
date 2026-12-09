@@ -18,6 +18,14 @@ export async function ingestProof(db: D1Database, proofId: string): Promise<void
   await db.prepare(`INSERT OR IGNORE INTO proofs (id, status) VALUES (?, 'extracting')`).bind(proofId).run();
 }
 
+/** ingestProof for many ids in one statement. */
+export async function ingestProofs(db: D1Database, proofIds: string[]): Promise<void> {
+  await db
+    .prepare(`INSERT OR IGNORE INTO proofs (id, status) SELECT value, 'extracting' FROM json_each(?)`)
+    .bind(JSON.stringify(proofIds))
+    .run();
+}
+
 /** Called once CI has committed declarations.json: opens the proof, its structure task and its why task. */
 export async function setDeclarations(db: D1Database, proofId: string, sha: string, now: number): Promise<void> {
   const proof = await getProof(db, proofId);
