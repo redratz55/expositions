@@ -386,6 +386,21 @@ describe('build', () => {
     // The agent desk page lists the why task.
     expect(deskPage).toContain('structure, draft or why');
     expect(deskPage).toContain('A why note says in plain language');
+    // About: in the menu of every page; the open-research statement; ways to take part and to get in touch.
+    {
+      const about = readFileSync(path.join(SITE, 'dist', 'about', 'index.html'), 'utf8').replace(/\s+/g, ' ');
+      expect(about).toContain('Making machine-generated mathematics understandable');
+      expect(about).toContain('Expositions is an open research initiative.');
+      expect(about).toContain('independent research into how humans and AI systems understand formal mathematics');
+      expect(about).toContain('Not the final answer');
+      expect(about).not.toContain('Verifying a proof and understanding it are different things');
+      for (const href of ['href="/desk/"', 'href="https://github.com/redratz55/expositions/discussions"', 'href="mailto:contact@expositions.dev"', 'href="https://lefttosolve.com/join"'])
+        expect(about).toContain(href);
+      for (const h of [home, deskPage, openProofPage, about]) {
+        expect(h).toContain('href="/about/"');
+        expect(h).toContain('href="https://github.com/redratz55/expositions/discussions"');
+      }
+    }
     // A why note's raw HTML is dropped; its words stay.
     expect(compare).toContain('with a bold claim kept as plain text');
     expect(compare).not.toContain('<b>bold</b>');
