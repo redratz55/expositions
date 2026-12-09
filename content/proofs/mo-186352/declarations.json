@@ -1,0 +1,2054 @@
+{
+  "proofId": "mo-186352",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "CiglerCommutation.coefficient_comm",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), CiglerSecondDifference.left CiglerMoments.h n = CiglerSecondDifference.right CiglerMoments.h n",
+      "deps": [
+        "CiglerCommutation.reflected_sum",
+        "CiglerMoments.commutes",
+        "CiglerMoments.h",
+        "CiglerMoments.odd_difference",
+        "CiglerMoments.stable_first",
+        "CiglerOdd.even_column",
+        "CiglerOdd.first_even",
+        "CiglerOdd.first_odd",
+        "CiglerOdd.oddIndex",
+        "CiglerOdd.odd_column_entry",
+        "CiglerOdd.sum_odd",
+        "CiglerSecondDifference.left",
+        "CiglerSecondDifference.right",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerCommutation.reflected_sum",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : ℕ → ℚ), ∑ j, ↑(2 * ↑j + 1) * v (n - ↑j) = CiglerSecondDifference.left v n",
+      "deps": [
+        "CiglerSecondDifference.left"
+      ]
+    },
+    {
+      "id": "CiglerConstants.canonical",
+      "kind": "def",
+      "statement": "ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerConstants.canonical_julia",
+      "kind": "theorem",
+      "statement": "OMA.S_mo_186352.julia CiglerConstants.canonical",
+      "deps": [
+        "CiglerConstants.canonical",
+        "CiglerConstants.leadingSum",
+        "CiglerConstants.split_sum"
+      ]
+    },
+    {
+      "id": "CiglerConstants.coefficient_recurrence",
+      "kind": "theorem",
+      "statement": "∀ {h : ℕ → ℚ}, OMA.S_mo_186352.julia h → ∀ (t : ℕ), 2 * (↑t + 1) * h (t + 2) = -CiglerConstants.leadingSum h t",
+      "deps": [
+        "CiglerConstants.leadingSum",
+        "CiglerConstants.split_sum"
+      ]
+    },
+    {
+      "id": "CiglerConstants.existence_and_uniqueness",
+      "kind": "theorem",
+      "statement": "∃! h, OMA.S_mo_186352.julia h",
+      "deps": [
+        "CiglerConstants.canonical",
+        "CiglerConstants.canonical_julia",
+        "CiglerConstants.unique_julia"
+      ]
+    },
+    {
+      "id": "CiglerConstants.leadingSum",
+      "kind": "def",
+      "statement": "(ℕ → ℚ) → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerConstants.second",
+      "kind": "theorem",
+      "statement": "∀ {h : ℕ → ℚ}, OMA.S_mo_186352.julia h → h 2 = -1 / 2",
+      "deps": [
+        "CiglerConstants.canonical",
+        "CiglerConstants.unique_julia"
+      ]
+    },
+    {
+      "id": "CiglerConstants.split_sum",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → ℚ) (t : ℕ),\n  ∑ j, ↑((t + 3 + (↑j + 1) - 2).choose (t + 3 - (↑j + 1))) * h (↑j + 1) =\n    CiglerConstants.leadingSum h t + (2 * ↑t + 3) * h (t + 2) + h (t + 3)",
+      "deps": [
+        "CiglerConstants.leadingSum"
+      ]
+    },
+    {
+      "id": "CiglerConstants.unique_julia",
+      "kind": "theorem",
+      "statement": "∀ {h : ℕ → ℚ}, OMA.S_mo_186352.julia h → h = CiglerConstants.canonical",
+      "deps": [
+        "CiglerConstants.canonical",
+        "CiglerConstants.canonical_julia",
+        "CiglerConstants.coefficient_recurrence",
+        "CiglerConstants.leadingSum"
+      ]
+    },
+    {
+      "id": "CiglerDerivation.column_product",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {s : CiglerSubstitution.Series},\n  PowerSeries.constantCoeff s = 0 →\n    CiglerFlow.unipotent (CiglerSubstitution.subMat s N) →\n      ∀ (i j k jk : Fin (N + 1)),\n        ↑jk = ↑j + ↑k →\n          CiglerFlow.flow (CiglerSubstitution.subMat s N) i jk =\n            ∑ a,\n              CiglerFlow.flow (CiglerSubstitution.subMat s N) (CiglerDerivation.firstIndex i a) j *\n                CiglerFlow.flow (CiglerSubstitution.subMat s N) (CiglerDerivation.secondIndex i a) k",
+      "deps": [
+        "CiglerDerivation.firstIndex",
+        "CiglerDerivation.secondIndex",
+        "CiglerFlow.flow",
+        "CiglerFlow.flow_at_nat",
+        "CiglerFlow.polynomial_ext_nat",
+        "CiglerFlow.unipotent",
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.iterateSeries",
+        "CiglerSubstitution.subMat",
+        "CiglerSubstitution.subMat_pow",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerDerivation.entry_add",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {s : CiglerSubstitution.Series},\n  PowerSeries.constantCoeff s = 0 →\n    CiglerFlow.unipotent (CiglerSubstitution.subMat s N) →\n      ∀ (i j k jk : Fin (N + 1)),\n        ↑jk = ↑j + ↑k →\n          jk ≤ i →\n            OMA.S_mo_186352.matrixLog (CiglerSubstitution.subMat s N) i jk =\n              OMA.S_mo_186352.matrixLog (CiglerSubstitution.subMat s N) ⟨↑i - ↑k, ⋯⟩ j +\n                OMA.S_mo_186352.matrixLog (CiglerSubstitution.subMat s N) ⟨↑i - ↑j, ⋯⟩ k",
+      "deps": [
+        "CiglerDerivation.column_product",
+        "CiglerDerivation.firstIndex",
+        "CiglerDerivation.flow_zero",
+        "CiglerDerivation.secondIndex",
+        "CiglerFlow.flow",
+        "CiglerFlow.flow_deriv",
+        "CiglerFlow.unipotent",
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerDerivation.firstIndex",
+      "kind": "def",
+      "statement": "{N : ℕ} → (i : Fin (N + 1)) → Fin (↑i + 1) → Fin (N + 1)",
+      "deps": []
+    },
+    {
+      "id": "CiglerDerivation.flow_zero",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A : CiglerWeights.Square N},\n  CiglerFlow.unipotent A → ∀ (i j : Fin (N + 1)), Polynomial.eval 0 (CiglerFlow.flow A i j) = if i = j then 1 else 0",
+      "deps": [
+        "CiglerFlow.flow",
+        "CiglerFlow.flow_at_nat",
+        "CiglerFlow.unipotent",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerDerivation.secondIndex",
+      "kind": "def",
+      "statement": "{N : ℕ} → (i : Fin (N + 1)) → Fin (↑i + 1) → Fin (N + 1)",
+      "deps": []
+    },
+    {
+      "id": "CiglerFlow.flow",
+      "kind": "def",
+      "statement": "{N : ℕ} → CiglerWeights.Square N → Fin (N + 1) → Fin (N + 1) → Polynomial ℚ",
+      "deps": [
+        "CiglerInterpolation.binomialPoly",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerFlow.flow_at_nat",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A : CiglerWeights.Square N},\n  CiglerFlow.unipotent A → ∀ (n : ℕ) (i j : Fin (N + 1)), Polynomial.eval (↑n) (CiglerFlow.flow A i j) = (A ^ n) i j",
+      "deps": [
+        "CiglerFlow.flow",
+        "CiglerFlow.strict_power",
+        "CiglerFlow.unipotent",
+        "CiglerInterpolation.binomialPoly",
+        "CiglerInterpolation.eval_binomialPoly",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerFlow.flow_deriv",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (A : CiglerWeights.Square N) (i j : Fin (N + 1)),\n  Polynomial.eval 0 (Polynomial.derivative (CiglerFlow.flow A i j)) = OMA.S_mo_186352.matrixLog A i j",
+      "deps": [
+        "CiglerFlow.flow",
+        "CiglerInterpolation.binomialPoly",
+        "CiglerInterpolation.deriv_binomialPoly",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerFlow.polynomial_ext_nat",
+      "kind": "theorem",
+      "statement": "∀ {p q : Polynomial ℚ}, (∀ (n : ℕ), Polynomial.eval (↑n) p = Polynomial.eval (↑n) q) → p = q",
+      "deps": []
+    },
+    {
+      "id": "CiglerFlow.strict_power",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A : CiglerWeights.Square N},\n  CiglerFlow.unipotent A → ∀ (k : ℕ) (i j : Fin (N + 1)), ↑i < ↑j + k → ((A - 1) ^ k) i j = 0",
+      "deps": [
+        "CiglerFlow.unipotent",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerFlow.unipotent",
+      "kind": "def",
+      "statement": "{N : ℕ} → CiglerWeights.Square N → Prop",
+      "deps": [
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerInitial.one",
+      "kind": "theorem",
+      "statement": "CiglerMoments.h 1 = 1",
+      "deps": [
+        "CiglerInitial.small",
+        "CiglerInitial.small_matrix",
+        "CiglerMoments.h",
+        "CiglerSeries.f",
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerInitial.small",
+      "kind": "def",
+      "statement": "Matrix (Fin 4) (Fin 4) ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerInitial.small_matrix",
+      "kind": "theorem",
+      "statement": "CiglerSubstitution.subMat CiglerSeries.f 3 = CiglerInitial.small",
+      "deps": [
+        "CiglerInitial.small",
+        "CiglerInitial.tabulate",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerInitial.tabulate",
+      "kind": "theorem",
+      "statement": "∀ (n j : ℕ),\n  (PowerSeries.coeff n) (CiglerSeries.f ^ j) =\n    if j = 0 then if n = 0 then 1 else 0 else if j ≤ n ∧ 2 ∣ n - j then ↑((j - 1 + (n - j) / 2).choose (j - 1)) else 0",
+      "deps": [
+        "CiglerSeries.coefficient",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerInitial.zero",
+      "kind": "theorem",
+      "statement": "CiglerMoments.h 0 = 0",
+      "deps": [
+        "CiglerInitial.tabulate",
+        "CiglerMoments.h",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerInterpolation.binomialPoly",
+      "kind": "def",
+      "statement": "ℕ → Polynomial ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerInterpolation.deriv_binomialPoly",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), Polynomial.eval 0 (Polynomial.derivative (CiglerInterpolation.binomialPoly (k + 1))) = (-1) ^ k / ↑(k + 1)",
+      "deps": [
+        "CiglerInterpolation.binomialPoly",
+        "CiglerInterpolation.deriv_desc"
+      ]
+    },
+    {
+      "id": "CiglerInterpolation.deriv_desc",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), Polynomial.eval 0 (Polynomial.derivative (descPochhammer ℚ (k + 1))) = (-1) ^ k * ↑k.factorial",
+      "deps": []
+    },
+    {
+      "id": "CiglerInterpolation.eval_binomialPoly",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), Polynomial.eval (↑n) (CiglerInterpolation.binomialPoly k) = ↑(n.choose k)",
+      "deps": [
+        "CiglerInterpolation.binomialPoly"
+      ]
+    },
+    {
+      "id": "CiglerMoments.commutes",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (A : CiglerWeights.Square N), Commute A (OMA.S_mo_186352.matrixLog A)",
+      "deps": [
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerMoments.h",
+      "kind": "def",
+      "statement": "ℕ → ℚ",
+      "deps": [
+        "CiglerSeries.f",
+        "CiglerSubstitution.subMat"
+      ]
+    },
+    {
+      "id": "CiglerMoments.odd_difference",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (p k : ℕ) (hp : p + 1 + 2 * k ≤ N),\n  OMA.S_mo_186352.matrixLog (CiglerSubstitution.subMat CiglerSeries.f N) ⟨p + 1 + 2 * k, ⋯⟩ ⟨p + 1, ⋯⟩ =\n    ↑(p + 1) * CiglerMoments.h k",
+      "deps": [
+        "CiglerDerivation.entry_add",
+        "CiglerMoments.h",
+        "CiglerMoments.stable_first",
+        "CiglerSeries.constant_f",
+        "CiglerSeries.f",
+        "CiglerSeries.tangent",
+        "CiglerSubstitution.subMat"
+      ]
+    },
+    {
+      "id": "CiglerMoments.stable_first",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (k : ℕ) (hk : 2 * k + 1 ≤ N),\n  OMA.S_mo_186352.matrixLog (CiglerSubstitution.subMat CiglerSeries.f N) ⟨2 * k + 1, ⋯⟩ ⟨1, ⋯⟩ = CiglerMoments.h k",
+      "deps": [
+        "CiglerMoments.h",
+        "CiglerRestriction.shift",
+        "CiglerRestriction.window",
+        "CiglerRestriction.window_log",
+        "CiglerSeries.f",
+        "CiglerSeries.tangent",
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerOdd.even_column",
+      "kind": "theorem",
+      "statement": "∀ (n j : ℕ), (PowerSeries.coeff (2 * n + 1)) (CiglerSeries.f ^ (2 * j)) = 0",
+      "deps": [
+        "CiglerSeries.coefficient",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerOdd.first_even",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), (PowerSeries.coeff (2 * i)) CiglerSeries.f = 0",
+      "deps": [
+        "CiglerSeries.coefficient",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerOdd.first_odd",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), (PowerSeries.coeff (2 * i + 1)) CiglerSeries.f = 1",
+      "deps": [
+        "CiglerSeries.f",
+        "CiglerSeries.odd_column",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerOdd.oddIndex",
+      "kind": "def",
+      "statement": "(n : ℕ) → Fin (n + 1) ↪ Fin (2 * n + 2)",
+      "deps": []
+    },
+    {
+      "id": "CiglerOdd.odd_column_entry",
+      "kind": "theorem",
+      "statement": "∀ (n j : ℕ), j ≤ n → (PowerSeries.coeff (2 * n + 1)) (CiglerSeries.f ^ (2 * j + 1)) = ↑((n + j).choose (2 * j))",
+      "deps": [
+        "CiglerSeries.f",
+        "CiglerSeries.odd_column",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerOdd.sum_odd",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (F : Fin (2 * n + 2) → ℚ),\n  (∀ (i : Fin (2 * n + 2)), ↑i % 2 = 0 → F i = 0) → ∑ i, F i = ∑ j, F ((CiglerOdd.oddIndex n) j)",
+      "deps": [
+        "CiglerOdd.oddIndex"
+      ]
+    },
+    {
+      "id": "CiglerOriginal.base_coeff",
+      "kind": "theorem",
+      "statement": "∀ (m N : ℕ),\n  0 < m →\n    ∀ (i j : Fin (N + 1)),\n      CiglerUniversal.binomialMatrix m N i j =\n        if ↑j ≤ ↑i ∧ (↑i - ↑j) % 2 = 0 then ↑((m + ↑i - (↑i - ↑j) / 2 - 1).choose ((↑i - ↑j) / 2)) else 0",
+      "deps": [
+        "CiglerSeries.coefficient",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series",
+        "CiglerUniversal.binomialMatrix"
+      ]
+    },
+    {
+      "id": "CiglerOriginal.base_supported",
+      "kind": "theorem",
+      "statement": "∀ (m N : ℕ), 0 < m → CiglerParityScale.supported (CiglerUniversal.binomialMatrix m N)",
+      "deps": [
+        "CiglerOriginal.base_coeff",
+        "CiglerParityScale.comparable",
+        "CiglerParityScale.supported",
+        "CiglerUniversal.binomialMatrix"
+      ]
+    },
+    {
+      "id": "CiglerOriginal.triangle_eq_scale",
+      "kind": "theorem",
+      "statement": "∀ (m N : ℕ) (r : Option ℕ),\n  0 < m →\n    OMA.S_mo_186352.triangle m r N =\n      CiglerWeights.scale (CiglerPathWeights.factor m r) (CiglerUniversal.binomialMatrix m N)",
+      "deps": [
+        "CiglerOriginal.base_coeff",
+        "CiglerPathWeights.factor",
+        "CiglerPathWeights.path",
+        "CiglerProducts.path_weight",
+        "CiglerUniversal.binomialMatrix",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.comparable",
+      "kind": "def",
+      "statement": "{N : ℕ} → Fin (N + 1) → Fin (N + 1) → Prop",
+      "deps": []
+    },
+    {
+      "id": "CiglerParityScale.compatible",
+      "kind": "def",
+      "statement": "{N : ℕ} → CiglerWeights.Square N → Prop",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.scale_log",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w A : CiglerWeights.Square N},\n  CiglerParityScale.compatible w →\n    CiglerParityScale.supported A →\n      CiglerWeights.scale w (OMA.S_mo_186352.matrixLog A) = OMA.S_mo_186352.matrixLog (CiglerWeights.scale w A)",
+      "deps": [
+        "CiglerParityScale.compatible",
+        "CiglerParityScale.scale_power",
+        "CiglerParityScale.scale_sub_one",
+        "CiglerParityScale.support_sub_one",
+        "CiglerParityScale.supported",
+        "CiglerWeights.Square",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.scale_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w : CiglerWeights.Square N}, CiglerParityScale.compatible w → CiglerWeights.scale w 1 = 1",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerParityScale.compatible",
+        "CiglerWeights.Square",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.scale_power",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w A : CiglerWeights.Square N},\n  CiglerParityScale.compatible w →\n    CiglerParityScale.supported A → ∀ (q : ℕ), CiglerWeights.scale w (A ^ q) = CiglerWeights.scale w A ^ q",
+      "deps": [
+        "CiglerParityScale.compatible",
+        "CiglerParityScale.scale_one",
+        "CiglerParityScale.scale_product",
+        "CiglerParityScale.support_power",
+        "CiglerParityScale.supported",
+        "CiglerWeights.Square",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.scale_product",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w A B : CiglerWeights.Square N},\n  CiglerParityScale.compatible w →\n    CiglerParityScale.supported A →\n      CiglerParityScale.supported B → CiglerWeights.scale w (A * B) = CiglerWeights.scale w A * CiglerWeights.scale w B",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerParityScale.compatible",
+        "CiglerParityScale.supported",
+        "CiglerWeights.Square",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.scale_sub_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w : CiglerWeights.Square N},\n  CiglerParityScale.compatible w →\n    ∀ (A : CiglerWeights.Square N), CiglerWeights.scale w (A - 1) = CiglerWeights.scale w A - 1",
+      "deps": [
+        "CiglerParityScale.compatible",
+        "CiglerParityScale.scale_one",
+        "CiglerWeights.Square",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.support_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ}, CiglerParityScale.supported 1",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerParityScale.supported",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.support_power",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A : CiglerWeights.Square N}, CiglerParityScale.supported A → ∀ (q : ℕ), CiglerParityScale.supported (A ^ q)",
+      "deps": [
+        "CiglerParityScale.support_one",
+        "CiglerParityScale.support_product",
+        "CiglerParityScale.supported",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.support_product",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A B : CiglerWeights.Square N},\n  CiglerParityScale.supported A → CiglerParityScale.supported B → CiglerParityScale.supported (A * B)",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerParityScale.supported",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.support_sub_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A : CiglerWeights.Square N}, CiglerParityScale.supported A → CiglerParityScale.supported (A - 1)",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerParityScale.support_one",
+        "CiglerParityScale.supported",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerParityScale.supported",
+      "kind": "def",
+      "statement": "{N : ℕ} → CiglerWeights.Square N → Prop",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerPathWeights.chordStep",
+      "kind": "def",
+      "statement": "Option ℕ → ℕ → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerPathWeights.compatible_factor",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} (m : ℕ) (r : Option ℕ), CiglerParityScale.compatible (CiglerPathWeights.factor m r)",
+      "deps": [
+        "CiglerParityScale.comparable",
+        "CiglerParityScale.compatible",
+        "CiglerPathWeights.chordStep",
+        "CiglerPathWeights.factor",
+        "CiglerPathWeights.path",
+        "CiglerPathWeights.path_comp"
+      ]
+    },
+    {
+      "id": "CiglerPathWeights.factor",
+      "kind": "def",
+      "statement": "{N : ℕ} → ℕ → Option ℕ → CiglerWeights.Square N",
+      "deps": [
+        "CiglerPathWeights.path",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerPathWeights.path",
+      "kind": "def",
+      "statement": "Option ℕ → ℕ → ℕ → ℚ",
+      "deps": [
+        "CiglerPathWeights.chordStep"
+      ]
+    },
+    {
+      "id": "CiglerPathWeights.path_comp",
+      "kind": "theorem",
+      "statement": "∀ (r : Option ℕ) {i j k : ℕ},\n  j ≤ i →\n    k ≤ j → i % 2 = j % 2 → CiglerPathWeights.path r i j * CiglerPathWeights.path r j k = CiglerPathWeights.path r i k",
+      "deps": [
+        "CiglerPathWeights.chordStep",
+        "CiglerPathWeights.path"
+      ]
+    },
+    {
+      "id": "CiglerProducts.numerator",
+      "kind": "def",
+      "statement": "Option ℕ → ℕ → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerProducts.numerator_weight",
+      "kind": "theorem",
+      "statement": "∀ (r : Option ℕ) (n k : ℕ), 2 * k ≤ n → CiglerProducts.numerator r n k = ↑k.factorial * OMA.S_mo_186352.weight r n k",
+      "deps": [
+        "CiglerProducts.numerator"
+      ]
+    },
+    {
+      "id": "CiglerProducts.path_step",
+      "kind": "theorem",
+      "statement": "∀ (r : Option ℕ) (n k : ℕ),\n  2 * (k + 1) ≤ n →\n    CiglerPathWeights.path r n (n - 2 * (k + 1)) =\n      CiglerPathWeights.path r n (n - 2 * k) * CiglerPathWeights.chordStep r (n % 2) ((n - 2 * k) / 2)",
+      "deps": [
+        "CiglerPathWeights.chordStep",
+        "CiglerPathWeights.path",
+        "CiglerPathWeights.path_comp"
+      ]
+    },
+    {
+      "id": "CiglerProducts.path_weight",
+      "kind": "theorem",
+      "statement": "∀ (r : Option ℕ) (n k : ℕ),\n  2 * k ≤ n → CiglerPathWeights.path r n (n - 2 * k) = ↑k.factorial * OMA.S_mo_186352.weight r n k",
+      "deps": [
+        "CiglerPathWeights.chordStep",
+        "CiglerPathWeights.path",
+        "CiglerProducts.numerator",
+        "CiglerProducts.numerator_weight",
+        "CiglerProducts.path_step",
+        "CiglerProducts.step_numerator"
+      ]
+    },
+    {
+      "id": "CiglerProducts.step_numerator",
+      "kind": "theorem",
+      "statement": "∀ (r : Option ℕ) (n k : ℕ),\n  2 * (k + 1) ≤ n →\n    CiglerProducts.numerator r n (k + 1) =\n      CiglerProducts.numerator r n k * CiglerPathWeights.chordStep r (n % 2) ((n - 2 * k) / 2)",
+      "deps": [
+        "CiglerPathWeights.chordStep",
+        "CiglerProducts.numerator"
+      ]
+    },
+    {
+      "id": "CiglerProof.result",
+      "kind": "theorem",
+      "statement": "(∃! h, OMA.S_mo_186352.julia h) ∧\n  ∀ (h : ℕ → ℚ),\n    OMA.S_mo_186352.julia h →\n      h 2 = -1 / 2 ∧\n        ∀ (m : ℕ) (r : Option ℕ),\n          1 ≤ m →\n            (∀ t ∈ r, 1 ≤ t) →\n              ∀ (N n k : ℕ) (hn : n ≤ N) (hk : 2 * k ≤ n),\n                OMA.S_mo_186352.matrixLog (OMA.S_mo_186352.triangle m r N) ⟨n, ⋯⟩ ⟨n - 2 * k, ⋯⟩ =\n                  OMA.S_mo_186352.entry m r n k * (↑k.factorial * h k) * ↑(m + n - 2 * k).factorial /\n                    ↑(m + n - k - 1).factorial",
+      "deps": [
+        "CiglerConstants.canonical",
+        "CiglerConstants.existence_and_uniqueness",
+        "CiglerConstants.second",
+        "CiglerConstants.unique_julia",
+        "CiglerMoments.h",
+        "CiglerOriginal.base_supported",
+        "CiglerOriginal.triangle_eq_scale",
+        "CiglerParityScale.scale_log",
+        "CiglerPathWeights.compatible_factor",
+        "CiglerPathWeights.factor",
+        "CiglerPathWeights.path",
+        "CiglerProducts.path_weight",
+        "CiglerUniversal.binomialMatrix",
+        "CiglerUniversal.coefficients",
+        "CiglerUniversal.universal_entry",
+        "CiglerWeights.Square",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.shift",
+      "kind": "def",
+      "statement": "{N M offset : ℕ} → offset + M ≤ N → Fin (M + 1) ↪ Fin (N + 1)",
+      "deps": []
+    },
+    {
+      "id": "CiglerRestriction.shift.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {N M offset offset_1 : ℕ} (e_offset : offset = offset_1) (hw : offset + M ≤ N),\n  CiglerRestriction.shift hw = CiglerRestriction.shift ⋯",
+      "deps": [
+        "CiglerRestriction.shift"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.window",
+      "kind": "def",
+      "statement": "{N M offset : ℕ} → offset + M ≤ N → CiglerWeights.Square N → CiglerWeights.Square M",
+      "deps": [
+        "CiglerRestriction.shift",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.window.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {N M offset offset_1 : ℕ} (e_offset : offset = offset_1) (hw : offset + M ≤ N) (A A_1 : CiglerWeights.Square N),\n  A = A_1 →\n    ∀ (a a_1 : Fin (M + 1)),\n      a = a_1 →\n        ∀ (a_2 a_3 : Fin (M + 1)),\n          a_2 = a_3 → CiglerRestriction.window hw A a a_2 = CiglerRestriction.window ⋯ A_1 a_1 a_3",
+      "deps": [
+        "CiglerRestriction.window",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.window_log",
+      "kind": "theorem",
+      "statement": "∀ {N M offset : ℕ} (hw : offset + M ≤ N) {A : CiglerWeights.Square N},\n  CiglerFlow.unipotent A →\n    CiglerRestriction.window hw (OMA.S_mo_186352.matrixLog A) =\n      OMA.S_mo_186352.matrixLog (CiglerRestriction.window hw A)",
+      "deps": [
+        "CiglerFlow.flow",
+        "CiglerFlow.flow_at_nat",
+        "CiglerFlow.flow_deriv",
+        "CiglerFlow.polynomial_ext_nat",
+        "CiglerFlow.unipotent",
+        "CiglerRestriction.shift",
+        "CiglerRestriction.window",
+        "CiglerRestriction.window_pow",
+        "CiglerRestriction.window_unipotent",
+        "CiglerWeights.Square",
+        "CiglerWeights.lower"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.window_mul",
+      "kind": "theorem",
+      "statement": "∀ {N M offset : ℕ} (hw : offset + M ≤ N) {A B : CiglerWeights.Square N},\n  CiglerWeights.lower A →\n    CiglerWeights.lower B →\n      CiglerRestriction.window hw (A * B) = CiglerRestriction.window hw A * CiglerRestriction.window hw B",
+      "deps": [
+        "CiglerRestriction.shift",
+        "CiglerRestriction.window",
+        "CiglerWeights.Square",
+        "CiglerWeights.lower"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.window_one",
+      "kind": "theorem",
+      "statement": "∀ {N M offset : ℕ} (hw : offset + M ≤ N), CiglerRestriction.window hw 1 = 1",
+      "deps": [
+        "CiglerRestriction.shift",
+        "CiglerRestriction.window",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.window_pow",
+      "kind": "theorem",
+      "statement": "∀ {N M offset : ℕ} (hw : offset + M ≤ N) {A : CiglerWeights.Square N},\n  CiglerWeights.lower A → ∀ (n : ℕ), CiglerRestriction.window hw (A ^ n) = CiglerRestriction.window hw A ^ n",
+      "deps": [
+        "CiglerRestriction.window",
+        "CiglerRestriction.window_mul",
+        "CiglerRestriction.window_one",
+        "CiglerWeights.Square",
+        "CiglerWeights.lower",
+        "CiglerWeights.lower_pow"
+      ]
+    },
+    {
+      "id": "CiglerRestriction.window_unipotent",
+      "kind": "theorem",
+      "statement": "∀ {N M offset : ℕ} (hw : offset + M ≤ N) {A : CiglerWeights.Square N},\n  CiglerFlow.unipotent A → CiglerFlow.unipotent (CiglerRestriction.window hw A)",
+      "deps": [
+        "CiglerFlow.unipotent",
+        "CiglerRestriction.shift",
+        "CiglerRestriction.window",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerSecondDifference.julia_of_commutation",
+      "kind": "theorem",
+      "statement": "∀ {h : ℕ → ℚ},\n  h 0 = 0 →\n    h 1 = 1 → (∀ (n : ℕ), CiglerSecondDifference.left h n = CiglerSecondDifference.right h n) → OMA.S_mo_186352.julia h",
+      "deps": [
+        "CiglerSecondDifference.left",
+        "CiglerSecondDifference.left_diff",
+        "CiglerSecondDifference.right",
+        "CiglerSecondDifference.right_diff"
+      ]
+    },
+    {
+      "id": "CiglerSecondDifference.left",
+      "kind": "def",
+      "statement": "(ℕ → ℚ) → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerSecondDifference.left_diff",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → ℚ) (n : ℕ),\n  CiglerSecondDifference.left h (n + 2) - 2 * CiglerSecondDifference.left h (n + 1) + CiglerSecondDifference.left h n =\n    h (n + 2) + h (n + 1)",
+      "deps": [
+        "CiglerSecondDifference.left"
+      ]
+    },
+    {
+      "id": "CiglerSecondDifference.right",
+      "kind": "def",
+      "statement": "(ℕ → ℚ) → ℕ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "CiglerSecondDifference.right_diff",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → ℚ),\n  h 0 = 0 →\n    ∀ (n : ℕ),\n      CiglerSecondDifference.right h (n + 2) - 2 * CiglerSecondDifference.right h (n + 1) +\n          CiglerSecondDifference.right h n =\n        ∑ j, ↑((n + 2 + (↑j + 1) - 2).choose (n + 2 - (↑j + 1))) * h (↑j + 1)",
+      "deps": [
+        "CiglerSecondDifference.right",
+        "CiglerSecondDifference.two_pascal"
+      ]
+    },
+    {
+      "id": "CiglerSecondDifference.two_pascal",
+      "kind": "theorem",
+      "statement": "∀ (n j : ℕ),\n  ↑((n + 2 + (j + 1)).choose (2 * (j + 1))) - 2 * ↑((n + 1 + (j + 1)).choose (2 * (j + 1))) +\n      ↑((n + (j + 1)).choose (2 * (j + 1))) =\n    ↑((n + (j + 1)).choose (2 * j))",
+      "deps": []
+    },
+    {
+      "id": "CiglerSeries.coefficient",
+      "kind": "theorem",
+      "statement": "∀ (i p : ℕ),\n  (PowerSeries.coeff i) (CiglerSeries.f ^ (p + 1)) =\n    if p + 1 ≤ i ∧ 2 ∣ i - (p + 1) then ↑((p + (i - (p + 1)) / 2).choose p) else 0",
+      "deps": [
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerSeries.constant_f",
+      "kind": "theorem",
+      "statement": "PowerSeries.constantCoeff CiglerSeries.f = 0",
+      "deps": [
+        "CiglerSeries.f"
+      ]
+    },
+    {
+      "id": "CiglerSeries.f",
+      "kind": "def",
+      "statement": "CiglerSubstitution.Series",
+      "deps": [
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerSeries.odd_column",
+      "kind": "theorem",
+      "statement": "∀ (p k : ℕ), (PowerSeries.coeff (p + 1 + 2 * k)) (CiglerSeries.f ^ (p + 1)) = ↑((p + k).choose p)",
+      "deps": [
+        "CiglerSeries.coefficient",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerSeries.odd_column_complement",
+      "kind": "theorem",
+      "statement": "∀ (p k : ℕ), (PowerSeries.coeff (p + 1 + 2 * k)) (CiglerSeries.f ^ (p + 1)) = ↑((p + k).choose k)",
+      "deps": [
+        "CiglerSeries.f",
+        "CiglerSeries.odd_column",
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerSeries.tangent",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), CiglerFlow.unipotent (CiglerSubstitution.subMat CiglerSeries.f N)",
+      "deps": [
+        "CiglerFlow.unipotent",
+        "CiglerSeries.coefficient",
+        "CiglerSeries.f",
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.subMat"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.Series",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "CiglerSubstitution.iterateSeries",
+      "kind": "def",
+      "statement": "CiglerSubstitution.Series → ℕ → CiglerSubstitution.Series",
+      "deps": [
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.iterate_constant",
+      "kind": "theorem",
+      "statement": "∀ {s : CiglerSubstitution.Series},\n  PowerSeries.constantCoeff s = 0 → ∀ (n : ℕ), PowerSeries.constantCoeff (CiglerSubstitution.iterateSeries s n) = 0",
+      "deps": [
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.iterateSeries"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.low_coeff",
+      "kind": "theorem",
+      "statement": "∀ {s : CiglerSubstitution.Series},\n  PowerSeries.constantCoeff s = 0 → ∀ {d i : ℕ}, i < d → (PowerSeries.coeff i) (s ^ d) = 0",
+      "deps": [
+        "CiglerSubstitution.Series"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.matrix_comp",
+      "kind": "theorem",
+      "statement": "∀ {s : CiglerSubstitution.Series},\n  PowerSeries.constantCoeff s = 0 →\n    ∀ (t : CiglerSubstitution.Series) (N : ℕ),\n      CiglerSubstitution.subMat s N * CiglerSubstitution.subMat t N =\n        CiglerSubstitution.subMat (PowerSeries.subst s t) N",
+      "deps": [
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.subMat",
+        "CiglerSubstitution.truncated_subst",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.matrix_variable",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ), CiglerSubstitution.subMat PowerSeries.X N = 1",
+      "deps": [
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.subMat",
+      "kind": "def",
+      "statement": "CiglerSubstitution.Series → (N : ℕ) → CiglerWeights.Square N",
+      "deps": [
+        "CiglerSubstitution.Series",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.subMat_pow",
+      "kind": "theorem",
+      "statement": "∀ {s : CiglerSubstitution.Series},\n  PowerSeries.constantCoeff s = 0 →\n    ∀ (N n : ℕ), CiglerSubstitution.subMat s N ^ n = CiglerSubstitution.subMat (CiglerSubstitution.iterateSeries s n) N",
+      "deps": [
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.iterateSeries",
+        "CiglerSubstitution.matrix_comp",
+        "CiglerSubstitution.matrix_variable",
+        "CiglerSubstitution.subMat",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerSubstitution.truncated_subst",
+      "kind": "theorem",
+      "statement": "∀ {s : CiglerSubstitution.Series},\n  PowerSeries.constantCoeff s = 0 →\n    ∀ (f : CiglerSubstitution.Series) {N : ℕ} (i : Fin (N + 1)),\n      (PowerSeries.coeff ↑i) (PowerSeries.subst s f) = ∑ k, (PowerSeries.coeff ↑i) (s ^ ↑k) * (PowerSeries.coeff ↑k) f",
+      "deps": [
+        "CiglerSubstitution.Series",
+        "CiglerSubstitution.low_coeff"
+      ]
+    },
+    {
+      "id": "CiglerUniversal.binomialMatrix",
+      "kind": "def",
+      "statement": "ℕ → (N : ℕ) → CiglerWeights.Square N",
+      "deps": [
+        "CiglerRestriction.window",
+        "CiglerSeries.f",
+        "CiglerSubstitution.subMat",
+        "CiglerUniversal.indexShift",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerUniversal.coefficients",
+      "kind": "theorem",
+      "statement": "OMA.S_mo_186352.julia CiglerMoments.h",
+      "deps": [
+        "CiglerCommutation.coefficient_comm",
+        "CiglerInitial.one",
+        "CiglerInitial.zero",
+        "CiglerMoments.h",
+        "CiglerSecondDifference.julia_of_commutation"
+      ]
+    },
+    {
+      "id": "CiglerUniversal.indexShift",
+      "kind": "def",
+      "statement": "∀ (m N : ℕ), m + N ≤ m + N",
+      "deps": []
+    },
+    {
+      "id": "CiglerUniversal.universal_entry",
+      "kind": "theorem",
+      "statement": "∀ {m N n k : ℕ},\n  0 < m →\n    ∀ (hn : n ≤ N) (hk : 2 * k ≤ n),\n      OMA.S_mo_186352.matrixLog (CiglerUniversal.binomialMatrix m N) ⟨n, ⋯⟩ ⟨n - 2 * k, ⋯⟩ =\n        ↑(m + n - 2 * k) * CiglerMoments.h k",
+      "deps": [
+        "CiglerMoments.h",
+        "CiglerMoments.odd_difference",
+        "CiglerRestriction.window",
+        "CiglerRestriction.window_log",
+        "CiglerSeries.f",
+        "CiglerSeries.tangent",
+        "CiglerSubstitution.subMat",
+        "CiglerUniversal.binomialMatrix",
+        "CiglerUniversal.indexShift",
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerWeights.Square",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "CiglerWeights.coherent",
+      "kind": "def",
+      "statement": "{N : ℕ} → CiglerWeights.Square N → Prop",
+      "deps": [
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerWeights.lower",
+      "kind": "def",
+      "statement": "{N : ℕ} → CiglerWeights.Square N → Prop",
+      "deps": [
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerWeights.lower_mul",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A B : CiglerWeights.Square N}, CiglerWeights.lower A → CiglerWeights.lower B → CiglerWeights.lower (A * B)",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.lower"
+      ]
+    },
+    {
+      "id": "CiglerWeights.lower_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ}, CiglerWeights.lower 1",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.lower"
+      ]
+    },
+    {
+      "id": "CiglerWeights.lower_pow",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A : CiglerWeights.Square N}, CiglerWeights.lower A → ∀ (q : ℕ), CiglerWeights.lower (A ^ q)",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.lower",
+        "CiglerWeights.lower_mul",
+        "CiglerWeights.lower_one"
+      ]
+    },
+    {
+      "id": "CiglerWeights.lower_sub_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {A : CiglerWeights.Square N}, CiglerWeights.lower A → CiglerWeights.lower (A - 1)",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.lower"
+      ]
+    },
+    {
+      "id": "CiglerWeights.scale",
+      "kind": "def",
+      "statement": "{N : ℕ} → CiglerWeights.Square N → CiglerWeights.Square N → CiglerWeights.Square N",
+      "deps": [
+        "CiglerWeights.Square"
+      ]
+    },
+    {
+      "id": "CiglerWeights.scale_log",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w A : CiglerWeights.Square N},\n  CiglerWeights.coherent w →\n    CiglerWeights.lower A →\n      CiglerWeights.scale w (OMA.S_mo_186352.matrixLog A) = OMA.S_mo_186352.matrixLog (CiglerWeights.scale w A)",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.coherent",
+        "CiglerWeights.lower",
+        "CiglerWeights.lower_sub_one",
+        "CiglerWeights.scale",
+        "CiglerWeights.scale_pow",
+        "CiglerWeights.scale_sub_one"
+      ]
+    },
+    {
+      "id": "CiglerWeights.scale_mul",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w A B : CiglerWeights.Square N},\n  CiglerWeights.coherent w →\n    CiglerWeights.lower A →\n      CiglerWeights.lower B → CiglerWeights.scale w (A * B) = CiglerWeights.scale w A * CiglerWeights.scale w B",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.coherent",
+        "CiglerWeights.lower",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerWeights.scale_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w : CiglerWeights.Square N}, CiglerWeights.coherent w → CiglerWeights.scale w 1 = 1",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.coherent",
+        "CiglerWeights.scale"
+      ]
+    },
+    {
+      "id": "CiglerWeights.scale_pow",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w A : CiglerWeights.Square N},\n  CiglerWeights.coherent w →\n    CiglerWeights.lower A → ∀ (q : ℕ), CiglerWeights.scale w (A ^ q) = CiglerWeights.scale w A ^ q",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.coherent",
+        "CiglerWeights.lower",
+        "CiglerWeights.lower_pow",
+        "CiglerWeights.scale",
+        "CiglerWeights.scale_mul",
+        "CiglerWeights.scale_one"
+      ]
+    },
+    {
+      "id": "CiglerWeights.scale_sub_one",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {w : CiglerWeights.Square N},\n  CiglerWeights.coherent w → ∀ (A : CiglerWeights.Square N), CiglerWeights.scale w (A - 1) = CiglerWeights.scale w A - 1",
+      "deps": [
+        "CiglerWeights.Square",
+        "CiglerWeights.coherent",
+        "CiglerWeights.scale",
+        "CiglerWeights.scale_one"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∃! h, OMA.S_mo_186352.julia h) ∧\n  ∀ (h : ℕ → ℚ),\n    OMA.S_mo_186352.julia h →\n      h 2 = -1 / 2 ∧\n        ∀ (m : ℕ) (r : Option ℕ),\n          1 ≤ m →\n            (∀ t ∈ r, 1 ≤ t) →\n              ∀ (N n k : ℕ) (hn : n ≤ N) (hk : 2 * k ≤ n),\n                OMA.S_mo_186352.matrixLog (OMA.S_mo_186352.triangle m r N) ⟨n, ⋯⟩ ⟨n - 2 * k, ⋯⟩ =\n                  OMA.S_mo_186352.entry m r n k * (↑k.factorial * h k) * ↑(m + n - 2 * k).factorial /\n                    ↑(m + n - k - 1).factorial",
+      "deps": [
+        "CiglerProof.result"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra",
+    "Algebra.algebraMap",
+    "Algebra.id",
+    "Algebra.toSMul",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "Commute",
+    "Commute.add_pow",
+    "Commute.eq",
+    "Commute.one_right",
+    "Commute.pow_right",
+    "Commute.refl",
+    "Commute.sub_right",
+    "Commute.sum_right",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvMonoid.toDiv",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRatCast",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmbeddingLike.apply_eq_iff_eq._simp_1",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "ExistsUnique",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.instUnique",
+    "Fin.instUnique._proof_1",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.succ",
+    "Fin.sum_univ_castSucc",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Fin.val_congr",
+    "Fin.val_eq_zero",
+    "Fin.val_le_of_le",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.Ico",
+    "Finset.Ico_eq_empty_of_le",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk",
+    "Finset.card",
+    "Finset.card_singleton",
+    "Finset.coe_range",
+    "Finset.decidableMem'",
+    "Finset.instEmptyCollection",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.map",
+    "Finset.mem_map",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_sdiff",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_Ico_consecutive",
+    "Finset.prod_congr",
+    "Finset.prod_range_succ",
+    "Finset.prod_singleton",
+    "Finset.range",
+    "Finset.range_mono",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_map",
+    "Finset.sum_neg_distrib",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_subset",
+    "Finset.sum_subset_zero_on_sdiff",
+    "Finset.univ",
+    "Finset.univ_unique",
+    "Fintype.card",
+    "Fintype.card_congr'",
+    "Fintype.card_unique",
+    "Fintype.complete",
+    "Fintype.elems",
+    "Function.Embedding",
+    "Function.Embedding.mk",
+    "Function.Embedding.mk.congr_simp",
+    "Function.Injective",
+    "Function.instEmbeddingLikeEmbedding",
+    "Function.instFunLikeEmbedding",
+    "Function.support",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toNontrivial",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvImage",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsDomain.toIsCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsScalarTower.right",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearOrder",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsRat.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_div",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.Positivity.nz_of_isNegNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix",
+    "Matrix.add",
+    "Matrix.addCommMonoid",
+    "Matrix.addGroup",
+    "Matrix.addMonoid",
+    "Matrix.addZeroClass",
+    "Matrix.distribMulAction",
+    "Matrix.ext",
+    "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+    "Matrix.instMulOfFintypeOfAddCommMonoid",
+    "Matrix.mul_apply",
+    "Matrix.mul_smul",
+    "Matrix.nonAssocSemiring",
+    "Matrix.nonUnitalNonAssocRing",
+    "Matrix.nonUnitalNonAssocSemiring",
+    "Matrix.of",
+    "Matrix.one",
+    "Matrix.one_apply_eq",
+    "Matrix.one_apply_ne",
+    "Matrix.semiring",
+    "Matrix.smul",
+    "Matrix.smul_mul",
+    "Matrix.sub",
+    "Matrix.sum_apply",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Ico_succ_singleton",
+    "Nat.Simproc.add_sub_add_ge",
+    "Nat.add_assoc",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_eq_zero._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_injective",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg'",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_eq_zero_of_lt",
+    "Nat.choose_mul_factorial_mul_factorial",
+    "Nat.choose_one_right",
+    "Nat.choose_self",
+    "Nat.choose_symm",
+    "Nat.choose_symm_add",
+    "Nat.choose_zero_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidable_dvd",
+    "Nat.descFactorial",
+    "Nat.descFactorial_eq_factorial_mul_choose",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.exists_eq_succ_of_ne_zero",
+    "Nat.factorial",
+    "Nat.factorial_mul_descFactorial",
+    "Nat.factorial_ne_zero",
+    "Nat.factorial_pos",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulDivCancelClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mul",
+    "Nat.one_mod",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.zero",
+    "Nat.zero_div",
+    "Ne",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_mo_186352.entry",
+    "OMA.S_mo_186352.julia",
+    "OMA.S_mo_186352.main._proof_1",
+    "OMA.S_mo_186352.main._proof_2",
+    "OMA.S_mo_186352.matrixLog",
+    "OMA.S_mo_186352.triangle",
+    "OMA.S_mo_186352.weight",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.instMembership",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.instOne",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.X",
+    "Polynomial.derivative",
+    "Polynomial.derivative_C",
+    "Polynomial.derivative_C_mul",
+    "Polynomial.derivative_X",
+    "Polynomial.derivative_add",
+    "Polynomial.derivative_mul",
+    "Polynomial.derivative_natCast",
+    "Polynomial.derivative_one",
+    "Polynomial.derivative_sub",
+    "Polynomial.derivative_sum",
+    "Polynomial.eq_of_infinite_eval_eq",
+    "Polynomial.eval",
+    "Polynomial.eval_C",
+    "Polynomial.eval_X",
+    "Polynomial.eval_add",
+    "Polynomial.eval_finsetSum",
+    "Polynomial.eval_mul",
+    "Polynomial.eval_natCast",
+    "Polynomial.eval_one",
+    "Polynomial.eval_sub",
+    "Polynomial.eval_zero",
+    "Polynomial.instAdd",
+    "Polynomial.instMul",
+    "Polynomial.instNatCast",
+    "Polynomial.instOne",
+    "Polynomial.instSub",
+    "Polynomial.instZero",
+    "Polynomial.module",
+    "Polynomial.ring",
+    "Polynomial.semiring",
+    "PowerSeries",
+    "PowerSeries.HasSubst.X_pow",
+    "PowerSeries.HasSubst.of_constantCoeff_zero'",
+    "PowerSeries.X",
+    "PowerSeries.X_dvd_iff",
+    "PowerSeries.X_pow_dvd_iff",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_subst'",
+    "PowerSeries.coeff_subst_X_pow",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.constantCoeff_subst_X_pow",
+    "PowerSeries.constantCoeff_subst_eq_zero",
+    "PowerSeries.mk",
+    "PowerSeries.mk_one_pow_eq_mk_choose_add",
+    "PowerSeries.subst",
+    "PowerSeries.subst_pow",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addLeftCancelSemigroup",
+    "Rat.addMonoid",
+    "Rat.cast",
+    "Rat.cast_one",
+    "Rat.commGroupWithZero",
+    "Rat.commMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instInv",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instNormedField",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPowNat",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.instZeroLEOneClass",
+    "Rat.isDomain",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SDiff.sdiff",
+    "SMulZeroClass.toSMul",
+    "SemiconjBy",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "Set",
+    "Set.Iio",
+    "Set.Infinite.mono",
+    "Set.infinite_range_of_injective",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.mem_Iio._simp_2",
+    "Set.ofPred",
+    "Set.range",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "WellFounded.Nat.fix",
+    "WellFounded.Nat.fix_eq",
+    "Zero",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_tsub_cancel_left",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "descPochhammer",
+    "descPochhammer_eval_eq_descFactorial",
+    "descPochhammer_ne_zero_eval_zero",
+    "descPochhammer_one",
+    "descPochhammer_succ_right",
+    "dite",
+    "div_one",
+    "div_self",
+    "dvd_mul_right._simp_1",
+    "dvd_zero._simp_1",
+    "eq_div_iff",
+    "eq_false",
+    "eq_of_heq",
+    "eq_ratCast",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "false_or",
+    "finsum",
+    "finsum_eq_sum_of_support_subset",
+    "forall_congr",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqRat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInfiniteNat",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulActionNatOfAddMonoid",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSubNat",
+    "inv_one",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "ite_mul",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_rfl",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "map_mul",
+    "mul_comm",
+    "mul_div_cancel_left₀",
+    "mul_eq_zero._simp_1",
+    "mul_ite",
+    "mul_left_cancel₀",
+    "mul_neg",
+    "mul_one",
+    "mul_pos",
+    "mul_pow",
+    "mul_sub",
+    "ne_of_gt",
+    "ne_of_lt",
+    "neg_add_rev",
+    "neg_eq_zero",
+    "neg_mul",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt",
+    "not_lt._simp_1",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "nsmul_eq_mul'",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "one_smul",
+    "pow_add",
+    "pow_dvd_pow_of_dvd",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "smul_zero",
+    "sub_add_cancel",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_pow",
+    "zero_sub"
+  ]
+}
