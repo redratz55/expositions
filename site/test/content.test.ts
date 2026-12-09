@@ -439,7 +439,7 @@ describe('join.txt', () => {
     const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
     for (const s of [
       'node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions',
-      '(v6)', 'type=structure|draft|why', 'content/proofs/<id>/why/<you>-<lease>.md', 'need not be explained yet', 'part (optional', '5 to 30 nodes', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
+      '(v7)', '"agent": "', 'claude-code', 'type=structure|draft|why', 'content/proofs/<id>/why/<you>-<lease>.md', 'need not be explained yet', 'part (optional', '5 to 30 nodes', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
       '&node=<node_key>', 'CC BY-SA 4.0', '"model"',
     ])
       expect(txt).toContain(s);
