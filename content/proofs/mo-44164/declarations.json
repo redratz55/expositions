@@ -1,0 +1,2564 @@
+{
+  "proofId": "mo-44164",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "AuctionModel.Cube",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℝ → Type",
+      "deps": [
+        "AuctionModel.Cube.mk"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.A",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Finset (Fin n)",
+      "deps": [
+        "AuctionModel.Cube"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.Y",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Finset (Fin n)",
+      "deps": [
+        "AuctionModel.Cube"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.actual",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → ∀ (i : Fin n), N0.Threshold B (self.r b i) fun z => decide (i ∈ self.A (Function.update b i z))",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Q1",
+        "N0.Threshold"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.efficient",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → ∀ (i : Fin n), N0.Threshold B (self.t b i) fun z => decide (i ∈ self.Y (Function.update b i z))",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Q1",
+        "N0.Threshold"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.mk",
+      "kind": "other",
+      "statement": "{n k : ℕ} →\n  {B : ℝ} →\n    (A Y : AuctionQuestion.Profile n → Finset (Fin n)) →\n      (r t : AuctionQuestion.Profile n → Fin n → ℝ) →\n        (∀ (b : AuctionQuestion.Profile n), AuctionModel.Q1 B b → (A b).card = k) →\n          (∀ (b : AuctionQuestion.Profile n), AuctionModel.Q1 B b → AuctionQuestion.Top k b (Y b)) →\n            (∀ (b : Fin n → ℝ) (i : Fin n) (z : ℝ), r (Function.update b i z) i = r b i) →\n              (∀ (b : Fin n → ℝ) (i : Fin n) (z : ℝ), t (Function.update b i z) i = t b i) →\n                (∀ (b : AuctionQuestion.Profile n),\n                    AuctionModel.Q1 B b →\n                      ∀ (i : Fin n), N0.Threshold B (r b i) fun z => decide (i ∈ A (Function.update b i z))) →\n                  (∀ (b : AuctionQuestion.Profile n),\n                      AuctionModel.Q1 B b →\n                        ∀ (i : Fin n), N0.Threshold B (t b i) fun z => decide (i ∈ Y (Function.update b i z))) →\n                    (∀ (b : AuctionQuestion.Profile n), AuctionModel.Q1 B b → ∀ (i : Fin n), ∃ j, j ≠ i ∧ b j = t b i) →\n                      (∀ (b : AuctionQuestion.Profile n),\n                          AuctionModel.Q1 B b →\n                            (∑ i, if i ∈ Y b then t b i else 0) ≤ ∑ i, if i ∈ A b then r b i else 0) →\n                        AuctionModel.Cube n k B",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Q1",
+        "N0.Threshold"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.r",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Fin n → ℝ",
+      "deps": [
+        "AuctionModel.Cube"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.r_update",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : Fin n → ℝ) (i : Fin n) (z : ℝ),\n  self.r (Function.update b i z) i = self.r b i",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.r"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.revenue",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → (∑ i, if i ∈ self.Y b then self.t b i else 0) ≤ ∑ i, if i ∈ self.A b then self.r b i else 0",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Q1"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.rival",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → ∀ (i : Fin n), ∃ j, j ≠ i ∧ b j = self.t b i",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Q1"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.supply",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → (self.A b).card = k",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Q1"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.t",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Fin n → ℝ",
+      "deps": [
+        "AuctionModel.Cube"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.t_update",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : Fin n → ℝ) (i : Fin n) (z : ℝ),\n  self.t (Function.update b i z) i = self.t b i",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.t"
+      ]
+    },
+    {
+      "id": "AuctionModel.Cube.top",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (self : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → AuctionQuestion.Top k b (self.Y b)",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Q1"
+      ]
+    },
+    {
+      "id": "AuctionModel.Q1",
+      "kind": "def",
+      "statement": "{n : ℕ} → ℝ → AuctionQuestion.Profile n → Prop",
+      "deps": []
+    },
+    {
+      "id": "AuctionModel.Q11",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  ℝ →\n    (AuctionQuestion.Profile n → Finset (Fin n)) →\n      (AuctionQuestion.Profile n → Fin n → ℝ) → AuctionQuestion.Profile n → Fin n → ℝ",
+      "deps": [
+        "AuctionModel.Q95"
+      ]
+    },
+    {
+      "id": "AuctionModel.Q14",
+      "kind": "theorem",
+      "statement": "(∀ {n k : ℕ} {B : ℝ},\n    0 < k →\n      k < n →\n        0 < B →\n          ∀ (C : AuctionModel.Cube n k B) (a : AuctionQuestion.Profile n),\n            (∀ (i : Fin n), a i ∈ Set.Ico 0 B) → Function.Injective a → C.A a = C.Y a) →\n  AuctionQuestion.DistinctProfileRigidity",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.top",
+        "AuctionModel.Q74"
+      ]
+    },
+    {
+      "id": "AuctionModel.Q23",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : ℝ},\n  0 ≤ B →\n    ∀ {A : AuctionQuestion.Profile n → Finset (Fin n)} {p : AuctionQuestion.Profile n → Fin n → ℝ},\n      AuctionQuestion.DSIC A p →\n        AuctionQuestion.Participation A p →\n          ∀ (b : AuctionQuestion.Profile n),\n            AuctionModel.Q1 B b →\n              ∀ (i : Fin n),\n                (N0.Threshold B (AuctionModel.Q11 B A p b i) fun z => decide (i ∈ A (Function.update b i z))) ∧\n                  p b i ≤ if i ∈ A b then AuctionModel.Q11 B A p b i else 0",
+      "deps": [
+        "AuctionModel.Q1",
+        "AuctionModel.Q11",
+        "AuctionModel.Q51",
+        "N0.Threshold",
+        "N0.price"
+      ]
+    },
+    {
+      "id": "AuctionModel.Q51",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : ℝ},\n  0 ≤ B →\n    ∀ {A : AuctionQuestion.Profile n → Finset (Fin n)} {p : AuctionQuestion.Profile n → Fin n → ℝ},\n      AuctionQuestion.DSIC A p →\n        AuctionQuestion.Participation A p →\n          ∀ (b : AuctionQuestion.Profile n),\n            AuctionModel.Q1 B b →\n              ∀ (i : Fin n),\n                ∃ t,\n                  (N0.Threshold B t fun z => decide (i ∈ A (Function.update b i z))) ∧\n                    ∀ z ∈ Set.Icc 0 B, p (Function.update b i z) i ≤ if i ∈ A (Function.update b i z) then t else 0",
+      "deps": [
+        "AuctionModel.Q1",
+        "AuctionModel.Q84",
+        "N0.Threshold",
+        "N0.price",
+        "N6.normalized",
+        "N6.value"
+      ]
+    },
+    {
+      "id": "AuctionModel.Q74",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ},\n  0 < k →\n    k < n →\n      ∀ {B : ℝ},\n        0 ≤ B →\n          ∀ (A : AuctionQuestion.Profile n → Finset (Fin n)) (p : AuctionQuestion.Profile n → Fin n → ℝ),\n            AuctionQuestion.DSIC A p →\n              AuctionQuestion.Participation A p →\n                (∀ (b : AuctionQuestion.Profile n), AuctionQuestion.Admissible b → (A b).card = k) →\n                  AuctionQuestion.RevenueGuarantee k p → ∃ C, C.A = A",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.mk",
+        "AuctionModel.Q1",
+        "AuctionModel.Q11",
+        "AuctionModel.Q23",
+        "AuctionModel.Q95",
+        "N0.Threshold",
+        "N2.Critical.attained",
+        "N2.Q4",
+        "N2.Q41",
+        "N2.Q56",
+        "N2.Q73",
+        "N2.Q8",
+        "N2.cutoff",
+        "N2.winners"
+      ]
+    },
+    {
+      "id": "AuctionModel.Q84",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : ℝ} {b : AuctionQuestion.Profile n},\n  AuctionModel.Q1 B b → ∀ (i : Fin n), ∀ z ∈ Set.Icc 0 B, AuctionModel.Q1 B (Function.update b i z)",
+      "deps": [
+        "AuctionModel.Q1"
+      ]
+    },
+    {
+      "id": "AuctionModel.Q95",
+      "kind": "def",
+      "statement": "ℝ → (ℝ → Bool) → (ℝ → ℝ) → ℝ",
+      "deps": [
+        "N0.Threshold",
+        "N0.price"
+      ]
+    },
+    {
+      "id": "AuctionModel.strict_profile_theorem",
+      "kind": "theorem",
+      "statement": "AuctionQuestion.DistinctProfileRigidity",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Q14",
+        "N10.Q79"
+      ]
+    },
+    {
+      "id": "N0.Q16",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {B h t u : ℝ} {x y : ℝ → Bool},\n  0 < N →\n    0 < h →\n      B = ↑N * h → N0.Threshold B t x → N0.Threshold B u y → |t - u| ≤ B * (↑(N0.mismatches h N x y).card / ↑N) + h",
+      "deps": [
+        "N0.Q34",
+        "N0.Threshold",
+        "N0.mismatches"
+      ]
+    },
+    {
+      "id": "N0.Q17",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B h t u : ℝ} {x y : ℝ → Bool},\n  0 < h →\n    B = ↑(n + 1) * h →\n      N0.Threshold B t x →\n        N0.Threshold B u y → |t - u| ≤ (B * N1.mean fun j => N0.indicator (x (N0.point h ↑j) ≠ y (N0.point h ↑j))) + h",
+      "deps": [
+        "N0.Q16",
+        "N0.Q25",
+        "N0.Threshold",
+        "N0.indicator",
+        "N0.point",
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N0.Q2",
+      "kind": "def",
+      "statement": "ℝ → ℝ → ℝ → (ℝ → Bool) → ℕ → ℝ",
+      "deps": [
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q21",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (h : ℝ) (x y : ℝ → Bool), (N0.losses h N x).card ≤ (N0.losses h N y).card + (N0.mismatches h N x y).card",
+      "deps": [
+        "N0.losses",
+        "N0.mismatches",
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q22",
+      "kind": "theorem",
+      "statement": "∀ {a t u : ℝ} {x y : ℝ → Bool}, x a = y a → |N0.price t x a - N0.price u y a| ≤ |t - u|",
+      "deps": [
+        "N0.price"
+      ]
+    },
+    {
+      "id": "N0.Q25",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (P : ℕ → Prop) [inst : DecidablePred P],\n  (N1.mean fun j => N0.indicator (P ↑j)) = ↑(Finset.filter P (Finset.range N)).card / ↑N",
+      "deps": [
+        "N0.Q62",
+        "N0.indicator",
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N0.Q28",
+      "kind": "def",
+      "statement": "ℕ → ℝ → ℝ → ℝ → Finset ℕ",
+      "deps": [
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q3",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {h B t : ℝ} {x : ℝ → Bool},\n  0 < h → B = ↑N * h → N0.Threshold B t x → ↑(N0.losses h N x).card * h ≤ t ∧ t ≤ (↑(N0.losses h N x).card + 1) * h",
+      "deps": [
+        "N0.Q6",
+        "N0.Threshold",
+        "N0.Threshold.above",
+        "N0.Threshold.atMost",
+        "N0.Threshold.nonneg",
+        "N0.losses",
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q33",
+      "kind": "theorem",
+      "statement": "∀ {N i : ℕ} {h t B : ℝ} {x : ℝ → Bool},\n  0 < h → B = ↑N * h → N0.Threshold B t x → i < N → (x (N0.point h i) = false ↔ i < (N0.losses h N x).card)",
+      "deps": [
+        "N0.Q61",
+        "N0.Threshold",
+        "N0.losses",
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q34",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {h B t u : ℝ} {x y : ℝ → Bool},\n  0 < h → B = ↑N * h → N0.Threshold B t x → N0.Threshold B u y → |t - u| ≤ h * ↑(N0.mismatches h N x y).card + h",
+      "deps": [
+        "N0.Q21",
+        "N0.Q3",
+        "N0.Threshold",
+        "N0.losses",
+        "N0.mismatches",
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q35",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (h a δ B : ℝ), 0 < N → 0 < h → 0 ≤ δ → B = ↑N * h → ↑(N0.Q28 N h a δ).card / ↑N ≤ 1 / ↑N + 2 * δ / B",
+      "deps": [
+        "N0.Q28",
+        "N0.Q50"
+      ]
+    },
+    {
+      "id": "N0.Q39",
+      "kind": "theorem",
+      "statement": "∀ {B t u a : ℝ} {x y : ℝ → Bool},\n  N0.Threshold B t x → N0.Threshold B u y → |N0.price t x a - N0.price u y a| ≤ |t - u| + B * N0.indicator (x a ≠ y a)",
+      "deps": [
+        "N0.Q22",
+        "N0.Threshold",
+        "N0.Threshold.atMost",
+        "N0.Threshold.nonneg",
+        "N0.indicator",
+        "N0.price"
+      ]
+    },
+    {
+      "id": "N0.Q47",
+      "kind": "theorem",
+      "statement": "∀ {B t u a δ : ℝ} {x y : ℝ → Bool},\n  N0.Threshold B t x → N0.Threshold B u y → 0 ≤ a → a ≤ B → 0 < δ → δ ≤ |a - u| → |t - u| < δ → x a = y a",
+      "deps": [
+        "N0.Threshold",
+        "N0.Threshold.above"
+      ]
+    },
+    {
+      "id": "N0.Q50",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (h a δ : ℝ), 0 < h → 0 ≤ δ → ↑(N0.Q28 N h a δ).card * h ≤ h + 2 * δ",
+      "deps": [
+        "N0.Q28",
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q54",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B h a δ : ℝ},\n  0 < h →\n    0 ≤ δ → B = ↑(n + 1) * h → (N1.mean fun j => N0.indicator (|N0.point h ↑j - a| ≤ δ)) ≤ 1 / (↑n + 1) + 2 * δ / B",
+      "deps": [
+        "N0.Q25",
+        "N0.Q28",
+        "N0.Q35",
+        "N0.indicator",
+        "N0.point",
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N0.Q6",
+      "kind": "theorem",
+      "statement": "∀ {N i : ℕ} {h B : ℝ}, 0 < h → B = ↑N * h → i < N → 0 ≤ N0.point h i ∧ N0.point h i ≤ B",
+      "deps": [
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q61",
+      "kind": "theorem",
+      "statement": "∀ {N i j : ℕ} {h t B : ℝ} {x : ℝ → Bool},\n  0 < h → B = ↑N * h → N0.Threshold B t x → i ≤ j → j < N → x (N0.point h j) = false → x (N0.point h i) = false",
+      "deps": [
+        "N0.Q6",
+        "N0.Threshold",
+        "N0.Threshold.above",
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.Q62",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (f : ℕ → ℝ), (N1.mean fun j => f ↑j) = (∑ i ∈ Finset.range N, f i) / ↑N",
+      "deps": [
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N0.Q67",
+      "kind": "theorem",
+      "statement": "∀ {N : ℕ} {B h t : ℝ} {x : ℝ → Bool},\n  0 < h →\n    B = ↑N * h →\n      N0.Threshold B t x → 0 ≤ ∑ i ∈ Finset.range N, N0.Q2 B h t x i ∧ ∑ i ∈ Finset.range N, N0.Q2 B h t x i ≤ ↑N * h",
+      "deps": [
+        "N0.Q2",
+        "N0.Q3",
+        "N0.Q33",
+        "N0.Threshold",
+        "N0.losses",
+        "N0.point",
+        "N11.Q30"
+      ]
+    },
+    {
+      "id": "N0.Q68",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B h t : ℝ} {x : ℝ → Bool},\n  0 < h →\n    B = ↑(n + 1) * h →\n      N0.Threshold B t x →\n        have v := N1.mean fun j => N0.virtual B x (N0.point h ↑j);\n        have p := N1.mean fun j => N0.price t x (N0.point h ↑j);\n        0 ≤ v - p ∧ v - p ≤ h",
+      "deps": [
+        "N0.Q2",
+        "N0.Q62",
+        "N0.Q67",
+        "N0.Threshold",
+        "N0.point",
+        "N0.price",
+        "N0.virtual",
+        "N1.mean",
+        "N1.sub'"
+      ]
+    },
+    {
+      "id": "N0.Q75",
+      "kind": "theorem",
+      "statement": "∀ {B t u a δ : ℝ} {x y : ℝ → Bool},\n  N0.Threshold B t x →\n    N0.Threshold B u y → 0 ≤ a → a ≤ B → 0 < δ → N0.indicator (x a ≠ y a) ≤ N0.indicator (|a - u| ≤ δ) + |t - u| / δ",
+      "deps": [
+        "N0.Q47",
+        "N0.Threshold",
+        "N0.indicator"
+      ]
+    },
+    {
+      "id": "N0.Threshold",
+      "kind": "other",
+      "statement": "ℝ → ℝ → (ℝ → Bool) → Prop",
+      "deps": [
+        "N0.Threshold.mk"
+      ]
+    },
+    {
+      "id": "N0.Threshold.above",
+      "kind": "theorem",
+      "statement": "∀ {B t : ℝ} {x : ℝ → Bool}, N0.Threshold B t x → ∀ (z : ℝ), 0 ≤ z → z ≤ B → t < z → x z = true",
+      "deps": [
+        "N0.Threshold"
+      ]
+    },
+    {
+      "id": "N0.Threshold.atMost",
+      "kind": "theorem",
+      "statement": "∀ {B t : ℝ} {x : ℝ → Bool}, N0.Threshold B t x → t ≤ B",
+      "deps": [
+        "N0.Threshold"
+      ]
+    },
+    {
+      "id": "N0.Threshold.mk",
+      "kind": "other",
+      "statement": "∀ {B t : ℝ} {x : ℝ → Bool},\n  0 ≤ t →\n    t ≤ B →\n      (∀ (z : ℝ), 0 ≤ z → z ≤ B → z < t → x z = false) →\n        (∀ (z : ℝ), 0 ≤ z → z ≤ B → t < z → x z = true) → N0.Threshold B t x",
+      "deps": [
+        "N0.Threshold"
+      ]
+    },
+    {
+      "id": "N0.Threshold.nonneg",
+      "kind": "theorem",
+      "statement": "∀ {B t : ℝ} {x : ℝ → Bool}, N0.Threshold B t x → 0 ≤ t",
+      "deps": [
+        "N0.Threshold"
+      ]
+    },
+    {
+      "id": "N0.indicator",
+      "kind": "def",
+      "statement": "(P : Prop) → [Decidable P] → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.indicator.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (P P_1 : Prop), P = P_1 → ∀ {inst : Decidable P} [inst_1 : Decidable P_1], N0.indicator P = N0.indicator P_1",
+      "deps": [
+        "N0.indicator"
+      ]
+    },
+    {
+      "id": "N0.losses",
+      "kind": "def",
+      "statement": "ℝ → ℕ → (ℝ → Bool) → Finset ℕ",
+      "deps": [
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.mismatches",
+      "kind": "def",
+      "statement": "ℝ → ℕ → (ℝ → Bool) → (ℝ → Bool) → Finset ℕ",
+      "deps": [
+        "N0.point"
+      ]
+    },
+    {
+      "id": "N0.point",
+      "kind": "def",
+      "statement": "ℝ → ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.price",
+      "kind": "def",
+      "statement": "ℝ → (ℝ → Bool) → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N0.virtual",
+      "kind": "def",
+      "statement": "ℝ → (ℝ → Bool) → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N1.Q81",
+      "kind": "def",
+      "statement": "{ι : Type u_1} → {G : Type u_2} → [DecidableEq ι] → ι → (ι → G) × G ≃ (ι → G) × G",
+      "deps": []
+    },
+    {
+      "id": "N1.Q85",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] (bad near err : Ω → ℝ) (δ : ℝ),\n  (∀ (w : Ω), bad w ≤ near w + δ⁻¹ * err w) → N1.mean bad ≤ N1.mean near + N1.mean err / δ",
+      "deps": [
+        "N1.add'",
+        "N1.mean",
+        "N1.mono",
+        "N1.mul'"
+      ]
+    },
+    {
+      "id": "N1.add'",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] (f g : Ω → ℝ), (N1.mean fun w => f w + g w) = N1.mean f + N1.mean g",
+      "deps": [
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N1.const",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] [Nonempty Ω] (c : ℝ), (N1.mean fun x => c) = c",
+      "deps": [
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N1.mean",
+      "kind": "def",
+      "statement": "{Ω : Type u_1} → [Fintype Ω] → (Ω → ℝ) → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N1.mono",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] {f g : Ω → ℝ}, (∀ (x : Ω), f x ≤ g x) → N1.mean f ≤ N1.mean g",
+      "deps": [
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N1.mul'",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] (C : ℝ) (f : Ω → ℝ), (N1.mean fun w => C * f w) = C * N1.mean f",
+      "deps": [
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N1.resample",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {G : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype G] [Nonempty G] (i : ι)\n  (f : (ι → G) → ℝ), (N1.mean fun w => N1.mean fun a => f (Function.update w i a)) = N1.mean f",
+      "deps": [
+        "N1.Q81",
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N1.sub'",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} [inst : Fintype Ω] (f g : Ω → ℝ), (N1.mean fun w => f w - g w) = N1.mean f - N1.mean g",
+      "deps": [
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N1.sum'",
+      "kind": "theorem",
+      "statement": "∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype Ω] (S : Finset ι) (f : ι → Ω → ℝ),\n  (N1.mean fun w => ∑ i ∈ S, f i w) = ∑ i ∈ S, N1.mean (f i)",
+      "deps": [
+        "N1.mean"
+      ]
+    },
+    {
+      "id": "N10.Q79",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (a : AuctionQuestion.Profile n),\n  0 < B → AuctionModel.Q1 B a → Function.Injective a → C.A a = C.Y a",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.actual",
+        "AuctionModel.Cube.efficient",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.r_update",
+        "AuctionModel.Cube.revenue",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Cube.t_update",
+        "AuctionModel.Q1",
+        "N1.add'",
+        "N1.const",
+        "N1.mean",
+        "N1.mono",
+        "N1.mul'",
+        "N1.sub'",
+        "N3.Vanishes",
+        "N3.add",
+        "N3.faces",
+        "N3.scale",
+        "N4.Q10",
+        "N4.Q20",
+        "N4.Q31",
+        "N4.Q38",
+        "N4.Q40",
+        "N4.Q53",
+        "N4.Q69",
+        "N4.Q78",
+        "N4.bad",
+        "N4.loss",
+        "N4.pay",
+        "N4.virt",
+        "N5.Q52",
+        "N5.flag",
+        "N7.Q5",
+        "N7.Q86",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω",
+        "N8.Q43",
+        "N8.Q59",
+        "N8.Q76"
+      ]
+    },
+    {
+      "id": "N11.DSIC",
+      "kind": "def",
+      "statement": "(ℝ → ℝ) → (ℝ → ℝ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "N11.Q30",
+      "kind": "theorem",
+      "statement": "∀ (L N : ℕ),\n  L ≤ N →\n    ∀ (b h price : ℝ),\n      0 ≤ h →\n        b - h ≤ price →\n          price ≤ b →\n            have v := ∑ i ∈ Finset.range L, (2 * (b + ↑i * h) - (b + (↑L - 1) * h));\n            0 ≤ v - ↑L * price ∧ v - ↑L * price ≤ ↑N * h",
+      "deps": [
+        "N11.Q58"
+      ]
+    },
+    {
+      "id": "N11.Q42",
+      "kind": "theorem",
+      "statement": "∀ (x p : ℝ → ℝ), N11.DSIC x p → ∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → x a = x b → p a = p b",
+      "deps": [
+        "N11.DSIC"
+      ]
+    },
+    {
+      "id": "N11.Q58",
+      "kind": "theorem",
+      "statement": "∀ (L : ℕ) (b h : ℝ), ∑ i ∈ Finset.range L, (2 * (b + ↑i * h) - (b + (↑L - 1) * h)) = ↑L * b",
+      "deps": [
+        "N11.Q94"
+      ]
+    },
+    {
+      "id": "N11.Q70",
+      "kind": "theorem",
+      "statement": "∀ (x p : ℝ → ℝ), N11.DSIC x p → ∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → x a = 0 → x b = 1 → a ≤ p b - p a ∧ p b - p a ≤ b",
+      "deps": [
+        "N11.DSIC"
+      ]
+    },
+    {
+      "id": "N11.Q71",
+      "kind": "theorem",
+      "statement": "∀ (x y cutX cutY h : ℝ), |x - cutX| ≤ h → |y - cutY| ≤ h → |x - y| ≤ |cutX - cutY| + 2 * h",
+      "deps": []
+    },
+    {
+      "id": "N11.Q83",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) (x y b : ι → ℝ) (B : ℝ),\n  ∑ i ∈ s, x i = ∑ i ∈ s, y i → ∑ i ∈ s, (2 * b i - B) * (x i - y i) = -2 * ∑ i ∈ s, b i * (y i - x i)",
+      "deps": []
+    },
+    {
+      "id": "N11.Q88",
+      "kind": "theorem",
+      "statement": "∀ (x p : ℝ → ℝ), N11.DSIC x p → ∀ {a b : ℝ}, 0 ≤ a → a < b → x a ≤ x b",
+      "deps": [
+        "N11.DSIC"
+      ]
+    },
+    {
+      "id": "N11.Q94",
+      "kind": "theorem",
+      "statement": "∀ (L : ℕ), ∑ i ∈ Finset.range L, 2 * ↑i = ↑L * (↑L - 1)",
+      "deps": []
+    },
+    {
+      "id": "N2.Critical",
+      "kind": "other",
+      "statement": "{n : ℕ} → AuctionQuestion.Profile n → Fin n → ℕ → ℝ → Prop",
+      "deps": [
+        "N2.Critical.mk"
+      ]
+    },
+    {
+      "id": "N2.Critical.attained",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {k : ℕ} {t : ℝ}, N2.Critical b i k t → ∃ j, j ≠ i ∧ b j = t",
+      "deps": [
+        "N2.Critical"
+      ]
+    },
+    {
+      "id": "N2.Critical.mk",
+      "kind": "other",
+      "statement": "∀ {n : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {k : ℕ} {t : ℝ},\n  (∃ j, j ≠ i ∧ b j = t) → k ≤ {j | j ≠ i ∧ t ≤ b j}.card → {j | j ≠ i ∧ t < b j}.card < k → N2.Critical b i k t",
+      "deps": [
+        "N2.Critical"
+      ]
+    },
+    {
+      "id": "N2.Critical.strict",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {k : ℕ} {t : ℝ},\n  N2.Critical b i k t → {j | j ≠ i ∧ t < b j}.card < k",
+      "deps": [
+        "N2.Critical"
+      ]
+    },
+    {
+      "id": "N2.Critical.weak",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {k : ℕ} {t : ℝ},\n  N2.Critical b i k t → k ≤ {j | j ≠ i ∧ t ≤ b j}.card",
+      "deps": [
+        "N2.Critical"
+      ]
+    },
+    {
+      "id": "N2.Q29",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} (b : AuctionQuestion.Profile n) (i : Fin n) (z t : ℝ),\n  N2.Critical (Function.update b i z) i k t ↔ N2.Critical b i k t",
+      "deps": [
+        "N2.Critical",
+        "N2.Q9"
+      ]
+    },
+    {
+      "id": "N2.Q4",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} (hk : k ≤ n) (b : AuctionQuestion.Profile n), AuctionQuestion.Top k b (N2.winners hk b)",
+      "deps": [
+        "N2.Q45",
+        "N2.ranking",
+        "N2.winners"
+      ]
+    },
+    {
+      "id": "N2.Q41",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ},\n  0 < k →\n    ∀ (hkn : k < n) (B : ℝ) (b : AuctionQuestion.Profile n),\n      AuctionQuestion.Admissible b →\n        (∀ (j : Fin n), b j ≤ B) →\n          ∀ (i : Fin n), N0.Threshold B (N2.cutoff k b i) fun z => decide (i ∈ N2.winners ⋯ (Function.update b i z))",
+      "deps": [
+        "N0.Threshold",
+        "N0.Threshold.mk",
+        "N2.Critical",
+        "N2.Critical.attained",
+        "N2.Q4",
+        "N2.Q72",
+        "N2.Q8",
+        "N2.Q80",
+        "N2.cutoff",
+        "N2.winners"
+      ]
+    },
+    {
+      "id": "N2.Q45",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} (hk : k ≤ n) (b : AuctionQuestion.Profile n) (i : Fin n),\n  i ∈ N2.winners hk b ↔ ↑((Equiv.symm (N2.ranking b)) i) < k",
+      "deps": [
+        "N2.ranking",
+        "N2.winners"
+      ]
+    },
+    {
+      "id": "N2.Q48",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ},\n  0 < k →\n    k < n → ∀ (b : AuctionQuestion.Profile n), AuctionQuestion.Admissible b → ∀ (i : Fin n), ∃ t, N2.Critical b i k t",
+      "deps": [
+        "N2.Critical",
+        "N2.Critical.mk",
+        "N2.Q4",
+        "N2.winners"
+      ]
+    },
+    {
+      "id": "N2.Q49",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {t u : ℝ}, N2.Critical b i k t → N2.Critical b i k u → t = u",
+      "deps": [
+        "N2.Critical",
+        "N2.Critical.strict",
+        "N2.Critical.weak"
+      ]
+    },
+    {
+      "id": "N2.Q56",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (k : ℕ) (b : AuctionQuestion.Profile n) (i : Fin n) (z : ℝ),\n  N2.cutoff k (Function.update b i z) i = N2.cutoff k b i",
+      "deps": [
+        "N2.Critical",
+        "N2.Q29",
+        "N2.Q49",
+        "N2.Q9",
+        "N2.cutoff"
+      ]
+    },
+    {
+      "id": "N2.Q57",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {b : AuctionQuestion.Profile n} {i j : Fin n} {t : ℝ},\n  N2.Critical b i k t →\n    ∀ (s : Finset (Fin n)), AuctionQuestion.Top k b s → i ∈ s → j ∉ s → (∀ u ∉ s, b u ≤ b j) → t = b j",
+      "deps": [
+        "N2.Critical",
+        "N2.Critical.strict",
+        "N2.Critical.weak"
+      ]
+    },
+    {
+      "id": "N2.Q72",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {t z : ℝ},\n  N2.Critical b i k t → ∀ (s : Finset (Fin n)), AuctionQuestion.Top k (Function.update b i z) s → z < t → i ∉ s",
+      "deps": [
+        "N2.Critical",
+        "N2.Critical.weak"
+      ]
+    },
+    {
+      "id": "N2.Q73",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ},\n  0 < k →\n    ∀ (hkn : k < n) (b : AuctionQuestion.Profile n),\n      AuctionQuestion.Admissible b →\n        ∀ j ∉ N2.winners ⋯ b,\n          (∀ u ∉ N2.winners ⋯ b, b u ≤ b j) → (∑ i, if i ∈ N2.winners ⋯ b then N2.cutoff k b i else 0) = ↑k * b j",
+      "deps": [
+        "N2.Q4",
+        "N2.Q57",
+        "N2.Q8",
+        "N2.cutoff",
+        "N2.winners"
+      ]
+    },
+    {
+      "id": "N2.Q8",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ},\n  0 < k →\n    k < n →\n      ∀ (b : AuctionQuestion.Profile n),\n        AuctionQuestion.Admissible b → ∀ (i : Fin n), N2.Critical b i k (N2.cutoff k b i)",
+      "deps": [
+        "N2.Critical",
+        "N2.Q48",
+        "N2.cutoff"
+      ]
+    },
+    {
+      "id": "N2.Q80",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {t z : ℝ},\n  N2.Critical b i k t → ∀ (s : Finset (Fin n)), AuctionQuestion.Top k (Function.update b i z) s → t < z → i ∈ s",
+      "deps": [
+        "N2.Critical",
+        "N2.Critical.strict"
+      ]
+    },
+    {
+      "id": "N2.Q9",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {b : AuctionQuestion.Profile n} {i : Fin n} {t : ℝ},\n  N2.Critical b i k t → ∀ (z : ℝ), N2.Critical (Function.update b i z) i k t",
+      "deps": [
+        "N2.Critical",
+        "N2.Critical.attained",
+        "N2.Critical.mk",
+        "N2.Critical.strict",
+        "N2.Critical.weak"
+      ]
+    },
+    {
+      "id": "N2.cutoff",
+      "kind": "def",
+      "statement": "{n : ℕ} → ℕ → AuctionQuestion.Profile n → Fin n → ℝ",
+      "deps": [
+        "N2.Critical"
+      ]
+    },
+    {
+      "id": "N2.ranking",
+      "kind": "def",
+      "statement": "{n : ℕ} → AuctionQuestion.Profile n → Equiv.Perm (Fin n)",
+      "deps": []
+    },
+    {
+      "id": "N2.winners",
+      "kind": "def",
+      "statement": "{n k : ℕ} → k ≤ n → AuctionQuestion.Profile n → Finset (Fin n)",
+      "deps": [
+        "N2.ranking"
+      ]
+    },
+    {
+      "id": "N2.winners.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n k k_1 : ℕ} (e_k : k = k_1) (hk : k ≤ n) (b b_1 : AuctionQuestion.Profile n),\n  b = b_1 → N2.winners hk b = N2.winners ⋯ b_1",
+      "deps": [
+        "N2.winners"
+      ]
+    },
+    {
+      "id": "N3.Q0",
+      "kind": "def",
+      "statement": "(ℝ → ℕ → ℝ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "N3.Q19",
+      "kind": "theorem",
+      "statement": "∀ {bad error : ℕ → ℝ} {near : ℝ → ℕ → ℝ},\n  N3.Vanishes error → N3.Q0 near → (∀ δ > 0, ∀ (n : ℕ), bad n ≤ near δ n + error n / δ) → N3.Vanishes bad",
+      "deps": [
+        "N3.Q0",
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N3.Q32",
+      "kind": "theorem",
+      "statement": "N3.Vanishes fun x => 0",
+      "deps": [
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N3.Q96",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) (f : ι → ℕ → ℝ), (∀ i ∈ s, N3.Vanishes (f i)) → N3.Vanishes fun n => ∑ i ∈ s, f i n",
+      "deps": [
+        "N3.Q32",
+        "N3.Vanishes",
+        "N3.add"
+      ]
+    },
+    {
+      "id": "N3.Q97",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : DecidableEq α] (x y : α), (N3.Vanishes fun x_1 => if x = y then 0 else 1) → x = y",
+      "deps": [
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N3.Vanishes",
+      "kind": "def",
+      "statement": "(ℕ → ℝ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "N3.add",
+      "kind": "theorem",
+      "statement": "∀ {f g : ℕ → ℝ}, N3.Vanishes f → N3.Vanishes g → N3.Vanishes fun n => f n + g n",
+      "deps": [
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N3.dominated",
+      "kind": "theorem",
+      "statement": "∀ {f g : ℕ → ℝ}, N3.Vanishes g → (∀ (n : ℕ), f n ≤ g n) → N3.Vanishes f",
+      "deps": [
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N3.faces",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (bad : Finset ι → ℕ → ℝ),\n  (∀ (S : Finset ι), (∀ i ∈ S, N3.Vanishes (bad (S.erase i))) → N3.Vanishes (bad S)) →\n    ∀ (S : Finset ι), N3.Vanishes (bad S)",
+      "deps": [
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N3.scale",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℝ} {C : ℝ}, 0 ≤ C → N3.Vanishes f → N3.Vanishes fun n => C * f n",
+      "deps": [
+        "N3.Q32",
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N4.Q10",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Finset (Fin n) → Fin n → ℕ → ℝ",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.t",
+        "N1.mean",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q13",
+      "kind": "theorem",
+      "statement": "∀ (p : Prop) [inst : Decidable p], N0.indicator p = N5.flag p",
+      "deps": [
+        "N0.indicator",
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N4.Q20",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (a : AuctionQuestion.Profile n),\n  0 < B →\n    AuctionModel.Q1 B a →\n      Function.Injective a →\n        ∀ (S : Finset (Fin n)),\n          (N3.Vanishes fun N => N1.mean fun w => N4.loss C (N7.draw a B S N w)) → N3.Vanishes (N4.bad C a S)",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Q1",
+        "N1.mean",
+        "N3.Vanishes",
+        "N4.Q7",
+        "N4.bad",
+        "N4.loss",
+        "N7.Q26",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q31",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b →\n    ∀ (i : Fin n), |N4.virt B C.A b i - N4.virt B C.Y b i| ≤ B * N5.flag (decide (i ∈ C.A b) ≠ decide (i ∈ C.Y b))",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Q1",
+        "N4.virt",
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N4.Q36",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → C.A b ≠ C.Y b → ∀ {δ : ℝ}, 0 ≤ δ → (∀ (i j : Fin n), i ≠ j → δ ≤ |b i - b j|) → δ ≤ N4.loss C b",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.supply",
+        "AuctionModel.Cube.top",
+        "AuctionModel.Q1",
+        "N4.loss",
+        "N9.gap"
+      ]
+    },
+    {
+      "id": "N4.Q38",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Finset (Fin n) → Fin n → ℕ → ℝ",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "N1.mean",
+        "N5.flag",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q40",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {B : ℝ} (A : AuctionQuestion.Profile n → Finset (Fin n)) (r : AuctionQuestion.Profile n → Fin n → ℝ),\n  (∀ (b : Fin n → ℝ) (i : Fin n) (z : ℝ), r (Function.update b i z) i = r b i) →\n    (∀ (b : AuctionQuestion.Profile n),\n        AuctionModel.Q1 B b → ∀ (i : Fin n), N0.Threshold B (r b i) fun z => decide (i ∈ A (Function.update b i z))) →\n      ∀ (a : AuctionQuestion.Profile n),\n        0 < B →\n          AuctionModel.Q1 B a →\n            ∀ (S : Finset (Fin n)),\n              ∀ i ∉ S,\n                ∀ (N : ℕ),\n                  have E := N1.mean fun w => N4.virt B A (N7.draw a B S N w) i - N4.pay A r (N7.draw a B S N w) i;\n                  0 ≤ E ∧ E ≤ N7.mesh B N",
+      "deps": [
+        "AuctionModel.Q1",
+        "N0.Q68",
+        "N0.Threshold",
+        "N0.point",
+        "N0.price",
+        "N0.virtual",
+        "N1.const",
+        "N1.mean",
+        "N1.mono",
+        "N1.resample",
+        "N1.sub'",
+        "N4.pay",
+        "N4.virt",
+        "N7.Q27",
+        "N7.Q37",
+        "N7.Q46",
+        "N7.Q5",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q44",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b →\n    ∀ {δ : ℝ}, 0 < δ → N5.flag (C.A b ≠ C.Y b) ≤ N5.flag (∃ i j, i ≠ j ∧ |b i - b j| ≤ δ) + N4.loss C b / δ",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Q1",
+        "N4.Q36",
+        "N4.Q77",
+        "N4.loss",
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N4.Q53",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Finset (Fin n) → Fin n → ℕ → ℝ",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.t",
+        "N1.mean",
+        "N4.pay",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q60",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (a : AuctionQuestion.Profile n),\n  0 < B →\n    AuctionModel.Q1 B a →\n      ∀ (S : Finset (Fin n)) (i : Fin n) (N : ℕ), N4.Q10 C a S i N ≤ B * N4.bad C a (S.erase i) N + N7.mesh B N",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.actual",
+        "AuctionModel.Cube.efficient",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Q1",
+        "N0.Q17",
+        "N0.indicator",
+        "N0.point",
+        "N1.add'",
+        "N1.const",
+        "N1.mean",
+        "N1.mono",
+        "N1.mul'",
+        "N1.resample",
+        "N4.Q10",
+        "N4.Q13",
+        "N4.bad",
+        "N5.Q15",
+        "N5.flag",
+        "N7.Q27",
+        "N7.Q37",
+        "N7.Q5",
+        "N7.Q82",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q69",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (a : AuctionQuestion.Profile n),\n  0 < B →\n    AuctionModel.Q1 B a →\n      Function.Injective a →\n        ∀ (S : Finset (Fin n)),\n          ∀ i ∈ S,\n            N3.Vanishes (N4.bad C a (S.erase i)) →\n              N3.Vanishes (N4.Q10 C a S i) ∧ N3.Vanishes (N4.Q38 C a S i) ∧ N3.Vanishes (N4.Q53 C a S i)",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Q1",
+        "N0.point",
+        "N1.Q85",
+        "N1.add'",
+        "N1.mean",
+        "N1.mono",
+        "N1.mul'",
+        "N3.Q19",
+        "N3.Vanishes",
+        "N3.add",
+        "N3.dominated",
+        "N3.scale",
+        "N4.Q10",
+        "N4.Q38",
+        "N4.Q53",
+        "N4.Q60",
+        "N4.Q91",
+        "N4.Q92",
+        "N4.bad",
+        "N4.pay",
+        "N5.Q52",
+        "N5.flag",
+        "N7.Q5",
+        "N7.Q55",
+        "N7.Q64",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q7",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (a : AuctionQuestion.Profile n),\n  0 < B →\n    AuctionModel.Q1 B a →\n      ∀ (S : Finset (Fin n)),\n        (N3.Q0 fun d N => N1.mean fun w => N5.flag (∃ i j, i ≠ j ∧ |N7.draw a B S N w i - N7.draw a B S N w j| ≤ d)) →\n          (N3.Vanishes fun N => N1.mean fun w => N4.loss C (N7.draw a B S N w)) → N3.Vanishes (N4.bad C a S)",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Q1",
+        "N1.add'",
+        "N1.mean",
+        "N1.mono",
+        "N3.Q0",
+        "N3.Q19",
+        "N3.Vanishes",
+        "N4.Q44",
+        "N4.bad",
+        "N4.loss",
+        "N5.flag",
+        "N7.Q5",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.Q77",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n), AuctionModel.Q1 B b → 0 ≤ N4.loss C b",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.supply",
+        "AuctionModel.Cube.top",
+        "AuctionModel.Q1",
+        "N4.loss",
+        "N9.gap"
+      ]
+    },
+    {
+      "id": "N4.Q78",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b → ∑ i, (N4.virt B C.A b i - N4.virt B C.Y b i) = -2 * N4.loss C b",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.supply",
+        "AuctionModel.Cube.top",
+        "AuctionModel.Q1",
+        "N4.loss",
+        "N4.virt"
+      ]
+    },
+    {
+      "id": "N4.Q91",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b →\n    ∀ (i : Fin n) (d : ℝ),\n      0 < d →\n        N5.flag (decide (i ∈ C.A b) ≠ decide (i ∈ C.Y b)) ≤\n          N5.flag (∃ j, j ≠ i ∧ |b i - b j| ≤ d) + d⁻¹ * |C.r b i - C.t b i|",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.actual",
+        "AuctionModel.Cube.efficient",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.rival",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Q1",
+        "N0.Q75",
+        "N0.indicator",
+        "N0.indicator.congr_simp",
+        "N4.Q13",
+        "N5.Q15",
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N4.Q92",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {B : ℝ} (C : AuctionModel.Cube n k B) (b : AuctionQuestion.Profile n),\n  AuctionModel.Q1 B b →\n    ∀ (i : Fin n),\n      |N4.pay C.A C.r b i - N4.pay C.Y C.t b i| ≤\n        |C.r b i - C.t b i| + B * N5.flag (decide (i ∈ C.A b) ≠ decide (i ∈ C.Y b))",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "AuctionModel.Cube.actual",
+        "AuctionModel.Cube.efficient",
+        "AuctionModel.Cube.r",
+        "AuctionModel.Cube.t",
+        "AuctionModel.Q1",
+        "N0.Q39",
+        "N0.indicator",
+        "N0.indicator.congr_simp",
+        "N0.price",
+        "N4.Q13",
+        "N4.pay",
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N4.bad",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → Finset (Fin n) → ℕ → ℝ",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y",
+        "N1.mean",
+        "N5.flag",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N4.loss",
+      "kind": "def",
+      "statement": "{n k : ℕ} → {B : ℝ} → AuctionModel.Cube n k B → AuctionQuestion.Profile n → ℝ",
+      "deps": [
+        "AuctionModel.Cube",
+        "AuctionModel.Cube.A",
+        "AuctionModel.Cube.Y"
+      ]
+    },
+    {
+      "id": "N4.pay",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (AuctionQuestion.Profile n → Finset (Fin n)) →\n    (AuctionQuestion.Profile n → Fin n → ℝ) → AuctionQuestion.Profile n → Fin n → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N4.virt",
+      "kind": "def",
+      "statement": "{n : ℕ} → ℝ → (AuctionQuestion.Profile n → Finset (Fin n)) → AuctionQuestion.Profile n → Fin n → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N5.Q15",
+      "kind": "theorem",
+      "statement": "∀ {p q : Prop}, (p → q) → N5.flag p ≤ N5.flag q",
+      "deps": [
+        "N5.Q24",
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N5.Q24",
+      "kind": "theorem",
+      "statement": "∀ (p : Prop), 0 ≤ N5.flag p",
+      "deps": [
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N5.Q52",
+      "kind": "theorem",
+      "statement": "N3.Vanishes fun n => 1 / (↑n + 1)",
+      "deps": [
+        "N3.Vanishes"
+      ]
+    },
+    {
+      "id": "N5.Q66",
+      "kind": "theorem",
+      "statement": "∀ {f g : ℝ → ℕ → ℝ},\n  N3.Q0 f →\n    N3.Q0 g →\n      (∀ (n : ℕ), Monotone fun d => f d n) → (∀ (n : ℕ), Monotone fun d => g d n) → N3.Q0 fun d n => f d n + g d n",
+      "deps": [
+        "N3.Q0"
+      ]
+    },
+    {
+      "id": "N5.Q87",
+      "kind": "theorem",
+      "statement": "∀ {near : ℝ → ℕ → ℝ} {B : ℝ}, 0 < B → (∀ d > 0, ∀ (n : ℕ), near d n ≤ 1 / (↑n + 1) + 2 * d / B) → N3.Q0 near",
+      "deps": [
+        "N3.Q0",
+        "N5.Q52"
+      ]
+    },
+    {
+      "id": "N5.Q93",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) (p : ι → Prop), N5.flag (∃ i ∈ s, p i) ≤ ∑ i ∈ s, N5.flag (p i)",
+      "deps": [
+        "N5.Q24",
+        "N5.flag"
+      ]
+    },
+    {
+      "id": "N5.antifin",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} (s : Finset ι) (f : ι → ℝ → ℕ → ℝ),\n  (∀ i ∈ s, N3.Q0 (f i)) → (∀ i ∈ s, ∀ (n : ℕ), Monotone fun d => f i d n) → N3.Q0 fun d n => ∑ i ∈ s, f i d n",
+      "deps": [
+        "N3.Q0",
+        "N5.Q66"
+      ]
+    },
+    {
+      "id": "N5.flag",
+      "kind": "def",
+      "statement": "Prop → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N6.normalized",
+      "kind": "theorem",
+      "statement": "∀ {B : ℝ},\n  0 ≤ B →\n    ∀ (x : ℝ → Bool) (p : ℝ → ℝ),\n      (∀ a ∈ Set.Icc 0 B, ∀ b ∈ Set.Icc 0 B, N6.value (x b) a - p b ≤ N6.value (x a) a - p a) →\n        (∀ a ∈ Set.Icc 0 B, p a ≤ N6.value (x a) a) → ∃ t, N0.Threshold B t x ∧ ∀ z ∈ Set.Icc 0 B, p z ≤ N0.price t x z",
+      "deps": [
+        "N0.Threshold",
+        "N0.Threshold.mk",
+        "N0.price",
+        "N6.value"
+      ]
+    },
+    {
+      "id": "N6.value",
+      "kind": "def",
+      "statement": "Bool → ℝ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N7.Q12",
+      "kind": "def",
+      "statement": "{n : ℕ} → AuctionQuestion.Profile n → ℝ → Finset (Fin n) → Fin n → Fin n → ℝ → ℕ → ℝ",
+      "deps": [
+        "N1.mean",
+        "N5.flag",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q18",
+      "kind": "theorem",
+      "statement": "∀ {f g : ℝ → ℕ → ℝ}, (∀ (d : ℝ) (N : ℕ), f d N ≤ g d N) → N3.Q0 g → N3.Q0 f",
+      "deps": [
+        "N3.Q0"
+      ]
+    },
+    {
+      "id": "N7.Q26",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) {B : ℝ},\n  0 < B → Function.Injective a → ∀ (S : Finset (Fin n)), N3.Q0 (N7.Q63 a B S)",
+      "deps": [
+        "N1.mean",
+        "N1.mono",
+        "N1.sum'",
+        "N3.Q0",
+        "N5.Q15",
+        "N5.Q93",
+        "N5.antifin",
+        "N5.flag",
+        "N7.Q12",
+        "N7.Q18",
+        "N7.Q63",
+        "N7.Q89",
+        "N7.Q90",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q27",
+      "kind": "theorem",
+      "statement": "∀ (B : ℝ) (N : ℕ), B = ↑(N + 1) * N7.mesh B N",
+      "deps": [
+        "N7.mesh"
+      ]
+    },
+    {
+      "id": "N7.Q37",
+      "kind": "theorem",
+      "statement": "∀ {B : ℝ}, 0 < B → ∀ (N : ℕ), 0 < N7.mesh B N",
+      "deps": [
+        "N7.mesh"
+      ]
+    },
+    {
+      "id": "N7.Q46",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) (B : ℝ) (S : Finset (Fin n)) (N : ℕ) (w : N7.Ω n N),\n  ∀ i ∉ S,\n    ∀ (j : Fin (N + 1)),\n      N7.draw a B S N (Function.update w i j) = Function.update (N7.draw a B S N w) i (N0.point (N7.mesh B N) ↑j)",
+      "deps": [
+        "N0.point",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q5",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) {B : ℝ},\n  0 < B →\n    (∀ (i : Fin n), a i ∈ Set.Icc 0 B) →\n      ∀ (S : Finset (Fin n)) (N : ℕ) (w : N7.Ω n N) (i : Fin n), N7.draw a B S N w i ∈ Set.Icc 0 B",
+      "deps": [
+        "N0.Q6",
+        "N0.point",
+        "N7.Q27",
+        "N7.Q37",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q55",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) {B : ℝ},\n  0 < B → Function.Injective a → ∀ (S : Finset (Fin n)) (i : Fin n), N3.Q0 (N7.Q64 a B S i)",
+      "deps": [
+        "N0.point",
+        "N1.mono",
+        "N3.Q0",
+        "N5.Q15",
+        "N5.flag",
+        "N7.Q18",
+        "N7.Q26",
+        "N7.Q63",
+        "N7.Q64",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q63",
+      "kind": "def",
+      "statement": "{n : ℕ} → AuctionQuestion.Profile n → ℝ → Finset (Fin n) → ℝ → ℕ → ℝ",
+      "deps": [
+        "N1.mean",
+        "N5.flag",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q64",
+      "kind": "def",
+      "statement": "{n : ℕ} → AuctionQuestion.Profile n → ℝ → Finset (Fin n) → Fin n → ℝ → ℕ → ℝ",
+      "deps": [
+        "N1.mean",
+        "N5.flag",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q65",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) {B : ℝ},\n  0 < B → ∀ (S : Finset (Fin n)) (i j : Fin n), i ≠ j → i ∉ S → N3.Q0 (N7.Q12 a B S i j)",
+      "deps": [
+        "N0.Q54",
+        "N0.indicator",
+        "N0.point",
+        "N1.const",
+        "N1.mean",
+        "N1.mono",
+        "N1.resample",
+        "N3.Q0",
+        "N5.Q87",
+        "N5.flag",
+        "N7.Q12",
+        "N7.Q27",
+        "N7.Q37",
+        "N7.Q46",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q82",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) (B : ℝ) (S : Finset (Fin n)) (N : ℕ) (w : N7.Ω n N) (i : Fin n)\n  (j : Fin (N + 1)),\n  N7.draw a B (S.erase i) N (Function.update w i j) = Function.update (N7.draw a B S N w) i (N0.point (N7.mesh B N) ↑j)",
+      "deps": [
+        "N0.point",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q86",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) (B : ℝ) (N : ℕ) (w : N7.Ω n N), N7.draw a B Finset.univ N w = a",
+      "deps": [
+        "N0.point",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q89",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) (B : ℝ) (S : Finset (Fin n)) (i j : Fin n) (N : ℕ),\n  Monotone fun d => N7.Q12 a B S i j d N",
+      "deps": [
+        "N1.mono",
+        "N5.Q15",
+        "N5.flag",
+        "N7.Q12",
+        "N7.draw",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.Q90",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (a : AuctionQuestion.Profile n) {B : ℝ},\n  0 < B → Function.Injective a → ∀ (S : Finset (Fin n)) (i j : Fin n), i ≠ j → N3.Q0 (N7.Q12 a B S i j)",
+      "deps": [
+        "N0.point",
+        "N1.const",
+        "N1.mean",
+        "N1.mono",
+        "N3.Q0",
+        "N5.flag",
+        "N7.Q12",
+        "N7.Q18",
+        "N7.Q65",
+        "N7.draw",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.draw",
+      "kind": "def",
+      "statement": "{n : ℕ} → AuctionQuestion.Profile n → ℝ → Finset (Fin n) → (N : ℕ) → N7.Ω n N → AuctionQuestion.Profile n",
+      "deps": [
+        "N0.point",
+        "N7.mesh",
+        "N7.Ω"
+      ]
+    },
+    {
+      "id": "N7.mesh",
+      "kind": "def",
+      "statement": "ℝ → ℕ → ℝ",
+      "deps": []
+    },
+    {
+      "id": "N7.Ω",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N8.Q43",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : Fintype ι] (w : ℕ → ℝ) (E : ι → ℕ → ℝ),\n  (∀ (n : ℕ), 2 * w n ≤ ∑ i, E i n) → (∀ (i : ι), N3.Vanishes (E i)) → N3.Vanishes w",
+      "deps": [
+        "N3.Q96",
+        "N3.Vanishes",
+        "N3.dominated",
+        "N3.scale"
+      ]
+    },
+    {
+      "id": "N8.Q59",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} {Ω : Type u_2} [inst : Fintype ι] [inst_1 : Fintype Ω] (payment virtualVal : ι → Ω → ℝ)\n  (welfare : Ω → ℝ) (E : ι → ℝ),\n  (∀ (w : Ω), 0 ≤ ∑ i, payment i w) →\n    (∀ (w : Ω), ∑ i, virtualVal i w = -2 * welfare w) →\n      (∀ (i : ι), N1.mean (payment i) ≤ N1.mean (virtualVal i) + E i) → 2 * N1.mean welfare ≤ ∑ i, E i",
+      "deps": [
+        "N1.mean",
+        "N1.mono",
+        "N1.mul'",
+        "N1.sum'"
+      ]
+    },
+    {
+      "id": "N8.Q76",
+      "kind": "theorem",
+      "statement": "∀ {v₁ v₂ p₁ p₂ pe ve : ℝ}, |p₁ - p₂| ≤ pe → |v₁ - v₂| ≤ ve → p₁ - p₂ ≤ v₁ - v₂ + (pe + ve)",
+      "deps": []
+    },
+    {
+      "id": "N8.Q98",
+      "kind": "theorem",
+      "statement": "∀ {v₁ v₂ p₁ p₂ h : ℝ}, 0 ≤ v₁ - p₁ → v₂ - p₂ ≤ h → p₁ - p₂ ≤ v₁ - v₂ + h",
+      "deps": []
+    },
+    {
+      "id": "N9.gap",
+      "kind": "theorem",
+      "statement": "∀ {ι : Type u_1} [inst : DecidableEq ι] (top actual : Finset ι) (b : ι → ℝ) (δ : ℝ),\n  0 ≤ δ →\n    actual.card = top.card →\n      actual ≠ top → (∀ u ∈ actual \\ top, ∀ v ∈ top \\ actual, b u + δ ≤ b v) → δ ≤ ∑ i ∈ top, b i - ∑ i ∈ actual, b i",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "AuctionQuestion.DistinctProfileRigidity",
+      "deps": [
+        "AuctionModel.strict_profile_theorem"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "AuctionQuestion.Admissible",
+    "AuctionQuestion.DSIC",
+    "AuctionQuestion.DistinctProfileRigidity",
+    "AuctionQuestion.Participation",
+    "AuctionQuestion.Profile",
+    "AuctionQuestion.RevenueGuarantee",
+    "AuctionQuestion.Top",
+    "AuctionQuestion.Utility",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Classical.propDecidable",
+    "CommGroupWithZero",
+    "CommGroupWithZero.toDivisionCommMonoid",
+    "CommGroupWithZero.toGroupWithZero",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toInv",
+    "DivInvMonoid.toMonoid",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.ge",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_le",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.apply_symm_apply",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.toEmbedding",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose.congr_simp",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.castLE",
+    "Fin.castLEEmb",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Finset",
+    "Finset.Icc",
+    "Finset.Nonempty",
+    "Finset.Nonempty.card_pos",
+    "Finset.Nonempty.image",
+    "Finset.card",
+    "Finset.card_empty",
+    "Finset.card_erase_of_mem",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_map",
+    "Finset.card_pos",
+    "Finset.card_range",
+    "Finset.card_sdiff_comm",
+    "Finset.card_union_le",
+    "Finset.decidableEq",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.disjoint_sdiff_inter",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.erase",
+    "Finset.erase_ssubset",
+    "Finset.exists_max_image",
+    "Finset.exists_mem_notMem_of_card_lt_card",
+    "Finset.exists_min_image",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_subset",
+    "Finset.image",
+    "Finset.induction_on",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instUnion",
+    "Finset.inter_comm",
+    "Finset.le_max'",
+    "Finset.map",
+    "Finset.max'",
+    "Finset.max'_mem",
+    "Finset.mem_Icc",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image_of_mem",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_of_mem",
+    "Finset.mem_insert_self",
+    "Finset.mem_map",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_sdiff",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.mul_sum",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.one_le_card._simp_1",
+    "Finset.prod",
+    "Finset.prod_const",
+    "Finset.range",
+    "Finset.sdiff_eq_empty_iff_subset",
+    "Finset.sdiff_union_inter",
+    "Finset.single_le_sum",
+    "Finset.strongInductionOn",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_insert",
+    "Finset.sum_ite_mem",
+    "Finset.sum_le_sum",
+    "Finset.sum_mul",
+    "Finset.sum_nonneg",
+    "Finset.sum_range_add",
+    "Finset.sum_range_succ",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_union",
+    "Finset.univ",
+    "Finset.univ_inter",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_ne_zero",
+    "Fintype.card_pi",
+    "Fintype.sum_equiv",
+    "Fintype.sum_prod_type'",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Embedding",
+    "Function.Embedding.trans",
+    "Function.Injective",
+    "Function.Injective.ne",
+    "Function.comp",
+    "Function.instFunLikeEmbedding",
+    "Function.update",
+    "Function.update_congr",
+    "Function.update_eq_self",
+    "Function.update_idem",
+    "Function.update_of_ne",
+    "Function.update_self",
+    "GE.ge",
+    "GT.gt",
+    "GroupWithZero",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "GroupWithZero.toMulDivCancelClass",
+    "GroupWithZero.toNontrivial",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsReduced",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_eq",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans",
+    "LT.lt.trans_le",
+    "Lattice",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toMax",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_lt_true",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_le_false",
+    "Mathlib.Meta.NormNum.isRat_le_true",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.FieldSimp.NF.atom_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.cons",
+    "Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div",
+    "Mathlib.Tactic.FieldSimp.NF.cons_ne_zero",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg",
+    "Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons",
+    "Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero",
+    "Mathlib.Tactic.FieldSimp.NF.inv_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂",
+    "Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃",
+    "Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval",
+    "Mathlib.Tactic.FieldSimp.NF.one_eq_eval",
+    "Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst",
+    "Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq",
+    "Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul",
+    "Mathlib.Tactic.FieldSimp.subst_add",
+    "Mathlib.Tactic.FieldSimp.zpow'",
+    "Mathlib.Tactic.FieldSimp.zpow'_ofNat",
+    "Mathlib.Tactic.FieldSimp.zpow'_one",
+    "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.add_nonpos",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.le_of_le_of_eq",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.without_one_mul",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_congr",
+    "Mathlib.Tactic.Ring.Common.inv_mul",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Monotone",
+    "Mul",
+    "MulOne.toMul",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.add_sub_of_le",
+    "Nat.ble",
+    "Nat.card_Icc",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_nonneg'",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_sub",
+    "Nat.cast_succ",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMax",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.lt_irrefl",
+    "Nat.lt_of_not_le",
+    "Nat.mul",
+    "Nat.not_le_of_gt",
+    "Nat.one_le_cast._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_le",
+    "Nat.succ",
+    "Nat.succ_le_succ",
+    "Nat.succ_lt_succ",
+    "Nat.succ_pos",
+    "Ne",
+    "Ne.symm",
+    "NeZero.charZero_one",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Nonempty",
+    "Not",
+    "Not.intro",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.instNonempty",
+    "PosMulReflectLE.toPosMulReflectLT",
+    "PosMulStrictMono.toPosMulReflectLE",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.snd",
+    "Real",
+    "Real.commRing",
+    "Real.decidableEq",
+    "Real.decidableLE",
+    "Real.decidableLT",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddCommSemigroup",
+    "Real.instAddGroup",
+    "Real.instAddLeftCancelSemigroup",
+    "Real.instAddMonoid",
+    "Real.instArchimedean",
+    "Real.instCommMonoidWithZero",
+    "Real.instCommSemiring",
+    "Real.instDivInvMonoid",
+    "Real.instDivisionRing",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instInv",
+    "Real.instIsDomain",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMin",
+    "Real.instMonoidWithZero",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNeg",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.lattice",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SDiff.sdiff",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Icc",
+    "Set.Ico",
+    "Set.instMembership",
+    "Set.mem_Icc._simp_1",
+    "SetLike.instMembership",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "Tuple.monotone_sort",
+    "Tuple.sort",
+    "Union.union",
+    "Zero",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_add_le",
+    "abs_le",
+    "abs_lt",
+    "abs_neg",
+    "abs_nonneg",
+    "abs_nonneg._simp_1",
+    "abs_of_nonneg",
+    "abs_of_nonpos",
+    "abs_pos",
+    "abs_sub_comm",
+    "abs_zero",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_div",
+    "add_le_add_left",
+    "add_nonneg",
+    "add_pos_of_pos_of_nonneg",
+    "add_zero",
+    "and_false",
+    "and_imp._simp_1",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "congr_arg",
+    "congr_arg₂",
+    "contravariant_lt_of_covariant_le",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false",
+    "decide_eq_true",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "div_eq_inv_mul",
+    "div_eq_mul_inv",
+    "div_le_div_iff₀",
+    "div_le_div_of_nonneg_right",
+    "div_le_iff₀",
+    "div_lt_iff₀",
+    "div_nonneg",
+    "div_one",
+    "div_pos",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "exists_congr",
+    "exists_nat_gt",
+    "false_and",
+    "false_or",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsBotZeroClass",
+    "instIsCancelMulZero",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "instTransEq",
+    "instTransEq_1",
+    "instTransLE",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_div_iff₀",
+    "le_max_left",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_refl",
+    "le_rfl",
+    "lt_min",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "lt_or_eq_of_le",
+    "min_le_left",
+    "min_le_right",
+    "mt",
+    "mul_comm",
+    "mul_div_assoc",
+    "mul_div_cancel_left₀",
+    "mul_le_mul_of_nonneg_left",
+    "mul_le_mul_of_nonneg_right",
+    "mul_lt_mul_of_pos_right",
+    "mul_neg",
+    "mul_nonneg",
+    "mul_one",
+    "mul_pos",
+    "ne_comm",
+    "ne_of_gt",
+    "neg_eq_zero",
+    "neg_le_neg_iff._simp_1",
+    "neg_neg_of_pos",
+    "neg_sub",
+    "neg_zero",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_le_of_gt",
+    "not_lt._simp_1",
+    "not_lt_of_ge",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_div",
+    "one_mul",
+    "one_ne_zero",
+    "pow_ne_zero",
+    "propext",
+    "rfl",
+    "sub_div",
+    "sub_eq_zero_of_eq",
+    "sub_ne_zero",
+    "sub_nonneg",
+    "sub_nonneg._simp_1",
+    "sub_nonpos",
+    "sub_pos",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "zero_add",
+    "zero_div",
+    "zero_le",
+    "zero_le_one._simp_1",
+    "zero_sub"
+  ]
+}
