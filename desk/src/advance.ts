@@ -18,7 +18,7 @@ export async function ingestProof(db: D1Database, proofId: string): Promise<void
   await db.prepare(`INSERT OR IGNORE INTO proofs (id, status) VALUES (?, 'extracting')`).bind(proofId).run();
 }
 
-/** Called once CI has committed declarations.json: opens the proof and its structure task. */
+/** Called once CI has committed declarations.json: opens the proof, its structure task and its why task. */
 export async function setDeclarations(db: D1Database, proofId: string, sha: string, now: number): Promise<void> {
   const proof = await getProof(db, proofId);
   if (!proof) throw new DeskError('not_found', `proof ${proofId} not found`);
@@ -30,6 +30,8 @@ export async function setDeclarations(db: D1Database, proofId: string, sha: stri
       .prepare(`UPDATE proofs SET declarations_sha = ?, status = CASE WHEN status = 'extracting' THEN 'open' ELSE status END WHERE id = ?`)
       .bind(sha, proofId),
     insertTaskStmt(db, { proofId, type: 'structure' }, now),
+    // Why it matters needs only the problem and the review, not a structure.
+    insertTaskStmt(db, { proofId, type: 'why' }, now),
   ]);
 }
 

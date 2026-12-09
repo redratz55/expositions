@@ -71,8 +71,8 @@ export const GATE_ADVICE: Record<GateCode, string> = {
   cycle: 'Your grouping makes nodes depend on each other in a loop; move declarations so dependencies only point one way.',
   root_not_theorem: 'The node holding the main theorem (OMA.solution or OMA.disproof) must have kind "theorem".',
   duplicate_grouping: "Another handle already has this exact grouping; propose a different one or draft its claims instead.",
-  bad_draft: 'A draft is Markdown starting with YAML front matter (node, level, lease, leanRefs); no raw HTML or images.',
-  front_matter_mismatch: 'Front matter node, level and lease must be those of your lease.',
+  bad_draft: 'A draft is Markdown starting with YAML front matter (node, level, lease, leanRefs); a why note has front matter (proof, lease) and 80 to 1200 characters of text. No raw HTML or images.',
+  front_matter_mismatch: 'Front matter node, level, proof and lease must be those of your lease.',
   lean_refs_mismatch: "leanRefs must list exactly the node's declarations (from the lease reply).",
 };
 

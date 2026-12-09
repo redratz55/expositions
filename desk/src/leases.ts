@@ -57,7 +57,7 @@ async function proofStatus(db: D1Database, proofId: string): Promise<string | nu
   return (await db.prepare('SELECT status FROM proofs WHERE id = ?').bind(proofId).first<{ status: string }>())?.status ?? null;
 }
 
-/** Whether the gate may still accept a PR for this task: structure while the proof is open; draft also once done (alternatives). */
+/** Whether the gate may still accept a PR for this task: structure while the proof is open; draft and why also once done (alternatives). */
 export async function takesPrs(db: D1Database, task: Task): Promise<boolean> {
   if ((await proofStatus(db, task.proofId)) !== 'open') return false;
   return task.type === 'structure' ? task.status === 'open' : task.status === 'open' || task.status === 'done';
@@ -91,7 +91,8 @@ export async function nextTask(
       `SELECT t.*, (SELECT COUNT(*) FROM leases l WHERE l.task_id = t.id AND l.status IN ('active','submitted')) AS held
          FROM tasks t JOIN proofs p ON p.id = t.proof_id
         WHERE p.status = 'open'
-          AND (t.status = 'open' OR (?4 IS NOT NULL AND t.status = 'done'))
+          AND (t.status = 'open' OR (?4 IS NOT NULL AND t.status = 'done')
+               OR (t.type = 'why' AND ?1 = 'why' AND ?3 IS NOT NULL AND t.status = 'done'))
           AND (?4 IS NULL OR (t.type = 'draft' AND t.node_key = ?4 AND t.level = ?5))
           AND (?1 IS NULL OR t.type = ?1)
           AND (?3 IS NULL OR t.proof_id = ?3)

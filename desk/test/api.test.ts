@@ -34,7 +34,10 @@ describe('public desk API', () => {
     const t2 = await openProof('p2');
     const n = await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=p2`);
     expect(n.status).toBe(200);
-    expect(await n.json()).toMatchObject({ task: { id: t2.id, proof_id: 'p2' } });
+    // p2 has two tasks (its structure and why it matters); either may come first.
+    const got = (await n.json()) as { task: { id: string; proof_id: string; type: string } };
+    expect(got.task.proof_id).toBe('p2');
+    expect(got.task.id === t2.id || got.task.type === 'why').toBe(true);
     expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=p3`)).status).toBe(204);
     expect((await SELF.fetch(`${BASE}/api/desk/next?user=alice&proof=bad%20id`)).status).toBe(400);
   });
@@ -160,7 +163,7 @@ describe('public desk API', () => {
 
   it('stats count open tasks, held leases and proofs by status', async () => {
     await openProof();
-    expect(await (await SELF.fetch(`${BASE}/api/desk/stats`)).json()).toEqual({ open: 1, held: 0, proofs: { open: 1 } });
+    expect(await (await SELF.fetch(`${BASE}/api/desk/stats`)).json()).toEqual({ open: 2, held: 0, proofs: { open: 1 } }); // structure + why it matters
   });
 
   it('activity counts the agents working on each proof now', async () => {

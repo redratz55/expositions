@@ -150,3 +150,23 @@ describe('gateOutputs', () => {
     expect(gateOutputs(await evaluatePr({ ...(await structurePr()), prBody: '' }, deps(lease('structure')))).authorHolds).toBe(false);
   });
 });
+
+describe('evaluatePr: why it matters', () => {
+  const WPATH = `content/proofs/p1/why/alice-${L}.md`;
+  const text = 'A plain-language note on why this result matters to people outside the field, in a few sentences.';
+  const note = (fm = `proof: p1\nlease: ${L}`, body = text) => `---\n${fm}\n---\n${body}\n`;
+  const whyPr = (content = note(), path = WPATH) => pr([{ path, status: 'added', content }]);
+  const why = (over: Parameters<typeof lease>[1] = {}) => lease('why', { nodeKey: null, level: null, decls: null, ...over });
+  it('accepts a note at the lease path, also on a done task', async () => {
+    expect(await evaluatePr(whyPr(), deps(why()))).toEqual({ ok: true, errors: [], issues: [] });
+    expect((await evaluatePr(whyPr(), deps(why({ taskStatus: 'done' })))).ok).toBe(true);
+  });
+  it('rejects a note for another proof or lease', async () => {
+    const r = await evaluatePr(whyPr(note(`proof: p2\nlease: ${L}`)), deps(why()));
+    expect(r.issues.map((i) => i.code)).toEqual(['front_matter_mismatch']);
+  });
+  it('rejects a note too short, or at another path', async () => {
+    expect((await evaluatePr(whyPr(note(undefined, 'Too short.')), deps(why()))).issues.map((i) => i.code)).toEqual(['bad_draft']);
+    expect((await evaluatePr(whyPr(note(), `content/proofs/p1/why/bob-${L}.md`), deps(why()))).issues.map((i) => i.code)).toEqual(['wrong_path']);
+  });
+});

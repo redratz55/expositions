@@ -44,6 +44,31 @@ async function run(root: HTMLElement) {
   if (!me || me.status === 401)
     return say(signin === 'failed' ? 'Sign-in did not complete. Try again:' : 'Sign in to compare versions.', signInLink());
   if (!me.ok) return say('The desk is not answering. Try again later.');
+  showWhoami(((await me.json().catch(() => ({}))) as { user?: string }).user ?? '');
+
+  // "Signed in as @you · Sign out": signing out ends the session on the desk, then offers sign-in again.
+  function showWhoami(user: string) {
+    const who = root.querySelector<HTMLElement>('[data-whoami]');
+    if (!who) return;
+    const out = document.createElement('button');
+    out.type = 'button';
+    out.className = 'link-button';
+    out.textContent = 'Sign out';
+    out.addEventListener('click', async () => {
+      out.disabled = true;
+      const r = await fetch(`${desk}/api/auth/logout`, { method: 'POST', credentials: 'include' }).catch(() => null);
+      if (!r || !r.ok) {
+        out.disabled = false;
+        out.textContent = 'Sign out failed; try again';
+        return;
+      }
+      who.hidden = true;
+      show(false);
+      say('You are signed out.', signInLink());
+    });
+    who.replaceChildren(user ? `Signed in as @${user} · ` : 'Signed in · ', out);
+    who.hidden = false;
+  }
 
   const template = (id: string) => document.querySelector<HTMLElement>(`[data-item="${CSS.escape(id)}"]`);
 

@@ -105,8 +105,8 @@ app.get('/api/votes/next', async (c) => {
   const proof = ProofId.safeParse(c.req.query('proof'));
   if (!proof.success) throw new DeskError('bad_request');
   const skip = new Set((c.req.query('skip') ?? '').split(';').filter(Boolean).slice(0, 50));
-  // focus: "s" for the structures only, or a node key for that step's wordings and explanations.
-  const focus = z.union([z.literal('s'), NodeKey]).optional().safeParse(c.req.query('focus'));
+  // focus: "s" for the structures only, "w" for why it matters, or a node key for that step's wordings and explanations.
+  const focus = z.union([z.literal('s'), z.literal('w'), NodeKey]).optional().safeParse(c.req.query('focus'));
   if (!focus.success) throw new DeskError('bad_request');
   const pair = await nextPair(c.env.DB, proof.data, who, skip, focus.data);
   return pair ? c.json(pair) : c.body(null, 204);

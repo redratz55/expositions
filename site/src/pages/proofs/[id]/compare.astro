@@ -10,18 +10,17 @@ import type { ProofView } from '../../../lib/content';
 
 export async function getStaticPaths() {
   return (await proofs())
-    .filter((p) => !p.source.withdrawn && p.structures.some((s) => s.leading))
+    .filter((p) => !p.source.withdrawn && (p.structures.some((s) => s.leading) || (p.why?.all.length ?? 0) >= 2))
     .map((p) => ({ params: { id: p.id }, props: { proof: p } }));
 }
 interface Props { proof: ProofView }
 const { proof } = Astro.props;
 const { id } = proof;
-const lead = proof.structures.find((s) => s.leading)!;
 const live = proof.structures.filter((s) => s.status === 'live');
 
 // The leading structure names each node; a key it does not hold is named by any live structure's wording.
 const titleOf = (key: string) => proof.wordings[key]?.leading.title ?? key;
-const pools: Record<string, string> = { [`s:${id}`]: 'How the proof is organised' };
+const pools: Record<string, string> = { [`s:${id}`]: 'How the proof is organised', [`w:${id}`]: 'Why it matters, in plain language' };
 for (const key of Object.keys(proof.wordings)) pools[`t:${id}:${key}`] = `How “${titleOf(key)}” is stated`;
 for (const [key, levels] of Object.entries(proof.drafts))
   for (const level of Object.keys(levels)) pools[`d:${id}:${key}:${level}`] = `${level === 'summary' ? 'Summary of' : 'Explanation of'} “${titleOf(key)}”`;
@@ -63,6 +62,7 @@ const draftContexts = Object.entries(proof.drafts).flatMap(([key, levels]) => {
   const w = proof.wordings[key]?.leading;
   return w ? Object.keys(levels).map((level) => ({ pool: `d:${id}:${key}:${level}`, kind: w.kind, title: w.title, html: w.statementHtml, lean: w.lean })) : [];
 });
+const whyItems = (proof.why?.all ?? []).map((v) => ({ id: `w:${v.leaseId}`, html: v.html }));
 const draftItems = Object.values(proof.drafts).flatMap((levels) =>
   Object.values(levels).flatMap((d) => d!.all.map((v) => ({ id: `d:${v.leaseId}`, html: v.html }))));
 ---
@@ -74,6 +74,7 @@ const draftItems = Object.values(proof.drafts).flatMap((levels) =>
   </section>
 
   <div class="wrap" style="padding-top:24px;padding-bottom:48px" data-compare data-desk={DESK_URL} data-proof={id} data-pools={JSON.stringify(pools)}>
+    <p class="ui" data-whoami hidden style="margin:0 0 12px;font-size:13px;color:var(--muted)"></p>
     <p class="ui" data-status style="font-size:15px;color:var(--muted)">Loading…</p>
     <h2 class="eyebrow" data-pool hidden></h2>
     <div data-context-slot hidden style="margin:0 0 20px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--card)"></div>
@@ -133,6 +134,7 @@ const draftItems = Object.values(proof.drafts).flatMap((levels) =>
     </section>
   ))}
   {draftItems.map((it) => <div data-item={it.id} hidden><div class="prose" set:html={it.html} /></div>)}
+  {whyItems.map((it) => <div data-item={it.id} hidden><div class="prose" style="font-size:18px" set:html={it.html} /></div>)}
   <script>import '../../../components/Compare.ts';</script>
   <style>
     .outline-hint { margin: 0 0 10px; font-size: 12px; color: var(--muted); }

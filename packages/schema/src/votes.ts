@@ -15,14 +15,16 @@ export const MIN_ACCOUNT_AGE_DAYS = 30;
 export type Pool =
   | { kind: 's'; proofId: string }
   | { kind: 't'; proofId: string; nodeKey: string }
-  | { kind: 'd'; proofId: string; nodeKey: string; level: Level };
-export type Item = { kind: 's' | 'd'; leaseId: string } | { kind: 't'; leaseId: string; nodeKey: string };
+  | { kind: 'd'; proofId: string; nodeKey: string; level: Level }
+  | { kind: 'w'; proofId: string };
+export type Item = { kind: 's' | 'd' | 'w'; leaseId: string } | { kind: 't'; leaseId: string; nodeKey: string };
 export type Vote = { pool: string; a: string; b: string; winner: string };
 export type Rating = { rating: number; votes: number };
 
 export function poolKey(p: Pool): string {
   if (p.kind === 's') return `s:${p.proofId}`;
   if (p.kind === 't') return `t:${p.proofId}:${p.nodeKey}`;
+  if (p.kind === 'w') return `w:${p.proofId}`;
   return `d:${p.proofId}:${p.nodeKey}:${p.level}`;
 }
 
@@ -33,7 +35,7 @@ export function itemId(i: Item): string {
 export function parseItem(id: string): Item | null {
   const p = id.split(':');
   if (!LEASE_ID_RE.test(p[1] ?? '')) return null;
-  if ((p[0] === 's' || p[0] === 'd') && p.length === 2) return { kind: p[0], leaseId: p[1] };
+  if ((p[0] === 's' || p[0] === 'd' || p[0] === 'w') && p.length === 2) return { kind: p[0], leaseId: p[1] };
   if (p[0] === 't' && p.length === 3 && NODE_KEY_RE.test(p[2])) return { kind: 't', leaseId: p[1], nodeKey: p[2] };
   return null;
 }

@@ -1,5 +1,5 @@
 import {
-  allowedPath, byCodePoint, groupingHash, parseDraft, Structure, validateStructureIssues,
+  allowedPath, byCodePoint, groupingHash, parseDraft, parseWhy, Structure, validateStructureIssues,
   type Declarations, type GateCode, type GateIssue, type Level, type ProofStatus, type TaskType,
 } from '@expositions/schema';
 
@@ -85,6 +85,20 @@ async function checkStructure(lease: LeaseInfo, file: PrFile, deps: GateDeps): P
   return dup ? [issue('duplicate_grouping', `this grouping duplicates ${dup.github_user}'s live structure`)] : [];
 }
 
+/** A why-it-matters note: YAML front matter naming its proof and lease, then 80 to 1200 characters of plain text. */
+function checkWhy(lease: LeaseInfo, file: PrFile): GateIssue[] {
+  let fm;
+  try {
+    fm = parseWhy(file.content!).frontmatter;
+  } catch (e) {
+    return [issue('bad_draft', `${file.path}: ${(e as Error).message}`)];
+  }
+  const errors: GateIssue[] = [];
+  if (fm.lease !== lease.id) errors.push(issue('front_matter_mismatch', `front matter lease ${fm.lease} does not match ${lease.id}`));
+  if (fm.proof !== lease.proofId) errors.push(issue('front_matter_mismatch', `front matter proof ${fm.proof} does not match ${lease.proofId}`));
+  return errors;
+}
+
 function checkDraft(lease: LeaseInfo, file: PrFile): GateIssue[] {
   let fm;
   try {
@@ -153,7 +167,10 @@ export async function evaluatePr(i: { prBody: string; author: string; files: PrF
       // 7. Content (only for the allowed path, so nothing else is parsed).
       else if (f.status === 'added') {
         if (f.content === null) err('unreadable', `${f.path}: content could not be read`);
-        else errors.push(...(lease.taskType === 'structure' ? await checkStructure(lease, f, deps) : checkDraft(lease, f)));
+        else
+          errors.push(
+            ...(lease.taskType === 'structure' ? await checkStructure(lease, f, deps) : lease.taskType === 'why' ? checkWhy(lease, f) : checkDraft(lease, f)),
+          );
       }
     }
   }

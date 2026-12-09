@@ -22,10 +22,10 @@ export function normalizeModel(raw: string): string | null {
   return MODEL_RE.test(s) ? s : null;
 }
 
-/** Structure pools count in the structures track; wording and explanation pools in the steps track. */
+/** Structure pools count in the structures track; wording, explanation and why-it-matters pools in the steps track. */
 export function trackOf(pool: string): Track | null {
   if (pool.startsWith('s:')) return 'structures';
-  if (pool.startsWith('t:') || pool.startsWith('d:')) return 'steps';
+  if (pool.startsWith('t:') || pool.startsWith('d:') || pool.startsWith('w:')) return 'steps';
   return null;
 }
 

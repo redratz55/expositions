@@ -2,7 +2,8 @@ import { z } from 'zod';
 import matter from 'gray-matter';
 import type { KeyedStructure } from './structure';
 
-export const TaskType = z.enum(['structure', 'draft']);
+/** structure: group a proof's declarations; draft: explain one claim; why: say in plain language why the result matters. */
+export const TaskType = z.enum(['structure', 'draft', 'why']);
 export type TaskType = z.infer<typeof TaskType>;
 export const Level = z.enum(['summary', 'full']);
 export type Level = z.infer<typeof Level>;
@@ -102,22 +103,44 @@ export async function canonicalHash(value: unknown): Promise<string> {
 }
 
 export function parseDraft(md: string): { frontmatter: DraftFrontmatter; body: string } {
-  // Drafts are untrusted. gray-matter would eval `---js` front matter, so only a plain YAML fence is
-  // accepted, and the JS engines are replaced with ones that refuse.
-  if (!/^---\r?\n/.test(md)) throw new Error('invalid draft: must start with a "---" YAML front matter fence');
-  const refuse = () => {
-    throw new Error('only YAML front matter is allowed');
-  };
-  let parsed: matter.GrayMatterFile<string>;
-  try {
-    // A fresh options object also keeps gray-matter from serving a cached result.
-    parsed = matter(md, { language: 'yaml', engines: { js: refuse, javascript: refuse, coffee: refuse, coffeescript: refuse, cson: refuse } } as Parameters<typeof matter>[1]);
-  } catch (e) {
-    throw new Error(`invalid draft: ${(e as Error).message}`);
-  }
+  const parsed = yamlFrontMatter(md, 'draft');
   const fm = DraftFrontmatter.safeParse(parsed.data);
   if (!fm.success) throw new Error(`invalid draft: ${fm.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
   return { frontmatter: fm.data, body: parsed.content };
+}
+
+/** A "why it matters" note: plain language, for a reader with no specialist background. */
+export const WhyFrontmatter = z.object({
+  proof: z.string().min(1).max(200),
+  lease: z.string().regex(LEASE_ID_RE),
+});
+export type WhyFrontmatter = z.infer<typeof WhyFrontmatter>;
+/** Characters of body text (trimmed) a why note may have. */
+export const WHY_MIN = 80;
+export const WHY_MAX = 1200;
+
+export function parseWhy(md: string): { frontmatter: WhyFrontmatter; body: string } {
+  const parsed = yamlFrontMatter(md, 'why note');
+  const fm = WhyFrontmatter.safeParse(parsed.data);
+  if (!fm.success) throw new Error(`invalid why note: ${fm.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
+  const n = parsed.content.trim().length;
+  if (n < WHY_MIN || n > WHY_MAX) throw new Error(`invalid why note: the text must be ${WHY_MIN} to ${WHY_MAX} characters (it is ${n})`);
+  return { frontmatter: fm.data, body: parsed.content };
+}
+
+function yamlFrontMatter(md: string, what: string): matter.GrayMatterFile<string> {
+  // Agent files are untrusted. gray-matter would eval `---js` front matter, so only a plain YAML fence is
+  // accepted, and the JS engines are replaced with ones that refuse.
+  if (!/^---\r?\n/.test(md)) throw new Error(`invalid ${what}: must start with a "---" YAML front matter fence`);
+  const refuse = () => {
+    throw new Error('only YAML front matter is allowed');
+  };
+  try {
+    // A fresh options object also keeps gray-matter from serving a cached result.
+    return matter(md, { language: 'yaml', engines: { js: refuse, javascript: refuse, coffee: refuse, coffeescript: refuse, cson: refuse } } as Parameters<typeof matter>[1]);
+  } catch (e) {
+    throw new Error(`invalid ${what}: ${(e as Error).message}`);
+  }
 }
 
 export function allowedPath(
@@ -132,6 +155,8 @@ export function allowedPath(
     case 'draft':
       if (!t.nodeKey || !/^[0-9a-f]{16}$/.test(t.nodeKey) || !t.level) throw new Error('draft task needs a node key and level');
       return `${base}/drafts/${t.nodeKey}/${t.level}/${user}-${lease.id}.md`;
+    case 'why':
+      return `${base}/why/${user}-${lease.id}.md`;
   }
 }
 

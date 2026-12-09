@@ -10,15 +10,15 @@ import { DeskError } from './types';
 type Member = { id: string; author: string };
 const DAY_MS = 86_400_000;
 
-/** The proof a pool belongs to: `s:<proof>`, `t:<proof>:<key>` or `d:<proof>:<key>:<level>`. */
+/** The proof a pool belongs to: `s:<proof>`, `t:<proof>:<key>`, `d:<proof>:<key>:<level>` or `w:<proof>`. */
 export function poolProof(pool: string): string | null {
-  const m = /^(?:s:([A-Za-z0-9._-]+)|t:([A-Za-z0-9._-]+):[0-9a-f]{16}|d:([A-Za-z0-9._-]+):[0-9a-f]{16}:(?:full|summary))$/.exec(pool);
-  return m ? (m[1] ?? m[2] ?? m[3]) : null;
+  const m = /^(?:s:([A-Za-z0-9._-]+)|t:([A-Za-z0-9._-]+):[0-9a-f]{16}|d:([A-Za-z0-9._-]+):[0-9a-f]{16}:(?:full|summary)|w:([A-Za-z0-9._-]+))$/.exec(pool);
+  return m ? (m[1] ?? m[2] ?? m[3] ?? m[4]) : null;
 }
 
 /** pool key → its current members, for one proof. */
 export async function proofPools(db: D1Database, proofId: string): Promise<Map<string, Member[]>> {
-  const [structs, nodes, drafts] = await db.batch<Record<string, string>>([
+  const [structs, nodes, drafts, whys] = await db.batch<Record<string, string>>([
     db.prepare(`SELECT lease_id, github_user FROM structures WHERE proof_id = ? AND status = 'live' ORDER BY lease_id`).bind(proofId),
     db
       .prepare(
@@ -32,12 +32,19 @@ export async function proofPools(db: D1Database, proofId: string): Promise<Map<s
           WHERE t.proof_id = ? AND t.type = 'draft' AND l.status = 'completed' ORDER BY l.id`,
       )
       .bind(proofId),
+    db
+      .prepare(
+        `SELECT l.id, l.github_user FROM leases l JOIN tasks t ON t.id = l.task_id
+          WHERE t.proof_id = ? AND t.type = 'why' AND l.status = 'completed' ORDER BY l.id`,
+      )
+      .bind(proofId),
   ]);
   const pools = new Map<string, Member[]>();
   const add = (pool: string, m: Member) => (pools.get(pool) ?? pools.set(pool, []).get(pool)!).push(m);
   for (const r of structs.results) add(`s:${proofId}`, { id: `s:${r.lease_id}`, author: r.github_user });
   for (const r of nodes.results) add(`t:${proofId}:${r.node_key}`, { id: `t:${r.lease_id}:${r.node_key}`, author: r.github_user });
   for (const r of drafts.results) add(`d:${proofId}:${r.node_key}:${r.level}`, { id: `d:${r.id}`, author: r.github_user });
+  for (const r of whys.results) add(`w:${proofId}`, { id: `w:${r.id}`, author: r.github_user });
   return pools;
 }
 
@@ -53,7 +60,7 @@ export async function nextPair(
 ): Promise<{ pool: string; a: string; b: string } | null> {
   const pools = await proofPools(db, proofId);
   const inFocus = (pool: string) =>
-    focus === undefined ? true : focus === 's' ? pool === `s:${proofId}` : pool === `t:${proofId}:${focus}` || pool.startsWith(`d:${proofId}:${focus}:`);
+    focus === undefined ? true : focus === 's' ? pool === `s:${proofId}` : focus === 'w' ? pool === `w:${proofId}` : pool === `t:${proofId}:${focus}` || pool.startsWith(`d:${proofId}:${focus}:`);
   const [counts, mine] = await db.batch<{ pool: string; a: string; b: string; n: number }>([
     db.prepare('SELECT pool, a, b, COUNT(*) AS n FROM votes WHERE proof_id = ? GROUP BY pool, a, b').bind(proofId),
     db.prepare('SELECT pool, a, b, 1 AS n FROM votes WHERE proof_id = ? AND voter_id = ?').bind(proofId, voter.id),
@@ -119,7 +126,10 @@ async function allMembers(db: D1Database): Promise<Set<string>> {
          FROM structure_nodes sn JOIN structures s ON s.lease_id = sn.lease_id WHERE s.status = 'live'
        UNION ALL
        SELECT 'd:' || t.proof_id || ':' || t.node_key || ':' || t.level, 'd:' || l.id
-         FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type = 'draft' AND l.status = 'completed'`,
+         FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type = 'draft' AND l.status = 'completed'
+       UNION ALL
+       SELECT 'w:' || t.proof_id, 'w:' || l.id
+         FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type = 'why' AND l.status = 'completed'`,
     )
     .all<{ pool: string; item: string }>();
   return new Set(rows.results.map((r) => `${r.pool} ${r.item}`));
@@ -159,11 +169,11 @@ export async function deskBoard(db: D1Database, now: number): Promise<DeskBoard>
     .prepare(
       `SELECT s.lease_id AS id, s.github_user AS author, l.model AS model FROM structures s LEFT JOIN leases l ON l.id = s.lease_id
        UNION ALL
-       SELECT l.id, l.github_user, l.model FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type = 'draft'`,
+       SELECT l.id, l.github_user, l.model FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type IN ('draft', 'why')`,
     )
     .all<{ id: string; author: string; model: string | null }>();
   const byLease = new Map(rows.results.map((r) => [r.id, { author: r.author, model: r.model } as Authorship]));
-  // Item ids are "s:<lease>", "t:<lease>:<key>" or "d:<lease>".
+  // Item ids are "s:<lease>", "t:<lease>:<key>", "d:<lease>" or "w:<lease>".
   const of = (item: string) => byLease.get(item.split(':')[1] ?? '') ?? null;
   const versions: Record<string, Rating> = {};
   for (const pool of Object.values(ratings(votes))) Object.assign(versions, pool);

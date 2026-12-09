@@ -4,13 +4,15 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import {
-  byCodePoint, canonicalHash, Declarations, groupingHash, nodeKey, parseDraft, rootNodeId, SourceRecord, Structure,
+  byCodePoint, canonicalHash, Declarations, groupingHash, nodeKey, parseDraft, parseWhy, rootNodeId, SourceRecord, Structure,
   structureDeps, validateStructure, type Level,
 } from '@expositions/schema';
 import { leanLines, parseStatementHeader, proofKind, sourceLabel, type ProofKind } from './browse';
 import { renderMarkdown } from './markdown';
 
 export type DraftView = { author: string; leaseId: string; html: string; leanRefs: string[]; mergedAt: number };
+/** A plain-language note on why the result matters (content/proofs/<id>/why/<user>-<lease>.md). */
+export type WhyView = { author: string; leaseId: string; html: string; mergedAt: number };
 export type StructureStatus = 'live' | 'superseded' | 'duplicate';
 export type StructureView = {
   author: string;
@@ -47,6 +49,8 @@ export type ProofView = {
   drafts: Record<string, Partial<Record<Level, { leading: DraftView; others: number; all: DraftView[] }>>>;
   /** node key → the wording shown (rated leader, else the leading structure's) and every live version. */
   wordings: Record<string, { leading: Wording; all: Wording[] }>;
+  /** Why it matters: the rated leader (else the earliest), how many others, every version in merge order; null if none. */
+  why: { leading: WhyView; others: number; all: WhyView[] } | null;
   /** content/proofs/<id>/verified.json, written by the owner's verify workflow; null if absent or malformed. */
   verified: Verified | null;
   /** What the proof is about, for finding it: from statement.lean's header, the id and the main theorem. */
@@ -243,6 +247,25 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
         (drafts[key] ??= {})[level] = { leading: rated ?? list[0], others: list.length - 1, all: list };
       }
 
+    const whys: WhyView[] = [];
+    const wdir = path.join(pdir, 'why');
+    for (const f of await files(wdir)) {
+      const m = DRAFT_FILE.exec(f);
+      if (!m) continue;
+      let w;
+      try {
+        w = parseWhy(await readFile(path.join(wdir, f), 'utf8'));
+      } catch {
+        continue;
+      }
+      // The path must agree with the front matter (the gate enforces this; be strict anyway).
+      if (w.frontmatter.proof !== id || w.frontmatter.lease !== m[2]) continue;
+      whys.push({ author: m[1], leaseId: m[2], html: await renderMarkdown(w.body), mergedAt: await mergedAt(rel(path.join(wdir, f))) });
+    }
+    whys.sort((a, b) => a.mergedAt - b.mergedAt || byCodePoint(a.leaseId, b.leaseId));
+    const whyLead = whys.find((v) => `w:${v.leaseId}` === leaders[`w:${id}`]) ?? whys[0];
+    const why = whyLead ? { leading: whyLead, others: whys.length - 1, all: whys } : null;
+
     const wordings: ProofView['wordings'] = {};
     const lead = structures.find((s) => s.leading);
     for (const sv of structures.filter((x) => x.status === 'live'))
@@ -271,7 +294,7 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
       fields: Array.isArray(fields) ? fields.filter((x): x is string => typeof x === 'string') : [],
       leanLines: leanLines(original),
     };
-    out.push({ id, source, declarations, structures, drafts, wordings, verified, label });
+    out.push({ id, source, declarations, structures, drafts, wordings, why, verified, label });
   }
   return out;
 }

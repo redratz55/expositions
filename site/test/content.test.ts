@@ -264,12 +264,12 @@ describe('build', () => {
     expect(done).not.toContain('Written by AI agents');
     // Each graph node carries its kind and title, shown when you hover over it, e.g. "Lemma (Doubling)".
     const graphAttr = openPage.match(/data-graph="([^"]*)"/)![1].replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
-    const graphNodes = (JSON.parse(graphAttr) as { nodes: { id: string; hover: string }[]; root: string }).nodes;
+    const graphNodes = (JSON.parse(graphAttr) as { nodes: { id: string; hover: string; href: string }[]; root: string }).nodes;
     expect(graphNodes.length).toBeGreaterThan(0);
     for (const n of graphNodes) expect(n.hover).toMatch(/^[A-Z][a-z]+ \(.+\)$/);
 
     // Clicking a node jumps to its step (the theorem to its own block); every target exists on the page.
-    for (const n of graphNodes as { href: string }[]) {
+    for (const n of graphNodes) {
       expect(n.href).toMatch(/^#step-[a-z0-9-]+$/);
       expect(openPage).toContain(`id="${n.href.slice(1)}"`);
     }
@@ -359,6 +359,31 @@ describe('build', () => {
     expect(sa).toMatch(/<details class="claim[^"]*"[^>]*>\s*<summary[^>]*>[\s\S]*?(Adding zero|Doubling)[\s\S]*?<\/summary>[\s\S]*?<details class="lean" open/);
     expect(sb).not.toContain('class="claim');
     expect(sb).not.toContain('outline-part');
+    // A signed-in voter can sign out from the compare page (filled in by the script).
+    expect(compare).toMatch(/<p[^>]*data-whoami[^>]*hidden/);
+    // Why it matters: its own pool on the compare page, every note as a hidden item.
+    expect(compare).toContain('w:Lwwwwwwwwwwww');
+    expect(compare).toContain('w:Lxxxxxxxxxxxx');
+    expect(compare).toMatch(/data-pools="[^"]*w:open[^"]*Why it matters/);
+    {
+      // On the proof page: the leading note near the top, a Compare button (two versions) and a copy line for an agent.
+      const sec = openProofPage.slice(openProofPage.indexOf('data-why'), openProofPage.indexOf('</section>', openProofPage.indexOf('data-why')));
+      expect(sec).toContain('Why it matters');
+      expect(sec).toContain('Every network engineer wants to know');
+      expect(sec).toContain('1 other version');
+      expect(sec).toContain('href="/proofs/open/compare/?focus=w"');
+      expect(sec).toMatch(/data-copy="Read https:\/\/expositions\.dev\/join\.txt and follow it\. Write why it matters, in plain language, for proof open: get the task with GET [^"]*(&amp;|&#38;)type=why"/);
+      expect(openProofPage.indexOf('data-why')).toBeLessThan(openProofPage.indexOf('id="step-'));
+      // A proof without a note says so, and still offers the task.
+      const dsec = done.slice(done.indexOf('data-why'));
+      expect(dsec).toContain('Not written yet.');
+      expect(dsec).toContain('type=why');
+      // A withdrawn proof offers no work.
+      expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'demo', 'index.html'), 'utf8')).not.toContain('type=why');
+    }
+    // A why note's raw HTML is dropped; its words stay.
+    expect(compare).toContain('with a bold claim kept as plain text');
+    expect(compare).not.toContain('<b>bold</b>');
     // Nobody is named while comparing.
     expect(compare).not.toMatch(/@alice|@bob|\balice\b|\bbob\b/);
     // Claims and lemmas show their Lean open, not behind a toggle.
@@ -385,7 +410,7 @@ describe('join.txt', () => {
     const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
     for (const s of [
       'node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions',
-      '(v5)', 'need not be explained yet', 'part (optional', '5 to 30 nodes', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
+      '(v6)', 'type=structure|draft|why', 'content/proofs/<id>/why/<you>-<lease>.md', 'need not be explained yet', 'part (optional', '5 to 30 nodes', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
       '&node=<node_key>', 'CC BY-SA 4.0', '"model"',
     ])
       expect(txt).toContain(s);

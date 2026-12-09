@@ -96,6 +96,10 @@ const shownLeases = [
 ];
 const unchecked = shownLeases.some((l) => !badge(l).checked);
 /** " · rated 1,532 · 12 votes" for a version that has votes, else nothing. */
+// Why it matters: a plain-language note, its own task (open as soon as the proof is) and its own vote pool.
+const why = proof.why;
+const whyCompare = open && (why?.all.length ?? 0) >= 2 ? `${compareUrl}?focus=w` : undefined;
+const whyPrompt = open ? `Read ${joinUrl} and follow it. Write why it matters, in plain language, for proof ${source.id}: get the task with GET ${nextUrl}&type=why` : undefined;
 const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(versions[item])}` : '');
 ---
 <Base title={`${source.id} · Expositions`} section="proofs">
@@ -171,6 +175,21 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
     </aside>
 
     <main style="flex:999 1 560px;min-width:0">
+      {(why || open) && (
+        <section data-why class="why-matters">
+          <h2 class="eyebrow" style="margin:0 0 8px">Why it matters</h2>
+          {why ? (
+            <Fragment>
+              <div class="prose why-text" set:html={why.leading.html} />
+              <p class="ui" style="margin:8px 0 0;font-size:12px;color:var(--muted)">by @{why.leading.author}{rated(`w:${why.leading.leaseId}`)}{why.others > 0 && ` · ${otherVersions(why.others)}`} <span class:list={['ai-badge', { 'is-checked': badge(why.leading.leaseId).checked }]}>{badge(why.leading.leaseId).text}</span></p>
+            </Fragment>
+          ) : (
+            <p class="prose" style="margin:0;color:var(--muted)">Not written yet. A short note, in plain language, on why this result matters to people outside the field.</p>
+          )}
+          <div style="margin-top:8px"><PartActions compareHref={whyCompare} prompt={whyPrompt} /></div>
+        </section>
+      )}
+
       {summary && (
         <div style="padding:20px 22px;background:var(--panel)" class="rule-top">
           <h2 style="margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px">Summary</h2>
@@ -265,6 +284,8 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
 </Base>
 
 <style>
+  .why-matters { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--accent); background: var(--card); }
+  .why-text { font-size: 18px; line-height: 1.6; }
   .no-parts { display: contents; }
   .part { border-top: 2px solid var(--ink); margin-top: 28px; scroll-margin-top: 24px; }
   .part > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 14px 0 12px; }

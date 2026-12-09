@@ -59,7 +59,7 @@ it('declarations open the proof and its structure task', async () => {
 it('a second declarations call with the same sha is a no-op; a different sha is refused', async () => {
   await openProof();
   await setDeclarations(env.DB, 'p', SHA, 1);
-  expect(await rows(`SELECT id FROM tasks`)).toHaveLength(1);
+  expect(await rows(`SELECT type FROM tasks ORDER BY type`)).toEqual([{ type: 'structure' }, { type: 'why' }]);
   await expect(setDeclarations(env.DB, 'p', 'b'.repeat(64), 1)).rejects.toMatchObject({ code: 'bad_request' });
 });
 

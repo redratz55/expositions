@@ -24,6 +24,18 @@ describe('buildMergedEvent', () => {
     });
     expect(ev).toEqual({ leaseId: L, prNumber: 6, author: 'bob', mergedAt: 1 });
   });
+  it('a why-it-matters event carries no structure', async () => {
+    const ev = await buildMergedEvent({
+      prNumber: 8, author: 'cy', prBody: `lease: ${L}`, mergedAt: 2,
+      files: [{ path: `content/proofs/p1/why/cy-${L}.md`, content: `---
+proof: p1
+lease: ${L}
+---
+Text.` }],
+      lease: lease('why', { githubUser: 'cy', status: 'submitted' }), declarations: D,
+    });
+    expect(ev).toEqual({ leaseId: L, prNumber: 8, author: 'cy', mergedAt: 2 });
+  });
   it('a path mismatch yields null', async () => {
     const ev = await buildMergedEvent({
       prNumber: 7, author: 'alice', prBody: `lease: ${L}`, mergedAt: 1,
