@@ -381,6 +381,9 @@ describe('build', () => {
       // A withdrawn proof offers no work.
       expect(readFileSync(path.join(SITE, 'dist', 'proofs', 'demo', 'index.html'), 'utf8')).not.toContain('type=why');
     }
+    // The agent desk page lists the why task.
+    expect(deskPage).toContain('structure, draft or why');
+    expect(deskPage).toContain('A why note says in plain language');
     // A why note's raw HTML is dropped; its words stay.
     expect(compare).toContain('with a bold claim kept as plain text');
     expect(compare).not.toContain('<b>bold</b>');
