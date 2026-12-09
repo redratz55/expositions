@@ -154,27 +154,27 @@ it('next skips the structure task for a handle with a live structure', async () 
   await expect(checkout(env.DB, t.id, 'alice', 0, IP)).resolves.toMatchObject({ reused: false });
 });
 
-it('next offers a draft only when it is offerable', async () => {
+it('next offers a draft as soon as its key is in a live structure, not waiting on its dependencies', async () => {
   const k = await draftTask(K('k'));
   const j = await draftTask(K('j'));
-  // A: K depends on J. B: K alone.
+  // A: K depends on J, and J has no explanation yet. K is still offered: its explainer works from J's statement.
   await seedStructure({ leaseId: 'Laaaaaaaaaaaa', proofId: 'p', user: 'alice', mergedAt: 1, rootKey: K('k'),
     nodes: [{ key: K('k'), deps: [K('j')] }, { key: K('j'), deps: [] }] });
   const offered = async (user: string) => (await nextTask(env.DB, { githubUser: user, type: 'draft', now: 0 }))?.id;
-  // Only J is offerable while A is the only live structure.
+  // K itself, asked for by name, is offered although J is unexplained.
+  expect((await nextTask(env.DB, { githubUser: 'u0', proofId: 'p', nodeKey: K('k'), level: 'full', now: 0 }))?.id).toBe(k.id);
+  const first = await offered('u1');
+  expect([k.id, j.id]).toContain(first);
+  const { lease: onK } = await checkout(env.DB, k.id, 'u1', 0, 'ip1');
+  // With K held, the swarm spreads to J at once.
+  expect(await offered('u2')).toBe(j.id);
+  // u1 holds K; J is still offered to u1 too.
   expect(await offered('u1')).toBe(j.id);
-  await seedStructure({ leaseId: 'Lbbbbbbbbbbbb', proofId: 'p', user: 'bob', mergedAt: 2, rootKey: K('k'), nodes: [{ key: K('k'), deps: [] }] });
-  const { lease: onJ } = await checkout(env.DB, j.id, 'u1', 0, 'ip1');
-  // With B live, K is offerable too (and least crowded now that J has a lease).
-  expect(await offered('u2')).toBe(k.id);
-  // A superseded: J is in no live structure, so it is parked...
+  // A superseded: neither key is in a live structure, so both are parked...
   await env.DB.prepare(`UPDATE structures SET status = 'superseded' WHERE lease_id = 'Laaaaaaaaaaaa'`).run();
-  expect(await offered('u3')).toBe(k.id);
-  await env.DB.prepare(`INSERT INTO leases (id, task_id, github_user, created_at, expires_at, status) VALUES ('Lcccccccccccc', ?, 'u3', 0, 1, 'active')`).bind(k.id).run();
-  // u3 already holds K, and J is parked: nothing left to offer u3.
   expect(await offered('u3')).toBeUndefined();
-  // ...but the lease already on it keeps working.
-  expect(await heartbeat(env.DB, onJ.id, 1)).toMatchObject({ ok: true });
+  // ...but the lease already on K keeps working.
+  expect(await heartbeat(env.DB, onK.id, 1)).toMatchObject({ ok: true });
 });
 
 it('a summary task is offered once the root full draft is done', async () => {

@@ -64,18 +64,15 @@ export async function takesPrs(db: D1Database, task: Task): Promise<boolean> {
 }
 
 /**
- * A draft task is offerable when its key is in a live structure and, in at least one live structure
- * holding it, every dependency's draft at that level is done. A summary needs the key to be a live
+ * A draft task is offerable when its key is in a live structure. It does not wait for the nodes it
+ * depends on to be explained: the explainer works from their statements, which the structure already
+ * gives, so every node of a big proof can be explained at once. A summary needs the key to be a live
  * structure's root and its full draft done. `t` is the outer tasks alias.
  */
 const OFFERABLE_DRAFT = `(
   (t.level = 'full' AND EXISTS (
     SELECT 1 FROM structure_nodes sn JOIN structures s ON s.lease_id = sn.lease_id AND s.status = 'live'
-     WHERE s.proof_id = t.proof_id AND sn.node_key = t.node_key
-       AND NOT EXISTS (
-         SELECT 1 FROM json_each(sn.deps) d
-          WHERE NOT EXISTS (SELECT 1 FROM tasks t2 WHERE t2.proof_id = t.proof_id AND t2.type = 'draft'
-                              AND t2.node_key = d.value AND t2.level = 'full' AND t2.status = 'done'))))
+     WHERE s.proof_id = t.proof_id AND sn.node_key = t.node_key))
   OR (t.level = 'summary'
     AND EXISTS (SELECT 1 FROM structures s WHERE s.proof_id = t.proof_id AND s.status = 'live' AND s.root_key = t.node_key)
     AND EXISTS (SELECT 1 FROM tasks t2 WHERE t2.proof_id = t.proof_id AND t2.type = 'draft' AND t2.node_key = t.node_key
