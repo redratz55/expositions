@@ -1,0 +1,821 @@
+{
+  "proofId": "mo-507196",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.Goh.Block",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "OMA.Goh.Block.mk"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.card_elems",
+      "kind": "theorem",
+      "statement": "∀ (b : OMA.Goh.Block), b.elems.card = b.size",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Block.hi",
+        "OMA.Goh.Block.lo",
+        "OMA.Goh.Block.pos",
+        "OMA.Goh.Block.size",
+        "OMA.Goh.Block.step"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.elems",
+      "kind": "def",
+      "statement": "OMA.Goh.Block → Finset ℕ",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.hi",
+        "OMA.Goh.Block.lo",
+        "OMA.Goh.Block.step"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.elems_meet",
+      "kind": "theorem",
+      "statement": "∀ (b c : OMA.Goh.Block), (b.meet c).elems = b.elems ∩ c.elems",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Block.hi",
+        "OMA.Goh.Block.lo",
+        "OMA.Goh.Block.meet",
+        "OMA.Goh.Block.mem_elems",
+        "OMA.Goh.Block.mk",
+        "OMA.Goh.Block.pos",
+        "OMA.Goh.Block.step"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.hi",
+      "kind": "def",
+      "statement": "OMA.Goh.Block → ℕ",
+      "deps": [
+        "OMA.Goh.Block"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.lo",
+      "kind": "def",
+      "statement": "OMA.Goh.Block → ℕ",
+      "deps": [
+        "OMA.Goh.Block"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.meet",
+      "kind": "def",
+      "statement": "OMA.Goh.Block → OMA.Goh.Block → OMA.Goh.Block",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.hi",
+        "OMA.Goh.Block.lo",
+        "OMA.Goh.Block.mk",
+        "OMA.Goh.Block.pos",
+        "OMA.Goh.Block.step"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.mem_elems",
+      "kind": "theorem",
+      "statement": "∀ {b : OMA.Goh.Block} {x : ℕ}, x ∈ b.elems ↔ b.lo < x ∧ x ≤ b.hi ∧ b.step ∣ x",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Block.hi",
+        "OMA.Goh.Block.lo",
+        "OMA.Goh.Block.pos",
+        "OMA.Goh.Block.step"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → (step : ℕ) → 0 < step → OMA.Goh.Block",
+      "deps": [
+        "OMA.Goh.Block"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.mk.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ (lo lo_1 : ℕ),\n  lo = lo_1 →\n    ∀ (hi hi_1 : ℕ),\n      hi = hi_1 →\n        ∀ (step step_1 : ℕ) (e_step : step = step_1) (pos : 0 < step),\n          { lo := lo, hi := hi, step := step, pos := pos } = { lo := lo_1, hi := hi_1, step := step_1, pos := ⋯ }",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.mk"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.pos",
+      "kind": "theorem",
+      "statement": "∀ (self : OMA.Goh.Block), 0 < self.step",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.step"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.size",
+      "kind": "def",
+      "statement": "OMA.Goh.Block → ℕ",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.hi",
+        "OMA.Goh.Block.lo",
+        "OMA.Goh.Block.step"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Block.step",
+      "kind": "def",
+      "statement": "OMA.Goh.Block → ℕ",
+      "deps": [
+        "OMA.Goh.Block"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q0",
+      "kind": "def",
+      "statement": "List OMA.Goh.Block → Finset ℕ",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.elems"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q1",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Goh.Q10",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 0 < t → (t • OMA.Goh.Q4 * OMA.Goh.Q4).card = OMA.Goh.Q6 (OMA.Goh.Q8 t)",
+      "deps": [
+        "OMA.Goh.Q0",
+        "OMA.Goh.Q14",
+        "OMA.Goh.Q16",
+        "OMA.Goh.Q2",
+        "OMA.Goh.Q21",
+        "OMA.Goh.Q4",
+        "OMA.Goh.Q5",
+        "OMA.Goh.Q6",
+        "OMA.Goh.Q8"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q11",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Goh.Q12",
+      "kind": "theorem",
+      "statement": "∀ {t a x : ℕ},\n  0 < t → a ∈ OMA.Goh.Q11 → (x ∈ (OMA.Goh.Q19 t a).elems ↔ ∃ k ≤ 9 * t, x = OMA.Goh.Q1 * t + (301 * t + 24 * k) * a)",
+      "deps": [
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Block.hi",
+        "OMA.Goh.Block.lo",
+        "OMA.Goh.Block.mem_elems",
+        "OMA.Goh.Block.step",
+        "OMA.Goh.Q1",
+        "OMA.Goh.Q11",
+        "OMA.Goh.Q19",
+        "OMA.Goh.Q24",
+        "OMA.Goh.Q25"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q13",
+      "kind": "theorem",
+      "statement": "OMA.Goh.Q2 = OMA.Goh.Q5 1",
+      "deps": [
+        "OMA.Goh.Q2",
+        "OMA.Goh.Q5"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q14",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), 0 < t → (OMA.Goh.Q5 t * OMA.Goh.Q2).card = (OMA.Goh.Q0 (OMA.Goh.Q8 t)).card",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Q0",
+        "OMA.Goh.Q1",
+        "OMA.Goh.Q11",
+        "OMA.Goh.Q12",
+        "OMA.Goh.Q18",
+        "OMA.Goh.Q19",
+        "OMA.Goh.Q2",
+        "OMA.Goh.Q3",
+        "OMA.Goh.Q5",
+        "OMA.Goh.Q8",
+        "OMA.Goh.Q9"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q15",
+      "kind": "theorem",
+      "statement": "OMA.Goh.Q6 (OMA.Goh.Q8 924253162587040062998649) = 82576450023294683720152026",
+      "deps": [
+        "OMA.Goh.Q6",
+        "OMA.Goh.Q8"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q16",
+      "kind": "theorem",
+      "statement": "∀ (bs : List OMA.Goh.Block), (OMA.Goh.Q0 bs).card = OMA.Goh.Q6 bs",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.card_elems",
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Block.size",
+        "OMA.Goh.Q0",
+        "OMA.Goh.Q22",
+        "OMA.Goh.Q6",
+        "OMA.Goh.Q7"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q17",
+      "kind": "theorem",
+      "statement": "OMA.Goh.Q6 (OMA.Goh.Q8 924253162587040062998650) = 82576450023294683720152019",
+      "deps": [
+        "OMA.Goh.Q6",
+        "OMA.Goh.Q8"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q18",
+      "kind": "theorem",
+      "statement": "∀ {bs : List OMA.Goh.Block} {x : ℕ}, x ∈ OMA.Goh.Q0 bs ↔ ∃ b ∈ bs, x ∈ b.elems",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Q0"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q19",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.Goh.Block",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.mk",
+        "OMA.Goh.Q1"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q2",
+      "kind": "def",
+      "statement": "Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Goh.Q20",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), t • OMA.Goh.Q4 = Finset.image (⇑(Nat.castRingHom ℝ)) (OMA.Goh.Q5 t)",
+      "deps": [
+        "OMA.Goh.Q2",
+        "OMA.Goh.Q23",
+        "OMA.Goh.Q4",
+        "OMA.Goh.Q5"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q21",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), (t • OMA.Goh.Q4 * OMA.Goh.Q4).card = (OMA.Goh.Q5 t * OMA.Goh.Q2).card",
+      "deps": [
+        "OMA.Goh.Q2",
+        "OMA.Goh.Q20",
+        "OMA.Goh.Q4",
+        "OMA.Goh.Q5"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q22",
+      "kind": "theorem",
+      "statement": "∀ (w : OMA.Goh.Block) (bs : List OMA.Goh.Block), (w.elems ∩ OMA.Goh.Q0 bs).card = OMA.Goh.Q7 w bs",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.card_elems",
+        "OMA.Goh.Block.elems",
+        "OMA.Goh.Block.elems_meet",
+        "OMA.Goh.Block.meet",
+        "OMA.Goh.Block.size",
+        "OMA.Goh.Q0",
+        "OMA.Goh.Q7"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q23",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), t • OMA.Goh.Q2 = OMA.Goh.Q5 t",
+      "deps": [
+        "OMA.Goh.Q13",
+        "OMA.Goh.Q2",
+        "OMA.Goh.Q3",
+        "OMA.Goh.Q5"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q24",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ}, a ∈ OMA.Goh.Q11 → 0 < a",
+      "deps": [
+        "OMA.Goh.Q11"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q25",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ}, a ∈ OMA.Goh.Q11 → 24 * a ∣ OMA.Goh.Q1 + 301 * a",
+      "deps": [
+        "OMA.Goh.Q1",
+        "OMA.Goh.Q11"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q26",
+      "kind": "theorem",
+      "statement": "¬∀ (A B : Finset ℝ), (B * A).card ≤ ((A + B) * A).card",
+      "deps": [
+        "OMA.Goh.refutation"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q3",
+      "kind": "theorem",
+      "statement": "∀ {t y : ℕ}, y ∈ OMA.Goh.Q5 t ↔ ∃ i ≤ 9 * t, 301 * t + 24 * i = y",
+      "deps": [
+        "OMA.Goh.Q5"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q4",
+      "kind": "def",
+      "statement": "Finset ℝ",
+      "deps": [
+        "OMA.Goh.Q2"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q5",
+      "kind": "def",
+      "statement": "ℕ → Finset ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Goh.Q6",
+      "kind": "def",
+      "statement": "List OMA.Goh.Block → ℕ",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.size",
+        "OMA.Goh.Q7"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q7",
+      "kind": "def",
+      "statement": "OMA.Goh.Block → List OMA.Goh.Block → ℕ",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Block.meet",
+        "OMA.Goh.Block.size"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q8",
+      "kind": "def",
+      "statement": "ℕ → List OMA.Goh.Block",
+      "deps": [
+        "OMA.Goh.Block",
+        "OMA.Goh.Q11",
+        "OMA.Goh.Q19"
+      ]
+    },
+    {
+      "id": "OMA.Goh.Q9",
+      "kind": "theorem",
+      "statement": "∀ {a : ℕ}, a ∈ OMA.Goh.Q11 ↔ a ∈ OMA.Goh.Q2",
+      "deps": [
+        "OMA.Goh.Q11",
+        "OMA.Goh.Q2"
+      ]
+    },
+    {
+      "id": "OMA.Goh.refutation",
+      "kind": "theorem",
+      "statement": "¬∀ (A : Finset ℝ) (h : ℕ), 0 < h → (h • A * A).card ≤ ((h + 1) • A * A).card",
+      "deps": [
+        "OMA.Goh.Q10",
+        "OMA.Goh.Q15",
+        "OMA.Goh.Q17",
+        "OMA.Goh.Q4",
+        "OMA.Goh.Q6",
+        "OMA.Goh.Q8"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (A : Finset ℝ) (h : ℕ), 0 < h → (h • A * A).card ≤ ((h + 1) • A * A).card",
+      "deps": [
+        "OMA.Goh.refutation"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "CommMagma.toMul",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Finset",
+    "Finset.Ioc",
+    "Finset.add",
+    "Finset.addCommSemigroup",
+    "Finset.addMonoid",
+    "Finset.card",
+    "Finset.card_image_of_injective",
+    "Finset.card_union_add_card_inter",
+    "Finset.decidableEq",
+    "Finset.ext",
+    "Finset.image",
+    "Finset.image_mul",
+    "Finset.image_nsmul",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.inter_assoc",
+    "Finset.inter_empty",
+    "Finset.inter_union_distrib_left",
+    "Finset.mem_Ioc",
+    "Finset.mem_add",
+    "Finset.mem_image",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_inter",
+    "Finset.mem_inter._simp_1",
+    "Finset.mem_mul",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_union._simp_1",
+    "Finset.mul",
+    "Finset.notMem_empty._simp_1",
+    "Finset.nsmul",
+    "Finset.range",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.min_def",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder",
+    "LinearOrder.toMax",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.instMembership",
+    "List.map",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_map",
+    "List.nil",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.rec",
+    "LocallyFiniteOrder",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toNPow",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_le_add_left",
+    "Nat.add_left_cancel",
+    "Nat.ble",
+    "Nat.card_Ioc",
+    "Nat.cast",
+    "Nat.castRingHom",
+    "Nat.cast_injective",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidable_dvd",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.dvd_sub",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsCancelMulZero",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMax",
+    "Nat.instMulZeroClass",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.lcm",
+    "Nat.lcm_dvd_iff",
+    "Nat.lcm_pos",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_of_add_le_add_left",
+    "Nat.le_of_mul_le_mul_left",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_left_cancel",
+    "Nat.mul_pos",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.zero_lt_one",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "Not",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Real",
+    "Real.decidableEq",
+    "Real.instAdd",
+    "Real.instAddCommSemigroup",
+    "Real.instAddMonoid",
+    "Real.instFloorRing",
+    "Real.instMul",
+    "Real.instRing",
+    "Real.instZero",
+    "Real.linearOrder",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toMax",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "True",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "add_comm",
+    "add_pos'",
+    "and_congr_right_iff._simp_1",
+    "and_iff_right_iff_imp._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dvd_add",
+    "dvd_mul_left",
+    "dvd_mul_of_dvd_right",
+    "dvd_mul_right",
+    "eq_false",
+    "eq_self",
+    "exists_eq_or_imp._simp_1",
+    "exists_false._simp_1",
+    "false_and",
+    "funext",
+    "id",
+    "iff_self",
+    "implies_congr",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "le_max_right",
+    "le_min_iff",
+    "le_of_le_of_eq",
+    "lt_of_lt_of_le",
+    "max_eq_left",
+    "max_lt_iff",
+    "min_le_left",
+    "min_le_right",
+    "mul_comm",
+    "mul_eq_mul_right_iff._simp_1",
+    "mul_pos",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "propext",
+    "rfl",
+    "succ_nsmul",
+    "zero_nsmul"
+  ]
+}
