@@ -3,7 +3,7 @@
  * Pools come from the desk's own records: live structures, their nodes, and merged drafts.
  * Ratings are recomputed from the votes whenever they are read.
  */
-import { board, leaders, MAX_VOTES_PER_DAY, ratings, type Authorship, type Board, type Rating, type Vote } from '@expositions/schema';
+import { board, leaders, MAX_VOTES_PER_DAY, ratesFrom, ratings, type Authorship, type Board, type LeaseOutcome, type Rates, type Rating, type Vote } from '@expositions/schema';
 import type { Voter } from './auth';
 import { DeskError } from './types';
 
@@ -154,7 +154,7 @@ export async function allLeaders(db: D1Database, now: number): Promise<Record<st
 }
 
 export const BOARD_TTL_MS = 5 * 60_000;
-export type DeskBoard = Board & { versions: Record<string, Rating>; leaseModels: Record<string, string> };
+export type DeskBoard = Board & { versions: Record<string, Rating>; leaseModels: Record<string, string>; rates: Rates };
 
 /**
  * Ratings of people and models per track (docs/superpowers/specs/2026-12-08-ratings-design.md), and of
@@ -167,12 +167,12 @@ export async function deskBoard(db: D1Database, now: number): Promise<DeskBoard>
   const votes = await votesWhere(db, '');
   const rows = await db
     .prepare(
-      `SELECT s.lease_id AS id, s.github_user AS author, l.model AS model FROM structures s LEFT JOIN leases l ON l.id = s.lease_id
+      `SELECT s.lease_id AS id, s.github_user AS author, l.model AS model, l.agent AS agent FROM structures s LEFT JOIN leases l ON l.id = s.lease_id
        UNION ALL
-       SELECT l.id, l.github_user, l.model FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type IN ('draft', 'why')`,
+       SELECT l.id, l.github_user, l.model, l.agent FROM leases l JOIN tasks t ON t.id = l.task_id WHERE t.type IN ('draft', 'why')`,
     )
-    .all<{ id: string; author: string; model: string | null }>();
-  const byLease = new Map(rows.results.map((r) => [r.id, { author: r.author, model: r.model } as Authorship]));
+    .all<{ id: string; author: string; model: string | null; agent: string | null }>();
+  const byLease = new Map(rows.results.map((r) => [r.id, { author: r.author, model: r.model, agent: r.agent } as Authorship]));
   // Item ids are "s:<lease>", "t:<lease>:<key>", "d:<lease>" or "w:<lease>".
   const of = (item: string) => byLease.get(item.split(':')[1] ?? '') ?? null;
   const versions: Record<string, Rating> = {};
@@ -180,7 +180,15 @@ export async function deskBoard(db: D1Database, now: number): Promise<DeskBoard>
   // The model each version's lease declared, for the "AI draft" badge, whether or not it has votes.
   const leaseModels: Record<string, string> = {};
   for (const r of rows.results) if (r.model) leaseModels[r.id] = r.model;
-  const value: DeskBoard = { ...board(votes, of), versions, leaseModels };
+  // Model and harness rates (never per person): one row per lease that declared either.
+  const outcomes = await db
+    .prepare(
+      `SELECT t.type AS type, l.status AS status, l.model AS model, l.agent AS agent,
+              (SELECT COUNT(*) FROM gate_results g WHERE g.lease_id = l.id) AS failed
+       FROM leases l JOIN tasks t ON t.id = l.task_id WHERE l.model IS NOT NULL OR l.agent IS NOT NULL`,
+    )
+    .all<LeaseOutcome>();
+  const value: DeskBoard = { ...board(votes, of), versions, leaseModels, rates: ratesFrom(outcomes.results) };
   await db
     .prepare(`INSERT INTO cached (key, value, at) VALUES ('board', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, at = excluded.at`)
     .bind(JSON.stringify(value), now)

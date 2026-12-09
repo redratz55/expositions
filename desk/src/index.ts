@@ -148,12 +148,16 @@ app.get('/api/desk/next', async (c) => {
 });
 
 app.post('/api/desk/checkout', async (c) => {
-  const b = await body(c, z.object({ task_id: z.string().min(1).max(64), github_user: GithubUser, model: z.string().max(200).optional() }));
+  const b = await body(c, z.object({ task_id: z.string().min(1).max(64), github_user: GithubUser, model: z.string().max(200).optional(), agent: z.string().max(200).optional() }));
   // The model the agent says it runs (self-reported), tidied; a name that cannot be tidied is refused.
   const model = b.model === undefined ? null : normalizeModel(b.model);
   if (b.model !== undefined && !model) throw new DeskError('bad_request', 'model: use letters, digits and . _ : / - (at most 64)');
+  // The harness it runs in (e.g. claude-code), tidied and refused the same way.
+  const agent = b.agent === undefined ? null : normalizeModel(b.agent);
+  if (b.agent !== undefined && !agent) throw new DeskError('bad_request', 'agent: use letters, digits and . _ : / - (at most 64)');
   const { lease, reused } = await checkout(c.env.DB, b.task_id, b.github_user, Date.now(), await ipHash(c));
   if (model) await c.env.DB.prepare('UPDATE leases SET model = ? WHERE id = ?').bind(model, lease.id).run();
+  if (agent) await c.env.DB.prepare('UPDATE leases SET agent = ? WHERE id = ?').bind(agent, lease.id).run();
   const full = (await getLease(c.env.DB, lease.id))!;
   const notes = await notesSince(c.env.DB, full.task.proofId, 0);
   return c.json(

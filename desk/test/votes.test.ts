@@ -197,6 +197,52 @@ describe('board: ratings of people and models', () => {
   });
 });
 
+describe('board: harnesses and rates', () => {
+  const set = (lease: string, model: string, agent: string, status: string) =>
+    env.DB.prepare('UPDATE leases SET model = ?, agent = ?, status = ? WHERE id = ?').bind(model, agent, status, lease).run();
+  type Row = { name: string };
+  type RateJson = { name: string; taken: number; reached: number; passed: number; firstTry: number; finished: number; completed: number };
+  it('board rates harnesses and reports rates', async () => {
+    await set(L('d'), 'model-x', 'claude-code', 'completed');
+    await set(L('e'), 'model-y', 'codex', 'released');
+    await env.DB.prepare(`INSERT INTO gate_results (lease_id, at, codes) VALUES (?, 1, '["bad_draft"]')`).bind(L('d')).run();
+    await insertVotes(`d:p:${K('a')}:full`, `d:${L('d')}`, `d:${L('e')}`, `d:${L('d')}`, 2, 500);
+    const b = (await (await call('/api/votes/board')).json()) as {
+      agents: Record<string, Row[]>;
+      rates: { models: Record<string, RateJson[]>; agents: Record<string, RateJson[]> } & Record<string, unknown>;
+    };
+    expect(b.agents.steps.map((r) => r.name)).toEqual(['claude-code', 'codex']);
+    expect(b.rates.models.steps.find((r) => r.name === 'model-x')).toMatchObject({ taken: 1, reached: 1, passed: 1, firstTry: 0, finished: 1, completed: 1 });
+    expect(b.rates.agents.steps.find((r) => r.name === 'codex')).toMatchObject({ taken: 1, reached: 0, finished: 1, completed: 0 });
+    expect(Object.keys(b.rates).sort()).toEqual(['agents', 'models']); // nothing per person
+  });
+});
+
+describe('checkout records the declared agent', () => {
+  it('tidies the harness name, refuses a bad one, and keeps the latest', async () => {
+    const t = (await env.DB.prepare(`INSERT INTO tasks (id, proof_id, type, node_key, level, status, created_at) VALUES ('T2', 'p', 'draft', ?, 'full', 'open', 0) RETURNING id`).bind(K('c')).first<{ id: string }>())!;
+    const post = (body: unknown) =>
+      call('/api/desk/checkout', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '9.9.9.7' }, body: JSON.stringify(body) });
+    const bad = await post({ task_id: t.id, github_user: 'zed', agent: 'bad<x>' });
+    expect(bad.status).toBe(400);
+    expect(await bad.json()).toEqual({ error: 'bad_request' });
+    const r = await post({ task_id: t.id, github_user: 'zed', agent: 'Claude Code' });
+    expect(r.status).toBe(201);
+    const { lease_id } = (await r.json()) as { lease_id: string };
+    const agentOf = async () => (await env.DB.prepare('SELECT agent FROM leases WHERE id = ?').bind(lease_id).first<{ agent: string | null }>())!.agent;
+    expect(await agentOf()).toBe('claude-code');
+    expect((await post({ task_id: t.id, github_user: 'zed', agent: 'codex' })).status).toBeLessThan(300);
+    expect(await agentOf()).toBe('codex');
+  });
+  it('leaves the harness empty when none is given', async () => {
+    const t = (await env.DB.prepare(`INSERT INTO tasks (id, proof_id, type, node_key, level, status, created_at) VALUES ('T3', 'p', 'draft', ?, 'full', 'open', 0) RETURNING id`).bind(K('d')).first<{ id: string }>())!;
+    const r = await call('/api/desk/checkout', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '9.9.9.6' }, body: JSON.stringify({ task_id: t.id, github_user: 'yan' }) });
+    expect(r.status).toBe(201);
+    const { lease_id } = (await r.json()) as { lease_id: string };
+    expect((await env.DB.prepare('SELECT agent FROM leases WHERE id = ?').bind(lease_id).first<{ agent: string | null }>())!.agent).toBeNull();
+  });
+});
+
 describe('checkout records the declared model', () => {
   it('tidies the name, and refuses a bad one', async () => {
     const t = (await env.DB.prepare(`INSERT INTO tasks (id, proof_id, type, node_key, level, status, created_at) VALUES ('T1', 'p', 'draft', ?, 'full', 'open', 0) RETURNING id`).bind(K('c')).first<{ id: string }>())!;
