@@ -1,0 +1,1650 @@
+{
+  "proofId": "oeis-a039825",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A039825Euler.Series",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.A039825Euler.asSeries",
+      "kind": "def",
+      "statement": "Polynomial ℤ →ₐ[ℤ] OMA.A039825Euler.Series",
+      "deps": [
+        "OMA.A039825Euler.Series"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.asSeries_X",
+      "kind": "theorem",
+      "statement": "OMA.A039825Euler.asSeries Polynomial.X = PowerSeries.X",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.asSeries"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.coeffAt_eq_euler_product",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  have P := ∏ j ∈ Finset.range (m + 2), (1 - PowerSeries.X ^ (2 * (j + 1)));\n  have Q := ∏ j ∈ Finset.range (m + 2), (1 - PowerSeries.X ^ (2 * j + 1));\n  ↑(OMA.S_oeis_a039825.coeffAt (m + 2)) = (PowerSeries.coeff (2 * m + 1)) ((1 - PowerSeries.X) * (P * Q⁻¹))",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.coeffAt_eq_sum",
+        "OMA.A039825Euler.eulerTerm",
+        "OMA.A039825Euler.euler_sum_eq_original",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.finiteSum",
+        "OMA.A039825Euler.finiteSum_three_eq_product_mod",
+        "OMA.A039825Euler.oddProduct",
+        "OMA.A039825Euler.originalTerm"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.coeffAt_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), ↑(OMA.S_oeis_a039825.coeffAt (m + 2)) = ∑ n ∈ Finset.Icc 1 (m + 2), OMA.A039825Euler.originalTerm m n",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.asSeries",
+        "OMA.A039825Euler.asSeries_X",
+        "OMA.A039825Euler.coeff_asSeries",
+        "OMA.A039825Euler.originalTerm"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.coeff_asSeries",
+      "kind": "theorem",
+      "statement": "∀ (f : Polynomial ℤ) (i : ℕ), (PowerSeries.coeff i) (OMA.A039825Euler.asSeries f) = ↑(f.coeff i)",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.asSeries"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.const_evenProduct",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), PowerSeries.constantCoeff (OMA.A039825Euler.evenProduct n) = 1",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.const_one_factor",
+        "OMA.A039825Euler.evenProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.const_oddProduct",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), PowerSeries.constantCoeff (OMA.A039825Euler.oddProduct n) = 1",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.const_one_factor",
+        "OMA.A039825Euler.oddProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.const_one_factor",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 0 < n → PowerSeries.constantCoeff (1 - PowerSeries.X ^ n) = 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.A039825Euler.eulerTerm",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℚ",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.evenProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.eulerTerm_eq_zero",
+      "kind": "theorem",
+      "statement": "∀ {m r : ℕ}, ¬(r % 2 = 1 ∧ 3 * r ≤ 2 * m + 1) → OMA.A039825Euler.eulerTerm m r = 0",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.eulerTerm",
+        "OMA.A039825Euler.eulerTerm_expand",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.tailProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.eulerTerm_expand",
+      "kind": "theorem",
+      "statement": "∀ {m r : ℕ},\n  r ≤ m + 2 →\n    OMA.A039825Euler.eulerTerm m r =\n      (PowerSeries.coeff (2 * m + 1))\n        (PowerSeries.X ^ (3 * r) * (PowerSeries.expand 2 ⋯) (OMA.A039825Euler.tailProduct r (m + 2)))",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.eulerTerm",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.evenProduct_mul_inv",
+        "OMA.A039825Euler.tailProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.euler_sum_eq_original",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  ∑ r ∈ Finset.range (2 * m + 2), OMA.A039825Euler.eulerTerm m r =\n    ∑ n ∈ Finset.Icc 1 (m + 2), OMA.A039825Euler.originalTerm m n",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.eulerTerm",
+        "OMA.A039825Euler.eulerTerm_eq_zero",
+        "OMA.A039825Euler.originalTerm",
+        "OMA.A039825Euler.originalTerm_eq",
+        "OMA.A039825Euler.tailProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.evenProduct",
+      "kind": "def",
+      "statement": "ℕ → OMA.A039825Euler.Series",
+      "deps": [
+        "OMA.A039825Euler.Series"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.evenProduct_mul_inv",
+      "kind": "theorem",
+      "statement": "∀ {r N : ℕ},\n  r ≤ N →\n    OMA.A039825Euler.evenProduct N * (OMA.A039825Euler.evenProduct r)⁻¹ =\n      (PowerSeries.expand 2 ⋯) (OMA.A039825Euler.tailProduct r N)",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.const_evenProduct",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.tailProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.finiteSum",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.A039825Euler.Series",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.evenProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.finiteSum_eq_inv_mod",
+      "kind": "theorem",
+      "statement": "∀ {k L : ℕ},\n  L + 1 ≤ 2 * k + 1 → PowerSeries.X ^ (L + 1) ∣ OMA.A039825Euler.finiteSum 1 L - (OMA.A039825Euler.oddProduct k)⁻¹",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.const_oddProduct",
+        "OMA.A039825Euler.finiteSum",
+        "OMA.A039825Euler.finiteSum_sub_one_dvd",
+        "OMA.A039825Euler.oddProduct",
+        "OMA.A039825Euler.oddProduct_times_finiteSum"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.finiteSum_sub_one_dvd",
+      "kind": "theorem",
+      "statement": "∀ {a L : ℕ}, L + 1 ≤ a → PowerSeries.X ^ (L + 1) ∣ OMA.A039825Euler.finiteSum a L - 1",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.finiteSum",
+        "OMA.A039825Euler.power_dvd_term"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.finiteSum_succ",
+      "kind": "theorem",
+      "statement": "∀ (a L : ℕ),\n  OMA.A039825Euler.finiteSum a (L + 1) =\n    OMA.A039825Euler.finiteSum a L + PowerSeries.X ^ (a * (L + 1)) * (OMA.A039825Euler.evenProduct (L + 1))⁻¹",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.finiteSum"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.finiteSum_three_eq_product_mod",
+      "kind": "theorem",
+      "statement": "∀ {k L : ℕ},\n  L + 1 ≤ 2 * k + 1 →\n    PowerSeries.X ^ (L + 1) ∣ (1 - PowerSeries.X) * (OMA.A039825Euler.oddProduct k)⁻¹ - OMA.A039825Euler.finiteSum 3 L",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.finiteSum",
+        "OMA.A039825Euler.finiteSum_eq_inv_mod",
+        "OMA.A039825Euler.finite_euler_step_dvd",
+        "OMA.A039825Euler.oddProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.finite_euler_step",
+      "kind": "theorem",
+      "statement": "∀ (a L : ℕ),\n  (1 - PowerSeries.X ^ a) * OMA.A039825Euler.finiteSum a L =\n    OMA.A039825Euler.finiteSum (a + 2) L - PowerSeries.X ^ (a * (L + 1)) * (OMA.A039825Euler.evenProduct L)⁻¹",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.finiteSum",
+        "OMA.A039825Euler.finiteSum_succ",
+        "OMA.A039825Euler.inverse_step"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.finite_euler_step_dvd",
+      "kind": "theorem",
+      "statement": "∀ {a L : ℕ},\n  0 < a →\n    PowerSeries.X ^ (L + 1) ∣\n      (1 - PowerSeries.X ^ a) * OMA.A039825Euler.finiteSum a L - OMA.A039825Euler.finiteSum (a + 2) L",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.evenProduct",
+        "OMA.A039825Euler.finiteSum",
+        "OMA.A039825Euler.finite_euler_step",
+        "OMA.A039825Euler.power_dvd_term"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.inverse_step",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (OMA.A039825Euler.evenProduct n)⁻¹ = (1 - PowerSeries.X ^ (2 * (n + 1))) * (OMA.A039825Euler.evenProduct (n + 1))⁻¹",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.const_evenProduct",
+        "OMA.A039825Euler.evenProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.oddProduct",
+      "kind": "def",
+      "statement": "ℕ → OMA.A039825Euler.Series",
+      "deps": [
+        "OMA.A039825Euler.Series"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.oddProduct_times_finiteSum",
+      "kind": "theorem",
+      "statement": "∀ (k L : ℕ),\n  PowerSeries.X ^ (L + 1) ∣\n    OMA.A039825Euler.oddProduct k * OMA.A039825Euler.finiteSum 1 L - OMA.A039825Euler.finiteSum (2 * k + 1) L",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.finiteSum",
+        "OMA.A039825Euler.finite_euler_step_dvd",
+        "OMA.A039825Euler.oddProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.originalTerm",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℚ",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.tailProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.originalTerm_eq",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ), 1 ≤ n → 3 * n ≤ m + 2 → OMA.A039825Euler.originalTerm m n = OMA.A039825Euler.eulerTerm m (2 * n - 1)",
+      "deps": [
+        "OMA.A039825Euler.Series",
+        "OMA.A039825Euler.eulerTerm",
+        "OMA.A039825Euler.eulerTerm_expand",
+        "OMA.A039825Euler.originalTerm",
+        "OMA.A039825Euler.tailProduct"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.power_dvd_term",
+      "kind": "theorem",
+      "statement": "∀ {d e : ℕ}, d ≤ e → ∀ (f : OMA.A039825Euler.Series), PowerSeries.X ^ d ∣ PowerSeries.X ^ e * f",
+      "deps": [
+        "OMA.A039825Euler.Series"
+      ]
+    },
+    {
+      "id": "OMA.A039825Euler.tailProduct",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.A039825Euler.Series",
+      "deps": [
+        "OMA.A039825Euler.Series"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussConclusion.coeff_gaussian_term",
+      "kind": "theorem",
+      "statement": "∀ {i n k : ℕ},\n  2 * i ≤ n →\n    k ≤ 2 * n →\n      (PowerSeries.coeff i)\n          (PowerSeries.X ^ OMA.A039825GaussExponent.triangular (OMA.A039825GaussExponent.index n k) *\n            (OeisA039825GaussFinite.gaussian (PowerSeries.X ^ 4) (2 * n) k * OeisA039825GaussFinite.quarticProd n)) =\n        if OMA.A039825GaussExponent.triangular (OMA.A039825GaussExponent.index n k) = i then 1 else 0",
+      "deps": [
+        "OMA.A039825GaussExponent.central_of_small",
+        "OMA.A039825GaussExponent.index",
+        "OMA.A039825GaussExponent.triangular",
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.agree_gaussian_mul_quartic",
+        "OeisA039825GaussFinite.gaussian",
+        "OeisA039825GaussFinite.quarticProd"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussConclusion.coeff_product_eq_triangle",
+      "kind": "theorem",
+      "statement": "∀ (m i : ℕ),\n  i ≤ 2 * m →\n    have P := ∏ j ∈ Finset.range m, (1 - PowerSeries.X ^ (2 * (j + 1)));\n    have Q := ∏ j ∈ Finset.range m, (1 - PowerSeries.X ^ (2 * j + 1));\n    (PowerSeries.coeff i) (P * Q⁻¹) = if ∃ j, j * (j + 1) / 2 = i then 1 else 0",
+      "deps": [
+        "OMA.A039825GaussConclusion.coeff_gaussian_term",
+        "OMA.A039825GaussConclusion.sum_triangle_indicators",
+        "OMA.A039825GaussExponent.centered_exponent",
+        "OMA.A039825GaussExponent.index",
+        "OMA.A039825GaussExponent.triangular",
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Agree.symm",
+        "OeisA039825GaussFinite.Agree.trans",
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.agree_even_odd_ratio",
+        "OeisA039825GaussFinite.agree_ratio_centeredProduct",
+        "OeisA039825GaussFinite.centeredProduct",
+        "OeisA039825GaussFinite.centeredProduct_eq_sum",
+        "OeisA039825GaussFinite.evenProd",
+        "OeisA039825GaussFinite.gaussian",
+        "OeisA039825GaussFinite.oddProd",
+        "OeisA039825GaussFinite.quarticProd"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussConclusion.sum_triangle_indicators",
+      "kind": "theorem",
+      "statement": "∀ {i n : ℕ},\n  i ≤ n →\n    (∑ k ∈ Finset.range (2 * n + 1),\n        if OMA.A039825GaussExponent.triangular (OMA.A039825GaussExponent.index n k) = i then 1 else 0) =\n      if ∃ j, OMA.A039825GaussExponent.triangular j = i then 1 else 0",
+      "deps": [
+        "OMA.A039825GaussExponent.index",
+        "OMA.A039825GaussExponent.index_injective",
+        "OMA.A039825GaussExponent.index_surj_small",
+        "OMA.A039825GaussExponent.le_triangular",
+        "OMA.A039825GaussExponent.triangular",
+        "OMA.A039825GaussExponent.triangular_strictMono"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.centered_exponent",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ),\n  0 < n →\n    k ≤ 2 * n →\n      have l := if k ≤ n then 2 * (n - k) else 2 * (k - n) - 1;\n      (4 * n - 1) * (2 * n - k) + 4 * (k * (k - 1) / 2) = (4 * n - 1) * n + 4 * (n * (n - 1) / 2) + l * (l + 1) / 2",
+      "deps": [
+        "OMA.A039825GaussExponent.twice_staircase",
+        "OMA.A039825GaussExponent.twice_triangle"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.central_of_small",
+      "kind": "theorem",
+      "statement": "∀ {d n k : ℕ},\n  2 * d ≤ n → OMA.A039825GaussExponent.triangular (OMA.A039825GaussExponent.index n k) ≤ d → d ≤ k ∧ d ≤ 2 * n - k",
+      "deps": [
+        "OMA.A039825GaussExponent.index",
+        "OMA.A039825GaussExponent.le_triangular",
+        "OMA.A039825GaussExponent.triangular"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.index",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A039825GaussExponent.index_injective",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Function.Injective (OMA.A039825GaussExponent.index n)",
+      "deps": [
+        "OMA.A039825GaussExponent.index"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.index_surj_small",
+      "kind": "theorem",
+      "statement": "∀ {n j : ℕ}, j ≤ n → ∃ k ≤ 2 * n, OMA.A039825GaussExponent.index n k = j",
+      "deps": [
+        "OMA.A039825GaussExponent.index"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.le_triangular",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), j ≤ OMA.A039825GaussExponent.triangular j",
+      "deps": [
+        "OMA.A039825GaussExponent.triangular"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.triangular",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A039825GaussExponent.triangular_strictMono",
+      "kind": "theorem",
+      "statement": "StrictMono OMA.A039825GaussExponent.triangular",
+      "deps": [
+        "OMA.A039825GaussExponent.triangular"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.twice_staircase",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), 2 * ↑(j * (j - 1) / 2) = ↑j * (↑j - 1)",
+      "deps": [
+        "OMA.A039825GaussExponent.twice_triangle"
+      ]
+    },
+    {
+      "id": "OMA.A039825GaussExponent.twice_triangle",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), 2 * ↑(j * (j + 1) / 2) = ↑j * (↑j + 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.H1",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.H2",
+      "kind": "def",
+      "statement": "Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.exponent_iff_adjacent",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  0 < m →\n    ((∃ n, 2 ≤ n ∧ OMA.S_oeis_a039825.a n = m + 2) ↔ (∃ n, n * (n + 1) / 2 = 2 * m + 1) ∨ ∃ n, n * (n + 1) / 2 = 2 * m)",
+      "deps": [
+        "OMA.R_oeis_a039825_R1.exponent_of_triangle"
+      ]
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.exponent_of_triangle",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a039825.a n = (n * (n + 1) / 2 + 4) / 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.main",
+      "kind": "theorem",
+      "statement": "OMA.R_oeis_a039825_R1.H1 →\n  OMA.R_oeis_a039825_R1.H2 → ∀ (m : ℕ), OMA.S_oeis_a039825.coeffAt m ≠ 0 ↔ ∃ n, 2 ≤ n ∧ OMA.S_oeis_a039825.a n = m",
+      "deps": [
+        "OMA.R_oeis_a039825_R1.H1",
+        "OMA.R_oeis_a039825_R1.H2",
+        "OMA.R_oeis_a039825_R1.exponent_of_triangle",
+        "OMA.R_oeis_a039825_R1.small_coeff",
+        "OMA.R_oeis_a039825_R1.support_after_difference",
+        "OMA.R_oeis_a039825_R1.triangle_ge_three"
+      ]
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.neighboring_triangles",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 0 < m → ¬((∃ n, n * (n + 1) / 2 = 2 * m + 1) ∧ ∃ n, n * (n + 1) / 2 = 2 * m)",
+      "deps": [
+        "OMA.R_oeis_a039825_R1.triangle_strictMono",
+        "OMA.R_oeis_a039825_R1.triangle_succ"
+      ]
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.small_coeff",
+      "kind": "theorem",
+      "statement": "∀ m < 2, OMA.S_oeis_a039825.coeffAt m = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.support_after_difference",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  ((if ∃ n, n * (n + 1) / 2 = 2 * m + 1 then 1 else 0) - if ∃ n, n * (n + 1) / 2 = 2 * m then 1 else 0) ≠ 0 ↔\n    ∃ n, 2 ≤ n ∧ OMA.S_oeis_a039825.a n = m + 2",
+      "deps": [
+        "OMA.R_oeis_a039825_R1.exponent_iff_adjacent",
+        "OMA.R_oeis_a039825_R1.exponent_of_triangle",
+        "OMA.R_oeis_a039825_R1.neighboring_triangles",
+        "OMA.R_oeis_a039825_R1.triangle_ge_three"
+      ]
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.triangle_ge_three",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 2 ≤ n → 3 ≤ n * (n + 1) / 2",
+      "deps": [
+        "OMA.R_oeis_a039825_R1.triangle_strictMono"
+      ]
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.triangle_strictMono",
+      "kind": "theorem",
+      "statement": "StrictMono fun n => n * (n + 1) / 2",
+      "deps": [
+        "OMA.R_oeis_a039825_R1.triangle_succ"
+      ]
+    },
+    {
+      "id": "OMA.R_oeis_a039825_R1.triangle_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (n + 1) * (n + 1 + 1) / 2 = n * (n + 1) / 2 + n + 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.S_oeis_a039825.coeffAt m ≠ 0 ↔ ∃ n, 2 ≤ n ∧ OMA.S_oeis_a039825.a n = m",
+      "deps": [
+        "OMA.A039825Euler.coeffAt_eq_euler_product",
+        "OMA.A039825GaussConclusion.coeff_product_eq_triangle",
+        "OMA.R_oeis_a039825_R1.main"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.Agree",
+      "kind": "def",
+      "statement": "ℕ → OeisA039825GaussFinite.Series → OeisA039825GaussFinite.Series → Prop",
+      "deps": [
+        "OeisA039825GaussFinite.Series"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.Agree.inv",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {F G : OeisA039825GaussFinite.Series},\n  OeisA039825GaussFinite.Agree d F G →\n    PowerSeries.constantCoeff F ≠ 0 → PowerSeries.constantCoeff G ≠ 0 → OeisA039825GaussFinite.Agree d F⁻¹ G⁻¹",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Agree.mul",
+        "OeisA039825GaussFinite.Agree.symm",
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.agree_refl"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.Agree.mul",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {F G U V : OeisA039825GaussFinite.Series},\n  OeisA039825GaussFinite.Agree d F G →\n    OeisA039825GaussFinite.Agree d U V → OeisA039825GaussFinite.Agree d (F * U) (G * V)",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Series"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.Agree.symm",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {F G : OeisA039825GaussFinite.Series}, OeisA039825GaussFinite.Agree d F G → OeisA039825GaussFinite.Agree d G F",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Series"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.Agree.trans",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {F G H : OeisA039825GaussFinite.Series},\n  OeisA039825GaussFinite.Agree d F G → OeisA039825GaussFinite.Agree d G H → OeisA039825GaussFinite.Agree d F H",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Series"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.Series",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OeisA039825GaussFinite.agree_even_odd_ratio",
+      "kind": "theorem",
+      "statement": "∀ {d m n : ℕ},\n  d ≤ 2 * m →\n    m ≤ n →\n      OeisA039825GaussFinite.Agree d (OeisA039825GaussFinite.evenProd n * (OeisA039825GaussFinite.oddProd n)⁻¹)\n        (OeisA039825GaussFinite.evenProd m * (OeisA039825GaussFinite.oddProd m)⁻¹)",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Agree.inv",
+        "OeisA039825GaussFinite.Agree.mul",
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.agree_factorProd",
+        "OeisA039825GaussFinite.constantCoeff_factorProd",
+        "OeisA039825GaussFinite.evenProd",
+        "OeisA039825GaussFinite.factorProd",
+        "OeisA039825GaussFinite.oddProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.agree_factorProd",
+      "kind": "theorem",
+      "statement": "∀ {d m n : ℕ} (exponent : ℕ → ℕ),\n  m ≤ n →\n    (∀ (i : ℕ), m ≤ i → i < n → d < exponent i) →\n      OeisA039825GaussFinite.Agree d (OeisA039825GaussFinite.factorProd exponent n)\n        (OeisA039825GaussFinite.factorProd exponent m)",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.agree_refl",
+        "OeisA039825GaussFinite.factorProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.agree_factorProd_of_large",
+      "kind": "theorem",
+      "statement": "∀ {d m n : ℕ} (exponent : ℕ → ℕ),\n  (∀ (i : ℕ), m ≤ i → d < exponent i) →\n    (∀ (i : ℕ), n ≤ i → d < exponent i) →\n      OeisA039825GaussFinite.Agree d (OeisA039825GaussFinite.factorProd exponent m)\n        (OeisA039825GaussFinite.factorProd exponent n)",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Agree.symm",
+        "OeisA039825GaussFinite.agree_factorProd",
+        "OeisA039825GaussFinite.factorProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.agree_gaussian_mul_quartic",
+      "kind": "theorem",
+      "statement": "∀ {d n k : ℕ},\n  k ≤ 2 * n →\n    d ≤ n →\n      d ≤ k →\n        d ≤ 2 * n - k →\n          OeisA039825GaussFinite.Agree d\n            (OeisA039825GaussFinite.gaussian (PowerSeries.X ^ 4) (2 * n) k * OeisA039825GaussFinite.quarticProd n) 1",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Agree.mul",
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.agree_factorProd",
+        "OeisA039825GaussFinite.agree_factorProd_of_large",
+        "OeisA039825GaussFinite.agree_refl",
+        "OeisA039825GaussFinite.gaussian",
+        "OeisA039825GaussFinite.gaussian_mul_poch",
+        "OeisA039825GaussFinite.poch",
+        "OeisA039825GaussFinite.poch_pow_eq_quartic",
+        "OeisA039825GaussFinite.quarticProd",
+        "OeisA039825GaussFinite.quartic_constant"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.agree_ratio_centeredProduct",
+      "kind": "theorem",
+      "statement": "∀ {d n : ℕ},\n  d ≤ 4 * n →\n    OeisA039825GaussFinite.Agree d\n      (OeisA039825GaussFinite.evenProd (2 * n) * (OeisA039825GaussFinite.oddProd (2 * n))⁻¹)\n      (OeisA039825GaussFinite.centeredProduct n)",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Agree.mul",
+        "OeisA039825GaussFinite.Agree.symm",
+        "OeisA039825GaussFinite.Agree.trans",
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.agree_factorProd",
+        "OeisA039825GaussFinite.agree_refl",
+        "OeisA039825GaussFinite.centeredProduct",
+        "OeisA039825GaussFinite.evenProd",
+        "OeisA039825GaussFinite.oddProd",
+        "OeisA039825GaussFinite.plusProd",
+        "OeisA039825GaussFinite.quarticProd",
+        "OeisA039825GaussFinite.ratio_eq_extended_centeredProduct"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.agree_refl",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ) (F : OeisA039825GaussFinite.Series), OeisA039825GaussFinite.Agree d F F",
+      "deps": [
+        "OeisA039825GaussFinite.Agree",
+        "OeisA039825GaussFinite.Series"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.centerShift",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OeisA039825GaussFinite.staircase"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.center_product_shift",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∏ i ∈ Finset.range (2 * n), (PowerSeries.X ^ (4 * n - 1) + (PowerSeries.X ^ 4) ^ i) =\n      PowerSeries.X ^ OeisA039825GaussFinite.centerShift n *\n        (OeisA039825GaussFinite.plusProd 1 n * OeisA039825GaussFinite.plusProd 3 n)",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.centerShift",
+        "OeisA039825GaussFinite.plusProd",
+        "OeisA039825GaussFinite.staircase"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.centeredProduct",
+      "kind": "def",
+      "statement": "ℕ → OeisA039825GaussFinite.Series",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.plusProd",
+        "OeisA039825GaussFinite.quarticProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.centeredProduct_eq_sum",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  0 < n →\n    ∀ (e : ℕ → ℕ),\n      (∀ k ≤ 2 * n,\n          (4 * n - 1) * (2 * n - k) + 4 * OeisA039825GaussFinite.staircase k =\n            OeisA039825GaussFinite.centerShift n + e k) →\n        OeisA039825GaussFinite.centeredProduct n =\n          ∑ k ∈ Finset.range (2 * n + 1),\n            PowerSeries.X ^ e k *\n              (OeisA039825GaussFinite.gaussian (PowerSeries.X ^ 4) (2 * n) k * OeisA039825GaussFinite.quarticProd n)",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.centerShift",
+        "OeisA039825GaussFinite.center_product_shift",
+        "OeisA039825GaussFinite.centeredProduct",
+        "OeisA039825GaussFinite.finite_q_binomial",
+        "OeisA039825GaussFinite.gaussian",
+        "OeisA039825GaussFinite.plusProd",
+        "OeisA039825GaussFinite.quarticProd",
+        "OeisA039825GaussFinite.staircase"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.constantCoeff_factorProd",
+      "kind": "theorem",
+      "statement": "∀ (exponent : ℕ → ℕ) (n : ℕ),\n  (∀ i < n, 0 < exponent i) → PowerSeries.constantCoeff (OeisA039825GaussFinite.factorProd exponent n) = 1",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.factorProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.evenProd",
+      "kind": "def",
+      "statement": "ℕ → OeisA039825GaussFinite.Series",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.factorProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.factorProd",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → OeisA039825GaussFinite.Series",
+      "deps": [
+        "OeisA039825GaussFinite.Series"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.finite_q_binomial",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommSemiring R] (q a b : R) (n : ℕ),\n  ∏ i ∈ Finset.range n, (a + b * q ^ i) =\n    ∑ k ∈ Finset.range (n + 1),\n      a ^ (n - k) * b ^ k * q ^ OeisA039825GaussFinite.staircase k * OeisA039825GaussFinite.gaussian q n k",
+      "deps": [
+        "OeisA039825GaussFinite.gaussian",
+        "OeisA039825GaussFinite.gaussian_diag",
+        "OeisA039825GaussFinite.gaussian_eq_zero",
+        "OeisA039825GaussFinite.gaussian_zero_right",
+        "OeisA039825GaussFinite.staircase",
+        "OeisA039825GaussFinite.staircase_succ"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.gaussian",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommSemiring R] → R → ℕ → ℕ → R",
+      "deps": []
+    },
+    {
+      "id": "OeisA039825GaussFinite.gaussian_diag",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommSemiring R] (q : R) (n : ℕ), OeisA039825GaussFinite.gaussian q n n = 1",
+      "deps": [
+        "OeisA039825GaussFinite.gaussian",
+        "OeisA039825GaussFinite.gaussian_eq_zero"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.gaussian_eq_zero",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommSemiring R] (q : R) {n k : ℕ}, n < k → OeisA039825GaussFinite.gaussian q n k = 0",
+      "deps": [
+        "OeisA039825GaussFinite.gaussian"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.gaussian_mul_poch",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : R) {n k : ℕ},\n  k ≤ n →\n    OeisA039825GaussFinite.gaussian q n k * OeisA039825GaussFinite.poch q k * OeisA039825GaussFinite.poch q (n - k) =\n      OeisA039825GaussFinite.poch q n",
+      "deps": [
+        "OeisA039825GaussFinite.gaussian",
+        "OeisA039825GaussFinite.gaussian_diag",
+        "OeisA039825GaussFinite.gaussian_zero_right",
+        "OeisA039825GaussFinite.poch",
+        "OeisA039825GaussFinite.poch_succ"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.gaussian_zero_right",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommSemiring R] (q : R) (n : ℕ), OeisA039825GaussFinite.gaussian q n 0 = 1",
+      "deps": [
+        "OeisA039825GaussFinite.gaussian"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.oddProd",
+      "kind": "def",
+      "statement": "ℕ → OeisA039825GaussFinite.Series",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.factorProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.plusProd",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OeisA039825GaussFinite.Series",
+      "deps": [
+        "OeisA039825GaussFinite.Series"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.poch",
+      "kind": "def",
+      "statement": "{R : Type u_1} → [CommRing R] → R → ℕ → R",
+      "deps": []
+    },
+    {
+      "id": "OeisA039825GaussFinite.poch_pow_eq_quartic",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OeisA039825GaussFinite.poch (PowerSeries.X ^ 4) n = OeisA039825GaussFinite.quarticProd n",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.poch",
+        "OeisA039825GaussFinite.quarticProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.poch_succ",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommRing R] (q : R) (n : ℕ),\n  OeisA039825GaussFinite.poch q (n + 1) = OeisA039825GaussFinite.poch q n * (1 - q ^ (n + 1))",
+      "deps": [
+        "OeisA039825GaussFinite.poch"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.prod_range_alternating",
+      "kind": "theorem",
+      "statement": "∀ {R : Type u_1} [inst : CommMonoid R] (f : ℕ → R) (n : ℕ),\n  ∏ i ∈ Finset.range (2 * n), f i = (∏ i ∈ Finset.range n, f (2 * i)) * ∏ i ∈ Finset.range n, f (2 * i + 1)",
+      "deps": []
+    },
+    {
+      "id": "OeisA039825GaussFinite.quarticProd",
+      "kind": "def",
+      "statement": "ℕ → OeisA039825GaussFinite.Series",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.factorProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.quartic_constant",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), PowerSeries.constantCoeff (OeisA039825GaussFinite.quarticProd n) = 1",
+      "deps": [
+        "OeisA039825GaussFinite.constantCoeff_factorProd",
+        "OeisA039825GaussFinite.quarticProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.ratio_eq_extended_centeredProduct",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OeisA039825GaussFinite.evenProd (2 * (2 * n)) * (OeisA039825GaussFinite.oddProd (2 * n))⁻¹ =\n    OeisA039825GaussFinite.quarticProd (2 * n) * OeisA039825GaussFinite.plusProd 1 n *\n      OeisA039825GaussFinite.plusProd 3 n",
+      "deps": [
+        "OeisA039825GaussFinite.Series",
+        "OeisA039825GaussFinite.constantCoeff_factorProd",
+        "OeisA039825GaussFinite.evenProd",
+        "OeisA039825GaussFinite.factorProd",
+        "OeisA039825GaussFinite.oddProd",
+        "OeisA039825GaussFinite.plusProd",
+        "OeisA039825GaussFinite.prod_range_alternating",
+        "OeisA039825GaussFinite.quarticProd"
+      ]
+    },
+    {
+      "id": "OeisA039825GaussFinite.staircase",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OeisA039825GaussFinite.staircase_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OeisA039825GaussFinite.staircase (k + 1) = OeisA039825GaussFinite.staircase k + k",
+      "deps": [
+        "OeisA039825GaussFinite.staircase"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMagma.to_isCommutative",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddSemigroup.to_isAssociative",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHom.instNonUnitalAlgHomClassOfAlgHomClass",
+    "AlgHomClass.toRingHomClass",
+    "Algebra.id",
+    "Algebra.toModule",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.rec",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommMagma.to_isCommutative",
+    "CommMonoid",
+    "CommMonoid.toCommSemigroup",
+    "CommMonoid.toMonoid",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemigroup.toSemigroup",
+    "CommSemiring",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompleteLinearOrder.toCompletelyDistribLattice",
+    "CompletePartialOrder.toPartialOrder",
+    "CompletelyDistribLattice.toCompleteLattice",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "ENat",
+    "ENat.instNatCast",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toSemifield",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Icc",
+    "Finset.Ico",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.card",
+    "Finset.card_range",
+    "Finset.dvd_sum",
+    "Finset.filter",
+    "Finset.filter_subset",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_Icc",
+    "Finset.mem_Ico",
+    "Finset.mem_filter",
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.prod",
+    "Finset.prod_bij",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_eq_one",
+    "Finset.prod_mul_distrib",
+    "Finset.prod_pow_eq_pow_sum",
+    "Finset.prod_range_add",
+    "Finset.prod_range_mul_prod_Ico",
+    "Finset.prod_range_reflect",
+    "Finset.prod_range_succ",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_bij",
+    "Finset.sum_congr",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_mul",
+    "Finset.sum_range_id",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_subset",
+    "Function.Injective",
+    "Function.Injective.comp",
+    "Function.comp",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.castRingHom",
+    "Int.cast_inj._simp_1",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsCancelMulZero",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsAddCommutative.is_comm",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsDomain.toIsCancelMulZero",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsMulCommutative.is_comm",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedAddCommMonoidWithTop.toAddCommMonoid",
+    "LinearOrderedAddCommMonoidWithTop.toIsOrderedAddMonoid",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_false",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natDiv",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toSemigroup",
+    "MonoidHom",
+    "MonoidHom.id",
+    "MonoidHom.instFunLike",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instAlgebra",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instInv",
+    "MvPowerSeries.instInvOneClass",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_injective",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_sub",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.even_iff",
+    "Nat.even_mul_succ_self",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAssociativeHMul",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHAdd",
+    "Nat.instCommutativeHMul",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.le_div_iff_mul_le",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.ne_of_gt",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.sub_le",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.succ_sub_one",
+    "Nat.zero",
+    "Nat.zero_div",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero.charZero_one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalAlgSemiHomClass.toDistribMulActionSemiHomClass",
+    "NonUnitalAlgSemiHomClass.toMulHomClass",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommRing.toNonUnitalRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "NormedDivisionRing.toNormMulClass",
+    "NormedField.toNormedCommRing",
+    "NormedField.toNormedDivisionRing",
+    "Not",
+    "OMA.S_oeis_a039825.a",
+    "OMA.S_oeis_a039825.coeffAt",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_add_one_iff._simp_1",
+    "PLift",
+    "PLift.up",
+    "PartialOrder.toPreorder",
+    "Polynomial",
+    "Polynomial.X",
+    "Polynomial.algebraOfAlgebra",
+    "Polynomial.coeToPowerSeries.algHom",
+    "Polynomial.coe_X",
+    "Polynomial.coeff",
+    "Polynomial.coeff_X_pow_mul'",
+    "Polynomial.coeff_coe",
+    "Polynomial.commRing",
+    "Polynomial.instMul",
+    "Polynomial.instOne",
+    "Polynomial.instSub",
+    "Polynomial.ring",
+    "Polynomial.semiring",
+    "Polynomial.toPowerSeries",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.X_ne_zero",
+    "PowerSeries.X_pow_dvd_iff",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_expand_mul",
+    "PowerSeries.coeff_expand_of_not_dvd",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_mul_one_sub_of_lt_order",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.eq_mul_inv_iff_mul_eq",
+    "PowerSeries.expand",
+    "PowerSeries.expand_X",
+    "PowerSeries.instIsDomain",
+    "PowerSeries.instNoZeroDivisors",
+    "PowerSeries.inv_mul_cancel",
+    "PowerSeries.map",
+    "PowerSeries.map_X",
+    "PowerSeries.mul_inv_cancel",
+    "PowerSeries.order",
+    "PowerSeries.order_X_pow",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.commMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNormedField",
+    "Rat.instOfNat",
+    "Rat.instSub",
+    "Rat.isDomain",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toIntAlgebra",
+    "Ring.toNonAssocRing",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "Semigroup.to_isAssociative",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulIdentity",
+    "Std.le_refl._simp_1",
+    "StrictMono",
+    "StrictMono.injective",
+    "StrictMono.lt_iff_lt",
+    "StrictMono.monotone",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_mul",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_false",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dite",
+    "dvd_add",
+    "dvd_mul_of_dvd_left",
+    "dvd_mul_of_dvd_right",
+    "dvd_neg",
+    "dvd_sub",
+    "dvd_zero._simp_1",
+    "eq_false",
+    "eq_intCast",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddMonoidWithOneENat",
+    "instAddNat",
+    "instCharZeroENat",
+    "instCompleteLinearOrderENat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTENat",
+    "instLTNat",
+    "instLinearOrderedAddCommMonoidWithTopENat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPreorderENat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instZeroLEOneClassENat",
+    "inv_one",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_mul_iff_one_le_left._simp_1",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "le_total",
+    "lt_of_le_of_lt",
+    "lt_self_iff_false._simp_1",
+    "map_mul",
+    "map_one",
+    "map_pow",
+    "map_prod",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_zero._simp_1",
+    "mul_left_cancel₀",
+    "mul_left_comm",
+    "mul_one",
+    "mul_right_cancel₀",
+    "mul_right_comm",
+    "mul_sub",
+    "not_false",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_not_intro",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "or_true",
+    "outParam",
+    "pow_add",
+    "pow_dvd_pow",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_one",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "strictMono_nat_of_lt_succ",
+    "sub_eq_zero",
+    "sub_mul",
+    "sub_right_comm",
+    "sub_self",
+    "sub_zero",
+    "tsub_self",
+    "tsub_zero",
+    "two_mul",
+    "zero_add",
+    "zero_eq_mul._simp_1",
+    "zero_le._simp_1",
+    "zero_pow",
+    "zero_sub",
+    "zero_tsub"
+  ]
+}

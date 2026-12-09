@@ -1,0 +1,807 @@
+{
+  "proofId": "oeis-a037988",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.Phutball.count",
+      "kind": "def",
+      "statement": "(p : ℕ → Prop) → [DecidablePred p] → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Phutball.count_pairs",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ → Prop) [inst : DecidablePred p] (m : ℕ),\n  OMA.Phutball.count p (2 * m) =\n    OMA.Phutball.count (fun s => p (2 * s)) m + OMA.Phutball.count (fun s => p (2 * s + 1)) m",
+      "deps": [
+        "OMA.Phutball.count",
+        "OMA.Phutball.count_step"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.count_step",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ → Prop) [inst : DecidablePred p] (n : ℕ),\n  OMA.Phutball.count p (n + 1) = OMA.Phutball.count p n + if p n then 1 else 0",
+      "deps": [
+        "OMA.Phutball.count"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.covers",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ∃ i, OMA.Phutball.event i ≤ n ∧ n < OMA.Phutball.event (i + 1)",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_strict"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.critical_eq_sums",
+      "kind": "theorem",
+      "statement": "∀ {c : ℕ → ℕ}, critical c → c = sums",
+      "deps": [
+        "OMA.Phutball.critical_sums"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.critical_events",
+      "kind": "theorem",
+      "statement": "critical OMA.Phutball.event",
+      "deps": [
+        "OMA.Phutball.covers",
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_double",
+        "OMA.Phutball.event_ge",
+        "OMA.Phutball.event_le_double",
+        "OMA.Phutball.event_strict",
+        "OMA.Phutball.phase",
+        "OMA.Phutball.strict_advance",
+        "OMA.Phutball.term"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.critical_sums",
+      "kind": "theorem",
+      "statement": "critical sums",
+      "deps": [
+        "OMA.Phutball.critical_events",
+        "OMA.Phutball.event",
+        "OMA.Phutball.sums_eq"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.even_terms",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), mirror (2 * m) = 0",
+      "deps": [
+        "OMA.Phutball.mirror_model",
+        "OMA.Phutball.model",
+        "OMA.Phutball.model_even"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.Phutball.term"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_add_gap",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.Phutball.event i + OMA.Phutball.gap i = OMA.Phutball.event (i + 1)",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.gap",
+        "OMA.Phutball.grows"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_affine",
+      "kind": "theorem",
+      "statement": "∀ {i k : ℕ}, OMA.Phutball.event i < k → k ≤ OMA.Phutball.event (i + 1) → OMA.Phutball.event k = k + OMA.Phutball.event i",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.phase",
+        "OMA.Phutball.term"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_at",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.Phutball.term (OMA.Phutball.event i) = OMA.Phutball.event i",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.grows",
+        "OMA.Phutball.phase",
+        "OMA.Phutball.term"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_double",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.Phutball.event (OMA.Phutball.event i + 1) = 2 * OMA.Phutball.event i + 1",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_at",
+        "OMA.Phutball.term"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_ge",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), i ≤ OMA.Phutball.event i",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.term"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_le_double",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.Phutball.event k ≤ 2 * k",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.term",
+        "OMA.Phutball.term_le_index"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_le_term",
+      "kind": "theorem",
+      "statement": "∀ {n i : ℕ}, OMA.Phutball.event i ≤ n → OMA.Phutball.event i ≤ OMA.Phutball.term n",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_ge",
+        "OMA.Phutball.term",
+        "OMA.Phutball.term_le_iff"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.event_strict",
+      "kind": "theorem",
+      "statement": "StrictMono OMA.Phutball.event",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_ge",
+        "OMA.Phutball.term",
+        "OMA.Phutball.term_mono"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.fibre",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ),\n  {t | mirror t = 2 * j + 1} = (fun s => 2 * s + 1) '' Set.Ico (OMA.Phutball.event j) (OMA.Phutball.event (j + 1))",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.mirror_model",
+        "OMA.Phutball.model",
+        "OMA.Phutball.model_odd",
+        "OMA.Phutball.rank",
+        "OMA.Phutball.rank_eq"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.gap",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.Phutball.event"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.gap_pos",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), 0 < OMA.Phutball.gap i",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.gap",
+        "OMA.Phutball.grows"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.grows",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.Phutball.event i < OMA.Phutball.event (i + 1)",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_strict"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.mirror_model",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), mirror n = OMA.Phutball.model n",
+      "deps": [
+        "OMA.Phutball.count",
+        "OMA.Phutball.mirror_range",
+        "OMA.Phutball.model",
+        "OMA.Phutball.model_even",
+        "OMA.Phutball.model_even_matches",
+        "OMA.Phutball.model_odd",
+        "OMA.Phutball.model_odd_matches",
+        "OMA.Phutball.rank"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.mirror_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), mirror n = OMA.Phutball.count (fun j => mirror j = mirror (n - 1 - j)) n",
+      "deps": [
+        "OMA.Phutball.count"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.model",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.Phutball.rank"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.model_even",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), OMA.Phutball.model (2 * s) = 0",
+      "deps": [
+        "OMA.Phutball.model",
+        "OMA.Phutball.rank"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.model_even_matches",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.Phutball.count (fun j => OMA.Phutball.model j = OMA.Phutball.model (2 * m - 1 - j)) (2 * m) = 0",
+      "deps": [
+        "OMA.Phutball.count",
+        "OMA.Phutball.model",
+        "OMA.Phutball.rank"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.model_odd",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), OMA.Phutball.model (2 * s + 1) = 2 * OMA.Phutball.rank s + 1",
+      "deps": [
+        "OMA.Phutball.model",
+        "OMA.Phutball.rank"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.model_odd_matches",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  OMA.Phutball.count (fun j => OMA.Phutball.model j = OMA.Phutball.model (2 * m - j)) (2 * m + 1) =\n    2 * OMA.Phutball.rank m + 1",
+      "deps": [
+        "OMA.Phutball.count",
+        "OMA.Phutball.covers",
+        "OMA.Phutball.event",
+        "OMA.Phutball.model",
+        "OMA.Phutball.overlap",
+        "OMA.Phutball.rank",
+        "OMA.Phutball.rank_flat",
+        "OMA.Phutball.rank_rising",
+        "OMA.Phutball.split_matches"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.occurrence_indices",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), {t | mirror t = 2 * j + 1} = (fun s => 2 * s + 1) '' Set.Ico (sums j) (sums (j + 1))",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.fibre",
+        "OMA.Phutball.sums_eq"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.overlap",
+      "kind": "theorem",
+      "statement": "∀ {i m : ℕ},\n  2 * OMA.Phutball.event i ≤ m →\n    m < 2 * OMA.Phutball.event (i + 1) →\n      OMA.Phutball.count (fun s => OMA.Phutball.rank s = OMA.Phutball.rank (m - 1 - s)) m =\n        min (OMA.Phutball.event (i + 1)) (m - OMA.Phutball.event i) -\n          max (OMA.Phutball.event i) (m - OMA.Phutball.event (i + 1))",
+      "deps": [
+        "OMA.Phutball.count",
+        "OMA.Phutball.event",
+        "OMA.Phutball.rank",
+        "OMA.Phutball.reflected"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.phase",
+      "kind": "theorem",
+      "statement": "∀ (i n : ℕ), OMA.Phutball.term n = OMA.Phutball.event i ↔ OMA.Phutball.event i ≤ n ∧ n < OMA.Phutball.event (i + 1)",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_le_term",
+        "OMA.Phutball.event_strict",
+        "OMA.Phutball.term",
+        "OMA.Phutball.term_le_iff",
+        "OMA.Phutball.term_le_index"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.rank",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.Phutball.covers",
+        "OMA.Phutball.event"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.rank_eq",
+      "kind": "theorem",
+      "statement": "∀ (t j : ℕ), OMA.Phutball.rank t = j ↔ OMA.Phutball.event j ≤ t ∧ t < OMA.Phutball.event (j + 1)",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_strict",
+        "OMA.Phutball.rank",
+        "OMA.Phutball.rank_interval"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.rank_flat",
+      "kind": "theorem",
+      "statement": "∀ {i m : ℕ},\n  OMA.Phutball.event i + OMA.Phutball.event (i + 1) ≤ m →\n    m < 2 * OMA.Phutball.event (i + 1) → OMA.Phutball.rank m = OMA.Phutball.event (i + 1)",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_affine",
+        "OMA.Phutball.event_double",
+        "OMA.Phutball.grows",
+        "OMA.Phutball.rank",
+        "OMA.Phutball.rank_eq"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.rank_interval",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), OMA.Phutball.event (OMA.Phutball.rank t) ≤ t ∧ t < OMA.Phutball.event (OMA.Phutball.rank t + 1)",
+      "deps": [
+        "OMA.Phutball.covers",
+        "OMA.Phutball.event",
+        "OMA.Phutball.rank"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.rank_rising",
+      "kind": "theorem",
+      "statement": "∀ {i m : ℕ},\n  2 * OMA.Phutball.event i ≤ m →\n    m < OMA.Phutball.event i + OMA.Phutball.event (i + 1) → OMA.Phutball.rank m = m - OMA.Phutball.event i",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_affine",
+        "OMA.Phutball.event_le_double",
+        "OMA.Phutball.rank",
+        "OMA.Phutball.rank_eq"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.reflected",
+      "kind": "theorem",
+      "statement": "∀ {i m t : ℕ},\n  2 * OMA.Phutball.event i ≤ m →\n    m < 2 * OMA.Phutball.event (i + 1) →\n      t < m →\n        (OMA.Phutball.rank t = OMA.Phutball.rank (m - 1 - t) ↔\n          (OMA.Phutball.event i ≤ t ∧ t < OMA.Phutball.event (i + 1)) ∧\n            OMA.Phutball.event i ≤ m - 1 - t ∧ m - 1 - t < OMA.Phutball.event (i + 1))",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_strict",
+        "OMA.Phutball.rank",
+        "OMA.Phutball.rank_eq",
+        "OMA.Phutball.rank_interval"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.repetition_eq",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), repetitions j = OMA.Phutball.gap j",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.fibre",
+        "OMA.Phutball.gap"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.split_matches",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  OMA.Phutball.count (fun j => OMA.Phutball.model j = OMA.Phutball.model (2 * m - j)) (2 * m + 1) =\n    m + 1 + OMA.Phutball.count (fun s => OMA.Phutball.rank s = OMA.Phutball.rank (m - 1 - s)) m",
+      "deps": [
+        "OMA.Phutball.count",
+        "OMA.Phutball.count_pairs",
+        "OMA.Phutball.count_step",
+        "OMA.Phutball.model",
+        "OMA.Phutball.model_even",
+        "OMA.Phutball.model_odd",
+        "OMA.Phutball.rank"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.strict_advance",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ}, StrictMono f → ∀ (i t : ℕ), f i + t ≤ f (i + t)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Phutball.sums_eq",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), sums j = OMA.Phutball.event j",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_add_gap",
+        "OMA.Phutball.gap",
+        "OMA.Phutball.repetition_eq"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.term",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Phutball.term_le_iff",
+      "kind": "theorem",
+      "statement": "∀ (n b : ℕ), OMA.Phutball.term n ≤ b ↔ ∀ i < n, OMA.Phutball.event (i + 1) ≤ n → OMA.Phutball.event (i + 1) ≤ b",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.term"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.term_le_index",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.Phutball.term n ≤ n",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.term",
+        "OMA.Phutball.term_le_iff"
+      ]
+    },
+    {
+      "id": "OMA.Phutball.term_mono",
+      "kind": "theorem",
+      "statement": "Monotone OMA.Phutball.term",
+      "deps": [
+        "OMA.Phutball.event",
+        "OMA.Phutball.event_le_term",
+        "OMA.Phutball.term",
+        "OMA.Phutball.term_le_iff"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "critical sums",
+      "deps": [
+        "OMA.Phutball.critical_sums"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddMonoid.toAddZeroClass",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.propDecidable",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidablePred",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.Ico",
+    "Finset.card",
+    "Finset.card_bij",
+    "Finset.card_eq_zero",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_range",
+    "Finset.eq_empty_iff_forall_notMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.filter_eq_self",
+    "Finset.filter_insert",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.mem_Ico",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_univ",
+    "Finset.range",
+    "Finset.range_add_one",
+    "Finset.sum_range_succ",
+    "Finset.sup",
+    "Finset.sup_le_iff",
+    "Finset.univ",
+    "Fintype",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvImage",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "LocallyFiniteOrder",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monotone",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.card_Ico",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_zero_or_pos",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instDiv",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLocallyFiniteOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrderBot",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_not_lt",
+    "Nat.le_succ",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.mul_mod_right",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.strong_induction_on",
+    "Nat.sub_pos_of_lt",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Nat.zero_lt_succ",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a037988.critical",
+    "OMA.S_oeis_a037988.mirror",
+    "OMA.S_oeis_a037988.mirror.eq_def",
+    "OMA.S_oeis_a037988.repetitions",
+    "OMA.S_oeis_a037988.selfCounting",
+    "OMA.S_oeis_a037988.sums",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "OrderBot",
+    "PartialOrder.toPreorder",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "SemilatticeSup",
+    "SemilatticeSup.toPartialOrder",
+    "Set",
+    "Set.Ico",
+    "Set.ext",
+    "Set.image",
+    "Set.instMembership",
+    "Set.ncard",
+    "Set.ncard_Ico_nat",
+    "Set.ncard_image_of_injective",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "StarOrderedRing.toExistsAddOfLE",
+    "Std.le_refl._simp_1",
+    "StrictMono",
+    "StrictMono.id_le",
+    "StrictMono.lt_iff_lt",
+    "StrictMono.monotone",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "WellFounded.Nat.fix",
+    "WellFounded.Nat.fix_eq",
+    "Zero.toOfNat0",
+    "add_zero",
+    "and_false",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "forall_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "have_body_congr'",
+    "id",
+    "if_neg",
+    "if_pos",
+    "implies_congr",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "instWellFoundedLTNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "mul_eq_zero._simp_1",
+    "not_false_eq_true",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "propext",
+    "rfl",
+    "strictMono_nat_of_lt_succ",
+    "true_implies",
+    "tsub_self",
+    "wfParam"
+  ]
+}
