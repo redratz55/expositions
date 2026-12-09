@@ -5,6 +5,12 @@ compatibility_flags = ["nodejs_compat"]
 # The desk's address. expositions.dev must be a zone on the same Cloudflare account (docs/DEPLOY.md).
 routes = [{ pattern = "desk.expositions.dev", custom_domain = true }]
 
+# Workers Logs: every request (path, status, user agent) in the dashboard under expositions-desk → Logs,
+# so traffic can be told apart (sync, agents, people). Free plan: up to 200,000 events a day, kept 3 days.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
 [[d1_databases]]
 binding = "DB"
 database_name = "expositions-desk"
