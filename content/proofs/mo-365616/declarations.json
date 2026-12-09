@@ -1,0 +1,852 @@
+{
+  "proofId": "mo-365616",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "N0.Flip",
+      "kind": "other",
+      "statement": "OMA.S_mo_365616.Term → OMA.S_mo_365616.Term → Prop",
+      "deps": [
+        "N0.Flip.leaf",
+        "N0.Flip.node",
+        "N0.Flip.swap"
+      ]
+    },
+    {
+      "id": "N0.Flip.leaf",
+      "kind": "other",
+      "statement": "∀ (i : ℕ), Flip (var i) (var i)",
+      "deps": [
+        "N0.Flip"
+      ]
+    },
+    {
+      "id": "N0.Flip.node",
+      "kind": "other",
+      "statement": "∀ {a b c d : OMA.S_mo_365616.Term}, Flip a c → Flip b d → Flip (a.mul b) (c.mul d)",
+      "deps": [
+        "N0.Flip"
+      ]
+    },
+    {
+      "id": "N0.Flip.perm",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_365616.Term}, Flip a b → (word a).Perm (word b)",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.leaf",
+        "N0.Flip.node",
+        "N0.Flip.swap",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Flip.refl",
+      "kind": "theorem",
+      "statement": "∀ (a : OMA.S_mo_365616.Term), Flip a a",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.leaf",
+        "N0.Flip.node"
+      ]
+    },
+    {
+      "id": "N0.Flip.subst",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_365616.Term}, Flip a b → ∀ (v : ℕ → OMA.S_mo_365616.Term), Flip (sub v a) (sub v b)",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.leaf",
+        "N0.Flip.node",
+        "N0.Flip.refl",
+        "N0.Flip.swap",
+        "N0.sub"
+      ]
+    },
+    {
+      "id": "N0.Flip.swap",
+      "kind": "other",
+      "statement": "∀ {a b c d : OMA.S_mo_365616.Term}, Flip a d → Flip b c → Flip (a.mul b) (c.mul d)",
+      "deps": [
+        "N0.Flip"
+      ]
+    },
+    {
+      "id": "N0.Flip.symm",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_365616.Term}, Flip a b → Flip b a",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.leaf",
+        "N0.Flip.node",
+        "N0.Flip.swap"
+      ]
+    },
+    {
+      "id": "N0.Flip.trans",
+      "kind": "theorem",
+      "statement": "∀ {a b c : OMA.S_mo_365616.Term}, Flip a b → Flip b c → Flip a c",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.leaf",
+        "N0.Flip.node",
+        "N0.Flip.swap"
+      ]
+    },
+    {
+      "id": "N0.Magma",
+      "kind": "def",
+      "statement": "OMA.S_mo_365616.Term → Type",
+      "deps": [
+        "N0.factors"
+      ]
+    },
+    {
+      "id": "N0.Part",
+      "kind": "other",
+      "statement": "OMA.S_mo_365616.Term → OMA.S_mo_365616.Term → Prop",
+      "deps": [
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self"
+      ]
+    },
+    {
+      "id": "N0.Part.down",
+      "kind": "theorem",
+      "statement": "∀ {p q t : OMA.S_mo_365616.Term}, N0.Part p q → N0.Part q t → N0.Part p t",
+      "deps": [
+        "N0.Part",
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self"
+      ]
+    },
+    {
+      "id": "N0.Part.left",
+      "kind": "other",
+      "statement": "∀ {p a b : OMA.S_mo_365616.Term}, N0.Part p a → N0.Part p (a.mul b)",
+      "deps": [
+        "N0.Part"
+      ]
+    },
+    {
+      "id": "N0.Part.nodup",
+      "kind": "theorem",
+      "statement": "∀ {p q : OMA.S_mo_365616.Term}, N0.Part p q → (word q).Nodup → (word p).Nodup",
+      "deps": [
+        "N0.Part",
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Part.right",
+      "kind": "other",
+      "statement": "∀ {p a b : OMA.S_mo_365616.Term}, N0.Part p b → N0.Part p (a.mul b)",
+      "deps": [
+        "N0.Part"
+      ]
+    },
+    {
+      "id": "N0.Part.self",
+      "kind": "other",
+      "statement": "∀ {p : OMA.S_mo_365616.Term}, N0.Part p p",
+      "deps": [
+        "N0.Part"
+      ]
+    },
+    {
+      "id": "N0.Q0",
+      "kind": "theorem",
+      "statement": "∀ (a : OMA.S_mo_365616.Term), word a ≠ []",
+      "deps": [
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q1",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.S_mo_365616.Term",
+      "deps": []
+    },
+    {
+      "id": "N0.Q10",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (word (leftC n)).Nodup",
+      "deps": [
+        "N0.Q5",
+        "N0.leftC",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q11",
+      "kind": "theorem",
+      "statement": "∀ {t : OMA.S_mo_365616.Term} {n : ℕ}, 2 ≤ n → N0.Part t (leftC n) → N0.Part t (Q1 0 n) → ∃ i, t = var i",
+      "deps": [
+        "N0.Part",
+        "N0.Q1",
+        "N0.Q19",
+        "N0.Q23",
+        "N0.leftC"
+      ]
+    },
+    {
+      "id": "N0.Q12",
+      "kind": "theorem",
+      "statement": "∀ {v : ℕ → OMA.S_mo_365616.Term} {a b c d : List ℕ},\n  a ++ b = c ++ d → (List.flatMap (word ∘ v) a).length = (List.flatMap (word ∘ v) c).length → a = c",
+      "deps": [
+        "N0.Q0",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q13",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} {a b c d : List α}, a ++ b = c ++ d → a.length = c.length → a = c ∧ b = d",
+      "deps": []
+    },
+    {
+      "id": "N0.Q14",
+      "kind": "theorem",
+      "statement": "∀ {i : ℕ} {t : OMA.S_mo_365616.Term} (v : ℕ → OMA.S_mo_365616.Term), i ∈ word t → N0.Part (v i) (sub v t)",
+      "deps": [
+        "N0.Part",
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self",
+        "N0.sub",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q15",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (word (Q1 0 n)).Nodup",
+      "deps": [
+        "N0.Q1",
+        "N0.Q10",
+        "N0.Q7",
+        "N0.leftC",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q16",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  2 ≤ n →\n    ∀ {a b : OMA.S_mo_365616.Term}, CommonIdentity (a, b) → (word a).length ≤ n → Satisfies (prodM (test n)) (a, b)",
+      "deps": [
+        "N0.Magma",
+        "N0.Part",
+        "N0.Q22",
+        "N0.Q6",
+        "N0.factors",
+        "N0.locked",
+        "N0.mkM",
+        "N0.prodM",
+        "N0.sub",
+        "N0.test",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q17",
+      "kind": "theorem",
+      "statement": "∀ (t : OMA.S_mo_365616.Term), sub var t = t",
+      "deps": [
+        "N0.sub"
+      ]
+    },
+    {
+      "id": "N0.Q18",
+      "kind": "theorem",
+      "statement": "∀ (i n : ℕ), word (Q1 i n) = List.range' i (n + 1)",
+      "deps": [
+        "N0.Q1",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q19",
+      "kind": "theorem",
+      "statement": "∀ {p q : OMA.S_mo_365616.Term} {i n : ℕ},\n  N0.Part (p.mul q) (Q1 i n) → ∃ j r, j + r + 1 = i + n ∧ p = var j ∧ q = Q1 (j + 1) r",
+      "deps": [
+        "N0.Part",
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self",
+        "N0.Q1"
+      ]
+    },
+    {
+      "id": "N0.Q2",
+      "kind": "theorem",
+      "statement": "∀ (v : ℕ → OMA.S_mo_365616.Term) (a : OMA.S_mo_365616.Term), word (sub v a) = List.flatMap (word ∘ v) (word a)",
+      "deps": [
+        "N0.sub",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q20",
+      "kind": "theorem",
+      "statement": "∀ {s a b : OMA.S_mo_365616.Term}, N0.Part s (a.mul b) → s = a.mul b ∨ N0.Part s a ∨ N0.Part s b",
+      "deps": [
+        "N0.Part",
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self"
+      ]
+    },
+    {
+      "id": "N0.Q21",
+      "kind": "theorem",
+      "statement": "∀ {A : Type} {op : A → A → A},\n  Std.Associative op → ∀ (v : ℕ → A) (a b : OMA.S_mo_365616.Term), word a = word b → eval op v a = eval op v b",
+      "deps": [
+        "N0.Q0",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q22",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_365616.Term}, CommonIdentity (a, b) → word a = word b",
+      "deps": [
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q23",
+      "kind": "theorem",
+      "statement": "∀ {p q : OMA.S_mo_365616.Term} {n : ℕ}, N0.Part (p.mul q) (leftC n) → ∃ j < n, p = leftC j ∧ q = var (j + 1)",
+      "deps": [
+        "N0.Part",
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self",
+        "N0.leftC"
+      ]
+    },
+    {
+      "id": "N0.Q24",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_365616.Term}, CommonIdentity (a, b) → Flip a b",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.node",
+        "N0.Flip.refl",
+        "N0.Flip.swap",
+        "N0.Q3",
+        "N0.Q4",
+        "N0.joinC",
+        "N0.mkC"
+      ]
+    },
+    {
+      "id": "N0.Q3",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "N0.Q4"
+      ]
+    },
+    {
+      "id": "N0.Q4",
+      "kind": "def",
+      "statement": "Setoid OMA.S_mo_365616.Term",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.refl",
+        "N0.Flip.symm",
+        "N0.Flip.trans"
+      ]
+    },
+    {
+      "id": "N0.Q5",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), word (leftC n) = List.range (n + 1)",
+      "deps": [
+        "N0.leftC",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q6",
+      "kind": "theorem",
+      "statement": "∀ (t w : OMA.S_mo_365616.Term) (v : ℕ → OMA.S_mo_365616.Term), eval (prodM t) (fun i => mkM t (v i)) w = mkM t (sub v w)",
+      "deps": [
+        "N0.Magma",
+        "N0.mkM",
+        "N0.prodM",
+        "N0.sub"
+      ]
+    },
+    {
+      "id": "N0.Q7",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), word (leftC n) = word (Q1 0 n)",
+      "deps": [
+        "N0.Q1",
+        "N0.Q18",
+        "N0.Q5",
+        "N0.leftC",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q8",
+      "kind": "theorem",
+      "statement": "∀ (v : ℕ → OMA.S_mo_365616.Term) (w : List ℕ),\n  (∀ i ∈ w, ∃ j, v i = var j) → (List.flatMap (word ∘ v) w).length = w.length",
+      "deps": [
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.Q9",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 2 ≤ n → leftC n ≠ Q1 0 n",
+      "deps": [
+        "N0.Q1",
+        "N0.leftC"
+      ]
+    },
+    {
+      "id": "N0.factors",
+      "kind": "def",
+      "statement": "OMA.S_mo_365616.Term → Setoid OMA.S_mo_365616.Term",
+      "deps": [
+        "N0.Part",
+        "N0.represents"
+      ]
+    },
+    {
+      "id": "N0.joinC",
+      "kind": "def",
+      "statement": "Q3 → Q3 → Q3",
+      "deps": [
+        "N0.Flip.node",
+        "N0.Q3",
+        "N0.Q4"
+      ]
+    },
+    {
+      "id": "N0.leftC",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_mo_365616.Term",
+      "deps": []
+    },
+    {
+      "id": "N0.locked",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_365616.Term} {n : ℕ},\n  2 ≤ n →\n    (word a).length ≤ n →\n      CommonIdentity (a, b) → ∀ (v : ℕ → OMA.S_mo_365616.Term), N0.Part (sub v a) (test n) → sub v a = sub v b",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.leaf",
+        "N0.Flip.node",
+        "N0.Flip.perm",
+        "N0.Flip.subst",
+        "N0.Flip.swap",
+        "N0.Part",
+        "N0.Part.nodup",
+        "N0.Q1",
+        "N0.Q10",
+        "N0.Q11",
+        "N0.Q12",
+        "N0.Q13",
+        "N0.Q14",
+        "N0.Q15",
+        "N0.Q2",
+        "N0.Q20",
+        "N0.Q22",
+        "N0.Q24",
+        "N0.Q5",
+        "N0.Q7",
+        "N0.Q8",
+        "N0.leftC",
+        "N0.rigid",
+        "N0.sub",
+        "N0.test",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.mkC",
+      "kind": "def",
+      "statement": "OMA.S_mo_365616.Term → Q3",
+      "deps": [
+        "N0.Q3",
+        "N0.Q4"
+      ]
+    },
+    {
+      "id": "N0.mkM",
+      "kind": "def",
+      "statement": "(t : OMA.S_mo_365616.Term) → OMA.S_mo_365616.Term → Magma t",
+      "deps": [
+        "N0.Magma",
+        "N0.factors"
+      ]
+    },
+    {
+      "id": "N0.prodM",
+      "kind": "def",
+      "statement": "(t : OMA.S_mo_365616.Term) → Magma t → Magma t → Magma t",
+      "deps": [
+        "N0.Magma",
+        "N0.Part",
+        "N0.Part.down",
+        "N0.Part.left",
+        "N0.Part.right",
+        "N0.Part.self",
+        "N0.factors",
+        "N0.represents"
+      ]
+    },
+    {
+      "id": "N0.represents",
+      "kind": "def",
+      "statement": "OMA.S_mo_365616.Term → OMA.S_mo_365616.Term → OMA.S_mo_365616.Term → Prop",
+      "deps": [
+        "N0.Part"
+      ]
+    },
+    {
+      "id": "N0.rigid",
+      "kind": "theorem",
+      "statement": "∀ {a b : OMA.S_mo_365616.Term}, Flip a b → word a = word b → (word a).Nodup → a = b",
+      "deps": [
+        "N0.Flip",
+        "N0.Flip.leaf",
+        "N0.Flip.node",
+        "N0.Flip.perm",
+        "N0.Flip.swap",
+        "N0.Q0",
+        "N0.Q13",
+        "N0.word"
+      ]
+    },
+    {
+      "id": "N0.sub",
+      "kind": "def",
+      "statement": "(ℕ → OMA.S_mo_365616.Term) → OMA.S_mo_365616.Term → OMA.S_mo_365616.Term",
+      "deps": []
+    },
+    {
+      "id": "N0.test",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_mo_365616.Term",
+      "deps": [
+        "N0.Q1",
+        "N0.leftC"
+      ]
+    },
+    {
+      "id": "N0.word",
+      "kind": "def",
+      "statement": "OMA.S_mo_365616.Term → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∃ basis,\n    ∀ (e : Equation), CommonIdentity e ↔ ∀ (A : Type) (op : A → A → A), (∀ b ∈ basis, Satisfies op b) → Satisfies op e",
+      "deps": [
+        "N0.Magma",
+        "N0.Part",
+        "N0.Part.self",
+        "N0.Q1",
+        "N0.Q16",
+        "N0.Q17",
+        "N0.Q21",
+        "N0.Q6",
+        "N0.Q7",
+        "N0.Q9",
+        "N0.factors",
+        "N0.leftC",
+        "N0.mkM",
+        "N0.prodM",
+        "N0.represents",
+        "N0.sub",
+        "N0.test",
+        "N0.word"
+      ]
+    }
+  ],
+  "premises": [
+    "AddMonoid.toAddZeroClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equivalence",
+    "Equivalence.mk",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.instSetLike",
+    "Finset.le_sup",
+    "Finset.sup",
+    "Function.comp",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HEq",
+    "HEq.refl",
+    "HSub.hSub",
+    "HasEquiv.Equiv",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Nodup",
+    "List.Perm",
+    "List.Perm.append",
+    "List.Perm.length_eq",
+    "List.Perm.mem_iff",
+    "List.Perm.refl",
+    "List.Perm.trans",
+    "List.append",
+    "List.append_assoc",
+    "List.append_eq_nil_iff._simp_1",
+    "List.append_nil",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.cons_ne_self._simp_1",
+    "List.drop",
+    "List.drop_left",
+    "List.exists_cons_of_ne_nil",
+    "List.flatMap",
+    "List.flatMap_append",
+    "List.flatMap_cons",
+    "List.flatMap_nil",
+    "List.foldl",
+    "List.foldl_append",
+    "List.head?",
+    "List.instAppend",
+    "List.instDecidableNilEq",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_flatMap",
+    "List.length_pos_iff",
+    "List.length_range",
+    "List.map",
+    "List.mem_append",
+    "List.mem_cons._simp_1",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.nodup_append",
+    "List.nodup_range",
+    "List.not_mem_nil._simp_1",
+    "List.perm_append_comm",
+    "List.range",
+    "List.range'",
+    "List.range'_succ",
+    "List.range_eq_range'",
+    "List.range_succ",
+    "List.rec",
+    "List.sum",
+    "List.take",
+    "List.take_left",
+    "Membership.mem",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOrderBot",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.recAux",
+    "Nat.succ",
+    "Ne",
+    "Neg.neg",
+    "Not",
+    "OMA.S_mo_365616.CommonIdentity",
+    "OMA.S_mo_365616.Equation",
+    "OMA.S_mo_365616.Satisfies",
+    "OMA.S_mo_365616.Term",
+    "OMA.S_mo_365616.Term.below",
+    "OMA.S_mo_365616.Term.brecOn",
+    "OMA.S_mo_365616.Term.casesOn",
+    "OMA.S_mo_365616.Term.ctorIdx",
+    "OMA.S_mo_365616.Term.eval",
+    "OMA.S_mo_365616.Term.mul",
+    "OMA.S_mo_365616.Term.mul.inj",
+    "OMA.S_mo_365616.Term.mul.injEq",
+    "OMA.S_mo_365616.Term.mul.noConfusion",
+    "OMA.S_mo_365616.Term.rec",
+    "OMA.S_mo_365616.Term.var",
+    "OMA.S_mo_365616.Term.var.injEq",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "Option",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Quotient",
+    "Quotient.exact",
+    "Quotient.inductionOn",
+    "Quotient.map₂",
+    "Quotient.map₂.congr_simp",
+    "Quotient.mk",
+    "Quotient.out",
+    "Quotient.out_eq",
+    "Quotient.sound",
+    "SemilatticeSup.toPartialOrder",
+    "SetLike.instMembership",
+    "Setoid",
+    "Setoid.mk",
+    "Std.Associative",
+    "Std.Associative.assoc",
+    "Std.Associative.mk",
+    "Std.Commutative",
+    "Std.Commutative.comm",
+    "Std.Commutative.mk",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "and_self",
+    "congr",
+    "congrArg",
+    "congrArg₂",
+    "congrFun'",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "false_and",
+    "funext",
+    "id",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHSub",
+    "instHasEquivOfSetoid",
+    "instInhabitedNat",
+    "instLENat",
+    "instLTNat",
+    "instNatCastInt",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatNat",
+    "le_of_le_of_eq",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_or",
+    "zero_add"
+  ]
+}
