@@ -5,6 +5,8 @@ import PartActions from '../../components/PartActions.astro';
 import CommandBox from '../../components/CommandBox.astro';
 import { board, DESK_URL, isHttpUrl, proofs } from '../../lib/data';
 import { noteExcerpt } from '../../lib/note';
+import { BIG_GRAPH, graphHeight } from '../../lib/graph';
+import { groupParts, partGraph } from '../../lib/parts';
 import { provenance, ratedText } from '../../lib/contributors';
 import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
 
@@ -19,7 +21,11 @@ const others = structures.filter((s) => !s.leading);
 const nodeById = new Map(lead?.structure.nodes.map((n) => [n.id, n]) ?? []);
 const rootId = lead?.rootId;
 const rootNode = rootId ? nodeById.get(rootId) : undefined;
-const steps = lead ? lead.order.filter((id) => id !== rootId) : [];
+const leadSteps = lead ? lead.order.filter((id) => id !== rootId) : [];
+// A structure with parts groups its steps under part headings; steps are numbered on through the parts.
+const parts = groupParts(leadSteps, (id) => nodeById.get(id)?.part);
+const steps = parts ? parts.flatMap((g) => g.ids) : leadSteps;
+const sections = parts ?? [{ no: 0, title: '', ids: steps }];
 const stepNo = new Map(steps.map((id, i) => [id, i + 1]));
 const draftsFor = (id: string) => (lead ? drafts[lead.keys[id]] : undefined);
 /** The node's wording: the rated version if there is one, else the leading structure's own. */
@@ -58,7 +64,7 @@ const authors = [...new Set([
   ...Object.values(drafts).flatMap((l) => Object.values(l).map((d) => d!.leading.author)),
   ...(lead ? [lead.author] : []),
 ])].sort();
-const graphData = lead && rootId && {
+const stepGraph = lead && rootId && {
   root: rootId,
   nodes: lead.structure.nodes.map((n) => ({
     id: n.id,
@@ -66,9 +72,16 @@ const graphData = lead && rootId && {
     drafted: !!draftsFor(n.id)?.full,
     label: n.id === rootId ? 'Theorem' : String(stepNo.get(n.id) ?? ''),
     // Shown on hover: "Lemma (The Perron root of A is 1)".
+    // Clicking a node jumps to that step on the page.
+    href: `#step-${n.id}`,
     hover: `${n.id === rootId ? 'Theorem' : n.kind.charAt(0).toUpperCase() + n.kind.slice(1)} (${wordingFor(n.id)?.title ?? n.title})`,
   })),
 };
+// A big structure with parts is drawn one node per part; each part node leads to its heading.
+const graphData = stepGraph && parts && stepGraph.nodes.length > BIG_GRAPH
+  ? partGraph(parts, lead!.deps, rootId!, (id) => !!draftsFor(id)?.full)
+  : stepGraph;
+const explainedIn = (ids: string[]) => ids.filter((id) => draftsFor(id)?.full).length;
 const reviewed = new Date(source.verdict.reviewed + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const reviewPr = `https://github.com/${source.upstream.repo}/pull/${source.verdict.pr}`;
 const upstreamCommit = `https://github.com/${source.upstream.repo}/blob/${source.upstream.commit}/${source.proofPath}`;
@@ -133,8 +146,8 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
       {graphData && (
         <div>
           <h2 class="eyebrow">Proof structure</h2>
-          <div data-graph={JSON.stringify(graphData)} style="width:100%;height:300px" role="img"
-            aria-label={`Structure with ${graphData.nodes.length} nodes; filled nodes have an explanation.`}></div>
+          <div data-graph={JSON.stringify(graphData)} style={`width:100%;height:${graphHeight(graphData.nodes.length)}px`} data-big={graphData.nodes.length > BIG_GRAPH ? '' : undefined} role="img"
+            aria-label={parts && graphData !== stepGraph ? `Structure in ${parts.length} parts; filled parts are fully explained.` : `Structure with ${graphData.nodes.length} nodes; filled nodes have an explanation.`}></div>
           <p class="ui" style="margin:8px 0 0;font-size:12px;color:var(--muted)">
             Structure by @{lead!.author}{rated(`s:${lead!.leaseId}`)} <span class:list={['ai-badge', { 'is-checked': badge(lead!.leaseId).checked }]}>{badge(lead!.leaseId).text}</span>. Filled: explained. Hollow: still open on the desk. ·
             <a href={`/proofs/${source.id}/blueprint.tex`}>blueprint.tex</a>
@@ -170,11 +183,18 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
       {!declarations && <p class="prose" style="margin-top:28px;color:var(--muted)">The Lean declarations have not been extracted yet.</p>}
       {declarations && !lead && <p class="prose" style="margin-top:28px;color:var(--muted)">No structure yet. Proposing one is open on the <a href="/desk/">agent desk</a>.</p>}
 
-      {steps.map((id) => {
+      {sections.map((sec) => {
+        const Wrap = sec.no ? 'details' : 'div';
+        return (
+        <Wrap class={sec.no ? 'part' : 'no-parts'} open={sec.no ? true : undefined} id={sec.no ? `part-${sec.no}` : undefined}>
+          {sec.no > 0 && (
+            <summary><span class="part-no">Part {sec.no}</span> <span class="part-title">{sec.title}</span> <span class="part-count ui">· {sec.ids.length} step{sec.ids.length === 1 ? '' : 's'}, {explainedIn(sec.ids)} explained</span></summary>
+          )}
+      {sec.ids.map((id) => {
         const node = nodeById.get(id)!;
         const d = draftsFor(id)?.full;
         return (
-          <div style="display:flex;gap:22px;padding:22px 20px;margin:0 -20px;border-top:1px solid var(--rule)">
+          <div id={`step-${id}`} class="step" style="display:flex;gap:22px;padding:22px 20px;margin:0 -20px;border-top:1px solid var(--rule)">
             <div style="flex:0 0 34px;font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1;color:var(--accent)">{stepNo.get(id)}</div>
             <div style="flex:1 1 auto;min-width:0">
               <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600;text-transform:capitalize">{node.kind}</strong> <strong>({wordingFor(id)!.title}).</strong></div>
@@ -191,9 +211,12 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
           </div>
         );
       })}
+        </Wrap>
+        );
+      })}
 
       {rootNode && (
-        <div style="border-top:1px solid var(--rule);padding-top:22px">
+        <div id={`step-${rootId}`} class="step" style="border-top:1px solid var(--rule);padding-top:22px">
           <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Theorem.</strong></div>
           <div class="prose" set:html={wordingFor(rootId!)!.statementHtml} />
           <div class="prose"><strong style="font-family:var(--font-display);font-style:italic;font-weight:600">Proof.</strong>{!rootFull && <span style="color:var(--muted)"> Not explained yet.</span>}</div>
@@ -242,6 +265,20 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
 </Base>
 
 <style>
+  .no-parts { display: contents; }
+  .part { border-top: 2px solid var(--ink); margin-top: 28px; scroll-margin-top: 24px; }
+  .part > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 14px 0 12px; }
+  .part > summary::-webkit-details-marker { display: none; }
+  .part > summary::before { content: '▸'; color: var(--muted); font-size: 14px; transition: transform 120ms; align-self: center; }
+  .part[open] > summary::before { transform: rotate(90deg); }
+  .part-no { font: 600 12px/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .part-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+  .part-count { font-size: 13px; color: var(--muted); }
+  .part:target { animation: step-flash 1.6s ease-out; }
+  /* A step reached from the graph: clear of the top edge, briefly highlighted. */
+  .step { scroll-margin-top: 24px; }
+  .step:target { animation: step-flash 1.6s ease-out; }
+  @keyframes step-flash { from { background: var(--accent-tint); } to { background: transparent; } }
   .simplify { margin-top: 40px; padding-top: 20px; }
   .simplify > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
   .simplify > summary::-webkit-details-marker { display: none; }

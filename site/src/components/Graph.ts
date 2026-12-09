@@ -5,7 +5,7 @@ import dagre from 'cytoscape-dagre';
 
 cytoscape.use(dagre);
 
-export type GraphData = { root: string; nodes: { id: string; deps: string[]; drafted: boolean; label: string; hover?: string }[] };
+export type GraphData = { root: string; nodes: { id: string; deps: string[]; drafted: boolean; label: string; hover?: string; href?: string }[] };
 
 const css = getComputedStyle(document.documentElement);
 const v = (name: string) => css.getPropertyValue(name).trim();
@@ -13,9 +13,10 @@ const v = (name: string) => css.getPropertyValue(name).trim();
 for (const el of document.querySelectorAll<HTMLElement>('[data-graph]')) drawGraph(el, JSON.parse(el.dataset.graph!) as GraphData);
 
 export function drawGraph(el: HTMLElement, data: GraphData): void {
+  const big = el.hasAttribute('data-big');
   const elements: cytoscape.ElementDefinition[] = [
     ...data.nodes.map((n) => ({
-      data: { id: n.id, label: n.label, hover: n.hover ?? '' },
+      data: { id: n.id, label: n.label, hover: n.hover ?? '', href: n.href ?? '' },
       classes: [n.id === data.root ? 'root' : '', n.drafted ? 'drafted' : 'open'].join(' '),
     })),
     ...data.nodes.flatMap((n) => n.deps.map((d) => ({ data: { id: `${n.id}->${d}`, source: n.id, target: d } }))),
@@ -35,7 +36,7 @@ export function drawGraph(el: HTMLElement, data: GraphData): void {
     elements,
     userZoomingEnabled: false,
     maxZoom: 1.6, // a one- or two-step graph stays node-sized instead of filling the box
-    userPanningEnabled: false,
+    userPanningEnabled: big, // a big graph can be dragged around; the wheel still scrolls the page
     boxSelectionEnabled: false,
     autoungrabify: true,
     layout: { name: 'dagre', rankDir: 'TB', nodeSep: 30, rankSep: 50 } as cytoscape.LayoutOptions,
@@ -68,5 +69,54 @@ export function drawGraph(el: HTMLElement, data: GraphData): void {
   const hide = () => (tip.style.display = 'none');
   cy.on('mouseover tap', 'node', (e) => show(e.target));
   cy.on('mouseout', 'node', hide);
+  // A node with a link jumps to its step: at once with a mouse, on the second tap on a touch screen
+  // (the first shows its title).
+  let shown = '';
+  cy.on('tap', 'node', (e) => {
+    const n = e.target as cytoscape.NodeSingular;
+    const href = n.data('href') as string;
+    const touch = (e.originalEvent as PointerEvent | undefined)?.pointerType === 'touch';
+    if (href && (!touch || shown === n.id())) location.hash = href;
+    shown = n.id();
+  });
+  if (href0(data)) el.style.cursor = 'pointer';
+  if (big) addZoomButtons(el, cy);
   cy.on('tap', (e) => e.target === cy && hide());
+}
+
+const href0 = (d: GraphData) => d.nodes.some((n) => n.href);
+
+/** Zoom in, zoom out and fit-to-box buttons in the graph's top-right corner. */
+function addZoomButtons(el: HTMLElement, cy: cytoscape.Core): void {
+  const bar = document.createElement('div');
+  bar.className = 'graph-zoom ui';
+  Object.assign(bar.style, { position: 'absolute', top: '6px', right: '6px', zIndex: '5', display: 'flex', gap: '4px' });
+  const at = (factor: number) => {
+    const w = el.clientWidth / 2, h = el.clientHeight / 2;
+    cy.zoom({ level: Math.min(Math.max(cy.zoom() * factor, 0.15), 2.5), renderedPosition: { x: w, y: h } });
+  };
+  const buttons: [string, string, () => void][] = [
+    ['+', 'Zoom in', () => at(1.3)],
+    ['−', 'Zoom out', () => at(1 / 1.3)],
+    ['Fit', 'Show the whole graph', () => cy.fit(undefined, 12)],
+  ];
+  for (const [text, label, act] of buttons) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.setAttribute('aria-label', label);
+    b.title = label;
+    Object.assign(b.style, {
+      minWidth: '28px', height: '26px', padding: '0 7px', border: `1px solid ${v('--rule')}`, borderRadius: '13px',
+      background: v('--paper'), color: v('--ink'), font: '500 12px/1 "IBM Plex Sans", sans-serif', cursor: 'pointer',
+    });
+    b.addEventListener('click', act);
+    bar.appendChild(b);
+  }
+  el.appendChild(bar);
+  const hint = document.createElement('p');
+  hint.className = 'ui';
+  hint.textContent = 'Drag to move around; click a node to go to its step.';
+  Object.assign(hint.style, { position: 'absolute', left: '6px', bottom: '2px', margin: '0', fontSize: '11px', color: v('--muted'), pointerEvents: 'none' });
+  el.appendChild(hint);
 }

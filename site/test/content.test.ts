@@ -267,6 +267,20 @@ describe('build', () => {
     const graphNodes = (JSON.parse(graphAttr) as { nodes: { id: string; hover: string }[]; root: string }).nodes;
     expect(graphNodes.length).toBeGreaterThan(0);
     for (const n of graphNodes) expect(n.hover).toMatch(/^[A-Z][a-z]+ \(.+\)$/);
+
+    // Clicking a node jumps to its step (the theorem to its own block); every target exists on the page.
+    for (const n of graphNodes as { href: string }[]) {
+      expect(n.href).toMatch(/^#step-[a-z0-9-]+$/);
+      expect(openPage).toContain(`id="${n.href.slice(1)}"`);
+    }
+    expect(openPage).toMatch(/data-graph="[^"]*" style="width:100%;height:300px"/);
+    // A structure with parts shows its steps under open, collapsible part headings, numbered on through the parts.
+    const partHeads = [...openPage.matchAll(/<details class="part" open id="(part-\d+)"[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>/g)];
+    expect(partHeads.map((m) => m[1])).toEqual(['part-1', 'part-2']);
+    const headText = partHeads.map((m) => m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    expect(headText[0]).toMatch(/^Part 1 (Arithmetic facts|Definitions) · 1 step, \d explained$/);
+    expect(headText[1]).toMatch(/^Part 2 (Arithmetic facts|Definitions) · 1 step, \d explained$/);
+    expect(openPage.indexOf('id="part-2"')).toBeLessThan(openPage.indexOf('id="step-main"'));
     // The theorem's Lean statement sits in a closed toggle under the title, not on one long line.
     expect(openPage).toMatch(/<details class="lean-statement[^"]*"[^>]*data-lean-statement[^>]*>\s*<summary[^>]*>Lean statement<\/summary>/);
     expect(openPage).not.toContain('white-space:nowrap">OMA.');
@@ -364,7 +378,7 @@ describe('join.txt', () => {
     const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
     for (const s of [
       'node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions',
-      '(v5)', 'need not be explained yet', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
+      '(v5)', 'need not be explained yet', 'part (optional', '5 to 30 nodes', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
       '&node=<node_key>', 'CC BY-SA 4.0', '"model"',
     ])
       expect(txt).toContain(s);

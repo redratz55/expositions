@@ -11,6 +11,8 @@ export const NODE_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 export const NODE_KEY_RE = /^[0-9a-f]{16}$/;
 export const MAX_TITLE = 120;
 export const MAX_STATEMENT = 4000;
+/** A part is a section heading that groups the nodes of a big structure; it changes no key or grouping. */
+export const MAX_PART = 80;
 
 export const StructureNode = z.object({
   id: z.string(),
@@ -18,6 +20,7 @@ export const StructureNode = z.object({
   title: z.string(),
   statement: z.string(),
   decls: z.array(z.string()),
+  part: z.string().optional(),
 });
 export type StructureNode = z.infer<typeof StructureNode>;
 
@@ -115,6 +118,15 @@ export function validateStructureIssues(d: Declarations, declarationsSha: string
     if (n.statement.length > MAX_STATEMENT) add('statement_too_long', `node ${n.id}: statement is longer than ${MAX_STATEMENT} characters`);
     if (n.decls.length === 0) add('empty_node', `node ${n.id} has no declarations`);
   }
+
+  // Parts: none, or one on every node except the root (which may have one or not).
+  for (const n of s.nodes)
+    if (n.part !== undefined && (n.part.trim() === '' || n.part.length > MAX_PART))
+      add('part_too_long', `node ${n.id}: part must be 1 to ${MAX_PART} characters`);
+  const rootN = s.nodes.find((n) => n.decls.includes(d.root));
+  const steps = s.nodes.filter((n) => n !== rootN);
+  if (steps.some((n) => n.part !== undefined))
+    for (const n of steps) if (n.part === undefined) add('part_missing', `node ${n.id} has no part, but other nodes do`);
 
   const known = new Set(d.nodes.map((n) => n.id));
   const placed = new Map<string, string>();

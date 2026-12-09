@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  canonicalHash, groupingHash, keyStructure, nodeKey, rootNodeId, structureDeps, validateStructure,
+  canonicalHash, groupingHash, keyStructure, nodeKey, rootNodeId, structureDeps, validateStructure, validateStructureIssues,
   type Declarations, type Structure, type StructureNode,
 } from '../src';
 
@@ -113,6 +113,33 @@ describe('validateStructure', () => {
     s.nodes[1].title = 'x'.repeat(121);
     expect(await check(s)).toHaveLength(1);
     s.nodes[1].title = 'x'.repeat(120);
+    expect(await check(s)).toEqual([]);
+  });
+  it('accepts parts on every node but the root, and ignores them in the grouping', async () => {
+    SHA = await canonicalHash(D);
+    const s = cover();
+    s.nodes[1].part = 'Evenness';
+    s.nodes[2].part = 'Doubling';
+    expect(await check(s)).toEqual([]);
+    expect(await groupingHash(s)).toBe(await groupingHash(cover()));
+    // The root may have a part too.
+    s.nodes[0].part = 'Conclusion';
+    expect(await check(s)).toEqual([]);
+  });
+  it('rejects parts on only some nodes', async () => {
+    SHA = await canonicalHash(D);
+    const s = cover();
+    s.nodes[1].part = 'Evenness';
+    expect(validateStructureIssues(D, SHA, s, 'p').map((i) => i.code)).toEqual(['part_missing']);
+  });
+  it('rejects a long or empty part', async () => {
+    SHA = await canonicalHash(D);
+    const s = cover();
+    s.nodes[1].part = 'x'.repeat(81);
+    s.nodes[2].part = ' ';
+    expect(validateStructureIssues(D, SHA, s, 'p').map((i) => i.code).sort()).toEqual(['part_too_long', 'part_too_long']);
+    s.nodes[1].part = 'x'.repeat(80);
+    s.nodes[2].part = 'y';
     expect(await check(s)).toEqual([]);
   });
   it('rejects a long statement', async () => {
