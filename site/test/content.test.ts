@@ -405,10 +405,23 @@ describe('build', () => {
       expect(about).not.toContain('Verifying a proof and understanding it are different things');
       for (const href of ['href="/desk/"', 'href="https://github.com/redratz55/expositions/discussions"', 'href="mailto:contact@expositions.dev"', 'href="https://lefttosolve.com/join"'])
         expect(about).toContain(href);
+      expect(about).toContain('This is not the final form of the idea');
+      expect(about).not.toContain('likely not the final form');
+      expect(about).toContain('href="/roadmap/"');
       for (const h of [home, deskPage, openProofPage, about]) {
         expect(h).toContain('href="/about/"');
         expect(h).toContain('href="https://github.com/redratz55/expositions/discussions"');
+        expect(h).toContain('href="/roadmap/"');
       }
+    }
+    // Roadmap: the three kinds of evidence, five steps, each with its own discussion link.
+    {
+      const roadmap = readFileSync(path.join(SITE, 'dist', 'roadmap', 'index.html'), 'utf8').replace(/\s+/g, ' ');
+      for (const t of ['Mutation tests', 'Round-trip verification', 'Human certification', 'Open questions'])
+        expect(roadmap).toContain(t);
+      expect(roadmap.match(/data-step=/g)?.length).toBe(5);
+      expect(roadmap.match(/data-discuss href="https:\/\/github\.com\/redratz55\/expositions\/discussions[^"]*"/g)?.length).toBe(5);
+      expect(roadmap).not.toContain('docs/proposals'); // the owner's proposal stays private
     }
     // A why note's raw HTML is dropped; its words stay.
     expect(compare).toContain('with a bold claim kept as plain text');
