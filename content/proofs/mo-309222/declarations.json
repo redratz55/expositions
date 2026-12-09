@@ -1,0 +1,343 @@
+{
+  "proofId": "mo-309222",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.PowerSetPaths.N",
+      "kind": "def",
+      "statement": "Type u",
+      "deps": []
+    },
+    {
+      "id": "OMA.PowerSetPaths.chainEmbedding",
+      "kind": "def",
+      "statement": "(k : ℕ) → ULift.{u, 0} (Fin (k + 1)) → OMA.PowerSetPaths.N",
+      "deps": [
+        "OMA.PowerSetPaths.N"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.chainQuant",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA.S_mo_309222.evenMap (OMA.PowerSetPaths.chainEmbedding k) 1 (OMA.PowerSetPaths.nonemptyQuant k) =\n    OMA.PowerSetPaths.quant (k + 1)",
+      "deps": [
+        "OMA.PowerSetPaths.N",
+        "OMA.PowerSetPaths.chainEmbedding",
+        "OMA.PowerSetPaths.nonemptyQuant",
+        "OMA.PowerSetPaths.quant"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.detect",
+      "kind": "theorem",
+      "statement": "∀ (a : Set ℕ) (k : ℕ),\n  OMA.PowerSetPaths.quant (k + 1) ∈ ↑(OMA.PowerSetPaths.transform a) OMA.PowerSetPaths.N OMA.PowerSetPaths.orderCode ↔\n    k ∈ a",
+      "deps": [
+        "OMA.PowerSetPaths.N",
+        "OMA.PowerSetPaths.orderCode",
+        "OMA.PowerSetPaths.quant",
+        "OMA.PowerSetPaths.test",
+        "OMA.PowerSetPaths.test_order",
+        "OMA.PowerSetPaths.transform"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.edge",
+      "kind": "def",
+      "statement": "{X : Type u} → Set (Set (Set X)) → X → X → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.PowerSetPaths.edge_order",
+      "kind": "theorem",
+      "statement": "∀ (x y : OMA.PowerSetPaths.N), OMA.PowerSetPaths.edge OMA.PowerSetPaths.orderCode x y ↔ y.down < x.down",
+      "deps": [
+        "OMA.PowerSetPaths.N",
+        "OMA.PowerSetPaths.edge",
+        "OMA.PowerSetPaths.orderCode"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.finite_detect",
+      "kind": "theorem",
+      "statement": "∀ (a : Set ℕ) (k : ℕ),\n  OMA.PowerSetPaths.nonemptyQuant k ∈\n      ↑(OMA.PowerSetPaths.transform a) (ULift.{u, 0} (Fin (k + 1)))\n        (OMA.S_mo_309222.oddMap (OMA.PowerSetPaths.chainEmbedding k) 1 OMA.PowerSetPaths.orderCode) ↔\n    k ∈ a",
+      "deps": [
+        "OMA.PowerSetPaths.N",
+        "OMA.PowerSetPaths.chainEmbedding",
+        "OMA.PowerSetPaths.chainQuant",
+        "OMA.PowerSetPaths.detect",
+        "OMA.PowerSetPaths.nonemptyQuant",
+        "OMA.PowerSetPaths.orderCode",
+        "OMA.PowerSetPaths.quant",
+        "OMA.PowerSetPaths.transform"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.injective_transform",
+      "kind": "theorem",
+      "statement": "Function.Injective OMA.PowerSetPaths.transform",
+      "deps": [
+        "OMA.PowerSetPaths.N",
+        "OMA.PowerSetPaths.chainEmbedding",
+        "OMA.PowerSetPaths.finite_detect",
+        "OMA.PowerSetPaths.nonemptyQuant",
+        "OMA.PowerSetPaths.orderCode",
+        "OMA.PowerSetPaths.transform"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.nonemptyQuant",
+      "kind": "def",
+      "statement": "(k : ℕ) → OMA.S_mo_309222.EvenPow 1 (ULift.{u, 0} (Fin (k + 1)))",
+      "deps": []
+    },
+    {
+      "id": "OMA.PowerSetPaths.orderCode",
+      "kind": "def",
+      "statement": "OMA.S_mo_309222.OddPow 1 OMA.PowerSetPaths.N",
+      "deps": [
+        "OMA.PowerSetPaths.N"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.path",
+      "kind": "def",
+      "statement": "{X : Type u} → Set (Set (Set X)) → Set (Set X) → ℕ → X → Prop",
+      "deps": [
+        "OMA.PowerSetPaths.edge"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.path_order",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (x : OMA.PowerSetPaths.N),\n  OMA.PowerSetPaths.path OMA.PowerSetPaths.orderCode (OMA.PowerSetPaths.quant k) n x ↔ n ≤ x.down ∧ n ≤ k",
+      "deps": [
+        "OMA.PowerSetPaths.N",
+        "OMA.PowerSetPaths.edge",
+        "OMA.PowerSetPaths.edge_order",
+        "OMA.PowerSetPaths.orderCode",
+        "OMA.PowerSetPaths.path",
+        "OMA.PowerSetPaths.quant"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.pull_path",
+      "kind": "theorem",
+      "statement": "∀ {X Y : Type u} (f : X → Y) (h : OMA.S_mo_309222.OddPow 1 Y) (q : OMA.S_mo_309222.EvenPow 1 X) (n : ℕ) (x : X),\n  OMA.PowerSetPaths.path (OMA.S_mo_309222.oddMap f 1 h) q n x ↔\n    OMA.PowerSetPaths.path h (OMA.S_mo_309222.evenMap f 1 q) n (f x)",
+      "deps": [
+        "OMA.PowerSetPaths.edge",
+        "OMA.PowerSetPaths.path"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.pull_test",
+      "kind": "theorem",
+      "statement": "∀ {X Y : Type u} (f : X → Y) (h : OMA.S_mo_309222.OddPow 1 Y) (q : OMA.S_mo_309222.EvenPow 1 X) (n : ℕ),\n  OMA.PowerSetPaths.test (OMA.S_mo_309222.oddMap f 1 h) q n ↔ OMA.PowerSetPaths.test h (OMA.S_mo_309222.evenMap f 1 q) n",
+      "deps": [
+        "OMA.PowerSetPaths.path",
+        "OMA.PowerSetPaths.pull_path",
+        "OMA.PowerSetPaths.test"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.quant",
+      "kind": "def",
+      "statement": "ℕ → OMA.S_mo_309222.EvenPow 1 OMA.PowerSetPaths.N",
+      "deps": [
+        "OMA.PowerSetPaths.N"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.test",
+      "kind": "def",
+      "statement": "{X : Type u} → Set (Set (Set X)) → Set (Set X) → ℕ → Prop",
+      "deps": [
+        "OMA.PowerSetPaths.path"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.test_order",
+      "kind": "theorem",
+      "statement": "∀ (k n : ℕ), OMA.PowerSetPaths.test OMA.PowerSetPaths.orderCode (OMA.PowerSetPaths.quant k) n ↔ n < k",
+      "deps": [
+        "OMA.PowerSetPaths.N",
+        "OMA.PowerSetPaths.orderCode",
+        "OMA.PowerSetPaths.path",
+        "OMA.PowerSetPaths.path_order",
+        "OMA.PowerSetPaths.quant",
+        "OMA.PowerSetPaths.test"
+      ]
+    },
+    {
+      "id": "OMA.PowerSetPaths.transform",
+      "kind": "def",
+      "statement": "Set ℕ → OMA.S_mo_309222.OddHom 1 1",
+      "deps": [
+        "OMA.PowerSetPaths.pull_test",
+        "OMA.PowerSetPaths.test"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (i j : ℕ), Finite (OMA.S_mo_309222.EvenHom i j) ∧ Finite (OMA.S_mo_309222.OddHom i j)",
+      "deps": [
+        "OMA.PowerSetPaths.injective_transform",
+        "OMA.PowerSetPaths.transform"
+      ]
+    }
+  ],
+  "premises": [
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.propDecidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Fin",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finite",
+    "Finite.of_injective",
+    "Function.Injective",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Infinite.set",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.nil",
+    "Membership.mem",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instPreorder",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.not_le_of_lt",
+    "Nat.recAux",
+    "Nat.succ",
+    "Neg.neg",
+    "Not",
+    "OMA.S_mo_309222.EvenHom",
+    "OMA.S_mo_309222.EvenPow",
+    "OMA.S_mo_309222.OddHom",
+    "OMA.S_mo_309222.OddPow",
+    "OMA.S_mo_309222.evenMap",
+    "OMA.S_mo_309222.oddMap",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or.elim",
+    "Set",
+    "Set.Nonempty",
+    "Set.ext",
+    "Set.instMembership",
+    "Set.mem_preimage._simp_1",
+    "Set.ofPred",
+    "Set.preimage",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "True",
+    "ULift",
+    "ULift.down",
+    "ULift.up",
+    "and_congr",
+    "and_congr_right",
+    "and_self",
+    "congr",
+    "congrArg",
+    "exists_congr",
+    "id",
+    "iff_self",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instHAdd",
+    "instHSub",
+    "instInfiniteNat",
+    "instLENat",
+    "instLTNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "lt_irrefl",
+    "lt_of_le_of_lt",
+    "mt",
+    "not_congr",
+    "not_finite",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "propext",
+    "zero_le._simp_1"
+  ]
+}
