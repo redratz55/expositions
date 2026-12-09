@@ -1,0 +1,794 @@
+{
+  "proofId": "mo-52825",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∃ k,\n  1 ≤ k ∧\n    ∃ c L,\n      ∀ (N : ℕ) (p : Fin N → Fin k → ℤ),\n        Function.Injective p →\n          (∀ (i : ℕ) (h : i + 1 < N), OMA.S_mo_52825.l1Dist (p ⟨i, ⋯⟩) (p ⟨i + 1, h⟩) ≤ 2) →\n            (∀ (i j : Fin N), c (p i) = c (p j)) → N ≤ L",
+      "deps": [
+        "Proof_S_mo_52825.latticeColor",
+        "Proof_S_mo_52825.path_bound"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.Axis",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_mo_52825.Fits",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Axis ≃ Proof_S_mo_52825.Axis → Proof_S_mo_52825.Point → Prop",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.Point"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.InBand",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Axis → ℤ → Prop",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.bandStart"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.InSeam",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Axis → ℤ → Prop",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.bandStart"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.PatchPoint",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "Proof_S_mo_52825.Axis"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.Point",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "Proof_S_mo_52825.Axis"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.Safe",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Axis → Proof_S_mo_52825.Point → Prop",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.InSeam",
+        "Proof_S_mo_52825.Point"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.Uses",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Point → Proof_S_mo_52825.Axis → Prop",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.Safe",
+        "Proof_S_mo_52825.digits",
+        "Proof_S_mo_52825.patchColor"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.bandStart",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Axis → ℤ",
+      "deps": [
+        "Proof_S_mo_52825.Axis"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.band_axis",
+      "kind": "theorem",
+      "statement": "∀ {σ : Proof_S_mo_52825.Axis ≃ Proof_S_mo_52825.Axis} {x : Proof_S_mo_52825.Point} {i j : Proof_S_mo_52825.Axis},\n  Proof_S_mo_52825.Fits σ x → Proof_S_mo_52825.InBand i (x j) → σ i = j",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.close_bands"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.band_residue_range",
+      "kind": "theorem",
+      "statement": "∀ {i : Proof_S_mo_52825.Axis} {z : ℤ}, Proof_S_mo_52825.InBand i z → 0 ≤ z % 24 ∧ z % 24 ≤ 21",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.InBand"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.block",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Axis → ℤ → ℤ",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.bandStart"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.blockResidue",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Axis → ℤ → Fin 24",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.bandStart"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.block_step",
+      "kind": "theorem",
+      "statement": "∀ {x y : Proof_S_mo_52825.Point} {i : Proof_S_mo_52825.Axis},\n  Proof_S_mo_52825.latticeColor x = i →\n    Proof_S_mo_52825.latticeColor y = i →\n      OMA.S_mo_52825.l1Dist x y ≤ 2 →\n        ∀ (j : Proof_S_mo_52825.Axis), Proof_S_mo_52825.block i (x j) = Proof_S_mo_52825.block i (y j)",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.Uses",
+        "Proof_S_mo_52825.block",
+        "Proof_S_mo_52825.dist_comm",
+        "Proof_S_mo_52825.latticeColor",
+        "Proof_S_mo_52825.latticeColor_uses",
+        "Proof_S_mo_52825.no_forward_cross"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.close_bands",
+      "kind": "theorem",
+      "statement": "∀ {i j : Proof_S_mo_52825.Axis} {z w : ℤ},\n  Proof_S_mo_52825.InBand i z → Proof_S_mo_52825.InBand j w → (z - w).natAbs ≤ 2 → i = j",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.band_residue_range",
+        "Proof_S_mo_52825.close_residue_eq"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.close_residue_eq",
+      "kind": "theorem",
+      "statement": "∀ {z w : ℤ}, 0 ≤ z % 24 ∧ z % 24 ≤ 21 → 0 ≤ w % 24 ∧ w % 24 ≤ 21 → (z - w).natAbs ≤ 2 → z % 24 - w % 24 = z - w",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_mo_52825.coord_le",
+      "kind": "theorem",
+      "statement": "∀ (x y : Proof_S_mo_52825.Point) (i : Proof_S_mo_52825.Axis), (x i - y i).natAbs ≤ OMA.S_mo_52825.l1Dist x y",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.summand_le"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.crossing_window",
+      "kind": "theorem",
+      "statement": "∀ {i : Proof_S_mo_52825.Axis} {z w : ℤ},\n  (z - w).natAbs ≤ 2 →\n    Proof_S_mo_52825.block i z < Proof_S_mo_52825.block i w →\n      (Proof_S_mo_52825.bandStart i ≤ z % 24 ∧ z % 24 ≤ Proof_S_mo_52825.bandStart i + 1) ∧\n        Proof_S_mo_52825.bandStart i + 2 ≤ w % 24 ∧ w % 24 ≤ Proof_S_mo_52825.bandStart i + 3",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.bandStart",
+        "Proof_S_mo_52825.block"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.digitDist",
+      "kind": "def",
+      "statement": "Fin 4 → Fin 4 → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Proof_S_mo_52825.digit_val",
+      "kind": "theorem",
+      "statement": "∀ {σ : Proof_S_mo_52825.Axis ≃ Proof_S_mo_52825.Axis} {x : Proof_S_mo_52825.Point} (h : Proof_S_mo_52825.Fits σ x)\n  (i : Proof_S_mo_52825.Axis), ↑↑(Proof_S_mo_52825.digits h i) = x (σ i) % 24 - Proof_S_mo_52825.bandStart i",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.bandStart",
+        "Proof_S_mo_52825.digits"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.digits",
+      "kind": "def",
+      "statement": "{σ : Proof_S_mo_52825.Axis ≃ Proof_S_mo_52825.Axis} →\n  {x : Proof_S_mo_52825.Point} → Proof_S_mo_52825.Fits σ x → Proof_S_mo_52825.PatchPoint",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.PatchPoint",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.bandStart"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.dist_comm",
+      "kind": "theorem",
+      "statement": "∀ (x y : Proof_S_mo_52825.Point), OMA.S_mo_52825.l1Dist x y = OMA.S_mo_52825.l1Dist y x",
+      "deps": [
+        "Proof_S_mo_52825.Point"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.dist_digits",
+      "kind": "theorem",
+      "statement": "∀ {σ : Proof_S_mo_52825.Axis ≃ Proof_S_mo_52825.Axis} {x y : Proof_S_mo_52825.Point} (hx : Proof_S_mo_52825.Fits σ x)\n  (hy : Proof_S_mo_52825.Fits σ y),\n  OMA.S_mo_52825.l1Dist x y ≤ 2 →\n    ∑ i, Proof_S_mo_52825.digitDist (Proof_S_mo_52825.digits hx i) (Proof_S_mo_52825.digits hy i) =\n      OMA.S_mo_52825.l1Dist x y",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.bandStart",
+        "Proof_S_mo_52825.band_residue_range",
+        "Proof_S_mo_52825.close_residue_eq",
+        "Proof_S_mo_52825.coord_le",
+        "Proof_S_mo_52825.digitDist",
+        "Proof_S_mo_52825.digit_val",
+        "Proof_S_mo_52825.digits"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.eq_of_block_residue",
+      "kind": "theorem",
+      "statement": "∀ {i : Proof_S_mo_52825.Axis} {x y : ℤ},\n  Proof_S_mo_52825.block i x = Proof_S_mo_52825.block i y →\n    Proof_S_mo_52825.blockResidue i x = Proof_S_mo_52825.blockResidue i y → x = y",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.bandStart",
+        "Proof_S_mo_52825.block",
+        "Proof_S_mo_52825.blockResidue"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.exists_uses",
+      "kind": "theorem",
+      "statement": "∀ (x : Proof_S_mo_52825.Point), ∃ i, Proof_S_mo_52825.Uses x i",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.InSeam",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.Safe",
+        "Proof_S_mo_52825.Uses",
+        "Proof_S_mo_52825.digits",
+        "Proof_S_mo_52825.fits_of_blocked",
+        "Proof_S_mo_52825.patchColor"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.fits_of_blocked",
+      "kind": "theorem",
+      "statement": "∀ {x : Proof_S_mo_52825.Point},\n  (∀ (i : Proof_S_mo_52825.Axis), ∃ j, Proof_S_mo_52825.InSeam i (x j)) → ∃ σ, Proof_S_mo_52825.Fits σ x",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.InSeam",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.close_bands",
+        "Proof_S_mo_52825.seam_in_band"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.fits_transfer",
+      "kind": "theorem",
+      "statement": "∀ {σ : Proof_S_mo_52825.Axis ≃ Proof_S_mo_52825.Axis} {x y : Proof_S_mo_52825.Point} {i j : Proof_S_mo_52825.Axis},\n  Proof_S_mo_52825.Fits σ x →\n    Proof_S_mo_52825.InBand i (x j) →\n      Proof_S_mo_52825.InBand i (y j) → (∀ (k : Proof_S_mo_52825.Axis), k ≠ j → x k = y k) → Proof_S_mo_52825.Fits σ y",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.band_axis"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.fits_unique_close",
+      "kind": "theorem",
+      "statement": "∀ {σ τ : Proof_S_mo_52825.Axis ≃ Proof_S_mo_52825.Axis} {x y : Proof_S_mo_52825.Point},\n  Proof_S_mo_52825.Fits σ x → Proof_S_mo_52825.Fits τ y → OMA.S_mo_52825.l1Dist x y ≤ 2 → σ = τ",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.close_bands",
+        "Proof_S_mo_52825.coord_le"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.latticeColor",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.Point → Proof_S_mo_52825.Axis",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.Uses",
+        "Proof_S_mo_52825.exists_uses"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.latticeColor_uses",
+      "kind": "theorem",
+      "statement": "∀ (x : Proof_S_mo_52825.Point), Proof_S_mo_52825.Uses x (Proof_S_mo_52825.latticeColor x)",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.Uses",
+        "Proof_S_mo_52825.exists_uses",
+        "Proof_S_mo_52825.latticeColor"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.no_forward_cross",
+      "kind": "theorem",
+      "statement": "∀ {x y : Proof_S_mo_52825.Point} {i j : Proof_S_mo_52825.Axis},\n  Proof_S_mo_52825.Uses x i →\n    Proof_S_mo_52825.Uses y i →\n      OMA.S_mo_52825.l1Dist x y ≤ 2 → ¬Proof_S_mo_52825.block i (x j) < Proof_S_mo_52825.block i (y j)",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Fits",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.InSeam",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.Safe",
+        "Proof_S_mo_52825.Uses",
+        "Proof_S_mo_52825.bandStart",
+        "Proof_S_mo_52825.band_axis",
+        "Proof_S_mo_52825.band_residue_range",
+        "Proof_S_mo_52825.block",
+        "Proof_S_mo_52825.close_residue_eq",
+        "Proof_S_mo_52825.coord_le",
+        "Proof_S_mo_52825.crossing_window",
+        "Proof_S_mo_52825.digitDist",
+        "Proof_S_mo_52825.digit_val",
+        "Proof_S_mo_52825.digits",
+        "Proof_S_mo_52825.dist_digits",
+        "Proof_S_mo_52825.fits_transfer",
+        "Proof_S_mo_52825.fits_unique_close",
+        "Proof_S_mo_52825.other_coords_eq",
+        "Proof_S_mo_52825.patchColor",
+        "Proof_S_mo_52825.patch_no_cross"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.other_coords_eq",
+      "kind": "theorem",
+      "statement": "∀ {x y : Proof_S_mo_52825.Point} {i j : Proof_S_mo_52825.Axis},\n  j ≠ i → OMA.S_mo_52825.l1Dist x y ≤ 2 → 2 ≤ (x i - y i).natAbs → x j = y j",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.summand_le"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.patchColor",
+      "kind": "def",
+      "statement": "Proof_S_mo_52825.PatchPoint → Proof_S_mo_52825.Axis",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.PatchPoint",
+        "Proof_S_mo_52825.patchTable"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.patchTable",
+      "kind": "def",
+      "statement": "Array Proof_S_mo_52825.Axis",
+      "deps": [
+        "Proof_S_mo_52825.Axis"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.patch_no_cross",
+      "kind": "theorem",
+      "statement": "∀ {x y : Proof_S_mo_52825.PatchPoint} {i : Proof_S_mo_52825.Axis},\n  Proof_S_mo_52825.patchColor x = i →\n    Proof_S_mo_52825.patchColor y = i →\n      ↑(x i) ≤ 1 → 2 ≤ ↑(y i) → ∑ k, Proof_S_mo_52825.digitDist (x k) (y k) ≤ 2 → False",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.PatchPoint",
+        "Proof_S_mo_52825.digitDist",
+        "Proof_S_mo_52825.patchColor",
+        "Proof_S_mo_52825.summand_le",
+        "Proof_S_mo_52825.tableCheck"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.path_bound",
+      "kind": "theorem",
+      "statement": "∀ (N : ℕ) (p : Fin N → Proof_S_mo_52825.Point),\n  Function.Injective p →\n    (∀ (q : ℕ) (hq : q + 1 < N), OMA.S_mo_52825.l1Dist (p ⟨q, ⋯⟩) (p ⟨q + 1, hq⟩) ≤ 2) →\n      (∀ (q r : Fin N), Proof_S_mo_52825.latticeColor (p q) = Proof_S_mo_52825.latticeColor (p r)) → N ≤ 24 ^ 4",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.Point",
+        "Proof_S_mo_52825.block",
+        "Proof_S_mo_52825.blockResidue",
+        "Proof_S_mo_52825.block_step",
+        "Proof_S_mo_52825.eq_of_block_residue",
+        "Proof_S_mo_52825.latticeColor"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.seam_in_band",
+      "kind": "theorem",
+      "statement": "∀ {i : Proof_S_mo_52825.Axis} {z : ℤ}, Proof_S_mo_52825.InSeam i z → Proof_S_mo_52825.InBand i z",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.InBand",
+        "Proof_S_mo_52825.InSeam",
+        "Proof_S_mo_52825.bandStart"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.summand_le",
+      "kind": "theorem",
+      "statement": "∀ {s : Finset Proof_S_mo_52825.Axis} {d : Proof_S_mo_52825.Axis → ℕ} {i : Proof_S_mo_52825.Axis},\n  i ∈ s → d i ≤ ∑ j ∈ s, d j",
+      "deps": [
+        "Proof_S_mo_52825.Axis"
+      ]
+    },
+    {
+      "id": "Proof_S_mo_52825.tableCheck",
+      "kind": "theorem",
+      "statement": "∀ (x : Proof_S_mo_52825.PatchPoint),\n  have i := Proof_S_mo_52825.patchColor x;\n  ↑(x i) ≤ 1 →\n    ∀ (a : Fin 4),\n      2 ≤ ↑a →\n        ∀ (j : Proof_S_mo_52825.Axis),\n          j ≠ i →\n            ∀ (b : Fin 4),\n              Proof_S_mo_52825.digitDist (x i) a + Proof_S_mo_52825.digitDist (x j) b ≤ 2 →\n                Proof_S_mo_52825.patchColor (Function.update (Function.update x i a) j b) ≠ i",
+      "deps": [
+        "Proof_S_mo_52825.Axis",
+        "Proof_S_mo_52825.PatchPoint",
+        "Proof_S_mo_52825.digitDist",
+        "Proof_S_mo_52825.patchColor"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddMonoid.toAddZeroClass",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Array",
+    "Array.getD",
+    "Bool",
+    "Bool.true",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "Classical.not_forall._simp_1",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_not._simp_1",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.ext",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.ofBijective",
+    "Equiv.surjective",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.induction",
+    "Fin.instNontrivial",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.val",
+    "Finite.injective_iff_surjective",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.card",
+    "Finset.erase",
+    "Finset.instSetLike",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.single_le_sum",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_erase_add",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_le_of_injective",
+    "Fintype.card_pi",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.sum_equiv",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.update",
+    "Function.update_of_ne",
+    "Function.update_self",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_add_mul_ediv",
+    "Int.emod_def",
+    "Int.ext_ediv_emod",
+    "Int.instAdd",
+    "Int.instAddGroup",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_eq_natAbs_iff",
+    "Int.natAbs_eq_zero",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "List.toArray",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.instAddCommMonoid",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instPreorder",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.rawCast",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_mo_52825.l1Dist",
+    "OMA.S_mo_52825.main._proof_1",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.add_one_le_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "and_self",
+    "binderNameHint",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "exists_ne",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "gt_iff_lt._simp_1",
+    "id",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatNat",
+    "ite",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "rfl",
+    "sub_eq_zero",
+    "sub_self",
+    "zero_le._simp_1"
+  ]
+}

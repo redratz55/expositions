@@ -1,0 +1,2594 @@
+{
+  "proofId": "mo-513259",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "N0.C",
+      "kind": "def",
+      "statement": "{n : ℕ} → N0.Mat n → N0.Mat n → Matrix (Fin n) (Fin n) (ZMod 2)",
+      "deps": [
+        "N0.Mat",
+        "N0.t"
+      ]
+    },
+    {
+      "id": "N0.M",
+      "kind": "def",
+      "statement": "{n : ℕ} → N0.Mat n → N0.Mat n → Matrix (Fin n) (Fin n) (ZMod 2)",
+      "deps": [
+        "N0.Mat"
+      ]
+    },
+    {
+      "id": "N0.Mat",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N0.P",
+      "kind": "def",
+      "statement": "{n : ℕ} → N0.Mat n → N0.Mat n → Matrix (Fin n) (Fin n) (ZMod 2)",
+      "deps": [
+        "N0.M",
+        "N0.Mat"
+      ]
+    },
+    {
+      "id": "N0.Q12",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N0.Mat n), Matrix.IsSymm A → (∀ (i : Fin n), A i i = 0) → ∑ i, ∑ j, A i j = 0",
+      "deps": [
+        "N0.Mat"
+      ]
+    },
+    {
+      "id": "N0.Q14",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N0.Mat n), Matrix.IsSymm A → (∀ (i : Fin n), A i i = 0) → ∑ i, N0.d A i = 0",
+      "deps": [
+        "N0.Mat",
+        "N0.Q12",
+        "N0.d"
+      ]
+    },
+    {
+      "id": "N0.Q49",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n), Matrix.IsSymm A → Matrix.IsSymm B → (N0.M A B).IsSymm",
+      "deps": [
+        "N0.M",
+        "N0.Mat"
+      ]
+    },
+    {
+      "id": "N0.Q52",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n), (∀ (i : Fin n), A i i = 0) → ∀ (i : Fin n), N0.M A B i i = 0",
+      "deps": [
+        "N0.M",
+        "N0.Mat"
+      ]
+    },
+    {
+      "id": "N0.Q60",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n), Matrix.IsSymm A → Matrix.IsSymm B → A * B = 1 → ∀ (i : Fin n), N0.P A B i i = 1",
+      "deps": [
+        "N0.M",
+        "N0.Mat",
+        "N0.P",
+        "N0.absorb",
+        "N0.row_M"
+      ]
+    },
+    {
+      "id": "N0.Q61",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n), Matrix.IsSymm A → Matrix.IsSymm B → (∀ (i : Fin n), A i i = 0) → A * B = 1 → Even n",
+      "deps": [
+        "N0.M",
+        "N0.Mat",
+        "N0.Q12",
+        "N0.Q49",
+        "N0.Q52",
+        "N0.row_M"
+      ]
+    },
+    {
+      "id": "N0.Q62",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n),\n  Matrix.IsSymm A → Matrix.IsSymm B → (∀ (i : Fin n), A i i = 0) → A * B = 1 → ∑ i, N0.t A i = 0",
+      "deps": [
+        "N0.Mat",
+        "N0.Q14",
+        "N0.Q61",
+        "N0.d",
+        "N0.t"
+      ]
+    },
+    {
+      "id": "N0.Q66",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n),\n  Matrix.IsSymm A → Matrix.IsSymm B → A * B = 1 → ∀ (j : Fin n), ∑ i, N0.P A B i j = N0.t A j + 1",
+      "deps": [
+        "N0.M",
+        "N0.Mat",
+        "N0.P",
+        "N0.Q49",
+        "N0.d",
+        "N0.row_M",
+        "N0.t"
+      ]
+    },
+    {
+      "id": "N0.Q79",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n),\n  Matrix.IsSymm A → Matrix.IsSymm B → A * B = 1 → (N0.P A B * N0.C A B).trace = (N0.C A B).trace",
+      "deps": [
+        "N0.C",
+        "N0.M",
+        "N0.Mat",
+        "N0.P",
+        "N0.Q49",
+        "N0.Q60",
+        "N0.Q81",
+        "N0.t"
+      ]
+    },
+    {
+      "id": "N0.Q80",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : Fin n → ZMod 2), ∑ i, f i = 0 → Even {i | f i = 1}.card",
+      "deps": []
+    },
+    {
+      "id": "N0.Q81",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n), A * B = 1 → (N0.C A B).trace = ∑ i, N0.t A i",
+      "deps": [
+        "N0.C",
+        "N0.Mat",
+        "N0.t"
+      ]
+    },
+    {
+      "id": "N0.Q85",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n),\n  Matrix.IsSymm A → Matrix.IsSymm B → (∀ (i : Fin n), A i i = 0) → N1.eTwo (N0.P A B) = ∑ i, ∑ j > i, A i j * B i j",
+      "deps": [
+        "N0.M",
+        "N0.Mat",
+        "N0.P",
+        "N0.Q49",
+        "N0.Q52",
+        "N0.absorb",
+        "N1.Q6",
+        "N1.eTwo"
+      ]
+    },
+    {
+      "id": "N0.absorb",
+      "kind": "theorem",
+      "statement": "∀ (a b : ZMod 2), a * b * a = a * b",
+      "deps": []
+    },
+    {
+      "id": "N0.d",
+      "kind": "def",
+      "statement": "{n : ℕ} → N0.Mat n → Fin n → ZMod 2",
+      "deps": [
+        "N0.Mat"
+      ]
+    },
+    {
+      "id": "N0.row_M",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N0.Mat n), Matrix.IsSymm B → A * B = 1 → ∀ (i : Fin n), ∑ j, N0.M A B i j = 1",
+      "deps": [
+        "N0.M",
+        "N0.Mat"
+      ]
+    },
+    {
+      "id": "N0.t",
+      "kind": "def",
+      "statement": "{n : ℕ} → N0.Mat n → Fin n → ZMod 2",
+      "deps": [
+        "N0.Mat",
+        "N0.d"
+      ]
+    },
+    {
+      "id": "N1.Pair",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N1.Q27",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {R : Type u_1} [inst : AddCommMonoid R] (f : Fin n → Fin n → R), ∑ p, f p.fst ↑p.snd = ∑ i, ∑ j > i, f i j",
+      "deps": [
+        "N1.Pair"
+      ]
+    },
+    {
+      "id": "N1.Q28",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (s : Finset α) (f : α → α → ZMod 2),\n  (∀ (a b : α), f a b = f b a) → ∑ a ∈ s, ∑ b ∈ s, f a b = ∑ a ∈ s, f a a",
+      "deps": []
+    },
+    {
+      "id": "N1.Q34",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (X Y : Matrix (Fin n) (Fin n) (ZMod 2)),\n  N1.eTwo (X * Y) = ∑ p, ∑ q, N1.minor X p.fst (↑p.snd) q.fst ↑q.snd * N1.minor Y q.fst (↑q.snd) p.fst ↑p.snd",
+      "deps": [
+        "N1.Pair",
+        "N1.Q27",
+        "N1.Q65",
+        "N1.eTwo",
+        "N1.minor"
+      ]
+    },
+    {
+      "id": "N1.Q39",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (X Y : Matrix (Fin n) (Fin n) (ZMod 2)), N1.eTwo (X * Y) = N1.eTwo (Y * X)",
+      "deps": [
+        "N1.Pair",
+        "N1.Q34",
+        "N1.eTwo",
+        "N1.minor"
+      ]
+    },
+    {
+      "id": "N1.Q59",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {R : Type u_1} [inst : AddCommMonoid R] (f : Fin n → Fin n → R),\n  (∀ (i : Fin n), f i i = 0) → ∑ i, ∑ j, f i j = ∑ p, (f p.fst ↑p.snd + f (↑p.snd) p.fst)",
+      "deps": [
+        "N1.Pair",
+        "N1.Q27"
+      ]
+    },
+    {
+      "id": "N1.Q6",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (M A : Matrix (Fin n) (Fin n) (ZMod 2)),\n  M.IsSymm →\n    A.IsSymm → (∀ (i : Fin n), M i i = 0) → (∀ (i : Fin n), A i i = 0) → N1.eTwo (M * A) = ∑ i, ∑ j > i, M i j * A i j",
+      "deps": [
+        "N1.Pair",
+        "N1.Q27",
+        "N1.Q28",
+        "N1.Q34",
+        "N1.eTwo",
+        "N1.minor"
+      ]
+    },
+    {
+      "id": "N1.Q65",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] (X Y : Matrix (Fin n) (Fin n) R) (i j a b : Fin n),\n  N1.minor (X * Y) i j a b = ∑ p, N1.minor X i j p.fst ↑p.snd * N1.minor Y p.fst (↑p.snd) a b",
+      "deps": [
+        "N1.Pair",
+        "N1.Q59",
+        "N1.minor"
+      ]
+    },
+    {
+      "id": "N1.Q9",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (U V : Matrix (Fin n) (Fin n) (ZMod 2)) (t : Fin n → ZMod 2),\n  U * V = 1 → N1.eTwo (V * Matrix.diagonal t * U) = ∑ i, ∑ j > i, t i * t j",
+      "deps": [
+        "N1.Q39",
+        "N1.eTwo"
+      ]
+    },
+    {
+      "id": "N1.eTwo",
+      "kind": "def",
+      "statement": "{n : ℕ} → Matrix (Fin n) (Fin n) (ZMod 2) → ZMod 2",
+      "deps": []
+    },
+    {
+      "id": "N1.minor",
+      "kind": "def",
+      "statement": "{n : ℕ} → {R : Type u_1} → [CommRing R] → Matrix (Fin n) (Fin n) R → Fin n → Fin n → Fin n → Fin n → R",
+      "deps": []
+    },
+    {
+      "id": "N10.K",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "N10.Q11",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) N10.K), IsUnit A.det → A⁻¹.permanent = A.permanent",
+      "deps": [
+        "N10.K",
+        "N10.Q42",
+        "N10.coord",
+        "N10.moment"
+      ]
+    },
+    {
+      "id": "N10.Q15",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) (ZMod 8)), OMA.S_mo_513259.IsGraphMatrix A → IsUnit A.det → A⁻¹.permanent = 1) →\n  (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) (ZMod 4)), OMA.S_mo_513259.IsGraphMatrix A → IsUnit A.det → A.permanent = 1) →\n    (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) (ZMod 8)),\n        OMA.S_mo_513259.IsGraphMatrix A → IsUnit A.det → A⁻¹.permanent = 1) ∧\n      ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) (ZMod 24)),\n        OMA.S_mo_513259.IsGraphMatrix A → IsUnit A.det → 2 * A.permanent + A⁻¹.permanent - 3 = 0",
+      "deps": [
+        "N10.Q11",
+        "N10.Q19",
+        "N10.Q2",
+        "N10.Q26",
+        "N10.Q32",
+        "N10.Q5",
+        "N10.mod3",
+        "N10.mod4",
+        "N10.mod8"
+      ]
+    },
+    {
+      "id": "N10.Q19",
+      "kind": "theorem",
+      "statement": "∀ {n m k : ℕ} (φ : ZMod m →+* ZMod k) (A : Matrix (Fin n) (Fin n) (ZMod m)), IsUnit A.det → IsUnit (φ.mapMatrix A).det",
+      "deps": []
+    },
+    {
+      "id": "N10.Q2",
+      "kind": "theorem",
+      "statement": "∀ {n m k : ℕ} (φ : ZMod m →+* ZMod k) (A : Matrix (Fin n) (Fin n) (ZMod m)),\n  IsUnit A.det → (φ.mapMatrix A)⁻¹.permanent = φ A⁻¹.permanent",
+      "deps": [
+        "N10.Q5"
+      ]
+    },
+    {
+      "id": "N10.Q26",
+      "kind": "theorem",
+      "statement": "∀ {n m k : ℕ} (φ : ZMod m →+* ZMod k) {A : Matrix (Fin n) (Fin n) (ZMod m)},\n  OMA.S_mo_513259.IsGraphMatrix A → OMA.S_mo_513259.IsGraphMatrix (φ.mapMatrix A)",
+      "deps": []
+    },
+    {
+      "id": "N10.Q32",
+      "kind": "theorem",
+      "statement": "∀ (p q : ZMod 24), N10.mod4 p = 1 → N10.mod8 q = 1 → N10.mod3 q = N10.mod3 p → 2 * p + q - 3 = 0",
+      "deps": [
+        "N10.mod3",
+        "N10.mod4",
+        "N10.mod8"
+      ]
+    },
+    {
+      "id": "N10.Q42",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) N10.K), N10.moment A = A.permanent * (-1) ^ n",
+      "deps": [
+        "N10.K",
+        "N10.coord",
+        "N10.moment",
+        "N10.moments"
+      ]
+    },
+    {
+      "id": "N10.Q5",
+      "kind": "theorem",
+      "statement": "∀ {n m k : ℕ} (φ : ZMod m →+* ZMod k) (A : Matrix (Fin n) (Fin n) (ZMod m)), (φ.mapMatrix A).permanent = φ A.permanent",
+      "deps": []
+    },
+    {
+      "id": "N10.coord",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → N10.K) → N10.K",
+      "deps": [
+        "N10.K"
+      ]
+    },
+    {
+      "id": "N10.mod3",
+      "kind": "def",
+      "statement": "ZMod 24 →+* ZMod 3",
+      "deps": []
+    },
+    {
+      "id": "N10.mod4",
+      "kind": "def",
+      "statement": "ZMod 24 →+* ZMod 4",
+      "deps": []
+    },
+    {
+      "id": "N10.mod8",
+      "kind": "def",
+      "statement": "ZMod 24 →+* ZMod 8",
+      "deps": []
+    },
+    {
+      "id": "N10.moment",
+      "kind": "def",
+      "statement": "{n : ℕ} → Matrix (Fin n) (Fin n) N10.K → N10.K",
+      "deps": [
+        "N10.K",
+        "N10.coord"
+      ]
+    },
+    {
+      "id": "N10.moments",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : Fin n → Fin n), ∑ x, N10.coord x * ∏ i, x (f i) = if Function.Bijective f then (-1) ^ n else 0",
+      "deps": [
+        "N10.K",
+        "N10.coord"
+      ]
+    },
+    {
+      "id": "N2.F2",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "N2.Q13",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {R : Type u_1} [inst : AddCommMonoid R] (f : Fin n → Fin n → R),\n  (∑ i, ∑ j, if i = j then 0 else f i j) + ∑ i, f i i = ∑ i, ∑ j, f i j",
+      "deps": []
+    },
+    {
+      "id": "N2.Q17",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {R : Type u_1} [inst : AddCommMonoid R] (f : Fin n → Fin n → R),\n  ∑ i, ∑ j > i, (f i j + f j i) = ∑ i, ∑ j, if i = j then 0 else f i j",
+      "deps": []
+    },
+    {
+      "id": "N2.Q3",
+      "kind": "def",
+      "statement": "N2.F2 → N2.F2 → N2.F2 → N2.F2 → N2.F2 → N2.F2 → N2.F2 → N2.F2 → N2.F2",
+      "deps": [
+        "N2.F2"
+      ]
+    },
+    {
+      "id": "N2.Q40",
+      "kind": "theorem",
+      "statement": "∀ (x y u v w z p q : N2.F2),\n  N2.Q3 x y u v w z p q = u * z - v * w + (p * (y + z) + p * w + (q * (x + u) + q * v)) + p * q",
+      "deps": [
+        "N2.F2",
+        "N2.Q3"
+      ]
+    },
+    {
+      "id": "N2.Q41",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (v t : Fin n → N2.F2) (C P : Matrix (Fin n) (Fin n) N2.F2),\n  (∀ (i : Fin n), P i i = 1) →\n    (∀ (j : Fin n), ∑ i, P i j = t j + 1) →\n      ∑ i, ∑ j, P i j * C j i = ∑ i, C i i →\n        ∑ i, ∑ j > i, N2.Q3 (v i) (v j) (C i i) (C i j) (C j i) (C j j) (P i j) (P j i) =\n          N2.eTwoC C + ∑ i, t i * (v i + C i i) + ∑ i, ∑ j > i, P i j * P j i",
+      "deps": [
+        "N2.F2",
+        "N2.Q13",
+        "N2.Q17",
+        "N2.Q3",
+        "N2.Q40",
+        "N2.eTwoC"
+      ]
+    },
+    {
+      "id": "N2.eTwoC",
+      "kind": "def",
+      "statement": "{n : ℕ} → Matrix (Fin n) (Fin n) N2.F2 → N2.F2",
+      "deps": [
+        "N2.F2"
+      ]
+    },
+    {
+      "id": "N3.C",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → N3.Mat n",
+      "deps": [
+        "N3.Mat",
+        "N3.R",
+        "N3.t"
+      ]
+    },
+    {
+      "id": "N3.Cube",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "N3.K"
+      ]
+    },
+    {
+      "id": "N3.D",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → Fin n → Fin n → Fin n → N3.R",
+      "deps": [
+        "N3.Mat",
+        "N3.R",
+        "N3.bit",
+        "N3.d"
+      ]
+    },
+    {
+      "id": "N3.Idx",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N3.K",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "N3.Mat",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "N3.R"
+      ]
+    },
+    {
+      "id": "N3.P",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → Matrix (Fin n) (Fin n) N3.K",
+      "deps": [
+        "N3.K",
+        "N3.Mat",
+        "N3.U"
+      ]
+    },
+    {
+      "id": "N3.Q18",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → Fin n → N3.R",
+      "deps": [
+        "N3.Mat",
+        "N3.R",
+        "N3.atOne",
+        "N3.c",
+        "N3.ones",
+        "N3.phase"
+      ]
+    },
+    {
+      "id": "N3.Q21",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n) (i : Fin n), N3.d A i = N0.d (N3.U A) i",
+      "deps": [
+        "N0.d",
+        "N3.K",
+        "N3.Mat",
+        "N3.U",
+        "N3.d",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.Q24",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      ∀ (i j : Fin n), 2 * N3.c A B (N3.atOne j) i = 2 * (N3.v A B i - N3.C A B i j)",
+      "deps": [
+        "N3.C",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q71",
+        "N3.Q73",
+        "N3.R",
+        "N3.actual",
+        "N3.alpha",
+        "N3.atOne",
+        "N3.bit",
+        "N3.c",
+        "N3.ones",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q25",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n) (i : Fin n), N3.rho (N3.t A i) = N0.t (N3.U A) i",
+      "deps": [
+        "N0.d",
+        "N0.t",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q21",
+        "N3.R",
+        "N3.U",
+        "N3.bit",
+        "N3.d",
+        "N3.rho",
+        "N3.t"
+      ]
+    },
+    {
+      "id": "N3.Q29",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → Fin n → Fin n → N3.R",
+      "deps": [
+        "N3.Mat",
+        "N3.R",
+        "N3.atOne",
+        "N3.atTwo",
+        "N3.ones",
+        "N3.qAt"
+      ]
+    },
+    {
+      "id": "N3.Q30",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  A * B = 1 →\n    4 * ∑ i, ∑ j > i, N3.t A i * N3.t A j - 2 * ∑ i, N3.t A i = 0 →\n      2 * ∑ i, N3.Q18 A B i = 4 * ∑ i, N3.t A i * (N3.v A B i - N3.C A B i i) + 2 * ∑ i, N3.C A B i i →\n        4 * ∑ i, ∑ j > i, N3.Q29 A B i j =\n            4 * (∑ i, ∑ j > i, N3.t A i * N3.t A j + ∑ i, N3.t A i * (N3.v A B i + N3.C A B i i)) →\n          1 - 2 * ∑ i, N3.Q18 A B i + 4 * ∑ i, ∑ j > i, N3.Q29 A B i j = 1",
+      "deps": [
+        "N3.C",
+        "N3.Mat",
+        "N3.Q18",
+        "N3.Q29",
+        "N3.R",
+        "N3.t",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q33",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      Matrix.IsSymm A →\n        ∀ (i j : Fin n),\n          i ≠ j →\n            N3.rho (N3.c A B (N3.atTwo i j) j) =\n              N3.rho (N3.v A B j) + N3.rho (N3.C A B j i) + N3.rho (N3.C A B j j) + N3.P A B j i",
+      "deps": [
+        "N3.C",
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.P",
+        "N3.Q45",
+        "N3.R",
+        "N3.atTwo",
+        "N3.c",
+        "N3.ones",
+        "N3.rho",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q35",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n), ∑ i, N3.d A i = 0 → N3.phase A N3.ones = 1",
+      "deps": [
+        "N3.K",
+        "N3.Mat",
+        "N3.Q56",
+        "N3.R",
+        "N3.d",
+        "N3.ones",
+        "N3.phase",
+        "N3.sign"
+      ]
+    },
+    {
+      "id": "N3.Q36",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    A * B = 1 →\n      (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n        Matrix.IsSymm A →\n          Matrix.IsSymm B →\n            ∑ i, ∑ j > i, N3.P A B i j * N3.P A B j i = 0 →\n              4 * ∑ i, ∑ j > i, N3.Q29 A B i j =\n                4 * (∑ i, ∑ j > i, N3.t A i * N3.t A j + ∑ i, N3.t A i * (N3.v A B i + N3.C A B i i))",
+      "deps": [
+        "N0.C",
+        "N0.P",
+        "N0.Q60",
+        "N0.Q66",
+        "N0.Q79",
+        "N0.t",
+        "N1.Q9",
+        "N1.eTwo",
+        "N2.F2",
+        "N2.Q3",
+        "N2.Q41",
+        "N2.eTwoC",
+        "N3.C",
+        "N3.K",
+        "N3.Mat",
+        "N3.P",
+        "N3.Q25",
+        "N3.Q29",
+        "N3.Q4",
+        "N3.Q57",
+        "N3.Q78",
+        "N3.R",
+        "N3.U",
+        "N3.rho",
+        "N3.t",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q4",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n), A * B = 1 → N3.U A * N3.U B = 1",
+      "deps": [
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.U",
+        "N3.rho"
+      ]
+    },
+    {
+      "id": "N3.Q43",
+      "kind": "theorem",
+      "statement": "∀ {x y : N3.R}, 2 * x = 2 * y → N3.rho x = N3.rho y",
+      "deps": [
+        "N3.K",
+        "N3.R",
+        "N3.rho"
+      ]
+    },
+    {
+      "id": "N3.Q44",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n), (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) → ∀ (i j : Fin n), N3.bit (N3.U A i j) = A i j",
+      "deps": [
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.U",
+        "N3.bit",
+        "N3.rho"
+      ]
+    },
+    {
+      "id": "N3.Q45",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      Matrix.IsSymm A →\n        ∀ (i j : Fin n),\n          i ≠ j →\n            N3.rho (N3.c A B (N3.atTwo i j) i) =\n              N3.rho (N3.v A B i) + N3.rho (N3.C A B i i) + N3.rho (N3.C A B i j) + N3.P A B i j",
+      "deps": [
+        "N3.C",
+        "N3.D",
+        "N3.K",
+        "N3.Mat",
+        "N3.P",
+        "N3.Q43",
+        "N3.Q51",
+        "N3.R",
+        "N3.U",
+        "N3.atTwo",
+        "N3.bit",
+        "N3.c",
+        "N3.d",
+        "N3.rho",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q51",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      ∀ (i j k : Fin n),\n        j ≠ k → 2 * N3.c A B (N3.atTwo j k) i = 2 * (N3.v A B i - N3.C A B i j - N3.C A B i k + N3.D A B i j k)",
+      "deps": [
+        "N3.C",
+        "N3.D",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q72",
+        "N3.Q74",
+        "N3.R",
+        "N3.actual",
+        "N3.alpha",
+        "N3.atTwo",
+        "N3.bit",
+        "N3.c",
+        "N3.ones",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q55",
+      "kind": "theorem",
+      "statement": "∀ (b : N3.K), N3.rho (N3.bit b) = b",
+      "deps": [
+        "N3.K",
+        "N3.R",
+        "N3.bit",
+        "N3.rho"
+      ]
+    },
+    {
+      "id": "N3.Q56",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : Finset (Fin n)) (f : Fin n → N3.K), ∏ i ∈ s, N3.sign (f i) = N3.sign (∑ i ∈ s, f i)",
+      "deps": [
+        "N3.K",
+        "N3.R",
+        "N3.sign"
+      ]
+    },
+    {
+      "id": "N3.Q57",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n), N3.U (N3.C A B) = N0.C (N3.U A) (N3.U B)",
+      "deps": [
+        "N0.C",
+        "N0.t",
+        "N3.C",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q25",
+        "N3.R",
+        "N3.U",
+        "N3.rho",
+        "N3.t"
+      ]
+    },
+    {
+      "id": "N3.Q58",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      Matrix.IsSymm A →\n        ∑ i, N3.d A i = 0 →\n          2 * ∑ i, N3.Q18 A B i = 4 * ∑ i, N3.t A i * (N3.v A B i - N3.C A B i i) + 2 * ∑ i, N3.C A B i i",
+      "deps": [
+        "N3.C",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q18",
+        "N3.Q24",
+        "N3.Q35",
+        "N3.Q76",
+        "N3.R",
+        "N3.atOne",
+        "N3.c",
+        "N3.d",
+        "N3.ones",
+        "N3.phase",
+        "N3.t",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q68",
+      "kind": "theorem",
+      "statement": "∀ (r : N3.R), N3.rho r = 0 → 2 * N3.half r = r",
+      "deps": [
+        "N3.K",
+        "N3.R",
+        "N3.half",
+        "N3.rho"
+      ]
+    },
+    {
+      "id": "N3.Q69",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (j : Fin n), N3.atOne j = N3.ones - Pi.single j 1",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.atOne",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.Q7",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  A * B = 1 →\n    B * A = 1 →\n      (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n        Matrix.IsSymm A →\n          Matrix.IsSymm B →\n            (∀ (i : Fin n), A i i = 0) → ∑ i, ∑ j > i, N3.P A B i j * N3.P A B j i = 0 → Matrix.permanent B = 1",
+      "deps": [
+        "N0.Q14",
+        "N0.Q61",
+        "N0.Q62",
+        "N0.d",
+        "N0.t",
+        "N3.K",
+        "N3.Mat",
+        "N3.P",
+        "N3.Q18",
+        "N3.Q21",
+        "N3.Q25",
+        "N3.Q29",
+        "N3.Q30",
+        "N3.Q35",
+        "N3.Q36",
+        "N3.Q4",
+        "N3.Q58",
+        "N3.R",
+        "N3.U",
+        "N3.actual",
+        "N3.bit",
+        "N3.c",
+        "N3.d",
+        "N3.e",
+        "N3.ones",
+        "N3.phase",
+        "N3.rho",
+        "N3.t",
+        "N5.Q22",
+        "N5.double",
+        "N5.linear",
+        "N5.quadratic",
+        "N5.sign",
+        "N5.single",
+        "N6.ones",
+        "N9.Q20"
+      ]
+    },
+    {
+      "id": "N3.Q70",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (j k : Fin n), j ≠ k → N3.atTwo j k = N3.atOne j - Pi.single k 1",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.atOne",
+        "N3.atTwo",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.Q71",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      ∀ (i j : Fin n), N3.alpha A B (N3.atOne j) i = N3.alpha A B N3.ones i + (2 * N3.C A B i j - 1 i j)",
+      "deps": [
+        "N3.C",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q44",
+        "N3.Q82",
+        "N3.R",
+        "N3.U",
+        "N3.U_one",
+        "N3.alpha",
+        "N3.atOne",
+        "N3.bit",
+        "N3.d",
+        "N3.delta",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.Q72",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      ∀ (i j k : Fin n),\n        j ≠ k →\n          N3.alpha A B (N3.atTwo j k) i =\n            N3.alpha A B N3.ones i + (2 * N3.C A B i j - 1 i j) + (2 * N3.C A B i k - 1 i k) - 2 * N3.D A B i j k",
+      "deps": [
+        "N3.C",
+        "N3.D",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q44",
+        "N3.Q83",
+        "N3.R",
+        "N3.U",
+        "N3.U_two",
+        "N3.alpha",
+        "N3.atTwo",
+        "N3.bit",
+        "N3.d",
+        "N3.delta",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.Q73",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (i j : Fin n), N3.bit (N3.atOne j i) = 1 - 1 i j",
+      "deps": [
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.atOne",
+        "N3.bit",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.Q74",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (i j k : Fin n), j ≠ k → N3.bit (N3.atTwo j k i) = 1 - 1 i j - 1 i k",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.atTwo",
+        "N3.bit",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.Q75",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      ∀ (i j : Fin n), N3.rho (N3.c A B (N3.atOne j) i) = N3.rho (N3.v A B i) + N3.rho (N3.C A B i j)",
+      "deps": [
+        "N3.C",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q24",
+        "N3.Q43",
+        "N3.R",
+        "N3.atOne",
+        "N3.c",
+        "N3.rho",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q76",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n),\n  Matrix.IsSymm A → ∑ i, N3.d A i = 0 → ∀ (j : Fin n), N3.phase A (N3.atOne j) = 2 * N3.t A j - 1",
+      "deps": [
+        "N3.K",
+        "N3.Mat",
+        "N3.Q56",
+        "N3.R",
+        "N3.U",
+        "N3.U_one",
+        "N3.atOne",
+        "N3.bit",
+        "N3.d",
+        "N3.ones",
+        "N3.phase",
+        "N3.rho",
+        "N3.sign",
+        "N3.t"
+      ]
+    },
+    {
+      "id": "N3.Q77",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n) (y : N3.Cube n), N3.rho (N3.phase A y) = 1",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.U",
+        "N3.phase",
+        "N3.rho",
+        "N3.sign"
+      ]
+    },
+    {
+      "id": "N3.Q78",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 →\n    (∀ (i j : Fin n), A i j = 0 ∨ A i j = 1) →\n      Matrix.IsSymm A →\n        ∀ (i j : Fin n),\n          i ≠ j →\n            N3.rho (N3.Q29 A B i j) =\n              N2.Q3 (N3.rho (N3.v A B i)) (N3.rho (N3.v A B j)) (N3.rho (N3.C A B i i)) (N3.rho (N3.C A B i j))\n                (N3.rho (N3.C A B j i)) (N3.rho (N3.C A B j j)) (N3.P A B i j) (N3.P A B j i)",
+      "deps": [
+        "N2.F2",
+        "N2.Q3",
+        "N3.C",
+        "N3.K",
+        "N3.Mat",
+        "N3.P",
+        "N3.Q29",
+        "N3.Q33",
+        "N3.Q45",
+        "N3.Q75",
+        "N3.Q77",
+        "N3.R",
+        "N3.atOne",
+        "N3.atTwo",
+        "N3.c",
+        "N3.ones",
+        "N3.phase",
+        "N3.rho",
+        "N3.v"
+      ]
+    },
+    {
+      "id": "N3.Q82",
+      "kind": "theorem",
+      "statement": "∀ (u a : N3.K), N3.bit (u - a) = N3.bit u + (1 - 2 * N3.bit u) * N3.bit a",
+      "deps": [
+        "N3.K",
+        "N3.R",
+        "N3.bit"
+      ]
+    },
+    {
+      "id": "N3.Q83",
+      "kind": "theorem",
+      "statement": "∀ (u a b : N3.K),\n  N3.bit (u - a - b) =\n    N3.bit u + (1 - 2 * N3.bit u) * N3.bit a + (1 - 2 * N3.bit u) * N3.bit b -\n      2 * (1 - 2 * N3.bit u) * N3.bit a * N3.bit b",
+      "deps": [
+        "N3.K",
+        "N3.R",
+        "N3.bit"
+      ]
+    },
+    {
+      "id": "N3.Q84",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n) (i j : Fin n), N3.C A B i j = ∑ k, B i k * N3.t A k * A k j",
+      "deps": [
+        "N3.C",
+        "N3.Mat",
+        "N3.R",
+        "N3.t"
+      ]
+    },
+    {
+      "id": "N3.Q86",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n), N3.P A B = N0.P (N3.U A) (N3.U B)",
+      "deps": [
+        "N0.P",
+        "N3.K",
+        "N3.Mat",
+        "N3.P",
+        "N3.U"
+      ]
+    },
+    {
+      "id": "N3.R",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "N3.U",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → Matrix (Fin n) (Fin n) N3.K",
+      "deps": [
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.rho"
+      ]
+    },
+    {
+      "id": "N3.U_one",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n) (j i : Fin n), (N3.U A).mulVec (N3.atOne j) i = N3.d A i - N3.U A i j",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q69",
+        "N3.U",
+        "N3.atOne",
+        "N3.d",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.U_two",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A : N3.Mat n) (j k i : Fin n), j ≠ k → (N3.U A).mulVec (N3.atTwo j k) i = N3.d A i - N3.U A i j - N3.U A i k",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q70",
+        "N3.U",
+        "N3.U_one",
+        "N3.atOne",
+        "N3.atTwo",
+        "N3.d"
+      ]
+    },
+    {
+      "id": "N3.actual",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 → ∀ (y : N3.Cube n) (i : Fin n), N3.alpha A B y i = N3.bit (y i) - 2 * N3.c A B y i",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q55",
+        "N3.Q68",
+        "N3.R",
+        "N3.U",
+        "N3.alpha",
+        "N3.bit",
+        "N3.c",
+        "N3.half",
+        "N3.rho"
+      ]
+    },
+    {
+      "id": "N3.alpha",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → N3.Cube n → Fin n → N3.R",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.U",
+        "N3.bit"
+      ]
+    },
+    {
+      "id": "N3.atOne",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → N3.Cube n",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.atTwo",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → Fin n → N3.Cube n",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.atOne"
+      ]
+    },
+    {
+      "id": "N3.bit",
+      "kind": "def",
+      "statement": "N3.K → N3.R",
+      "deps": [
+        "N3.K",
+        "N3.R"
+      ]
+    },
+    {
+      "id": "N3.c",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → N3.Cube n → Fin n → N3.R",
+      "deps": [
+        "N3.Cube",
+        "N3.Mat",
+        "N3.R",
+        "N3.alpha",
+        "N3.bit",
+        "N3.half"
+      ]
+    },
+    {
+      "id": "N3.d",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Cube n",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.U",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N3.delta",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N3.Mat n),\n  B * A = 1 → ∀ (i j : Fin n), ∑ k, B i k * ((1 - 2 * N3.bit (N3.d A k)) * A k j) = 2 * N3.C A B i j - 1 i j",
+      "deps": [
+        "N3.C",
+        "N3.Mat",
+        "N3.Q84",
+        "N3.R",
+        "N3.bit",
+        "N3.d",
+        "N3.t"
+      ]
+    },
+    {
+      "id": "N3.e",
+      "kind": "def",
+      "statement": "{n : ℕ} → (A B : N3.Mat n) → A * B = 1 → B * A = 1 → N3.Cube n ≃ N3.Cube n",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.Q4",
+        "N3.R",
+        "N3.U"
+      ]
+    },
+    {
+      "id": "N3.half",
+      "kind": "def",
+      "statement": "N3.R → N3.R",
+      "deps": [
+        "N3.R"
+      ]
+    },
+    {
+      "id": "N3.ones",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Cube n",
+      "deps": [
+        "N3.Cube",
+        "N3.K"
+      ]
+    },
+    {
+      "id": "N3.phase",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Cube n → N3.R",
+      "deps": [
+        "N3.Cube",
+        "N3.K",
+        "N3.Mat",
+        "N3.R",
+        "N3.U",
+        "N3.sign"
+      ]
+    },
+    {
+      "id": "N3.qAt",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → Fin n → Fin n → N3.Cube n → N3.R",
+      "deps": [
+        "N3.Cube",
+        "N3.Mat",
+        "N3.R",
+        "N3.c",
+        "N3.phase"
+      ]
+    },
+    {
+      "id": "N3.rho",
+      "kind": "def",
+      "statement": "N3.R →+* N3.K",
+      "deps": [
+        "N3.K",
+        "N3.R"
+      ]
+    },
+    {
+      "id": "N3.sign",
+      "kind": "def",
+      "statement": "N3.K → N3.R",
+      "deps": [
+        "N3.K",
+        "N3.R"
+      ]
+    },
+    {
+      "id": "N3.t",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → Fin n → N3.R",
+      "deps": [
+        "N3.Mat",
+        "N3.R",
+        "N3.bit",
+        "N3.d"
+      ]
+    },
+    {
+      "id": "N3.v",
+      "kind": "def",
+      "statement": "{n : ℕ} → N3.Mat n → N3.Mat n → Fin n → N3.R",
+      "deps": [
+        "N3.Mat",
+        "N3.R",
+        "N3.c",
+        "N3.ones"
+      ]
+    },
+    {
+      "id": "N4.Q0",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → ZMod 8) → (Fin n → ZMod 8) → Finset (Fin n) → ZMod 8",
+      "deps": []
+    },
+    {
+      "id": "N4.Q1",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → ZMod 8) → (Fin n → ZMod 8) → Finset (Fin n) → ZMod 8",
+      "deps": []
+    },
+    {
+      "id": "N4.Q23",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (y c : Fin n → ZMod 8),\n  ∏ i, (y i - 2 * c i) =\n    ∏ i, y i - 2 * ∑ i, c i * ∏ j ∈ Finset.univ.erase i, y j +\n      4 * ∑ i, ∑ j > i, c i * c j * ∏ k ∈ (Finset.univ.erase i).erase j, y k",
+      "deps": [
+        "N4.Q0",
+        "N4.Q1",
+        "N4.Q48"
+      ]
+    },
+    {
+      "id": "N4.Q47",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] (A : Matrix (Fin n) (Fin n) R),\n  A.permanent = ∑ s ∈ Finset.univ.powerset, (-1) ^ (n - s.card) * ∏ i, ∑ j ∈ s, A i j",
+      "deps": []
+    },
+    {
+      "id": "N4.Q48",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (y c : Fin n → ZMod 8) (s : Finset (Fin n)),\n  ∏ i ∈ s, (y i - 2 * c i) = ∏ i ∈ s, y i - 2 * N4.Q1 y c s + 4 * N4.Q0 y c s",
+      "deps": [
+        "N4.Q0",
+        "N4.Q1"
+      ]
+    },
+    {
+      "id": "N4.Q8",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {R : Type u_1} [inst : CommRing R],\n  Even n →\n    ∀ (A : Matrix (Fin n) (Fin n) R),\n      A.permanent = ∑ x, (∏ i, if x i = 0 then 1 else -1) * ∏ i, ∑ j, A i j * if x j = 0 then 0 else 1",
+      "deps": [
+        "N4.Q47"
+      ]
+    },
+    {
+      "id": "N5.Q22",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  Even n →\n    ∀ (B : Matrix (Fin n) (Fin n) (ZMod 8)) (e : N6.Cube n ≃ N6.Cube n) (c : N6.Cube n → Fin n → ZMod 8),\n      (∀ (y : N6.Cube n) (i : Fin n), ∑ j, B i j * N5.bit (e y j) = N5.bit (y i) - 2 * c y i) →\n        B.permanent =\n          N5.sign e N6.ones - 2 * ∑ i, (N5.linear e c i (N5.single i) + N5.linear e c i N6.ones) +\n            4 *\n              ∑ i,\n                ∑ j > i,\n                  (N5.quadratic e c i j (N5.double i j) + N5.quadratic e c i j (N5.single i) +\n                    (N5.quadratic e c i j (N5.single j) + N5.quadratic e c i j N6.ones))",
+      "deps": [
+        "N4.Q23",
+        "N4.Q8",
+        "N5.bit",
+        "N5.double",
+        "N5.linear",
+        "N5.quadratic",
+        "N5.sign",
+        "N5.single",
+        "N6.Cube",
+        "N6.Q16",
+        "N6.ones",
+        "N6.weighted",
+        "N6.weighted_erase",
+        "N6.weighted_univ"
+      ]
+    },
+    {
+      "id": "N5.bit",
+      "kind": "def",
+      "statement": "ZMod 2 → ZMod 8",
+      "deps": []
+    },
+    {
+      "id": "N5.double",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → Fin n → N6.Cube n",
+      "deps": [
+        "N5.single",
+        "N6.Cube"
+      ]
+    },
+    {
+      "id": "N5.linear",
+      "kind": "def",
+      "statement": "{n : ℕ} → N6.Cube n ≃ N6.Cube n → (N6.Cube n → Fin n → ZMod 8) → Fin n → N6.Cube n → ZMod 8",
+      "deps": [
+        "N5.sign",
+        "N6.Cube"
+      ]
+    },
+    {
+      "id": "N5.quadratic",
+      "kind": "def",
+      "statement": "{n : ℕ} → N6.Cube n ≃ N6.Cube n → (N6.Cube n → Fin n → ZMod 8) → Fin n → Fin n → N6.Cube n → ZMod 8",
+      "deps": [
+        "N5.sign",
+        "N6.Cube"
+      ]
+    },
+    {
+      "id": "N5.sign",
+      "kind": "def",
+      "statement": "{n : ℕ} → N6.Cube n ≃ N6.Cube n → N6.Cube n → ZMod 8",
+      "deps": [
+        "N6.Cube"
+      ]
+    },
+    {
+      "id": "N5.single",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n → N6.Cube n",
+      "deps": [
+        "N6.Cube",
+        "N6.ones"
+      ]
+    },
+    {
+      "id": "N6.Cube",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N6.Q16",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : N6.Cube n → ZMod 8) (i j : Fin n),\n  i ≠ j →\n    N6.weighted f ((Finset.univ.erase i).erase j) =\n      f (Function.update (Function.update N6.ones i 0) j 0) + f (Function.update N6.ones i 0) +\n        (f (Function.update N6.ones j 0) + f N6.ones)",
+      "deps": [
+        "N6.Cube",
+        "N6.ones",
+        "N6.update_ones",
+        "N6.weighted",
+        "N6.weighted_eq_filter"
+      ]
+    },
+    {
+      "id": "N6.ones",
+      "kind": "def",
+      "statement": "{n : ℕ} → N6.Cube n",
+      "deps": [
+        "N6.Cube"
+      ]
+    },
+    {
+      "id": "N6.update_ones",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (i : Fin n), Function.update N6.ones i 1 = N6.ones",
+      "deps": [
+        "N6.ones"
+      ]
+    },
+    {
+      "id": "N6.weighted",
+      "kind": "def",
+      "statement": "{n : ℕ} → (N6.Cube n → ZMod 8) → Finset (Fin n) → ZMod 8",
+      "deps": [
+        "N6.Cube"
+      ]
+    },
+    {
+      "id": "N6.weighted_eq_filter",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : N6.Cube n → ZMod 8) (T : Finset (Fin n)), N6.weighted f T = ∑ y with ∀ k ∈ T, y k = 1, f y",
+      "deps": [
+        "N6.Cube",
+        "N6.weighted"
+      ]
+    },
+    {
+      "id": "N6.weighted_erase",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : N6.Cube n → ZMod 8) (i : Fin n),\n  N6.weighted f (Finset.univ.erase i) = f (Function.update N6.ones i 0) + f N6.ones",
+      "deps": [
+        "N6.Cube",
+        "N6.ones",
+        "N6.update_ones",
+        "N6.weighted",
+        "N6.weighted_eq_filter"
+      ]
+    },
+    {
+      "id": "N6.weighted_univ",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : N6.Cube n → ZMod 8), N6.weighted f Finset.univ = f N6.ones",
+      "deps": [
+        "N6.Cube",
+        "N6.ones",
+        "N6.weighted",
+        "N6.weighted_eq_filter"
+      ]
+    },
+    {
+      "id": "N7.Mat8",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N7.Q50",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N7.Mat8 n),\n  Matrix.IsSymm A →\n    Matrix.IsSymm B →\n      (∀ (i : Fin n), A i i = 0) →\n        A * B = 1 →\n          ∑ i,\n              ∑ j > i,\n                N0.P (Matrix.map A ⇑N7.rho) (Matrix.map B ⇑N7.rho) i j *\n                  N0.P (Matrix.map A ⇑N7.rho) (Matrix.map B ⇑N7.rho) j i =\n            0",
+      "deps": [
+        "N0.P",
+        "N0.Q60",
+        "N0.Q61",
+        "N0.Q85",
+        "N1.eTwo",
+        "N7.Mat8",
+        "N7.Q54",
+        "N7.Q67",
+        "N7.rho"
+      ]
+    },
+    {
+      "id": "N7.Q53",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), ∑ i ∈ Finset.range (r + r), ↑i = ↑r",
+      "deps": []
+    },
+    {
+      "id": "N7.Q54",
+      "kind": "theorem",
+      "statement": "∀ {n r : ℕ}, n = r + r → ∑ i, ∑ _j > i, 1 = ↑r",
+      "deps": [
+        "N7.Q53"
+      ]
+    },
+    {
+      "id": "N7.Q67",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (A B : N7.Mat8 n),\n  Matrix.IsSymm A → Matrix.IsSymm B → (∀ (i : Fin n), A i i = 0) → A * B = 1 → 2 * ∑ i, ∑ j > i, A i j * B i j = ↑n",
+      "deps": [
+        "N2.Q13",
+        "N2.Q17",
+        "N7.Mat8"
+      ]
+    },
+    {
+      "id": "N7.rho",
+      "kind": "def",
+      "statement": "ZMod 8 →+* ZMod 2",
+      "deps": []
+    },
+    {
+      "id": "N8.Cube",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "N8.Q10",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  Even n →\n    ∀ (B : Matrix (Fin n) (Fin n) (ZMod 4)), B.IsSymm → (∀ (i : Fin n), B i i = 0) → IsUnit B.det → B.permanent = 1",
+      "deps": [
+        "N4.Q8",
+        "N8.Cube",
+        "N8.Q37",
+        "N8.Q64",
+        "N8.bit",
+        "N8.evaluate",
+        "N8.ones",
+        "N8.pbit",
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.Q31",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (B : Matrix (Fin n) (Fin n) (ZMod 4)), B.IsSymm → (∀ (i : Fin n), B i i = 0) → IsUnit B.det → B.permanent = 1",
+      "deps": [
+        "N8.Q10",
+        "N8.Q37",
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.Q37",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (B E : Matrix (Fin n) (Fin n) (ZMod 4)),\n  B.IsSymm → E.IsSymm → (∀ (i : Fin n), B i i = 0) → (∀ (i j : Fin n), N8.π₄ (E i j) = 0) → (B * E).trace = 0",
+      "deps": [
+        "N8.Q64",
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.Q38",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (s : Finset (Fin n)) (f g : Fin n → ZMod 4),\n  (∀ (i : Fin n), N8.π₄ (f i) = N8.π₄ (g i)) → ∏ i ∈ s, f i = ∏ i ∈ s, g i + ∑ i ∈ s, (f i - g i) * ∏ j ∈ s.erase i, g j",
+      "deps": [
+        "N8.kill",
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.Q46",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : N8.Cube n), (∏ i, if x i = 0 then 1 else -1) = 1 - 2 * ∑ i, N8.bit (x i)",
+      "deps": [
+        "N8.Cube",
+        "N8.bit"
+      ]
+    },
+    {
+      "id": "N8.Q64",
+      "kind": "theorem",
+      "statement": "∀ {a b : ZMod 4}, N8.π₄ a = N8.π₄ b → 2 * a = 2 * b",
+      "deps": [
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.bit",
+      "kind": "def",
+      "statement": "ZMod 2 → ZMod 4",
+      "deps": []
+    },
+    {
+      "id": "N8.evaluate",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : N8.Cube n → N8.Cube n) (F : N8.Cube n → Fin n → ZMod 4),\n  (∀ (y : N8.Cube n) (i : Fin n), N8.π₄ (F y i) = y i) →\n    ∑ y, (∏ i, if x y i = 0 then 1 else -1) * ∏ i, F y i =\n      1 - 2 * ∑ i, N8.bit (x N8.ones i) + ∑ i, (F (Function.update N8.ones i 0) i + F N8.ones i - 1)",
+      "deps": [
+        "N8.Cube",
+        "N8.Q38",
+        "N8.Q46",
+        "N8.bit",
+        "N8.kill",
+        "N8.ones",
+        "N8.pbit",
+        "N8.weighted",
+        "N8.weighted_erase",
+        "N8.weighted_univ",
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.kill",
+      "kind": "theorem",
+      "statement": "∀ {a b : ZMod 4}, N8.π₄ a = 0 → N8.π₄ b = 0 → a * b = 0",
+      "deps": [
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.ones",
+      "kind": "def",
+      "statement": "{n : ℕ} → N8.Cube n",
+      "deps": [
+        "N8.Cube"
+      ]
+    },
+    {
+      "id": "N8.pbit",
+      "kind": "theorem",
+      "statement": "∀ (z : ZMod 2), N8.π₄ (N8.bit z) = z",
+      "deps": [
+        "N8.bit",
+        "N8.π₄"
+      ]
+    },
+    {
+      "id": "N8.update_ones",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (i : Fin n), Function.update N8.ones i 1 = N8.ones",
+      "deps": [
+        "N8.ones"
+      ]
+    },
+    {
+      "id": "N8.weighted",
+      "kind": "def",
+      "statement": "{n : ℕ} → (N8.Cube n → ZMod 4) → Finset (Fin n) → ZMod 4",
+      "deps": [
+        "N8.Cube"
+      ]
+    },
+    {
+      "id": "N8.weighted_eq_filter",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : N8.Cube n → ZMod 4) (T : Finset (Fin n)), N8.weighted f T = ∑ y with ∀ k ∈ T, y k = 1, f y",
+      "deps": [
+        "N8.Cube",
+        "N8.weighted"
+      ]
+    },
+    {
+      "id": "N8.weighted_erase",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : N8.Cube n → ZMod 4) (i : Fin n),\n  N8.weighted f (Finset.univ.erase i) = f (Function.update N8.ones i 0) + f N8.ones",
+      "deps": [
+        "N8.Cube",
+        "N8.ones",
+        "N8.update_ones",
+        "N8.weighted",
+        "N8.weighted_eq_filter"
+      ]
+    },
+    {
+      "id": "N8.weighted_univ",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (f : N8.Cube n → ZMod 4), N8.weighted f Finset.univ = f N8.ones",
+      "deps": [
+        "N8.Cube",
+        "N8.ones",
+        "N8.weighted",
+        "N8.weighted_eq_filter"
+      ]
+    },
+    {
+      "id": "N8.π₄",
+      "kind": "def",
+      "statement": "ZMod 4 →+* ZMod 2",
+      "deps": []
+    },
+    {
+      "id": "N9.Q20",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (t : Fin n → ZMod 8),\n  (∀ (i : Fin n), t i = 0 ∨ t i = 1) → ∑ i, N9.rho (t i) = 0 → 4 * ∑ i, ∑ j > i, t i * t j - 2 * ∑ i, t i = 0",
+      "deps": [
+        "N9.Q63",
+        "N9.rho"
+      ]
+    },
+    {
+      "id": "N9.Q63",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (t : Fin n → ZMod 8),\n  (∀ (i : Fin n), t i = 0 ∨ t i = 1) →\n    ∀ (s : Finset (Fin n)), (∑ i ∈ s, t i) ^ 2 = ∑ i ∈ s, t i + 2 * ∑ i ∈ s, ∑ j ∈ s with i < j, t i * t j",
+      "deps": []
+    },
+    {
+      "id": "N9.rho",
+      "kind": "def",
+      "statement": "ZMod 8 →+* ZMod 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) (ZMod 8)), OMA.S_mo_513259.IsGraphMatrix A → IsUnit A.det → A⁻¹.permanent = 1) ∧\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) (ZMod 24)),\n    OMA.S_mo_513259.IsGraphMatrix A → IsUnit A.det → 2 * A.permanent + A⁻¹.permanent - 3 = 0",
+      "deps": [
+        "N10.Q15",
+        "N3.Mat",
+        "N3.Q7",
+        "N3.R",
+        "N7.Mat8",
+        "N7.Q50",
+        "N8.Q31"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "Algebra.id",
+    "Algebra.to_smulCommClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BiheytingAlgebra.toCoheytingAlgebra",
+    "Bool",
+    "Bool.true",
+    "BooleanAlgebra.toBiheytingAlgebra",
+    "BooleanAlgebra.toCompl",
+    "CharP",
+    "Classical.not_forall",
+    "Classical.not_forall._simp_1",
+    "Classical.propDecidable",
+    "CoheytingAlgebra.toOrderTop",
+    "CommGroupWithZero.toCommMonoidWithZero",
+    "CommMagma.toMul",
+    "CommMonoid",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toCommMonoid",
+    "CommSemiring.toCommMonoidWithZero",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.not_not._simp_1",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribSMul.toSMulZeroClass",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.substr",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.bijective",
+    "Equiv.ext",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.prod_comp",
+    "Equiv.sum_comp",
+    "Equiv.surjective",
+    "EquivLike.toFunLike",
+    "Even",
+    "Even.neg_one_pow",
+    "Even.two_dvd",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.card_Ioi",
+    "Fin.decLt",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.instLocallyFiniteOrderTop",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.mk",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.sum_univ_two",
+    "Fin.univ_val_map",
+    "Fin.val",
+    "Finite.of_fintype",
+    "Finite.surjective_iff_bijective",
+    "Finset",
+    "Finset.Ioi",
+    "Finset.Subtype.fintype",
+    "Finset.booleanAlgebra",
+    "Finset.card",
+    "Finset.card_compl",
+    "Finset.card_le_univ",
+    "Finset.compl_filter",
+    "Finset.decidableDforallFinset",
+    "Finset.decidableMem",
+    "Finset.erase",
+    "Finset.erase_eq_of_notMem",
+    "Finset.erase_insert",
+    "Finset.erase_insert_of_ne",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_empty",
+    "Finset.filter_false",
+    "Finset.filter_insert",
+    "Finset.filter_lt_eq_Ioi",
+    "Finset.filter_true_of_mem",
+    "Finset.fintype",
+    "Finset.inclusion_exclusion_sum_inf_compl",
+    "Finset.induction_on",
+    "Finset.induction_on_min",
+    "Finset.inf",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instInter",
+    "Finset.instLattice",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_Ioi",
+    "Finset.mem_Ioi._simp_2",
+    "Finset.mem_compl",
+    "Finset.mem_erase",
+    "Finset.mem_erase._simp_1",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_inf",
+    "Finset.mem_of_mem_erase",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.notMem_empty._simp_1",
+    "Finset.powerset",
+    "Finset.powerset_univ",
+    "Finset.prod",
+    "Finset.prod_boole",
+    "Finset.prod_congr",
+    "Finset.prod_const",
+    "Finset.prod_const_one",
+    "Finset.prod_eq_zero",
+    "Finset.prod_fiberwise'",
+    "Finset.prod_insert",
+    "Finset.prod_ite_mem",
+    "Finset.prod_mul_distrib",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_bij",
+    "Finset.sum_coe_sort",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_insert",
+    "Finset.sum_ite_eq",
+    "Finset.sum_ite_mem",
+    "Finset.sum_mul",
+    "Finset.sum_prod_piFinset",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Finset.univ_inter",
+    "Finset.val",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr'",
+    "Fintype.card_fin",
+    "Fintype.complete",
+    "Fintype.decidableBijectiveFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.mem_piFinset",
+    "Fintype.piFinset",
+    "Fintype.prod_sum",
+    "Fintype.sum_equiv",
+    "Fintype.sum_prod_type",
+    "Fintype.sum_sigma",
+    "Function.Bijective",
+    "Function.Surjective",
+    "Function.comp",
+    "Function.hasSMul",
+    "Function.update",
+    "Function.update_comm",
+    "Function.update_congr",
+    "Function.update_eq_self",
+    "Function.update_eq_self_iff",
+    "Function.update_of_ne",
+    "Function.update_self",
+    "GT.gt",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_neg",
+    "Int.cast_one",
+    "Int.cast_pow",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inter.inter",
+    "Inv.inv",
+    "InvolutiveNeg.toNeg",
+    "IsCancelMulZero.toIsRightCancelMulZero",
+    "IsDomain.toIsCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsUnit",
+    "IsUnit.map",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.false",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "LT.lt.ne'",
+    "LT.lt.not_gt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "List.ofFn",
+    "LocallyFiniteOrderTop",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Abel.const_add_termg",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix",
+    "Matrix.IsSymm",
+    "Matrix.IsSymm.apply",
+    "Matrix.IsSymm.eq",
+    "Matrix.IsSymm.map",
+    "Matrix.IsSymm.smul",
+    "Matrix.IsSymm.sub",
+    "Matrix.col",
+    "Matrix.det",
+    "Matrix.diag",
+    "Matrix.diagonal",
+    "Matrix.diagonal_apply_eq",
+    "Matrix.diagonal_apply_ne",
+    "Matrix.ext",
+    "Matrix.hadamard",
+    "Matrix.hadamard_apply",
+    "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+    "Matrix.instMulOfFintypeOfAddCommMonoid",
+    "Matrix.inv",
+    "Matrix.inv_eq_left_inv",
+    "Matrix.map",
+    "Matrix.map_mul",
+    "Matrix.map_one",
+    "Matrix.mulVec",
+    "Matrix.mulVec.eq_1",
+    "Matrix.mulVec_add",
+    "Matrix.mulVec_mulVec",
+    "Matrix.mulVec_single",
+    "Matrix.mulVec_single_one",
+    "Matrix.mulVec_sub",
+    "Matrix.mul_apply",
+    "Matrix.mul_assoc",
+    "Matrix.mul_diagonal",
+    "Matrix.mul_nonsing_inv",
+    "Matrix.mul_smul",
+    "Matrix.nonAssocSemiring",
+    "Matrix.nonUnitalNonAssocRing",
+    "Matrix.nonsing_inv_mul",
+    "Matrix.of",
+    "Matrix.one",
+    "Matrix.one_apply_eq",
+    "Matrix.one_apply_ne",
+    "Matrix.one_mulVec",
+    "Matrix.permanent",
+    "Matrix.permanent.eq_1",
+    "Matrix.permanent_transpose",
+    "Matrix.semiring",
+    "Matrix.smul",
+    "Matrix.sub",
+    "Matrix.trace",
+    "Matrix.trace_diagonal",
+    "Matrix.trace_mul_cycle",
+    "Matrix.trace_one",
+    "Matrix.trace_smul",
+    "Matrix.trace_sub",
+    "Matrix.transpose",
+    "Matrix.transpose_hadamard",
+    "Matrix.transpose_mul",
+    "Matrix.transpose_nonsing_inv",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "Monoid.toOppositeMulAction",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMonoid",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulOpposite",
+    "MulOpposite.instMonoid",
+    "MulOpposite.instZero",
+    "MulOpposite.op",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toOppositeSMulWithZero",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "Multiset",
+    "Multiset.bijective_iff_map_univ_eq_univ._simp_1",
+    "Multiset.decidableEq",
+    "Multiset.map",
+    "Multiset.ofList",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Prime.one_lt'",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.decidable_dvd",
+    "Nat.dvd_eq_true_of_mod_eq_zero",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.fact_prime_three",
+    "Nat.fact_prime_two",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instMod",
+    "Nat.instNeZeroSucc",
+    "Nat.instSemiring",
+    "Nat.le_of_lt",
+    "Nat.le_refl",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sub_add_cancel",
+    "Nat.sub_sub_self",
+    "Ne",
+    "Ne.symm",
+    "NeZero",
+    "NeZero.one",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toCommSemigroup",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_mo_513259.IsGraphMatrix",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Pi.add_apply",
+    "Pi.instAdd",
+    "Pi.instFintype",
+    "Pi.instSub",
+    "Pi.mulAction",
+    "Pi.single",
+    "Pi.single_eq_of_ne",
+    "Pi.single_eq_same",
+    "Preorder",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHom.mapMatrix",
+    "RingHom.mapMatrix_apply",
+    "RingHom.map_det",
+    "RingHom.map_mulVec",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SMulWithZero.toSMulZeroClass",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommGroupWithZero",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubNegZeroMonoid.toSubNegMonoid",
+    "SubtractionCommMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.val",
+    "Trans.simple",
+    "Trans.trans",
+    "True",
+    "ZMod",
+    "ZMod.cast",
+    "ZMod.castHom",
+    "ZMod.cast_one",
+    "ZMod.cast_zero",
+    "ZMod.charP",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.instIsDomain",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.nontrivial",
+    "ZMod.val",
+    "ZModModule.add_self",
+    "ZModModule.neg_eq_self",
+    "ZSMul.toSMul",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "add_assoc",
+    "add_left_inj._simp_1",
+    "add_mul",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "compl_compl",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "dite",
+    "dotProduct",
+    "eagerReduce",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "even_iff_two_dvd",
+    "false_and",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_prop_decidable",
+    "forall_prop_domain_congr",
+    "funext",
+    "funext_iff",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedTrue",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSMulOfMul",
+    "instSubNat",
+    "instTransEq",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_add_zero",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "ite_not",
+    "le_of_le_of_eq",
+    "lt_irrefl",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "map_add",
+    "map_mul",
+    "map_natCast",
+    "map_ofNat",
+    "map_one",
+    "map_prod",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_ite",
+    "mul_left_comm",
+    "mul_neg",
+    "mul_one",
+    "mul_pow",
+    "mul_right_cancel₀",
+    "mul_sub",
+    "neg_eq_zero._simp_1",
+    "neg_neg",
+    "neg_zero",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_lt_of_ge",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "one_smul",
+    "or_true",
+    "pow_add",
+    "pow_eq_zero_iff'._simp_1",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "smul_eq_mul",
+    "sub_eq_self",
+    "sub_eq_zero",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "two_mul",
+    "zero_add",
+    "zero_ne_one._simp_1",
+    "zero_pow",
+    "zero_sub",
+    "zsmul_eq_mul"
+  ]
+}
