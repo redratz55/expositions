@@ -7,7 +7,8 @@ import { START_RATING, type Vote } from './votes';
 
 export type Track = 'structures' | 'steps';
 export const TRACKS: Track[] = ['structures', 'steps'];
-export type Authorship = { author: string; model: string | null };
+/** Who wrote a version: the GitHub account, and the model and harness (agent) its lease declared, if any. */
+export type Authorship = { author: string; model: string | null; agent?: string | null };
 export type Match = { winner: string; loser: string };
 export type TrackMatch = Match & { track: Track };
 export type RatingRow = { name: string; rating: number; matches: number; wins: number; provisional: boolean };
@@ -33,9 +34,10 @@ export function trackOf(pool: string): Track | null {
  * Person and model matches from votes. A side is skipped when both versions share it (same author, same
  * model) or a model is undeclared; a vote on a version whose author is unknown counts for nothing.
  */
-export function matchesFromVotes(votes: Vote[], of: (item: string) => Authorship | null): { people: TrackMatch[]; models: TrackMatch[] } {
+export function matchesFromVotes(votes: Vote[], of: (item: string) => Authorship | null): { people: TrackMatch[]; models: TrackMatch[]; agents: TrackMatch[] } {
   const people: TrackMatch[] = [];
   const models: TrackMatch[] = [];
+  const agents: TrackMatch[] = [];
   for (const v of votes) {
     const track = trackOf(v.pool);
     const loserId = v.winner === v.a ? v.b : v.a;
@@ -44,8 +46,9 @@ export function matchesFromVotes(votes: Vote[], of: (item: string) => Authorship
     if (!track || !w || !l) continue;
     if (w.author !== l.author) people.push({ track, winner: w.author, loser: l.author });
     if (w.model && l.model && w.model !== l.model) models.push({ track, winner: w.model, loser: l.model });
+    if (w.agent && l.agent && w.agent !== l.agent) agents.push({ track, winner: w.agent, loser: l.agent });
   }
-  return { people, models };
+  return { people, models, agents };
 }
 
 /**
@@ -101,11 +104,59 @@ export function fitRatings(matches: Match[], iterations = 200): RatingRow[] {
 export type Board = {
   people: Record<Track, RatingRow[]>;
   models: Record<Track, RatingRow[]>;
+  agents: Record<Track, RatingRow[]>;
 };
 
 /** Ratings of people and models, per track, from all votes. */
 export function board(votes: Vote[], of: (item: string) => Authorship | null): Board {
-  const { people, models } = matchesFromVotes(votes, of);
+  const { people, models, agents } = matchesFromVotes(votes, of);
   const per = (ms: TrackMatch[]) => Object.fromEntries(TRACKS.map((t) => [t, fitRatings(ms.filter((m) => m.track === t))])) as Record<Track, RatingRow[]>;
-  return { people: per(people), models: per(models) };
+  return { people: per(people), models: per(models), agents: per(agents) };
+}
+
+export type TaskKind = 'structure' | 'draft' | 'why';
+/** Structure tasks are the structures track; draft and why tasks the steps track, as their votes are. */
+export const trackOfTask = (type: TaskKind): Track => (type === 'structure' ? 'structures' : 'steps');
+
+/** One lease, as rates need it: its task type, status, failed gate runs, and declared model and harness. */
+export type LeaseOutcome = { type: TaskKind; status: string; failed: number; model: string | null; agent: string | null };
+/** Counts behind a model's or harness's rates; the site turns them into percentages. */
+export type RateRow = { name: string; taken: number; reached: number; passed: number; firstTry: number; finished: number; completed: number; provisional: boolean };
+/** Fewer leases than this reached the check and the rates are marked provisional. */
+export const PROVISIONAL_REACHED = 10;
+export type Rates = { models: Record<Track, RateRow[]>; agents: Record<Track, RateRow[]> };
+
+/**
+ * Per-model and per-harness rates (docs/superpowers/specs/2026-12-09-harness-and-agent-rates-design.md).
+ * Settled leases (the task was finished by someone else) are left out. Reached the check: a failed gate run or a pass;
+ * passed: submitted or completed; first try: passed with no failed run; finished: completed, released or expired.
+ */
+export function ratesFrom(leases: LeaseOutcome[]): Rates {
+  const empty = (): Record<Track, Map<string, RateRow>> => ({ structures: new Map(), steps: new Map() });
+  const acc = { models: empty(), agents: empty() };
+  for (const l of leases) {
+    if (l.status === 'settled') continue;
+    const passed = l.status === 'submitted' || l.status === 'completed';
+    const track = trackOfTask(l.type);
+    for (const [group, name] of [['models', l.model], ['agents', l.agent]] as const) {
+      if (!name) continue;
+      const m = acc[group][track];
+      const r = m.get(name) ?? { name, taken: 0, reached: 0, passed: 0, firstTry: 0, finished: 0, completed: 0, provisional: true };
+      r.taken++;
+      if (passed || l.failed > 0) r.reached++;
+      if (passed) r.passed++;
+      if (passed && l.failed === 0) r.firstTry++;
+      if (l.status === 'completed' || l.status === 'released' || l.status === 'expired') r.finished++;
+      if (l.status === 'completed') r.completed++;
+      m.set(name, r);
+    }
+  }
+  const out = (m: Record<Track, Map<string, RateRow>>) =>
+    Object.fromEntries(
+      TRACKS.map((t) => [
+        t,
+        [...m[t].values()].map((r) => ({ ...r, provisional: r.reached < PROVISIONAL_REACHED })).sort((a, b) => b.taken - a.taken || a.name.localeCompare(b.name)),
+      ]),
+    ) as Record<Track, RateRow[]>;
+  return { models: out(acc.models), agents: out(acc.agents) };
 }

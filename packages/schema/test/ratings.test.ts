@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitRatings, matchesFromVotes, normalizeModel, PROVISIONAL_MATCHES, trackOf, type Authorship } from '../src/ratings';
+import { board, fitRatings, matchesFromVotes, normalizeModel, PROVISIONAL_MATCHES, PROVISIONAL_REACHED, ratesFrom, trackOf, trackOfTask, type Authorship, type LeaseOutcome } from '../src/ratings';
 
 describe('normalizeModel', () => {
   it('tidies case and spaces', () => expect(normalizeModel('  Claude Opus 5.5 ')).toBe('claude-opus-5.5'));
@@ -46,7 +46,7 @@ describe('matchesFromVotes', () => {
     expect(m.models).toEqual([]);
   });
   it('ignores versions with no known author', () => {
-    expect(matchesFromVotes([{ pool: 's:p', a: 's:A', b: 's:Z', winner: 's:A' }], of)).toEqual({ people: [], models: [] });
+    expect(matchesFromVotes([{ pool: 's:p', a: 's:A', b: 's:Z', winner: 's:A' }], of)).toEqual({ people: [], models: [], agents: [] });
   });
 });
 
@@ -83,5 +83,44 @@ describe('fitRatings', () => {
     expect(rows[0].provisional).toBe(true);
     const many = Array.from({ length: PROVISIONAL_MATCHES }, (_, i) => ({ winner: 'a', loser: i % 2 ? 'b' : 'c' }));
     expect(fitRatings(many).find((r) => r.name === 'a')!.provisional).toBe(false);
+  });
+});
+
+describe('harnesses', () => {
+  const who: Record<string, Authorship> = {
+    'd:A': { author: 'alice', model: 'm1', agent: 'claude-code' },
+    'd:B': { author: 'bob', model: 'm2', agent: 'codex' },
+    'd:C': { author: 'carol', model: 'm3', agent: 'claude-code' },
+  };
+  const of = (id: string) => who[id] ?? null;
+  const pool = 'd:p:0123456789abcdef:full';
+  it('matchesFromVotes counts harness matches', () => {
+    expect(matchesFromVotes([{ pool, a: 'd:A', b: 'd:B', winner: 'd:A' }], of).agents).toEqual([{ track: 'steps', winner: 'claude-code', loser: 'codex' }]);
+    expect(matchesFromVotes([{ pool, a: 'd:A', b: 'd:C', winner: 'd:A' }], of).agents).toEqual([]);
+  });
+  it('board rates harnesses', () => {
+    expect(board([{ pool, a: 'd:A', b: 'd:B', winner: 'd:A' }], of).agents.steps[0].name).toBe('claude-code');
+  });
+});
+
+describe('ratesFrom', () => {
+  const lease = (status: string, failed: number, o: Partial<LeaseOutcome> = {}): LeaseOutcome => ({ type: 'draft', status, failed, model: 'm', agent: null, ...o });
+  it('counts each outcome', () => {
+    const r = ratesFrom([lease('completed', 0), lease('completed', 2), lease('submitted', 0), lease('released', 1), lease('expired', 0), lease('active', 0), lease('settled', 3)]);
+    expect(r.models.steps[0]).toEqual({ name: 'm', taken: 6, reached: 4, passed: 3, firstTry: 2, finished: 4, completed: 2, provisional: true });
+  });
+  it('groups by model and by agent separately', () => {
+    const r = ratesFrom([lease('completed', 0, { type: 'structure' }), lease('completed', 0, { type: 'why', model: null, agent: 'codex' })]);
+    expect(r.models.structures.map((x) => x.name)).toEqual(['m']);
+    expect(r.agents.structures).toEqual([]);
+    expect(r.models.steps).toEqual([]);
+    expect(r.agents.steps.map((x) => x.name)).toEqual(['codex']);
+  });
+  it('provisional clears at 10 reached, and sorts by tasks taken', () => {
+    const r = ratesFrom([...Array.from({ length: PROVISIONAL_REACHED }, () => lease('completed', 0)), lease('active', 0, { model: 'z' }), lease('active', 0, { model: 'z' }), lease('active', 0, { model: 'a' })]);
+    expect(r.models.steps.map((x) => [x.name, x.provisional])).toEqual([['m', false], ['z', true], ['a', true]]);
+  });
+  it('trackOfTask splits structures from steps', () => {
+    expect([trackOfTask('structure'), trackOfTask('draft'), trackOfTask('why')]).toEqual(['structures', 'steps', 'steps']);
   });
 });
