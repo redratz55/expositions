@@ -17,6 +17,9 @@ function setUp(root: HTMLElement) {
   const live = new Map<string, number>();
   let tab = 'all';
   let limit = page;
+  // A field tag on a proof page links here as /?field=<field>: start filtered to it.
+  const wanted = new URLSearchParams(location.search).get('field');
+  if (wanted && [...field.options].some((o) => o.value === wanted)) field.value = wanted;
 
   const num = (r: HTMLElement, k: string) => Number(r.dataset[k] ?? 0);
   // Proofs without a Lean file (no data-lines) go last in both Lean sorts.

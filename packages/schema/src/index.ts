@@ -36,6 +36,8 @@ export const SourceRecord = z.object({
     note: z.string().max(20000).optional(),
   }),
   license: z.literal(LICENSE),
+  /** The problem's fields (areas of mathematics) from LeftToSolve's catalogue, e.g. "Number Theory". */
+  fields: z.array(z.string().min(1).max(80)).max(10).optional(),
   withdrawn: z.object({ reason: z.string().min(1), date: isoDate }).optional(),
 });
 export type SourceRecord = z.infer<typeof SourceRecord>;

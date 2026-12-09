@@ -34,8 +34,11 @@ type Row = (typeof rows)[number];
 const count = (s: BrowseStatus) => rows.filter((r) => r.status === s).length;
 const counts = Object.fromEntries(TABS.map(([k]) => [k, k === 'all' ? rows.length : count(k)]));
 const sources = [...new Set(rows.map((r) => r.p.label.source))].sort();
-const fields = [...new Set(rows.flatMap((r) => r.p.label.fields))].sort();
-const unclassified = rows.some((r) => r.p.label.fields.length === 0);
+// Fields with how many proofs each has, most first (as LeftToSolve groups problems by field).
+const fieldCounts = new Map<string, number>();
+for (const r of rows) for (const f of r.p.label.fields) fieldCounts.set(f, (fieldCounts.get(f) ?? 0) + 1);
+const fields = [...fieldCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const unclassified = rows.filter((r) => r.p.label.fields.length === 0).length;
 const isDone = (s: BrowseStatus) => s === 'explained' || s === 'verified';
 const done = rows.filter((r) => isDone(r.status)).length;
 
@@ -121,8 +124,8 @@ const bySource = sources
       </select>
       <select data-field aria-label="Field">
         <option value="all">All fields</option>
-        {fields.map((f) => <option value={f}>{f}</option>)}
-        {unclassified && <option value="Unclassified">Unclassified</option>}
+        {fields.map(([f, n]) => <option value={f}>{f} ({n})</option>)}
+        {unclassified > 0 && <option value="Unclassified">Unclassified ({unclassified})</option>}
       </select>
       <select data-sort aria-label="Sort">
         <option value="newest">Newest first</option>

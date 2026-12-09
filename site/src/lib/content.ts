@@ -283,7 +283,6 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
     const verified = existsSync(verifiedFile) ? parseVerified(await readJson(verifiedFile).catch(() => null)) : null;
     const readText = async (name: string) => (existsSync(path.join(pdir, name)) ? readFile(path.join(pdir, name), 'utf8') : null);
     const header = parseStatementHeader((await readText('statement.lean')) ?? '');
-    const fields = (source as { fields?: unknown }).fields;
     const original = await readText('original.lean');
     const label: ProofLabel = {
       title: header?.title ?? id,
@@ -291,7 +290,7 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
       source: sourceLabel(id, header?.sourceUrl ?? null),
       sourceUrl: header?.sourceUrl ?? null,
       kind: proofKind(declarations?.root ?? null, declarations ? null : original),
-      fields: Array.isArray(fields) ? fields.filter((x): x is string => typeof x === 'string') : [],
+      fields: source.fields ?? [],
       leanLines: leanLines(original),
     };
     out.push({ id, source, declarations, structures, drafts, wordings, why, verified, label });

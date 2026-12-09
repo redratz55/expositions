@@ -1,4 +1,5 @@
 import { LICENSE, PARTIAL_PROOF_RE, SourceRecord, UPSTREAM_REPO } from '@expositions/schema';
+import { sameFields } from './fields';
 
 export type OpenReview = {
   confirmed: Record<string, { pr: number; date: string; evidence: string[]; note?: unknown }>;
@@ -11,7 +12,7 @@ export type SyncPlan = {
   withdraw: { id: string; reason: string }[];
   /** Upstream records that do not fit the schema; logged and retried on later runs. */
   skipped: { id: string; error: string }[];
-  /** Ingested proofs whose reviewer note changed upstream (or was never copied): rewritten source.json. */
+  /** Ingested proofs whose reviewer note or fields changed upstream (or were never copied): rewritten source.json. */
   refresh: SourceRecord[];
   /** New proofs left for later runs because of max. */
   waiting: number;
@@ -27,6 +28,8 @@ export function planSync(i: {
   today: string;
   max: number;
   only?: string;
+  /** Problem id → fields, from LeftToSolve's catalogue (see fields.ts). A proof it does not list keeps what it has. */
+  fields?: Map<string, string[]>;
 }): SyncPlan {
   const confirmed = i.review.confirmed ?? {};
   const inScope = (id: string) => i.only === undefined || id === i.only;
@@ -45,6 +48,7 @@ export function planSync(i: {
       statementPath: `statements/${id}.lean`,
       verdict: { status: 'confirmed', pr: v?.pr, reviewed: v?.date, evidence: Array.isArray(v?.evidence) ? [...new Set(v.evidence)] : v?.evidence, note: noteOf(id) },
       license: LICENSE,
+      ...(i.fields?.get(id) ? { fields: i.fields.get(id) } : {}),
     });
     if (r.success) return r.data;
     skipped.push({ id, error: r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ') });
@@ -83,9 +87,13 @@ export function planSync(i: {
     .filter((id) => inScope(id) && !i.ingested[id].withdrawn && id in confirmed)
     .sort()
     .flatMap((id) => {
-      const note = noteOf(id);
       const rec = i.ingested[id];
-      return note && note !== rec.verdict.note ? [{ ...rec, verdict: { ...rec.verdict, note } }] : [];
+      const note = noteOf(id);
+      const fields = i.fields?.get(id);
+      const noteChanged = !!note && note !== rec.verdict.note;
+      const fieldsChanged = !!fields && !sameFields(fields, rec.fields);
+      if (!noteChanged && !fieldsChanged) return [];
+      return [{ ...rec, ...(fieldsChanged ? { fields } : {}), verdict: noteChanged ? { ...rec.verdict, note } : rec.verdict }];
     });
 
   return { ingest, withdraw, skipped, refresh, waiting };

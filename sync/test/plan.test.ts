@@ -48,6 +48,23 @@ describe('planSync', () => {
     expect(planSync({ ...base, review: withNote, ingested: { 'oeis-a000001': same } }).refresh).toEqual([]);
     expect(planSync({ ...base, ingested: { 'oeis-a000001': rec('oeis-a000001') } }).refresh).toEqual([]);
   });
+  it("copies LeftToSolve's fields, and refreshes them on proofs already ingested", () => {
+    const fields = new Map([['oeis-a000001', ['Number Theory']]]);
+    expect(planSync({ ...base, fields, only: 'oeis-a000001' }).ingest[0].fields).toEqual(['Number Theory']);
+    // A proof the catalogue does not list gets no fields key.
+    expect(planSync({ ...base, fields, only: 'opg-switching-reconstruction-of-digraphs' }).ingest[0]).not.toHaveProperty('fields');
+    const old = planSync({ ...base, fields, ingested: { 'oeis-a000001': rec('oeis-a000001') } });
+    expect(old.refresh.map((x) => [x.id, x.fields])).toEqual([['oeis-a000001', ['Number Theory']]]);
+    // Unchanged: nothing to refresh. Missing from the catalogue (or the catalogue failed to load): keep what we have.
+    const same = { ...rec('oeis-a000001'), fields: ['Number Theory'] };
+    expect(planSync({ ...base, fields, ingested: { 'oeis-a000001': same } }).refresh).toEqual([]);
+    expect(planSync({ ...base, fields: new Map(), ingested: { 'oeis-a000001': same } }).refresh).toEqual([]);
+    expect(planSync({ ...base, ingested: { 'oeis-a000001': same } }).refresh).toEqual([]);
+    // A recategorised problem is refreshed, keeping its note.
+    const noted = { ...same, verdict: { ...same.verdict, note: 'kept' } };
+    const moved = planSync({ ...base, fields: new Map([['oeis-a000001', ['Combinatorics']]]), ingested: { 'oeis-a000001': noted } });
+    expect(moved.refresh.map((x) => [x.fields, x.verdict.note])).toEqual([[['Combinatorics'], 'kept']]);
+  });
   it('counts the proofs still waiting after this run, so the workflow can start the next one', () => {
     expect(planSync({ ...base, max: 1 }).waiting).toBe(1);
     expect(planSync(base).waiting).toBe(0);

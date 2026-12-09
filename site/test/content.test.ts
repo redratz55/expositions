@@ -188,7 +188,7 @@ describe('browse', () => {
   });
   it('without a statement header, the label falls back to the id', async () => {
     const open = (await loadProofs(FIXTURE, mergedAt)).find((p) => p.id === 'open')!;
-    expect(open.label).toEqual({ title: 'open', excerpt: '', source: 'Other', sourceUrl: null, kind: 'proof', fields: [], leanLines: 6 });
+    expect(open.label).toEqual({ title: 'open', excerpt: '', source: 'Other', sourceUrl: null, kind: 'proof', fields: ['Number Theory', 'Combinatorics'], leanLines: 6 });
   });
 });
 
@@ -386,6 +386,15 @@ describe('build', () => {
     // The agent desk page lists the why task.
     expect(deskPage).toContain('structure, draft or why');
     expect(deskPage).toContain('A why note says in plain language');
+    // Fields from LeftToSolve's catalogue: the filter lists each with its count; the proof page shows them as tags.
+    expect(home).toMatch(/<option value="Number Theory"[^>]*>Number Theory \(1\)<\/option>/);
+    expect(home).toMatch(/<option value="Unclassified"[^>]*>Unclassified \(\d+\)<\/option>/);
+    {
+      const head = openProofPage.slice(0, openProofPage.indexOf('class="chips"'));
+      expect(head).toMatch(/class="field-tags[^"]*"[^>]*>.*Number Theory.*Combinatorics/s);
+      const doneHead = readFileSync(path.join(SITE, 'dist', 'proofs', 'done', 'index.html'), 'utf8');
+      expect(doneHead).not.toContain('field-tags');
+    }
     // About: in the menu of every page; the open-research statement; ways to take part and to get in touch.
     {
       const about = readFileSync(path.join(SITE, 'dist', 'about', 'index.html'), 'utf8').replace(/\s+/g, ' ');

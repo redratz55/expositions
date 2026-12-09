@@ -91,7 +91,7 @@ flowchart LR
 ```
 content/proofs/<id>/
   source.json               upstream commit, paths, LeftToSolve verdict (with the reviewer's note),     (sync)
-                            license, optional "withdrawn"
+                            license, fields (from LeftToSolve's catalogue), optional "withdrawn"
   original.lean, statement.lean                                                                         (sync)
   declarations.json         every declaration, its kind, statement and dependencies                     (extract)
   extraction-failed.json    failure record; 3 failures freeze the proof                                 (extract)
@@ -111,8 +111,8 @@ for about 5 to 30 claims, with 3 to 8 parts once there are more than 12.
 
 1. **Ingest.** `sync.yml` sees a newly confirmed proof upstream, commits its files, and calls the desk
    (`POST /api/admin/proofs`). Desk status: `extracting`. While more confirmed proofs wait than one run takes, the
-   run starts the next one (GitHub often skips scheduled runs). Each run also refreshes the reviewer's note on proofs
-   already ingested.
+   run starts the next one (GitHub often skips scheduled runs). Each run also refreshes the reviewer's note and the fields (areas of
+   mathematics, read from LeftToSolve's catalogue files in `data/`) on proofs already ingested.
 2. **Extract.** `extract.yml` (after sync, hourly, by hand, or by its own previous run while proofs wait; 10 per run) compiles the proof in an untrusted job with no secrets,
    then a separate trusted job validates the output, commits `declarations.json` and calls the desk. Status: `open`.
    Three failed attempts → `frozen`. The extractor looks through Lean's generated helpers (`match_`, `proof_`,
