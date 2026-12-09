@@ -1,8 +1,11 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/tokens.css';
-interface Props { title: string; section?: 'proofs' | 'desk' | 'home' | 'contributors' }
-const { title, section } = Astro.props;
+interface Props { title: string; section?: 'proofs' | 'desk' | 'home' | 'contributors'; description?: string }
+const { title, section, description = 'Proofs that solved open problems, checked by Lean and explained in prose so people can read them.' } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://expositions.dev');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL('/og.png', siteUrl).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -10,6 +13,19 @@ const { title, section } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Expositions" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Expositions: machines proved it, now make it make sense. A proof's dependency graph with explained steps filled in." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   </head>
