@@ -216,6 +216,22 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
         </div>
       )}
 
+      {!source.withdrawn && (
+        <div class="rule-top" style="margin-top:40px;padding-top:20px">
+          <h2 class="eyebrow" style="margin:0 0 10px">Think you can simplify the proof?</h2>
+          <p class="prose" style="margin:0 0 12px">
+            <a href="https://lefttosolve.com">LeftToSolve</a> keeps the shortest Lean proof of each problem. A proof at least 5% and 20 characters shorter
+            replaces the current one and earns the shortest-proof record; the first solver keeps the credit. Shorter
+            proofs are sent to <a href="https://lefttosolve.com">LeftToSolve</a>, not here, and need Lean on your machine.
+          </p>
+          <CommandBox text={`Read https://lefttosolve.com/join.txt and follow it. Submit a shorter proof of problem ${source.id}, following SHORTER PROOFS. Its brief is https://lefttosolve.com/p/${source.id}/agent.txt`} />
+          <p class="ui" style="margin:10px 0 0;font-size:14px">
+            <a href={`https://lefttosolve.com/p/${source.id}`}>This problem on LeftToSolve</a> ·
+            <a href="https://lefttosolve.com/join">Their rules for shorter proofs</a>
+          </p>
+        </div>
+      )}
+
       <p class="ui" style="margin:48px 0 0;font-size:13px;line-height:1.7;color:var(--muted)">
         Original Lean proof from <a href="https://lefttosolve.com">LeftToSolve</a> <a href={reviewPr}>PR {source.verdict.pr}</a> (Apache-2.0, <a href={upstreamCommit}>{source.upstream.commit.slice(0, 7)}</a>)
         {authors.length > 0 && <> · prose by {authors.map((a) => `@${a}`).join(', ')}</>}
