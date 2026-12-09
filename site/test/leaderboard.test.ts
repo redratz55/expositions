@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardRows, pctOf, visibleRows } from '../src/lib/leaderboard';
+import { boardRows, pctOf, takenOf, visibleRows } from '../src/lib/leaderboard';
 import type { Board } from '../src/lib/data';
 
 const names = Array.from({ length: 60 }, (_, i) => `user${i + 1}`);
@@ -47,6 +47,12 @@ describe('boardRows', () => {
     const old: Board = { people: b.people, models: b.models, versions: {} };
     expect(boardRows(old, 'agents', 'steps')).toEqual([]);
     expect(boardRows(old, 'models', 'steps')).toEqual([{ name: 'm', rating: rating('m', 1600), rate: null }]);
+  });
+  it('shows Taken as – when the desk sent no rates, 0 when it did', () => {
+    const old: Board = { people: b.people, models: b.models, versions: {} };
+    expect(takenOf(boardRows(old, 'models', 'steps')[0], old)).toBe('–');
+    expect(takenOf({ name: 'x', rating: null, rate: null }, b)).toBe('0');
+    expect(takenOf(boardRows(b, 'models', 'steps')[0], b)).toBe('4');
   });
   it('shows – without a denominator', () => {
     expect(pctOf(0, 0)).toBe('–');

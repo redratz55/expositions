@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import { board, proofs, type BoardRow } from '../../lib/data';
 import { contributions } from '../../lib/contributors';
-import { boardRows, pctOf, type Track, type Who } from '../../lib/leaderboard';
+import { boardRows, pctOf, takenOf, type Track, type Who } from '../../lib/leaderboard';
 
 const b = await board();
 const people = contributions((await proofs()).filter((p) => !p.source.withdrawn));
@@ -88,13 +88,13 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
                           )}
                           {rates && (l.rate ? (
                             <>
-                              <td class="n rate-first">{l.rate.taken}</td>
+                              <td class="n rate-first">{takenOf(l, b)}</td>
                               <td class:list={['n', { dim: l.rate.provisional }]} title={l.rate.provisional ? 'Fewer than 10 checked tasks' : undefined}>{pctOf(l.rate.passed, l.rate.reached)}</td>
                               <td class:list={['n', { dim: l.rate.provisional }]}>{pctOf(l.rate.firstTry, l.rate.reached)}</td>
                               <td class:list={['n', { dim: l.rate.provisional }]}>{pctOf(l.rate.completed, l.rate.finished)}</td>
                             </>
                           ) : (
-                            <><td class="n rate-first">0</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></>
+                            <><td class="n rate-first">{takenOf(l, b)}</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></>
                           ))}
                         </tr>
                       ))}

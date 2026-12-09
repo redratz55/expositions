@@ -118,8 +118,11 @@ export type TaskKind = 'structure' | 'draft' | 'why';
 /** Structure tasks are the structures track; draft and why tasks the steps track, as their votes are. */
 export const trackOfTask = (type: TaskKind): Track => (type === 'structure' ? 'structures' : 'steps');
 
-/** One lease, as rates need it: its task type, status, failed gate runs, and declared model and harness. */
-export type LeaseOutcome = { type: TaskKind; status: string; failed: number; model: string | null; agent: string | null };
+/**
+ * One lease, as rates need it: its task type, status, failed gate runs, whether it ever passed the gate (a PR was
+ * bound, which happens only on a pass), and its declared model and harness.
+ */
+export type LeaseOutcome = { type: TaskKind; status: string; failed: number; submitted: boolean; model: string | null; agent: string | null };
 /** Counts behind a model's or harness's rates; the site turns them into percentages. */
 export type RateRow = { name: string; taken: number; reached: number; passed: number; firstTry: number; finished: number; completed: number; provisional: boolean };
 /** Fewer leases than this reached the check and the rates are marked provisional. */
@@ -129,14 +132,14 @@ export type Rates = { models: Record<Track, RateRow[]>; agents: Record<Track, Ra
 /**
  * Per-model and per-harness rates (docs/superpowers/specs/2026-12-09-harness-and-agent-rates-design.md).
  * Settled leases (the task was finished by someone else) are left out. Reached the check: a failed gate run or a pass;
- * passed: submitted or completed; first try: passed with no failed run; finished: completed, released or expired.
+ * passed: the gate passed (a PR was bound), even if the lease later expired or its PR was closed; first try: passed with no failed run; finished: completed, released or expired.
  */
 export function ratesFrom(leases: LeaseOutcome[]): Rates {
   const empty = (): Record<Track, Map<string, RateRow>> => ({ structures: new Map(), steps: new Map() });
   const acc = { models: empty(), agents: empty() };
   for (const l of leases) {
     if (l.status === 'settled') continue;
-    const passed = l.status === 'submitted' || l.status === 'completed';
+    const passed = l.submitted;
     const track = trackOfTask(l.type);
     for (const [group, name] of [['models', l.model], ['agents', l.agent]] as const) {
       if (!name) continue;

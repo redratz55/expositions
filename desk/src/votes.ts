@@ -183,12 +183,14 @@ export async function deskBoard(db: D1Database, now: number): Promise<DeskBoard>
   // Model and harness rates (never per person): one row per lease that declared either.
   const outcomes = await db
     .prepare(
-      `SELECT t.type AS type, l.status AS status, l.model AS model, l.agent AS agent,
-              (SELECT COUNT(*) FROM gate_results g WHERE g.lease_id = l.id) AS failed
-       FROM leases l JOIN tasks t ON t.id = l.task_id WHERE l.model IS NOT NULL OR l.agent IS NOT NULL`,
+      `SELECT t.type AS type, l.status AS status, l.model AS model, l.agent AS agent, l.pr_number IS NOT NULL AS submitted,
+              COALESCE(g.n, 0) AS failed
+       FROM leases l JOIN tasks t ON t.id = l.task_id
+       LEFT JOIN (SELECT lease_id, COUNT(*) AS n FROM gate_results GROUP BY lease_id) g ON g.lease_id = l.id
+       WHERE l.model IS NOT NULL OR l.agent IS NOT NULL`,
     )
-    .all<LeaseOutcome>();
-  const value: DeskBoard = { ...board(votes, of), versions, leaseModels, rates: ratesFrom(outcomes.results) };
+    .all<Omit<LeaseOutcome, 'submitted'> & { submitted: number }>();
+  const value: DeskBoard = { ...board(votes, of), versions, leaseModels, rates: ratesFrom(outcomes.results.map((o) => ({ ...o, submitted: o.submitted === 1 }))) };
   await db
     .prepare(`INSERT INTO cached (key, value, at) VALUES ('board', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, at = excluded.at`)
     .bind(JSON.stringify(value), now)

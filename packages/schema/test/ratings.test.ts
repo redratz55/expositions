@@ -104,10 +104,14 @@ describe('harnesses', () => {
 });
 
 describe('ratesFrom', () => {
-  const lease = (status: string, failed: number, o: Partial<LeaseOutcome> = {}): LeaseOutcome => ({ type: 'draft', status, failed, model: 'm', agent: null, ...o });
+  const lease = (status: string, failed: number, o: Partial<LeaseOutcome> = {}): LeaseOutcome => ({ type: 'draft', status, failed, submitted: status === 'submitted' || status === 'completed', model: 'm', agent: null, ...o });
   it('counts each outcome', () => {
     const r = ratesFrom([lease('completed', 0), lease('completed', 2), lease('submitted', 0), lease('released', 1), lease('expired', 0), lease('active', 0), lease('settled', 3)]);
     expect(r.models.steps[0]).toEqual({ name: 'm', taken: 6, reached: 4, passed: 3, firstTry: 2, finished: 4, completed: 2, provisional: true });
+  });
+  it('still counts a pass after the passed lease expired or its PR was closed', () => {
+    const r = ratesFrom([lease('expired', 0, { submitted: true }), lease('released', 1, { submitted: true })]);
+    expect(r.models.steps[0]).toMatchObject({ taken: 2, reached: 2, passed: 2, firstTry: 1, finished: 2, completed: 0 });
   });
   it('groups by model and by agent separately', () => {
     const r = ratesFrom([lease('completed', 0, { type: 'structure' }), lease('completed', 0, { type: 'why', model: null, agent: 'codex' })]);

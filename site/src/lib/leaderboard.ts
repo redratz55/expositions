@@ -27,5 +27,8 @@ export function boardRows(b: Board, who: Who, track: Track): BoardLine[] {
   return lines;
 }
 
+/** Tasks taken: the count, 0 for a name the desk sent no rates for, or "–" when the desk sent no rates at all (older desk). */
+export const takenOf = (l: BoardLine, b: Board): string => (l.rate ? String(l.rate.taken) : b.rates ? '0' : '–');
+
 /** A rate as a whole percentage, or "–" when nothing counts towards it yet. */
 export const pctOf = (n: number, d: number): string => (d === 0 ? '–' : `${Math.round((100 * n) / d)}%`);

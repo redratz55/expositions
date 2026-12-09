@@ -34,7 +34,7 @@ only how readers rate its work.
 - **Definitions,** per lease with a declared model (model table) or agent (harness table):
   - *settled* leases (the task was finished by someone else meanwhile) are left out entirely;
   - *reached the check:* has at least one failed gate result, or status submitted/completed;
-  - *passed:* status submitted or completed; *first try:* passed with no failed gate results;
+  - *passed:* the gate passed (`pr_number` set; it is set only on a pass), even if the lease later expired or its PR was closed (review fix); *first try:* passed with no failed gate results;
   - *finished:* completed, released or expired; *completed:* completed. Submitted-but-unmerged and active leases are
     not yet finished.
   - check pass rate = passed / reached the check; first-try = first try / reached the check;

@@ -204,6 +204,7 @@ describe('board: harnesses and rates', () => {
   type RateJson = { name: string; taken: number; reached: number; passed: number; firstTry: number; finished: number; completed: number };
   it('board rates harnesses and reports rates', async () => {
     await set(L('d'), 'model-x', 'claude-code', 'completed');
+    await env.DB.prepare('UPDATE leases SET pr_number = 7 WHERE id = ?').bind(L('d')).run(); // a completed lease passed the gate
     await set(L('e'), 'model-y', 'codex', 'released');
     await env.DB.prepare(`INSERT INTO gate_results (lease_id, at, codes) VALUES (?, 1, '["bad_draft"]')`).bind(L('d')).run();
     await insertVotes(`d:p:${K('a')}:full`, `d:${L('d')}`, `d:${L('e')}`, `d:${L('d')}`, 2, 500);
@@ -213,8 +214,12 @@ describe('board: harnesses and rates', () => {
     };
     expect(b.agents.steps.map((r) => r.name)).toEqual(['claude-code', 'codex']);
     expect(b.rates.models.steps.find((r) => r.name === 'model-x')).toMatchObject({ taken: 1, reached: 1, passed: 1, firstTry: 0, finished: 1, completed: 1 });
-    expect(b.rates.agents.steps.find((r) => r.name === 'codex')).toMatchObject({ taken: 1, reached: 0, finished: 1, completed: 0 });
+    expect(b.rates.agents.steps.find((r) => r.name === 'codex')).toMatchObject({ taken: 1, reached: 1, passed: 1, finished: 1, completed: 0 }); // passed, then its PR was closed
     expect(Object.keys(b.rates).sort()).toEqual(['agents', 'models']); // nothing per person
+  });
+  it('counts failed gate runs through an index on lease_id', async () => {
+    const ix = await env.DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'gate_results' AND sql LIKE '%lease_id%'`).all<{ name: string }>();
+    expect(ix.results.length).toBeGreaterThan(0);
   });
 });
 
