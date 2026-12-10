@@ -1,0 +1,651 @@
+{
+  "proofId": "oeis-a075855",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.Checkerboard.Covered",
+      "kind": "def",
+      "statement": "{α : Type u_1} → {β : Type u_2} → (α → Square) → (β → Square) → (β → Square) → Square → Square → Prop",
+      "deps": [
+        "OMA.Checkerboard.SameEdge"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.SameEdge",
+      "kind": "def",
+      "statement": "Square → Square → Square → Square → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Checkerboard.boundary_iff",
+      "kind": "theorem",
+      "statement": "∀ {h s u : ℕ}, u < h → ((OMA.Checkerboard.strip h s u).1 = 0 ∨ (OMA.Checkerboard.strip h s u).1 = h ↔ u = 0)",
+      "deps": [
+        "OMA.Checkerboard.row",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.cover_bound",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (rows cols : ℕ) (cut : α → Square)\n  (left right : β → Square),\n  (∀ (x y : Square),\n      Black rows cols x → Black rows cols y → Adjacent x y → OMA.Checkerboard.Covered cut left right x y) →\n    ∀ {m : ℕ}, m ∈ lengths rows cols → m ≤ 2 * Fintype.card α + Fintype.card β + 1",
+      "deps": [
+        "OMA.Checkerboard.Covered",
+        "OMA.Checkerboard.SameEdge"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.covered_symm",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} {β : Type u_2} {cut : α → Square} {left right : β → Square} {x y : Square},\n  OMA.Checkerboard.Covered cut left right x y → OMA.Checkerboard.Covered cut left right y x",
+      "deps": [
+        "OMA.Checkerboard.Covered",
+        "OMA.Checkerboard.SameEdge"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.evenCut",
+      "kind": "def",
+      "statement": "(r c : ℕ) → Fin r × Fin (c - 1) → Square",
+      "deps": [
+        "OMA.Checkerboard.evenSquare",
+        "OMA.Checkerboard.oddSquare"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.evenSquare",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Square",
+      "deps": []
+    },
+    {
+      "id": "OMA.Checkerboard.even_cover",
+      "kind": "theorem",
+      "statement": "∀ (r c : ℕ),\n  r ≤ c →\n    ∀ (x y : Square),\n      Black (2 * r) (2 * c) x →\n        Black (2 * r) (2 * c) y →\n          Adjacent x y →\n            OMA.Checkerboard.Covered (OMA.Checkerboard.evenCut r c) (OMA.Checkerboard.middleEven r c)\n              (OMA.Checkerboard.middleOdd r c) x y",
+      "deps": [
+        "OMA.Checkerboard.Covered",
+        "OMA.Checkerboard.covered_symm",
+        "OMA.Checkerboard.evenCut",
+        "OMA.Checkerboard.evenSquare",
+        "OMA.Checkerboard.even_rep",
+        "OMA.Checkerboard.middleEven",
+        "OMA.Checkerboard.middleOdd",
+        "OMA.Checkerboard.oddSquare",
+        "OMA.Checkerboard.odd_rep",
+        "OMA.Checkerboard.oriented_cover"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.even_rectangle",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), 0 < a → a ≤ b → IsGreatest (lengths (2 * a) (2 * b)) (2 * (a * b) - a + 1)",
+      "deps": [
+        "OMA.Checkerboard.even_upper",
+        "OMA.Checkerboard.short_diagonal",
+        "OMA.Checkerboard.snake_lower",
+        "OMA.Checkerboard.transpose_path"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.even_rep",
+      "kind": "theorem",
+      "statement": "∀ {rows cols : ℕ} {x : Square}, Black rows cols x → x.1 % 2 = 0 → x = OMA.Checkerboard.evenSquare (x.1 / 2) (x.2 / 2)",
+      "deps": [
+        "OMA.Checkerboard.evenSquare"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.even_upper",
+      "kind": "theorem",
+      "statement": "∀ (r c m : ℕ), 0 < r → r ≤ c → m ∈ lengths (2 * r) (2 * c) → m ≤ 2 * (r * c) - r + 1",
+      "deps": [
+        "OMA.Checkerboard.cover_bound",
+        "OMA.Checkerboard.evenCut",
+        "OMA.Checkerboard.even_cover",
+        "OMA.Checkerboard.middleEven",
+        "OMA.Checkerboard.middleOdd"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.finish",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Square",
+      "deps": [
+        "OMA.Checkerboard.row"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.finish_black",
+      "kind": "theorem",
+      "statement": "∀ {h k rows cols : ℕ}, 0 < k → h < rows → 2 * k ≤ cols → Black rows cols (OMA.Checkerboard.finish h k)",
+      "deps": [
+        "OMA.Checkerboard.finish",
+        "OMA.Checkerboard.row"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.lengths_mono",
+      "kind": "theorem",
+      "statement": "∀ {r c R C : ℕ}, r ≤ R → c ≤ C → lengths r c ⊆ lengths R C",
+      "deps": []
+    },
+    {
+      "id": "OMA.Checkerboard.middleEven",
+      "kind": "def",
+      "statement": "(r : ℕ) → ℕ → Fin r → Square",
+      "deps": [
+        "OMA.Checkerboard.evenSquare"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.middleOdd",
+      "kind": "def",
+      "statement": "(r : ℕ) → ℕ → Fin r → Square",
+      "deps": [
+        "OMA.Checkerboard.oddSquare"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.next_index",
+      "kind": "theorem",
+      "statement": "∀ (h i : ℕ),\n  0 < h →\n    (i + 1) / h = i / h ∧ (i + 1) % h = i % h + 1 ∧ i % h + 1 < h ∨\n      (i + 1) / h = i / h + 1 ∧ (i + 1) % h = 0 ∧ i % h = h - 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.Checkerboard.oddSquare",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Square",
+      "deps": []
+    },
+    {
+      "id": "OMA.Checkerboard.odd_rep",
+      "kind": "theorem",
+      "statement": "∀ {rows cols : ℕ} {x : Square}, Black rows cols x → x.1 % 2 = 1 → x = OMA.Checkerboard.oddSquare (x.1 / 2) (x.2 / 2)",
+      "deps": [
+        "OMA.Checkerboard.oddSquare"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.odd_rows",
+      "kind": "theorem",
+      "statement": "∀ (a b c : ℕ), 0 < c → 2 * b ≤ c → c ≤ 2 * b + 1 → IsGreatest (lengths (2 * a + 1) c) (2 * (a * b) + 1)",
+      "deps": [
+        "OMA.Checkerboard.lengths_mono",
+        "OMA.Checkerboard.odd_upper",
+        "OMA.Checkerboard.short_diagonal",
+        "OMA.Checkerboard.snake_lower"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.odd_upper",
+      "kind": "theorem",
+      "statement": "∀ (r c m : ℕ), m ∈ lengths (2 * r + 1) (2 * c + 1) → m ≤ 2 * (r * c) + 1",
+      "deps": [
+        "OMA.Checkerboard.Covered",
+        "OMA.Checkerboard.SameEdge",
+        "OMA.Checkerboard.cover_bound",
+        "OMA.Checkerboard.oddSquare",
+        "OMA.Checkerboard.odd_rep"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.oriented_cover",
+      "kind": "theorem",
+      "statement": "∀ {r c i j u v : ℕ},\n  r ≤ c →\n    i < r →\n      j < c →\n        u < r →\n          v < c →\n            i ≤ u →\n              j ≤ v →\n                OMA.Checkerboard.Covered (OMA.Checkerboard.evenCut r c) (OMA.Checkerboard.middleEven r c)\n                  (OMA.Checkerboard.middleOdd r c) (OMA.Checkerboard.oddSquare i j) (OMA.Checkerboard.evenSquare u v)",
+      "deps": [
+        "OMA.Checkerboard.Covered",
+        "OMA.Checkerboard.SameEdge",
+        "OMA.Checkerboard.evenCut",
+        "OMA.Checkerboard.evenSquare",
+        "OMA.Checkerboard.middleEven",
+        "OMA.Checkerboard.middleOdd",
+        "OMA.Checkerboard.oddSquare"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.row",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Checkerboard.short_diagonal",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n ∈ lengths n n",
+      "deps": []
+    },
+    {
+      "id": "OMA.Checkerboard.snake",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Square",
+      "deps": [
+        "OMA.Checkerboard.finish",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.snake_lower",
+      "kind": "theorem",
+      "statement": "∀ {h k rows cols : ℕ}, 2 ≤ h → 0 < k → h < rows → 2 * k ≤ cols → k * h + 1 ∈ lengths rows cols",
+      "deps": [
+        "OMA.Checkerboard.finish",
+        "OMA.Checkerboard.finish_black",
+        "OMA.Checkerboard.next_index",
+        "OMA.Checkerboard.snake",
+        "OMA.Checkerboard.strip",
+        "OMA.Checkerboard.strip_black",
+        "OMA.Checkerboard.strip_cross",
+        "OMA.Checkerboard.strip_injective",
+        "OMA.Checkerboard.strip_last",
+        "OMA.Checkerboard.strip_ne_finish",
+        "OMA.Checkerboard.strip_step"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.strip",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Square",
+      "deps": [
+        "OMA.Checkerboard.row"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.strip_black",
+      "kind": "theorem",
+      "statement": "∀ {h k rows cols s u : ℕ}, s < k → u < h → h < rows → 2 * k ≤ cols → Black rows cols (OMA.Checkerboard.strip h s u)",
+      "deps": [
+        "OMA.Checkerboard.row",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.strip_cross",
+      "kind": "theorem",
+      "statement": "∀ (h s : ℕ), 2 ≤ h → Adjacent (OMA.Checkerboard.strip h s (h - 1)) (OMA.Checkerboard.strip h (s + 1) 0)",
+      "deps": [
+        "OMA.Checkerboard.row",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.strip_injective",
+      "kind": "theorem",
+      "statement": "∀ {h s t u v : ℕ}, u < h → v < h → OMA.Checkerboard.strip h s u = OMA.Checkerboard.strip h t v → s = t ∧ u = v",
+      "deps": [
+        "OMA.Checkerboard.boundary_iff",
+        "OMA.Checkerboard.row",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.strip_last",
+      "kind": "theorem",
+      "statement": "∀ (h s : ℕ), 2 ≤ h → Adjacent (OMA.Checkerboard.strip h s (h - 1)) (OMA.Checkerboard.finish h (s + 1))",
+      "deps": [
+        "OMA.Checkerboard.finish",
+        "OMA.Checkerboard.row",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.strip_ne_finish",
+      "kind": "theorem",
+      "statement": "∀ {h k s u : ℕ}, s < k → u < h → OMA.Checkerboard.strip h s u ≠ OMA.Checkerboard.finish h k",
+      "deps": [
+        "OMA.Checkerboard.boundary_iff",
+        "OMA.Checkerboard.finish",
+        "OMA.Checkerboard.row",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.strip_step",
+      "kind": "theorem",
+      "statement": "∀ {h s u : ℕ}, u + 1 < h → Adjacent (OMA.Checkerboard.strip h s u) (OMA.Checkerboard.strip h s (u + 1))",
+      "deps": [
+        "OMA.Checkerboard.row",
+        "OMA.Checkerboard.strip"
+      ]
+    },
+    {
+      "id": "OMA.Checkerboard.transpose_path",
+      "kind": "theorem",
+      "statement": "∀ {r c m : ℕ}, m ∈ lengths r c → m ∈ lengths c r",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ), IsGreatest (lengths (2 * k + 1) (2 * k + 1)) (2 * k ^ 2 + 1)) ∧\n  ∀ (k : ℕ), 0 < k → IsGreatest (lengths (2 * k) (2 * k)) (2 * k ^ 2 - k + 1)",
+      "deps": [
+        "OMA.Checkerboard.even_rectangle",
+        "OMA.Checkerboard.odd_rows"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommSemiring.toSemiring",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_eq_zero",
+    "Fintype.card_fin",
+    "Fintype.card_le_of_injective",
+    "Fintype.card_prod",
+    "Fintype.card_sum",
+    "Function.Injective",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub",
+    "HSub.hSub",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsGreatest",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.trans_le",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.emod_ofNat_nonneg",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mod_mod",
+    "Nat.add_mul",
+    "Nat.add_mul_div_left",
+    "Nat.add_mul_mod_self_left",
+    "Nat.casesAuxOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.div_eq_of_lt",
+    "Nat.div_lt_iff_lt_mul",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsCancelMulZero",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.le_mul_of_pos_right",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel",
+    "Nat.mul_mod_left",
+    "Nat.mul_mod_right",
+    "Nat.mul_one",
+    "Nat.mul_sub",
+    "Nat.one_mul",
+    "Nat.rawCast",
+    "Nat.succ",
+    "Nat.zero_add",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a075855.Adjacent",
+    "OMA.S_oeis_a075855.Black",
+    "OMA.S_oeis_a075855.Square",
+    "OMA.S_oeis_a075855.Step",
+    "OMA.S_oeis_a075855.lengths",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Or.symm",
+    "Prod",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Prod.swap",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instLE",
+    "Set.instMembership",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.inl",
+    "Sum.inr",
+    "Trans.trans",
+    "True",
+    "Zero.toOfNat0",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instFintypeSum",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_of_le_of_eq",
+    "le_refl",
+    "mul_eq_mul_left_iff._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_iff_left_iff_imp._simp_1",
+    "or_true",
+    "pow_two",
+    "propext",
+    "rfl",
+    "true_and",
+    "true_or",
+    "tsub_zero",
+    "upperBounds",
+    "zero_add"
+  ]
+}
