@@ -1,0 +1,735 @@
+{
+  "proofId": "oeis-a083207",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.A083207Proof.c60",
+      "kind": "theorem",
+      "statement": "Nat.count OMA.S_oeis_a083207.IsZumkeller 273460 = Nat.count OMA.S_oeis_a083207.IsZumkeller 273456 + 1",
+      "deps": [
+        "OMA.A083207Proof.cneg",
+        "OMA.A083207Proof.cpos",
+        "OMA.A083207Proof.instDecidablePredNatIsZumkeller__stdin",
+        "OMA.A083207Proof.n57",
+        "OMA.A083207Proof.n58",
+        "OMA.A083207Proof.n59",
+        "OMA.A083207Proof.z56"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.c62",
+      "kind": "theorem",
+      "statement": "Nat.count OMA.S_oeis_a083207.IsZumkeller 273462 = Nat.count OMA.S_oeis_a083207.IsZumkeller 273456 + 2",
+      "deps": [
+        "OMA.A083207Proof.c60",
+        "OMA.A083207Proof.cneg",
+        "OMA.A083207Proof.cpos",
+        "OMA.A083207Proof.instDecidablePredNatIsZumkeller__stdin",
+        "OMA.A083207Proof.n61",
+        "OMA.A083207Proof.z60"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.c68",
+      "kind": "theorem",
+      "statement": "Nat.count OMA.S_oeis_a083207.IsZumkeller 273468 = Nat.count OMA.S_oeis_a083207.IsZumkeller 273456 + 3",
+      "deps": [
+        "OMA.A083207Proof.c62",
+        "OMA.A083207Proof.cneg",
+        "OMA.A083207Proof.cpos",
+        "OMA.A083207Proof.instDecidablePredNatIsZumkeller__stdin",
+        "OMA.A083207Proof.n63",
+        "OMA.A083207Proof.n64",
+        "OMA.A083207Proof.n65",
+        "OMA.A083207Proof.n66",
+        "OMA.A083207Proof.n67",
+        "OMA.A083207Proof.z62"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.cneg",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  ¬OMA.S_oeis_a083207.IsZumkeller n →\n    Nat.count OMA.S_oeis_a083207.IsZumkeller (n + 1) = Nat.count OMA.S_oeis_a083207.IsZumkeller n",
+      "deps": [
+        "OMA.A083207Proof.instDecidablePredNatIsZumkeller__stdin"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.consec_main'",
+      "kind": "theorem",
+      "statement": "¬∀ (i : ℕ),\n    ∃ j,\n      i ≤ j ∧\n        j < i + 4 ∧\n          OMA.S_oeis_a083207.IsZumkeller ((ArithmeticFunction.sigma 1) (Nat.nth OMA.S_oeis_a083207.IsZumkeller j) / 2)",
+      "deps": [
+        "OMA.A083207Proof.c60",
+        "OMA.A083207Proof.c62",
+        "OMA.A083207Proof.c68",
+        "OMA.A083207Proof.instDecidablePredNatIsZumkeller__stdin",
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.not_zk_odd",
+        "OMA.A083207Proof.nz4",
+        "OMA.A083207Proof.s56",
+        "OMA.A083207Proof.s60",
+        "OMA.A083207Proof.s62",
+        "OMA.A083207Proof.s68",
+        "OMA.A083207Proof.t1",
+        "OMA.A083207Proof.t2",
+        "OMA.A083207Proof.t3",
+        "OMA.A083207Proof.z56",
+        "OMA.A083207Proof.z60",
+        "OMA.A083207Proof.z62",
+        "OMA.A083207Proof.z68"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.cpos",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  OMA.S_oeis_a083207.IsZumkeller n →\n    Nat.count OMA.S_oeis_a083207.IsZumkeller (n + 1) = Nat.count OMA.S_oeis_a083207.IsZumkeller n + 1",
+      "deps": [
+        "OMA.A083207Proof.instDecidablePredNatIsZumkeller__stdin"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.disproof_main",
+      "kind": "theorem",
+      "statement": "¬((∀ (n : ℕ), 1 ≤ n → ∃ k, n ≤ k ∧ k < n + 12 ∧ OMA.S_oeis_a083207.IsZumkeller k) ∧\n    (∀ (i : ℕ),\n        ∃ j,\n          i ≤ j ∧\n            j < i + 4 ∧\n              OMA.S_oeis_a083207.IsZumkeller\n                ((ArithmeticFunction.sigma 1) (Nat.nth OMA.S_oeis_a083207.IsZumkeller j) / 2)) ∧\n      ∀ (d k : ℕ),\n        1 < d → d ∣ k → d.divisors.card * (ArithmeticFunction.sigma 1) d = k → OMA.S_oeis_a083207.IsZumkeller k)",
+      "deps": [
+        "OMA.A083207Proof.consec_main'"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.instDecidablePredNatIsZumkeller__stdin",
+      "kind": "def",
+      "statement": "DecidablePred OMA.S_oeis_a083207.IsZumkeller",
+      "deps": []
+    },
+    {
+      "id": "OMA.A083207Proof.n57",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273457",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s57"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n58",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273458",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s58"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n59",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273459",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s59"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n61",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273461",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s61"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n63",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273463",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s63"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n64",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273464",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s64"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n65",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273465",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s65"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n66",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273466",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s66"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.n67",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 273467",
+      "deps": [
+        "OMA.A083207Proof.not_zk_def",
+        "OMA.A083207Proof.s67"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.not_zk_def",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, (ArithmeticFunction.sigma 1) n < 2 * n → ¬OMA.S_oeis_a083207.IsZumkeller n",
+      "deps": [
+        "OMA.A083207Proof.zk_nec"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.not_zk_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, (ArithmeticFunction.sigma 1) n % 2 = 1 → ¬OMA.S_oeis_a083207.IsZumkeller n",
+      "deps": [
+        "OMA.A083207Proof.zk_nec"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.nz4",
+      "kind": "theorem",
+      "statement": "¬OMA.S_oeis_a083207.IsZumkeller 343784",
+      "deps": [
+        "OMA.A083207Proof.t4",
+        "OMA.A083207Proof.t5"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s56",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273456 = 795212",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s57",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273457 = 273458",
+      "deps": [
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s58",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273458 = 416028",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s59",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273459 = 364616",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s60",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273460 = 636804",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s61",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273461 = 275424",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s62",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273462 = 663552",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s63",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273463 = 278008",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s64",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273464 = 512760",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s65",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273465 = 486720",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s66",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273466 = 410202",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s67",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273467 = 296400",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.s68",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 273468 = 687568",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.sig_mul",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ},\n  a.Coprime b → (ArithmeticFunction.sigma 1) (a * b) = (ArithmeticFunction.sigma 1) a * (ArithmeticFunction.sigma 1) b",
+      "deps": []
+    },
+    {
+      "id": "OMA.A083207Proof.sig_pp",
+      "kind": "theorem",
+      "statement": "∀ {p k : ℕ}, Nat.Prime p → (ArithmeticFunction.sigma 1) (p ^ k) = ∑ i ∈ Finset.range (k + 1), p ^ i",
+      "deps": []
+    },
+    {
+      "id": "OMA.A083207Proof.t1",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 397606 = 689472",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.t2",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 318402 = 846963",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.t3",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 331776 = 991111",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.t4",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 343784 = 750690",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.t5",
+      "kind": "theorem",
+      "statement": "(ArithmeticFunction.sigma 1) 392 = 855",
+      "deps": [
+        "OMA.A083207Proof.sig_mul",
+        "OMA.A083207Proof.sig_pp"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.z56",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a083207.IsZumkeller 273456",
+      "deps": [
+        "OMA.A083207Proof.s56",
+        "OMA.A083207Proof.zk_of"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.z60",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a083207.IsZumkeller 273460",
+      "deps": [
+        "OMA.A083207Proof.s60",
+        "OMA.A083207Proof.zk_of"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.z62",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a083207.IsZumkeller 273462",
+      "deps": [
+        "OMA.A083207Proof.s62",
+        "OMA.A083207Proof.zk_of"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.z68",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a083207.IsZumkeller 273468",
+      "deps": [
+        "OMA.A083207Proof.s68",
+        "OMA.A083207Proof.zk_of"
+      ]
+    },
+    {
+      "id": "OMA.A083207Proof.zk_nec",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ},\n  OMA.S_oeis_a083207.IsZumkeller n → 2 ∣ (ArithmeticFunction.sigma 1) n ∧ 2 * n ≤ (ArithmeticFunction.sigma 1) n",
+      "deps": []
+    },
+    {
+      "id": "OMA.A083207Proof.zk_of",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Finset ℕ),\n  0 < n → S ⊆ n.divisors → (ArithmeticFunction.sigma 1) n = 2 * ∑ d ∈ S, d → OMA.S_oeis_a083207.IsZumkeller n",
+      "deps": []
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬((∀ (n : ℕ), 1 ≤ n → ∃ k, n ≤ k ∧ k < n + 12 ∧ OMA.S_oeis_a083207.IsZumkeller k) ∧\n    (∀ (i : ℕ),\n        ∃ j,\n          i ≤ j ∧\n            j < i + 4 ∧\n              OMA.S_oeis_a083207.IsZumkeller\n                ((ArithmeticFunction.sigma 1) (Nat.nth OMA.S_oeis_a083207.IsZumkeller j) / 2)) ∧\n      ∀ (d k : ℕ),\n        1 < d → d ∣ k → d.divisors.card * (ArithmeticFunction.sigma 1) d = k → OMA.S_oeis_a083207.IsZumkeller k)",
+      "deps": [
+        "OMA.A083207Proof.disproof_main"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "ArithmeticFunction",
+    "ArithmeticFunction.IsMultiplicative.map_mul_of_coprime",
+    "ArithmeticFunction.instFunLikeNat",
+    "ArithmeticFunction.isMultiplicative_sigma",
+    "ArithmeticFunction.sigma",
+    "ArithmeticFunction.sigma_one_apply",
+    "ArithmeticFunction.sigma_one_apply_prime_pow",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.decPred",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Finset",
+    "Finset.card",
+    "Finset.cons",
+    "Finset.decidableMem",
+    "Finset.dvd_sum",
+    "Finset.empty",
+    "Finset.filter",
+    "Finset.insert_subset_iff",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSDiff",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_sdiff",
+    "Finset.notMem_range_self",
+    "Finset.range",
+    "Finset.single_le_sum",
+    "Finset.singleton_subset_iff",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_cons",
+    "Finset.sum_filter_add_sum_filter_not",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_sdiff",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff.mp",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.ne'",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.Finset.range_succ'",
+    "Mathlib.Meta.Finset.range_zero'",
+    "Mathlib.Meta.NormNum.Finset.sum_empty",
+    "Mathlib.Meta.NormNum.IsNat",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_dvd_true",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_gcd",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_minFac_2",
+    "Mathlib.Meta.NormNum.isNat_minFac_4",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natDiv",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isNat_prime_2",
+    "Mathlib.Meta.NormNum.minFacHelper_0",
+    "Mathlib.Meta.NormNum.minFacHelper_2",
+    "Mathlib.Meta.NormNum.minFacHelper_3",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.nat_gcd_helper_1'",
+    "Mathlib.Meta.NormNum.nat_gcd_helper_2'",
+    "Mathlib.Meta.NormNum.not_prime_mul_of_ble",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.dvd_of_dvd_mul_right",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.cast",
+    "Nat.coprime_comm",
+    "Nat.count",
+    "Nat.count.congr_simp",
+    "Nat.count_succ",
+    "Nat.decLe",
+    "Nat.decidable_dvd",
+    "Nat.divisors",
+    "Nat.dvd_of_mem_divisors",
+    "Nat.gcd",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mem_divisors",
+    "Nat.mem_divisors_self",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.nth",
+    "Nat.nth_count",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a083207.IsZumkeller",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "SDiff.sdiff",
+    "SemigroupWithZero.toSemigroup",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "True",
+    "True.intro",
+    "Zero.toOfNat0",
+    "add_zero",
+    "and_self",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "congr_arg",
+    "congr_fun",
+    "dite",
+    "eq_self",
+    "eq_true",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "ite",
+    "le_of_le_of_eq",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "propext",
+    "rfl",
+    "semigroupDvd"
+  ]
+}

@@ -1,0 +1,3030 @@
+{
+  "proofId": "oeis-a083143",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < n → 0 < OMA.S_oeis_a083143.a n",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.allPrimes"
+      ]
+    },
+    {
+      "id": "PalBlocks.HasPal",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "PalBlocks.allPrimes",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.large",
+        "PalBlocks.medium",
+        "PalBlocks.small_all"
+      ]
+    },
+    {
+      "id": "PalBlocks.block",
+      "kind": "def",
+      "statement": "(p : ℕ) → ℕ → ZMod p → ZMod p → Finset (ZMod p)",
+      "deps": [
+        "PalBlocks.eval"
+      ]
+    },
+    {
+      "id": "PalBlocks.block_mem",
+      "kind": "theorem",
+      "statement": "∀ {p len : ℕ} (u v : ZMod p) {d : List ℕ},\n  d.length = len → (∀ i ∈ d, i < 10) → PalBlocks.eval u v d ∈ PalBlocks.block p len u v",
+      "deps": [
+        "PalBlocks.block",
+        "PalBlocks.eval"
+      ]
+    },
+    {
+      "id": "PalBlocks.card_block",
+      "kind": "theorem",
+      "statement": "∀ (p len : ℕ) [inst : Fact (Nat.Prime p)],\n  p ≤ 10 ^ len → ∀ (u v : ZMod p), 99 * u ≠ 0 → p ≤ (PalBlocks.block p (len + 1) u v).card ^ 2",
+      "deps": [
+        "PalBlocks.block",
+        "PalBlocks.block_mem",
+        "PalBlocks.eval",
+        "PalBlocks.val"
+      ]
+    },
+    {
+      "id": "PalBlocks.card_many",
+      "kind": "theorem",
+      "statement": "∀ (p len q k : ℕ) [inst : Fact (Nat.Prime p)],\n  p ≤ 10 ^ len →\n    q ^ 2 < p →\n      10 ≠ 0 →\n        ∀ (n : ℕ) (u v : ZMod p), k * (len + 1) ≤ n → 99 * u ≠ 0 → min p (1 + k * q) ≤ (PalBlocks.block p n u v).card",
+      "deps": [
+        "PalBlocks.block",
+        "PalBlocks.block_mem",
+        "PalBlocks.card_block",
+        "PalBlocks.eval",
+        "PalBlocks.val"
+      ]
+    },
+    {
+      "id": "PalBlocks.countFrom",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "PalBlocks.fastPrime"
+      ]
+    },
+    {
+      "id": "PalBlocks.count_step",
+      "kind": "theorem",
+      "statement": "∀ (start k : ℕ), (start + k).primeCounting' = start.primeCounting' + PalBlocks.countFrom start k",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.fastPrime",
+        "PalBlocks.fastPrime_iff"
+      ]
+    },
+    {
+      "id": "PalBlocks.enough",
+      "kind": "theorem",
+      "statement": "∀ (n p len : ℕ),\n  1 ≤ len →\n    p ≤ 4 * len * (n + 1) →\n      (16 * len * (len + 1)) ^ 2 < p →\n        have k := (n / 2 - 1) / (len + 1);\n        p ≤ 1 + k * (16 * len * (len + 1))",
+      "deps": []
+    },
+    {
+      "id": "PalBlocks.eval",
+      "kind": "def",
+      "statement": "{p : ℕ} → ZMod p → ZMod p → List ℕ → ZMod p",
+      "deps": [
+        "PalBlocks.val"
+      ]
+    },
+    {
+      "id": "PalBlocks.fastPrime",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "PalBlocks.fastPrime_iff",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), PalBlocks.fastPrime p = true ↔ Nat.Prime p",
+      "deps": [
+        "PalBlocks.fastPrime"
+      ]
+    },
+    {
+      "id": "PalBlocks.large",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)],\n  1000000 ≤ p → ∃ m, 0 < m ∧ (Nat.digits 10 m).length = p.primeCounting ∧ (Nat.digits 10 m).Palindrome ∧ p ∣ m",
+      "deps": [
+        "PalBlocks.enough",
+        "PalBlocks.palindrome_of_blocks",
+        "PalBlocks.primeSize",
+        "PalBlocks.square_ge"
+      ]
+    },
+    {
+      "id": "PalBlocks.medium",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ) [Fact (Nat.Prime p)], 7000 ≤ p → p < 1000000 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.palindrome_of_blocks",
+        "PalBlocks.primeSizeTwo",
+        "PalBlocks.rank10000",
+        "PalBlocks.rank10100",
+        "PalBlocks.rank10302",
+        "PalBlocks.rank10608",
+        "PalBlocks.rank10916",
+        "PalBlocks.rank11442",
+        "PalBlocks.rank12086",
+        "PalBlocks.rank13682",
+        "PalBlocks.rank16618",
+        "PalBlocks.rank23852",
+        "PalBlocks.rank7000",
+        "PalBlocks.rank7389",
+        "PalBlocks.rank7908",
+        "PalBlocks.rank9210"
+      ]
+    },
+    {
+      "id": "PalBlocks.palindrome_of_blocks",
+      "kind": "theorem",
+      "statement": "∀ (n p len q k : ℕ) [inst : Fact (Nat.Prime p)],\n  2 ≤ n →\n    p ≤ 10 ^ len →\n      q ^ 2 < p →\n        10 ≠ 0 →\n          99 * 10 ≠ 0 →\n            k * (len + 1) ≤ n / 2 - 1 →\n              p ≤ 1 + k * q → ∃ m, 0 < m ∧ (Nat.digits 10 m).length = n ∧ (Nat.digits 10 m).Palindrome ∧ p ∣ m",
+      "deps": [
+        "PalBlocks.block",
+        "PalBlocks.card_many",
+        "PalBlocks.eval",
+        "PalBlocks.val"
+      ]
+    },
+    {
+      "id": "PalBlocks.primeSize",
+      "kind": "theorem",
+      "statement": "∀ (p len : ℕ), 2 ≤ p → p < 10 ^ len → p ≤ 4 * len * (p.primeCounting + 1)",
+      "deps": [
+        "PalBlocks.primeSizeTwo"
+      ]
+    },
+    {
+      "id": "PalBlocks.primeSizeTwo",
+      "kind": "theorem",
+      "statement": "∀ (p len : ℕ), 2 ≤ p → p < 2 ^ len → p ≤ len * (p.primeCounting + 1)",
+      "deps": []
+    },
+    {
+      "id": "PalBlocks.rank10000",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 10000 = 1229",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank9978",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank10100",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 10100 = 1240",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank10000",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank10302",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 10302 = 1263",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank10100",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1043",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1043 = 175",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank915",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank10558",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 10558 = 1288",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank10302",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank10608",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 10608 = 1294",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank10558",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank10864",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 10864 = 1321",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank10608",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank10916",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 10916 = 1327",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank10864",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank11172",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 11172 = 1353",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank10916",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank11428",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 11428 = 1378",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank11172",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank11442",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 11442 = 1379",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank11428",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank11698",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 11698 = 1403",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank11442",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1171",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1171 = 192",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1043",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank11954",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 11954 = 1433",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank11698",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank12086",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 12086 = 1446",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank11954",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank12342",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 12342 = 1473",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank12086",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank12598",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 12598 = 1504",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank12342",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank12854",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 12854 = 1532",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank12598",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1299",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1299 = 211",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1171",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank13110",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 13110 = 1560",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank12854",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank13366",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 13366 = 1585",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank13110",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank13622",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 13622 = 1610",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank13366",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank13682",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 13682 = 1616",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank13622",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank13938",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 13938 = 1648",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank13682",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank14194",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 14194 = 1669",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank13938",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1427",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1427 = 224",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1299",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank14450",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 14450 = 1695",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank14194",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank147",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 147 = 34",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank19",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank14706",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 14706 = 1720",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank14450",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank14962",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 14962 = 1752",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank14706",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank15218",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 15218 = 1776",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank14962",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank15474",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 15474 = 1808",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank15218",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1555",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1555 = 245",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1427",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank15730",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 15730 = 1832",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank15474",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank15986",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 15986 = 1861",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank15730",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank16242",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 16242 = 1887",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank15986",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank16498",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 16498 = 1912",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank16242",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank16618",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 16618 = 1921",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank16498",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1683",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1683 = 263",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1555",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank16874",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 16874 = 1945",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank16618",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank17130",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 17130 = 1974",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank16874",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank17386",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 17386 = 1998",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank17130",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank17642",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 17642 = 2027",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank17386",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank17898",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 17898 = 2050",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank17642",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1811",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1811 = 279",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1683",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank18154",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 18154 = 2081",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank17898",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank18410",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 18410 = 2108",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank18154",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank18666",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 18666 = 2131",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank18410",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank18922",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 18922 = 2154",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank18666",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank19",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 19 = 7",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank19178",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 19178 = 2174",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank18922",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank1939",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 1939 = 295",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1811",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank19434",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 19434 = 2203",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank19178",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank19690",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 19690 = 2228",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank19434",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank19946",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 19946 = 2254",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank19690",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank20202",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 20202 = 2285",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank19946",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank20458",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 20458 = 2310",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank20202",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2067",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2067 = 311",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank1939",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank20714",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 20714 = 2331",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank20458",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank20970",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 20970 = 2358",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank20714",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank21226",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 21226 = 2386",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank20970",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank21482",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 21482 = 2408",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank21226",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank21738",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 21738 = 2438",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank21482",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2195",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2195 = 327",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2067",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank21994",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 21994 = 2463",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank21738",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank22250",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 22250 = 2491",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank21994",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank22506",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 22506 = 2516",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank22250",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank22762",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 22762 = 2543",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank22506",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank23018",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 23018 = 2567",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank22762",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2323",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2323 = 344",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2195",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank23274",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 23274 = 2594",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank23018",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank23530",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 23530 = 2614",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank23274",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank23786",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 23786 = 2645",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank23530",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank23852",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 23852 = 2652",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank23786",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2451",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2451 = 363",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2323",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2579",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2579 = 375",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2451",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2707",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2707 = 393",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2579",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank275",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 275 = 58",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank147",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2835",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2835 = 411",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2707",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank2963",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 2963 = 426",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2835",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3091",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3091 = 442",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank2963",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3219",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3219 = 455",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3091",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3347",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3347 = 471",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3219",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3475",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3475 = 487",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3347",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3603",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3603 = 503",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3475",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3731",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3731 = 520",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3603",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3859",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3859 = 535",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3731",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank3987",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 3987 = 549",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3859",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank403",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 403 = 79",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank275",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank4115",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 4115 = 566",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank3987",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank4243",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 4243 = 581",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank4115",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank4371",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 4371 = 596",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank4243",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank4499",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 4499 = 610",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank4371",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank4627",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 4627 = 624",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank4499",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank4755",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 4755 = 640",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank4627",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank4883",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 4883 = 653",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank4755",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5011",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5011 = 671",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank4883",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5139",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5139 = 685",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5011",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5267",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5267 = 698",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5139",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank531",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 531 = 99",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank403",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5395",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5395 = 711",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5267",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5523",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5523 = 730",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5395",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5651",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5651 = 742",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5523",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5779",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5779 = 757",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5651",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank5907",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 5907 = 777",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5779",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6035",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6035 = 786",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank5907",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6163",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6163 = 802",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6035",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6291",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6291 = 818",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6163",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6419",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6419 = 834",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6291",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6547",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6547 = 844",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6419",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank659",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 659 = 119",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank531",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6675",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6675 = 860",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6547",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6803",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6803 = 875",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6675",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank6931",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 6931 = 890",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6803",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank7000",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 7000 = 900",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank6931",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank7256",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 7256 = 928",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank7000",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank7389",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 7389 = 938",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank7256",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank7645",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 7645 = 970",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank7389",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank787",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 787 = 137",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank659",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank7901",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 7901 = 997",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank7645",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank7908",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 7908 = 999",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank7901",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank8164",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 8164 = 1024",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank7908",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank8420",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 8420 = 1052",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank8164",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank8676",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 8676 = 1079",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank8420",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank8932",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 8932 = 1110",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank8676",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank915",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 915 = 156",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank787",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank9188",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 9188 = 1139",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank8932",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank9210",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 9210 = 1142",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank9188",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank9466",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 9466 = 1172",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank9210",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank9722",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 9722 = 1199",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank9466",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rank9978",
+      "kind": "theorem",
+      "statement": "Nat.primeCounting' 9978 = 1229",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.rank9722",
+        "PalBlocks.rk"
+      ]
+    },
+    {
+      "id": "PalBlocks.rk",
+      "kind": "theorem",
+      "statement": "∀ {a v : ℕ} (b w : ℕ),\n  a.primeCounting' = v →\n    autoParam (a ≤ b) PalBlocks.rk._auto_1 →\n      autoParam (PalBlocks.countFrom a (b - a) = w - v) PalBlocks.rk._auto_3 →\n        autoParam (v ≤ w) PalBlocks.rk._auto_5 → b.primeCounting' = w",
+      "deps": [
+        "PalBlocks.countFrom",
+        "PalBlocks.count_step"
+      ]
+    },
+    {
+      "id": "PalBlocks.scan",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ → Bool",
+      "deps": [
+        "PalBlocks.fastPrime",
+        "PalBlocks.tested"
+      ]
+    },
+    {
+      "id": "PalBlocks.scan_sound",
+      "kind": "theorem",
+      "statement": "∀ (xs : List ℕ) (p : ℕ),\n  PalBlocks.scan p p.primeCounting' xs = true →\n    ∀ (y : ℕ), p ≤ y → y < p + xs.length → Nat.Prime y → PalBlocks.HasPal y.primeCounting y",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.fastPrime",
+        "PalBlocks.fastPrime_iff",
+        "PalBlocks.scan",
+        "PalBlocks.tested",
+        "PalBlocks.tested_sound"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1043",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1043 ≤ p → p < 1171 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1043",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1171",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1171 ≤ p → p < 1299 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1171",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1299",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1299 ≤ p → p < 1427 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1299",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1427",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1427 ≤ p → p < 1555 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1427",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small147",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 147 ≤ p → p < 275 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank147",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1555",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1555 ≤ p → p < 1683 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1555",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1683",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1683 ≤ p → p < 1811 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1683",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1811",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1811 ≤ p → p < 1939 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1811",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small19",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 19 ≤ p → p < 147 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank19",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small1939",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 1939 ≤ p → p < 2067 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank1939",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2067",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2067 ≤ p → p < 2195 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2067",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2195",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2195 ≤ p → p < 2323 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2195",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2323",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2323 ≤ p → p < 2451 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2323",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2451",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2451 ≤ p → p < 2579 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2451",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2579",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2579 ≤ p → p < 2707 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2579",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2707",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2707 ≤ p → p < 2835 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2707",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small275",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 275 ≤ p → p < 403 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank275",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2835",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2835 ≤ p → p < 2963 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2835",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small2963",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 2963 ≤ p → p < 3091 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank2963",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3091",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3091 ≤ p → p < 3219 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3091",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3219",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3219 ≤ p → p < 3347 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3219",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3347",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3347 ≤ p → p < 3475 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3347",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3475",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3475 ≤ p → p < 3603 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3475",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3603",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3603 ≤ p → p < 3731 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3603",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3731",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3731 ≤ p → p < 3859 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3731",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3859",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3859 ≤ p → p < 3987 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3859",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small3987",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 3987 ≤ p → p < 4115 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank3987",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small403",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 403 ≤ p → p < 531 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank403",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small4115",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 4115 ≤ p → p < 4243 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank4115",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small4243",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 4243 ≤ p → p < 4371 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank4243",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small4371",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 4371 ≤ p → p < 4499 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank4371",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small4499",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 4499 ≤ p → p < 4627 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank4499",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small4627",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 4627 ≤ p → p < 4755 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank4627",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small4755",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 4755 ≤ p → p < 4883 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank4755",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small4883",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 4883 ≤ p → p < 5011 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank4883",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5011",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5011 ≤ p → p < 5139 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5011",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5139",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5139 ≤ p → p < 5267 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5139",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5267",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5267 ≤ p → p < 5395 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5267",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small531",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 531 ≤ p → p < 659 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank531",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5395",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5395 ≤ p → p < 5523 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5395",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5523",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5523 ≤ p → p < 5651 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5523",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5651",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5651 ≤ p → p < 5779 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5651",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5779",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5779 ≤ p → p < 5907 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5779",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small5907",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 5907 ≤ p → p < 6035 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank5907",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6035",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6035 ≤ p → p < 6163 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6035",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6163",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6163 ≤ p → p < 6291 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6163",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6291",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6291 ≤ p → p < 6419 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6291",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6419",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6419 ≤ p → p < 6547 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6419",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6547",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6547 ≤ p → p < 6675 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6547",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small659",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 659 ≤ p → p < 787 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank659",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6675",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6675 ≤ p → p < 6803 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6675",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6803",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6803 ≤ p → p < 6931 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6803",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small6931",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 6931 ≤ p → p < 7000 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank6931",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small787",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 787 ≤ p → p < 915 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank787",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.small915",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → 915 ≤ p → p < 1043 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.rank915",
+        "PalBlocks.scan",
+        "PalBlocks.smallAux",
+        "PalBlocks.sparse"
+      ]
+    },
+    {
+      "id": "PalBlocks.smallAux",
+      "kind": "theorem",
+      "statement": "∀ (lo k hi : ℕ) (xs : List ℕ),\n  lo.primeCounting' = k →\n    ∀ (p : ℕ),\n      Nat.Prime p →\n        lo ≤ p →\n          p < hi →\n            autoParam (PalBlocks.scan lo k xs = true) PalBlocks.smallAux._auto_1 →\n              autoParam (hi ≤ lo + xs.length) PalBlocks.smallAux._auto_3 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.scan",
+        "PalBlocks.scan_sound"
+      ]
+    },
+    {
+      "id": "PalBlocks.small_all",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), Nat.Prime p → p < 7000 → PalBlocks.HasPal p.primeCounting p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.small1043",
+        "PalBlocks.small1171",
+        "PalBlocks.small1299",
+        "PalBlocks.small1427",
+        "PalBlocks.small147",
+        "PalBlocks.small1555",
+        "PalBlocks.small1683",
+        "PalBlocks.small1811",
+        "PalBlocks.small19",
+        "PalBlocks.small1939",
+        "PalBlocks.small2067",
+        "PalBlocks.small2195",
+        "PalBlocks.small2323",
+        "PalBlocks.small2451",
+        "PalBlocks.small2579",
+        "PalBlocks.small2707",
+        "PalBlocks.small275",
+        "PalBlocks.small2835",
+        "PalBlocks.small2963",
+        "PalBlocks.small3091",
+        "PalBlocks.small3219",
+        "PalBlocks.small3347",
+        "PalBlocks.small3475",
+        "PalBlocks.small3603",
+        "PalBlocks.small3731",
+        "PalBlocks.small3859",
+        "PalBlocks.small3987",
+        "PalBlocks.small403",
+        "PalBlocks.small4115",
+        "PalBlocks.small4243",
+        "PalBlocks.small4371",
+        "PalBlocks.small4499",
+        "PalBlocks.small4627",
+        "PalBlocks.small4755",
+        "PalBlocks.small4883",
+        "PalBlocks.small5011",
+        "PalBlocks.small5139",
+        "PalBlocks.small5267",
+        "PalBlocks.small531",
+        "PalBlocks.small5395",
+        "PalBlocks.small5523",
+        "PalBlocks.small5651",
+        "PalBlocks.small5779",
+        "PalBlocks.small5907",
+        "PalBlocks.small6035",
+        "PalBlocks.small6163",
+        "PalBlocks.small6291",
+        "PalBlocks.small6419",
+        "PalBlocks.small6547",
+        "PalBlocks.small659",
+        "PalBlocks.small6675",
+        "PalBlocks.small6803",
+        "PalBlocks.small6931",
+        "PalBlocks.small787",
+        "PalBlocks.small915"
+      ]
+    },
+    {
+      "id": "PalBlocks.sparse",
+      "kind": "def",
+      "statement": "ℕ → List (ℕ × ℕ) → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "PalBlocks.square_ge",
+      "kind": "theorem",
+      "statement": "∀ (L : ℕ), 6 ≤ L → (16 * (L + 1) * (L + 2)) ^ 2 < 10 ^ L",
+      "deps": []
+    },
+    {
+      "id": "PalBlocks.tested",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "PalBlocks.tested_sound",
+      "kind": "theorem",
+      "statement": "∀ {p n x : ℕ}, PalBlocks.tested p n x = true → PalBlocks.HasPal n p",
+      "deps": [
+        "PalBlocks.HasPal",
+        "PalBlocks.tested"
+      ]
+    },
+    {
+      "id": "PalBlocks.val",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Array.empty",
+    "Array.push",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.toNat",
+    "Bool.true",
+    "Chebyshev.pi_ge",
+    "Classical.byContradiction",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DivInvMonoid.toDiv",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_ne",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "Fact",
+    "Fact.mk",
+    "Fact.out",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Nonempty.card_pos",
+    "Finset.add",
+    "Finset.card",
+    "Finset.card_le_card",
+    "Finset.card_le_card_of_injOn",
+    "Finset.card_le_univ",
+    "Finset.card_pos",
+    "Finset.card_pos._simp_1",
+    "Finset.card_product",
+    "Finset.coe_range",
+    "Finset.eq_univ_of_card",
+    "Finset.image",
+    "Finset.instPartialOrder",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.mem_add",
+    "Finset.mem_image",
+    "Finset.mem_product",
+    "Finset.mem_univ._simp_1",
+    "Finset.one_le_card._simp_1",
+    "Finset.range",
+    "Finset.univ",
+    "Fintype.card",
+    "FloorRing.toFloorSemiring",
+    "FloorSemiring.instCharZero",
+    "Function.Injective",
+    "Function.Injective.injOn",
+    "GT.gt",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.Internal.Linear.Expr",
+    "Int.Internal.Linear.Expr.num",
+    "Int.Internal.Linear.Expr.var",
+    "Int.Internal.Linear.Poly",
+    "Int.Internal.Linear.Poly.add",
+    "Int.Internal.Linear.Poly.num",
+    "Int.Internal.Linear.eq_le_subst_nonneg",
+    "Int.Internal.Linear.eq_norm_expr",
+    "Int.Internal.Linear.le_norm_expr",
+    "Int.Internal.Linear.le_unsat",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IntCast.intCast",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsDomain.toIsCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.toMulPosStrictMono",
+    "LE.le",
+    "LE.le.not_gt",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne'",
+    "LT.lt.trans_le",
+    "Lean.Grind.CommRing.Expr.add",
+    "Lean.Grind.CommRing.Expr.intCast",
+    "Lean.Grind.CommRing.Expr.num",
+    "Lean.Grind.CommRing.Expr.var",
+    "Lean.Grind.CommRing.le_norm_expr",
+    "Lean.Grind.CommRing.toRing",
+    "Lean.Grind.Nat.lt_eq",
+    "Lean.Grind.Order.eq_mp",
+    "Lean.Grind.Order.eq_of_le_of_le_0",
+    "Lean.Grind.Order.eq_trans_false",
+    "Lean.Grind.Order.eq_trans_true'",
+    "Lean.Grind.Order.le_eq_false_of_le_k",
+    "Lean.Grind.Order.nat_eq",
+    "Lean.Grind.eq_false_of_imp_eq_true",
+    "Lean.Grind.eq_true_of_and_eq_true_right",
+    "Lean.Grind.instCommRingInt",
+    "Lean.Grind.instLawfulOrderLTInt",
+    "Lean.Grind.instOrderedRingInt",
+    "Lean.Grind.intro_with_eq",
+    "Lean.Grind.or_eq_of_eq_false_left",
+    "Lean.Grind.or_eq_of_eq_false_right",
+    "Lean.Name.mkStr1",
+    "Lean.Name.mkStr3",
+    "Lean.Name.mkStr4",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "Lean.RArray",
+    "Lean.RArray.branch",
+    "Lean.RArray.leaf",
+    "Lean.SourceInfo.none",
+    "Lean.Syntax",
+    "Lean.Syntax.Preresolved",
+    "Lean.Syntax.ident",
+    "Lean.Syntax.node",
+    "Lean.mkAtom",
+    "LinearOrder.toMin",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Palindrome",
+    "List.Palindrome.of_reverse_eq",
+    "List.append_assoc",
+    "List.append_eq_nil_iff._simp_1",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons_ne_nil",
+    "List.cons_ne_self._simp_1",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.fixedLengthDigits",
+    "List.foldl",
+    "List.getLast",
+    "List.getLast_append_of_ne_nil",
+    "List.getLast_cons",
+    "List.instAppend",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_replicate",
+    "List.length_reverse",
+    "List.mem_append",
+    "List.mem_append._simp_1",
+    "List.mem_cons._simp_1",
+    "List.mem_fixedLengthDigits_iff",
+    "List.mem_replicate._simp_1",
+    "List.mem_reverse._simp_1",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.not_mem_nil._simp_1",
+    "List.rec",
+    "List.replicate",
+    "List.reverse",
+    "List.reverse_append",
+    "List.reverse_cons",
+    "List.reverse_replicate",
+    "List.reverse_reverse",
+    "List.set",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_not_prime",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isNat_prime_0",
+    "Mathlib.Meta.NormNum.isNat_prime_1",
+    "Mathlib.Meta.NormNum.not_prime_mul_of_ble",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.add_neg",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulPosReflectLE.toMulPosReflectLT",
+    "MulPosStrictMono.toMulPosReflectLE",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.gcd_eq_one",
+    "Nat.Internal.Linear.Expr.add",
+    "Nat.Internal.Linear.Expr.num",
+    "Nat.Internal.Linear.Expr.var",
+    "Nat.Internal.Linear.ExprCnstr.eq_of_toNormPoly_eq",
+    "Nat.Internal.Linear.ExprCnstr.mk",
+    "Nat.Prime",
+    "Nat.Prime.coprime_factorial_of_lt",
+    "Nat.Prime.one_lt'",
+    "Nat.Prime.pos",
+    "Nat.Simproc.add_le_add_le",
+    "Nat.Simproc.add_le_le",
+    "Nat.ToInt.le_eq",
+    "Nat.ToInt.natCast_ofNat",
+    "Nat.ToInt.of_eq",
+    "Nat.ToInt.of_le",
+    "Nat.add_assoc",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul",
+    "Nat.add_sub_cancel'",
+    "Nat.add_succ",
+    "Nat.below",
+    "Nat.bijOn_digitsAppend'",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_le._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_nonneg",
+    "Nat.cast_one",
+    "Nat.cast_pos'",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_zero",
+    "Nat.count",
+    "Nat.count_succ",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.digits",
+    "Nat.digitsAppend",
+    "Nat.digits_lt_base",
+    "Nat.digits_ne_nil_iff_ne_zero",
+    "Nat.digits_ofDigits",
+    "Nat.digits_zero",
+    "Nat.div_mul_le_self",
+    "Nat.dvd_factorial",
+    "Nat.dvd_gcd",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.factorial",
+    "Nat.gcd",
+    "Nat.ge_of_not_lt",
+    "Nat.getLast_digit_ne_zero",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommSemiring",
+    "Nat.instDecidableCoprime",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instInfSet",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_induction",
+    "Nat.le_log_iff_pow_le",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.log",
+    "Nat.lt_mul_div_succ",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_pow_succ_log_self",
+    "Nat.monotone_primeCounting'",
+    "Nat.mul_comm",
+    "Nat.mul_le_mul_left",
+    "Nat.not_le_eq",
+    "Nat.ofDigits",
+    "Nat.ofDigits_append",
+    "Nat.ofDigits_append_replicate_zero",
+    "Nat.ofDigits_append_zero",
+    "Nat.ofDigits_digits",
+    "Nat.ofDigits_replicate_zero",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.pow",
+    "Nat.pow_le_pow_left",
+    "Nat.pow_log_le_self",
+    "Nat.primeCounting",
+    "Nat.primeCounting'",
+    "Nat.primeCounting'_nth_eq",
+    "Nat.prime_def_le_sqrt",
+    "Nat.prime_nth_prime",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sInf_mem",
+    "Nat.sqrt",
+    "Nat.sqrt_lt",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Nat.succ_mul",
+    "Nat.zero_le",
+    "Nat.zero_lt_succ",
+    "NatCast.natCast",
+    "Ne",
+    "NeZero.charZero_one",
+    "NeZero.of_gt'",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "OMA.S_oeis_a083143.a",
+    "OMA.S_oeis_a083143.nthPrime",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Real",
+    "Real.commRing",
+    "Real.instAdd",
+    "Real.instAddCommGroup",
+    "Real.instAddCommMonoid",
+    "Real.instAddMonoid",
+    "Real.instCommSemiring",
+    "Real.instField",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instIsStrictOrderedRing",
+    "Real.instLE",
+    "Real.instLT",
+    "Real.instMonoid",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instNontrivial",
+    "Real.instOne",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instSub",
+    "Real.instZero",
+    "Real.instZeroLEOneClass",
+    "Real.linearOrder",
+    "Real.log",
+    "Real.log_le_log",
+    "Real.log_pos",
+    "Real.log_pow",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SProd.sprod",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.BijOn.mapsTo",
+    "Set.Iio",
+    "Set.Nonempty",
+    "Set.instMembership",
+    "Set.mem_Iio._simp_2",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "String.toRawSubstring",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "ZMod",
+    "ZMod.card",
+    "ZMod.cauchy_davenport",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.instIsDomain",
+    "ZMod.natCast_eq_zero_iff",
+    "ZMod.natCast_zmod_val",
+    "ZMod.val",
+    "ZMod.val_lt",
+    "Zero",
+    "Zero.toOfNat0",
+    "add_pos'",
+    "add_zero",
+    "and_false",
+    "and_imp._simp_1",
+    "autoParam",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "dite",
+    "div_le_iff₀",
+    "eagerReduce",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_eq_apply_imp_iff._simp_1",
+    "forall_eq_or_imp._simp_1",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIntCastInt",
+    "instIsPartialOrder_mathlib",
+    "instIsPreorder_mathlib",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_mul_le_mul_right",
+    "le_of_not_gt",
+    "lt_of_lt_of_le",
+    "lt_of_not_ge",
+    "min_eq_left",
+    "min_le_right",
+    "mul_assoc",
+    "mul_le_mul_of_nonneg_left",
+    "mul_left_cancel₀",
+    "mul_ne_zero",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "neg_add_rev",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "pow_add",
+    "pow_mul",
+    "pow_ne_zero",
+    "pow_succ",
+    "pow_two",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sq_nonneg",
+    "true_and",
+    "zero_add"
+  ]
+}
