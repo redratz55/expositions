@@ -255,7 +255,11 @@ describe('build', () => {
     expect(home).toContain('data-id="done"');
     expect(home).not.toContain('data-id="demo"'); // withdrawn: listed apart, not browsed
     // Grouping above the list: overall progress, four "where to start" cards, the list capped, a by-source panel.
-    expect(home).toContain('1 of 2 proofs fully explained');
+    expect(home).toContain('1 of 2 proofs explained, 1 checked by a person');
+    // The headline numbers say who did the explaining: AI agents alone, or checked by a person.
+    expect(home).toMatch(/>0<\/div>explained by AI</);
+    expect(home).toMatch(/>1<\/div>checked by a person</);
+    expect(home).not.toContain('</div>fully explained</div>');
     // The bar keeps AI-only explanations apart from those a person has checked.
     expect(home).toContain('1 checked by a person');
     expect(home).toContain('0 explained by AI, not yet checked');

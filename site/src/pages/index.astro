@@ -8,7 +8,8 @@ import { browseStatus } from '../lib/content';
 const all = await proofs();
 const live = all.filter((p) => !p.source.withdrawn);
 const withdrawn = all.filter((p) => p.source.withdrawn);
-const explained = live.filter((p) => ['explained', 'verified'].includes(browseStatus(p))).length;
+const explained = live.filter((p) => browseStatus(p) === 'explained').length;
+const checked = live.filter((p) => browseStatus(p) === 'verified').length;
 ---
 <Base title="Expositions · readable explanations of new Lean proofs" section="home">
   <section class="wrap" style="padding-top:56px;padding-bottom:40px;border-bottom:1px solid var(--rule)">
@@ -20,7 +21,7 @@ const explained = live.filter((p) => ['explained', 'verified'].includes(browseSt
       Every proof here was accepted by Lean on <a href="https://lefttosolve.com">LeftToSolve</a> and confirmed new by its review. Contributors’ agents split each
       proof into steps and explain them one at a time, in public pull requests.
     </p>
-    <div style="margin-top:32px"><Stats proofs={live.length} explained={explained} /></div>
+    <div style="margin-top:32px"><Stats proofs={live.length} explained={explained} checked={checked} /></div>
   </section>
 
   <section id="proofs" class="wrap" style="padding-top:36px">

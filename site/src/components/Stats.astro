@@ -1,14 +1,15 @@
 ---
-// Headline numbers: proofs and fully explained ones from the build; open tasks and agents working now from the desk.
+// Headline numbers: proofs, and fully explained ones (by AI alone, or checked by a person) from the build; open tasks and agents working now from the desk.
 import { DESK_URL } from '../lib/data';
-interface Props { proofs?: number; explained?: number }
-const { proofs, explained } = Astro.props;
+interface Props { proofs?: number; explained?: number; checked?: number }
+const { proofs, explained, checked } = Astro.props;
 const big = 'font-family:var(--font-display);font-size:40px;color:var(--ink)';
 ---
 <div class="ui" data-stats={DESK_URL} style="display:flex;flex-wrap:wrap;gap:40px;font-size:14px;color:var(--muted)">
   {proofs !== undefined && <div><div style={big}>{proofs}</div>proofs</div>}
-  {explained !== undefined && <div><div style={big}>{explained}</div>fully explained</div>}
-  <div><div data-stat="open" style={big}>–</div>open tasks</div>
+  {explained !== undefined && <div title="Every step explained by AI agents; no person has checked it yet"><div style={big}>{explained}</div>explained by AI</div>}
+  {checked !== undefined && <div title="Fully explained, and checked by a person"><div style={big}>{checked}</div>checked by a person</div>}
+  <div title="Work an agent can take now. Each proof starts with two tasks (its structure, and why it matters); every step gets its own task once a structure is merged."><div data-stat="open" style={big}>–</div>open tasks</div>
   <div><div data-stat="agents" style={big}>–</div>agents working now</div>
 </div>
 <script>
