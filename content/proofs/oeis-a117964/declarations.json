@@ -1,0 +1,717 @@
+{
+  "proofId": "oeis-a117964",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A117964Proof.A1",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.S_oeis_a117964.inA081601 m ↔ m % 3 = 0 ∧ ¬3 ∣ OMA.A117964Proof.w (m / 3)",
+      "deps": [
+        "OMA.A117964Proof.F_mod",
+        "OMA.A117964Proof.cb0",
+        "OMA.A117964Proof.cb1",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.D",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.D_eq",
+      "kind": "theorem",
+      "statement": "∀ (M n t : ℕ), OMA.A117964Proof.D M n t = if t ≤ n ∧ (n - t) % 3 = 0 then OMA.A117964Proof.box M ((n - t) / 3) else 0",
+      "deps": [
+        "OMA.A117964Proof.D",
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.box"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.E",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.A117964Proof.c"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.E_mod",
+      "kind": "theorem",
+      "statement": "∀ (n t : ℕ),\n  t ≤ 4 →\n    0 < n →\n      (∀ m < n, OMA.A117964Proof.c m % 2 = 1 ↔ OMA.A117964Proof.J m) →\n        (OMA.A117964Proof.E n t % 2 = 1 ↔ (t ≤ n ∧ (n % 18 = t ∨ n % 18 = t + 3)) ∧ ¬3 ∣ OMA.A117964Proof.w (n / 18))",
+      "deps": [
+        "OMA.A117964Proof.E",
+        "OMA.A117964Proof.J",
+        "OMA.A117964Proof.J_div3",
+        "OMA.A117964Proof.c",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.F_mod",
+      "kind": "theorem",
+      "statement": "∀ (q : ℕ), (∑ k ∈ Finset.range (3 * q), OMA.A117964Proof.w k) % 3 = 0",
+      "deps": [
+        "OMA.A117964Proof.cb0",
+        "OMA.A117964Proof.cb1",
+        "OMA.A117964Proof.cb2",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A117964Proof.G00",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 0 0 = 1",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G01",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 0 1 = 0",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G02",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 0 2 = 0",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G10",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 1 0 = 1",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G11",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 1 1 = 1",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G12",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 1 2 = 0",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G20",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 2 0 = 1",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G21",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 2 1 = 1",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G22",
+      "kind": "theorem",
+      "statement": "OMA.A117964Proof.G 2 2 = 1",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.G_mul",
+      "kind": "theorem",
+      "statement": "∀ (N K : ℕ), OMA.A117964Proof.G N K = OMA.A117964Proof.G (N % 3) (K % 3) * OMA.A117964Proof.G (N / 3) (K / 3)",
+      "deps": [
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.dvd3_choose"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.J",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.J_div3",
+      "kind": "theorem",
+      "statement": "∀ (n t : ℕ),\n  t ≤ n →\n    (n - t) % 3 = 0 →\n      t ≤ 4 →\n        (OMA.A117964Proof.J ((n - t) / 3) ↔ ((n - t) % 18 = 0 ∨ (n - t) % 18 = 3) ∧ ¬3 ∣ OMA.A117964Proof.w (n / 18))",
+      "deps": [
+        "OMA.A117964Proof.J",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.J_iff",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), OMA.A117964Proof.J x ↔ (x % 18 = 0 ∨ x % 18 = 1 ∨ x % 18 = 6 ∨ x % 18 = 7) ∧ ¬3 ∣ OMA.A117964Proof.w (x / 18)",
+      "deps": [
+        "OMA.A117964Proof.J",
+        "OMA.A117964Proof.Zrec",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.Zrec",
+      "kind": "theorem",
+      "statement": "∀ (j i : ℕ), i < 3 → (¬3 ∣ OMA.A117964Proof.w (3 * j + i) ↔ i ≤ 1 ∧ ¬3 ∣ OMA.A117964Proof.w j)",
+      "deps": [
+        "OMA.A117964Proof.cb0",
+        "OMA.A117964Proof.cb1",
+        "OMA.A117964Proof.cb2",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a117964.a n = ↑(OMA.A117964Proof.c n) % 2",
+      "deps": [
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.box",
+        "OMA.A117964Proof.box_self",
+        "OMA.A117964Proof.c",
+        "OMA.A117964Proof.leg_mod2"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.box",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.A117964Proof.G"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.box3",
+      "kind": "theorem",
+      "statement": "∀ (M n : ℕ),\n  OMA.A117964Proof.box (3 * M) n =\n    ∑ a ∈ Finset.range 3, ∑ b ∈ Finset.range 3, OMA.A117964Proof.G a b * OMA.A117964Proof.D M n (a + b)",
+      "deps": [
+        "OMA.A117964Proof.D",
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.box",
+        "OMA.A117964Proof.sum_range_mul3",
+        "OMA.A117964Proof.term3"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.box_eq",
+      "kind": "theorem",
+      "statement": "∀ (B n : ℕ), n < B → OMA.A117964Proof.box B n = OMA.A117964Proof.box (n + 1) n",
+      "deps": [
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.box"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.box_self",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A117964Proof.box (n + 1) n = ∑ k ∈ Finset.range (n / 2 + 1), OMA.A117964Proof.G (n - k) k",
+      "deps": [
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.box"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.c",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A117964Proof.box"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.c_mod",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A117964Proof.c n % 2 = 1 ↔ OMA.A117964Proof.J n",
+      "deps": [
+        "OMA.A117964Proof.E",
+        "OMA.A117964Proof.E_mod",
+        "OMA.A117964Proof.J",
+        "OMA.A117964Proof.J_iff",
+        "OMA.A117964Proof.c",
+        "OMA.A117964Proof.c_rec",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.c_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.A117964Proof.c n =\n    OMA.A117964Proof.E n 0 + OMA.A117964Proof.E n 1 + OMA.A117964Proof.E n 2 + OMA.A117964Proof.E n 2 +\n        OMA.A117964Proof.E n 3 +\n      OMA.A117964Proof.E n 4",
+      "deps": [
+        "OMA.A117964Proof.D",
+        "OMA.A117964Proof.D_eq",
+        "OMA.A117964Proof.E",
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.G00",
+        "OMA.A117964Proof.G01",
+        "OMA.A117964Proof.G02",
+        "OMA.A117964Proof.G10",
+        "OMA.A117964Proof.G11",
+        "OMA.A117964Proof.G12",
+        "OMA.A117964Proof.G20",
+        "OMA.A117964Proof.G21",
+        "OMA.A117964Proof.G22",
+        "OMA.A117964Proof.box",
+        "OMA.A117964Proof.box3",
+        "OMA.A117964Proof.box_eq",
+        "OMA.A117964Proof.c"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.cb0",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), OMA.A117964Proof.w (3 * j) % 3 = OMA.A117964Proof.w j % 3",
+      "deps": [
+        "OMA.A117964Proof.lucas3",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.cb1",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), OMA.A117964Proof.w (3 * j + 1) % 3 = 2 * OMA.A117964Proof.w j % 3",
+      "deps": [
+        "OMA.A117964Proof.lucas3",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.cb2",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), 3 ∣ OMA.A117964Proof.w (3 * j + 2)",
+      "deps": [
+        "OMA.A117964Proof.dvd3_choose",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.dvd3_choose",
+      "kind": "theorem",
+      "statement": "∀ (N K : ℕ), 3 ∣ N.choose K ↔ 3 ∣ (N % 3).choose (K % 3) ∨ 3 ∣ (N / 3).choose (K / 3)",
+      "deps": [
+        "OMA.A117964Proof.lucas3"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.hR",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (∃ m, OMA.S_oeis_a117964.inA081601 m ∧ (n = 2 * m ∨ n = 2 * m + 1)) ↔ OMA.A117964Proof.J n",
+      "deps": [
+        "OMA.A117964Proof.A1",
+        "OMA.A117964Proof.J",
+        "OMA.A117964Proof.w"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.leg_mod2",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), legendreSym 3 ↑x % 2 = ↑(if 3 ∣ x then 0 else 1) % 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.A117964Proof.lucas3",
+      "kind": "theorem",
+      "statement": "∀ (N K : ℕ), N.choose K % 3 = (N % 3).choose (K % 3) * (N / 3).choose (K / 3) % 3",
+      "deps": []
+    },
+    {
+      "id": "OMA.A117964Proof.sum_range_mul3",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → ℕ) (M : ℕ), ∑ N ∈ Finset.range (3 * M), h N = ∑ N' ∈ Finset.range M, ∑ a ∈ Finset.range 3, h (3 * N' + a)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A117964Proof.term3",
+      "kind": "theorem",
+      "statement": "∀ (n N' a K' b : ℕ),\n  a < 3 →\n    b < 3 →\n      (if 3 * N' + a + (3 * K' + b) = n then OMA.A117964Proof.G (3 * N' + a) (3 * K' + b) else 0) =\n        OMA.A117964Proof.G a b * if 3 * (N' + K') + (a + b) = n then OMA.A117964Proof.G N' K' else 0",
+      "deps": [
+        "OMA.A117964Proof.G",
+        "OMA.A117964Proof.G_mul"
+      ]
+    },
+    {
+      "id": "OMA.A117964Proof.w",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a117964.a n = 1 ↔ ∃ m, OMA.S_oeis_a117964.inA081601 m ∧ (n = 2 * m ∨ n = 2 * m + 1)",
+      "deps": [
+        "OMA.A117964Proof.J",
+        "OMA.A117964Proof.a_eq",
+        "OMA.A117964Proof.c",
+        "OMA.A117964Proof.c_mod",
+        "OMA.A117964Proof.hR"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toNatCast",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Choose.choose_modEq_choose_mod_mul_choose_div_nat",
+    "Classical.propDecidable",
+    "CommRing.toCommSemiring",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.of_not_not",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Finset",
+    "Finset.instEmptyCollection",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.range_subset_range",
+    "Finset.sum",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_int_mod",
+    "Finset.sum_range_add",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_zero",
+    "Finset.sum_subset",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_natCast",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommMonoid",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.and_or_not_and_not_of_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_emod",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "NPow.toPow",
+    "Nat",
+    "Nat.ModEq",
+    "Nat.Prime.dvd_mul",
+    "Nat.add_zero",
+    "Nat.cast",
+    "Nat.cast_sum",
+    "Nat.choose",
+    "Nat.choose_eq_zero_of_lt",
+    "Nat.choose_self",
+    "Nat.choose_succ_self_right",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidable_dvd",
+    "Nat.dvd_iff_mod_eq_zero",
+    "Nat.emod_pos_of_not_dvd",
+    "Nat.eq_zero_or_pos",
+    "Nat.fact_prime_three",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instPartialOrder",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.prime_three",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.eq_1",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a117964.A117963",
+    "OMA.S_oeis_a117964.a",
+    "OMA.S_oeis_a117964.inA081601",
+    "OfNat.ofNat",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Semifield.toDivisionSemiring",
+    "SemigroupWithZero.toMulZeroClass",
+    "SemigroupWithZero.toSemigroup",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "ZMod",
+    "ZMod.commRing",
+    "ZMod.instField",
+    "ZMod.natCast_eq_zero_iff",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_zero",
+    "and_false",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "dvd_zero",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "legendreSym",
+    "legendreSym.eq_one_or_neg_one",
+    "legendreSym.eq_zero_iff",
+    "mul_one",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "zero_add"
+  ]
+}
