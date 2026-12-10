@@ -1,0 +1,1170 @@
+{
+  "proofId": "oeis-a107793",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a107793.E",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.E_getD",
+      "kind": "theorem",
+      "statement": "∀ {K j : ℕ}, j < (OMA.S_oeis_a107793.E K).length → (OMA.S_oeis_a107793.E K).getD j 0 = OMA.S_oeis_a107793.N j",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_len",
+        "OMA.S_oeis_a107793.E_prefix_le",
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.prefix_getD"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.E_len",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k + 6 ≤ (OMA.S_oeis_a107793.E k).length",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_prefix"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.E_letter",
+      "kind": "theorem",
+      "statement": "∀ (k x : ℕ), x ∈ OMA.S_oeis_a107793.E k → OMA.S_oeis_a107793.Letter x",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.letter_flatMap_sigma"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.E_prefix",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA.S_oeis_a107793.E k <+: OMA.S_oeis_a107793.E (k + 1) ∧\n    (OMA.S_oeis_a107793.E k).length < (OMA.S_oeis_a107793.E (k + 1)).length",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_letter",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.sigma_len",
+        "OMA.S_oeis_a107793.sigma_prefix"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.E_prefix_le",
+      "kind": "theorem",
+      "statement": "∀ {k k' : ℕ}, k ≤ k' → OMA.S_oeis_a107793.E k <+: OMA.S_oeis_a107793.E k'",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_prefix"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.Img",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → (ℕ → ℕ) → Prop",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.bs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.Letter",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.M_eq",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.S_oeis_a107793.M i = OMA.S_oeis_a107793.N (i + 2)",
+      "deps": [
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.Q",
+        "OMA.S_oeis_a107793.Q_succ",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.g_R",
+        "OMA.S_oeis_a107793.nth_one"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.N",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a107793.E"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.N_letter",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), OMA.S_oeis_a107793.Letter (OMA.S_oeis_a107793.N j)",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_len",
+        "OMA.S_oeis_a107793.E_letter",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.N"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.N_zero",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a107793.N 0 = 5",
+      "deps": [
+        "OMA.S_oeis_a107793.N"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.Q",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.bs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.Q_ge",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n ≤ OMA.S_oeis_a107793.Q n",
+      "deps": [
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.Q",
+        "OMA.S_oeis_a107793.Q_succ",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.R_len"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.Q_strict",
+      "kind": "theorem",
+      "statement": "∀ {n n' : ℕ}, n < n' → OMA.S_oeis_a107793.Q n < OMA.S_oeis_a107793.Q n'",
+      "deps": [
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.Q",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.R_len",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_mono",
+        "OMA.S_oeis_a107793.bs_succ"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.Q_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a107793.Q (n + 1) = OMA.S_oeis_a107793.Q n + (OMA.S_oeis_a107793.R (OMA.S_oeis_a107793.N n)).length",
+      "deps": [
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.Q",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.bs_succ"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.R",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.R_len",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, OMA.S_oeis_a107793.Letter y → 3 ≤ (OMA.S_oeis_a107793.R y).length",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.R"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.R_ne_one",
+      "kind": "theorem",
+      "statement": "∀ {y r : ℕ},\n  OMA.S_oeis_a107793.Letter y → 0 < r → r < (OMA.S_oeis_a107793.R y).length → (OMA.S_oeis_a107793.R y).getD r 0 ≠ 1",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.R"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.R_zero",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, OMA.S_oeis_a107793.Letter y → (OMA.S_oeis_a107793.R y).getD 0 0 = 1",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.R"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.S_E",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA.S_oeis_a107793.S (3 * k + 7) = [2, 3] ++ List.flatMap OMA.S_oeis_a107793.R (OMA.S_oeis_a107793.E k) ++ [1, 2, 3]",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_letter",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.S_add_three",
+        "OMA.S_oeis_a107793.phi",
+        "OMA.S_oeis_a107793.phi_append",
+        "OMA.S_oeis_a107793.phi_flatMap_R",
+        "OMA.S_oeis_a107793.rho",
+        "OMA.S_oeis_a107793.rho_sigma"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.S_add_three",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a107793.S (n + 3) = OMA.S_oeis_a107793.phi (OMA.S_oeis_a107793.S n)",
+      "deps": [
+        "OMA.S_oeis_a107793.phi"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.S_len",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k + 1 ≤ (OMA.S_oeis_a107793.S (3 * k + 1)).length",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_len",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.S_E",
+        "OMA.S_oeis_a107793.flatMap_length_ge"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.S_prefix",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a107793.S (3 * k + 1) <+: OMA.S_oeis_a107793.S (3 * (k + 1) + 1)",
+      "deps": [
+        "OMA.S_oeis_a107793.S_add_three",
+        "OMA.S_oeis_a107793.phi",
+        "OMA.S_oeis_a107793.phi_prefix"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.S_prefix_le",
+      "kind": "theorem",
+      "statement": "∀ {k k' : ℕ}, k ≤ k' → OMA.S_oeis_a107793.S (3 * k + 1) <+: OMA.S_oeis_a107793.S (3 * k' + 1)",
+      "deps": [
+        "OMA.S_oeis_a107793.S_prefix"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.T_getD",
+      "kind": "theorem",
+      "statement": "∀ {K j : ℕ}, j < (OMA.S_oeis_a107793.T K).length → (OMA.S_oeis_a107793.T K).getD j 0 = OMA.S_oeis_a107793.t j",
+      "deps": [
+        "OMA.S_oeis_a107793.T_len",
+        "OMA.S_oeis_a107793.T_prefix_le",
+        "OMA.S_oeis_a107793.prefix_getD"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.T_len",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k + 1 ≤ (OMA.S_oeis_a107793.T k).length",
+      "deps": [
+        "OMA.S_oeis_a107793.T_letter",
+        "OMA.S_oeis_a107793.T_succ",
+        "OMA.S_oeis_a107793.four_mul_len_le"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.T_letter",
+      "kind": "theorem",
+      "statement": "∀ (k x : ℕ), x ∈ OMA.S_oeis_a107793.T k → OMA.S_oeis_a107793.Letter x",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.T_succ",
+        "OMA.S_oeis_a107793.letter_flatMap_sigma"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.T_prefix",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a107793.T k <+: OMA.S_oeis_a107793.T (k + 1)",
+      "deps": [
+        "OMA.S_oeis_a107793.T_succ",
+        "OMA.S_oeis_a107793.flatMap_prefix"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.T_prefix_le",
+      "kind": "theorem",
+      "statement": "∀ {k k' : ℕ}, k ≤ k' → OMA.S_oeis_a107793.T k <+: OMA.S_oeis_a107793.T k'",
+      "deps": [
+        "OMA.S_oeis_a107793.T_prefix"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.T_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a107793.T (k + 1) = List.flatMap OMA.S_oeis_a107793.sigma (OMA.S_oeis_a107793.T k)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.block_exists",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) (Y : ℕ → ℕ),\n  (∀ (k : ℕ), 1 ≤ (h (Y k)).length) →\n    ∀ (x : ℕ), ∃ k, OMA.S_oeis_a107793.bs h Y k ≤ x ∧ x < OMA.S_oeis_a107793.bs h Y (k + 1)",
+      "deps": [
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.bs_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.bs",
+      "kind": "def",
+      "statement": "(ℕ → List ℕ) → (ℕ → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.bs_ge",
+      "kind": "theorem",
+      "statement": "∀ {Y : ℕ → ℕ},\n  (∀ (k : ℕ), OMA.S_oeis_a107793.Letter (Y k)) → ∀ (k : ℕ), 4 * k ≤ OMA.S_oeis_a107793.bs OMA.S_oeis_a107793.sigma Y k",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.sigma_len"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.bs_mono",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) (Y : ℕ → ℕ) {k k' : ℕ}, k ≤ k' → OMA.S_oeis_a107793.bs h Y k ≤ OMA.S_oeis_a107793.bs h Y k'",
+      "deps": [
+        "OMA.S_oeis_a107793.bs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.bs_shift",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) (Y : ℕ → ℕ) (j k : ℕ),\n  OMA.S_oeis_a107793.bs h Y (j + k) = OMA.S_oeis_a107793.bs h Y j + OMA.S_oeis_a107793.bs h (fun i => Y (j + i)) k",
+      "deps": [
+        "OMA.S_oeis_a107793.bs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.bs_succ",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) (Y : ℕ → ℕ) (k : ℕ),\n  OMA.S_oeis_a107793.bs h Y (k + 1) = OMA.S_oeis_a107793.bs h Y k + (h (Y k)).length",
+      "deps": [
+        "OMA.S_oeis_a107793.bs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.bs_zero",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) (Y : ℕ → ℕ), OMA.S_oeis_a107793.bs h Y 0 = 0",
+      "deps": [
+        "OMA.S_oeis_a107793.bs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.count_one_of",
+      "kind": "theorem",
+      "statement": "∀ {P : ℕ → Prop} [inst : DecidablePred P] {v w : ℕ}, P w → w < v → (∀ k < v, P k → k = w) → Nat.count P v = 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.count_zero_of",
+      "kind": "theorem",
+      "statement": "∀ {P : ℕ → Prop} [inst : DecidablePred P] {v : ℕ}, (∀ k < v, ¬P k) → Nat.count P v = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.disproof",
+      "kind": "theorem",
+      "statement": "¬∃ s, ∀ (i j : ℕ), ↑j = ↑i + s → OMA.S_oeis_a107793.M i = OMA.S_oeis_a107793.t j",
+      "deps": [
+        "OMA.S_oeis_a107793.M_eq",
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.separate"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.flatMap_getD_block",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) (L : List ℕ) (Y : ℕ → ℕ),\n  (∀ j < L.length, L.getD j 0 = Y j) →\n    ∀ (k r : ℕ),\n      k < L.length →\n        r < (h (Y k)).length → (List.flatMap h L).getD (OMA.S_oeis_a107793.bs h Y k + r) 0 = (h (Y k)).getD r 0",
+      "deps": [
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_shift",
+        "OMA.S_oeis_a107793.bs_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.flatMap_length_eq",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) (L : List ℕ) (Y : ℕ → ℕ),\n  (∀ j < L.length, L.getD j 0 = Y j) → (List.flatMap h L).length = OMA.S_oeis_a107793.bs h Y L.length",
+      "deps": [
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_shift"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.flatMap_length_ge",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ), (∀ (x : ℕ), 1 ≤ (h x).length) → ∀ (L : List ℕ), L.length ≤ (List.flatMap h L).length",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.flatMap_prefix",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ → List ℕ) {A B : List ℕ}, A <+: B → List.flatMap h A <+: List.flatMap h B",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.four_mul_len_le",
+      "kind": "theorem",
+      "statement": "∀ {L : List ℕ}, (∀ x ∈ L, OMA.S_oeis_a107793.Letter x) → 4 * L.length ≤ (List.flatMap OMA.S_oeis_a107793.sigma L).length",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.sigma_len"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.g_R",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, OMA.S_oeis_a107793.Letter y → OMA.S_oeis_a107793.g (OMA.S_oeis_a107793.R y).length = y",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.R"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.img_N",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a107793.Img (fun i => OMA.S_oeis_a107793.N (i + 2)) OMA.S_oeis_a107793.N",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_getD",
+        "OMA.S_oeis_a107793.E_len",
+        "OMA.S_oeis_a107793.Img",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_mono",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.flatMap_getD_block",
+        "OMA.S_oeis_a107793.flatMap_length_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.img_inj",
+      "kind": "theorem",
+      "statement": "∀ {X X' Y Y' : ℕ → ℕ},\n  (∀ (i : ℕ), X i = X' i) → OMA.S_oeis_a107793.Img X Y → OMA.S_oeis_a107793.Img X' Y' → ∀ (k : ℕ), Y k = Y' k",
+      "deps": [
+        "OMA.S_oeis_a107793.Img",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.sigma_len",
+        "OMA.S_oeis_a107793.sigma_len_inj",
+        "OMA.S_oeis_a107793.sigma_ne_three",
+        "OMA.S_oeis_a107793.sigma_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.img_shift",
+      "kind": "theorem",
+      "statement": "∀ {X Y : ℕ → ℕ},\n  OMA.S_oeis_a107793.Img X Y →\n    ∀ (j : ℕ),\n      OMA.S_oeis_a107793.Img (fun i => X (OMA.S_oeis_a107793.bs OMA.S_oeis_a107793.sigma Y j + i)) fun i => Y (j + i)",
+      "deps": [
+        "OMA.S_oeis_a107793.Img",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_shift"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.img_t",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a107793.Img OMA.S_oeis_a107793.t OMA.S_oeis_a107793.t",
+      "deps": [
+        "OMA.S_oeis_a107793.Img",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.T_getD",
+        "OMA.S_oeis_a107793.T_len",
+        "OMA.S_oeis_a107793.T_succ",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_mono",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.flatMap_getD_block",
+        "OMA.S_oeis_a107793.flatMap_length_eq",
+        "OMA.S_oeis_a107793.t_letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.letter_flatMap_sigma",
+      "kind": "theorem",
+      "statement": "∀ {L : List ℕ},\n  (∀ x ∈ L, OMA.S_oeis_a107793.Letter x) → ∀ x ∈ List.flatMap OMA.S_oeis_a107793.sigma L, OMA.S_oeis_a107793.Letter x",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.sigma_letters"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.nextMarker",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ),\n  ∃ a d, i + d = OMA.S_oeis_a107793.bs OMA.S_oeis_a107793.sigma OMA.S_oeis_a107793.N a + 2 ∧ d ≤ 6 ∧ (i ≤ 2 → a = 0)",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.block_exists",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.bs_zero",
+        "OMA.S_oeis_a107793.sigma_len"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.nth_one",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.nth (fun x => OMA.S_oeis_a107793.u x = 1) n = 2 + OMA.S_oeis_a107793.Q n",
+      "deps": [
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.Q",
+        "OMA.S_oeis_a107793.Q_ge",
+        "OMA.S_oeis_a107793.Q_strict",
+        "OMA.S_oeis_a107793.Q_succ",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.R_len",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_mono",
+        "OMA.S_oeis_a107793.count_one_of",
+        "OMA.S_oeis_a107793.count_zero_of",
+        "OMA.S_oeis_a107793.u_one_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.phi",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.phi_R",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ},\n  OMA.S_oeis_a107793.Letter y →\n    OMA.S_oeis_a107793.phi (OMA.S_oeis_a107793.R y) = List.flatMap OMA.S_oeis_a107793.R (OMA.S_oeis_a107793.rho y)",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.phi",
+        "OMA.S_oeis_a107793.rho"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.phi_append",
+      "kind": "theorem",
+      "statement": "∀ (A B : List ℕ), OMA.S_oeis_a107793.phi (A ++ B) = OMA.S_oeis_a107793.phi A ++ OMA.S_oeis_a107793.phi B",
+      "deps": [
+        "OMA.S_oeis_a107793.phi"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.phi_flatMap_R",
+      "kind": "theorem",
+      "statement": "∀ {L : List ℕ},\n  (∀ x ∈ L, OMA.S_oeis_a107793.Letter x) →\n    OMA.S_oeis_a107793.phi (List.flatMap OMA.S_oeis_a107793.R L) =\n      List.flatMap OMA.S_oeis_a107793.R (List.flatMap OMA.S_oeis_a107793.rho L)",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.phi",
+        "OMA.S_oeis_a107793.phi_R",
+        "OMA.S_oeis_a107793.phi_append",
+        "OMA.S_oeis_a107793.rho"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.phi_prefix",
+      "kind": "theorem",
+      "statement": "∀ {A B : List ℕ}, A <+: B → OMA.S_oeis_a107793.phi A <+: OMA.S_oeis_a107793.phi B",
+      "deps": [
+        "OMA.S_oeis_a107793.flatMap_prefix",
+        "OMA.S_oeis_a107793.phi"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.prefix_getD",
+      "kind": "theorem",
+      "statement": "∀ {A B : List ℕ}, A <+: B → ∀ {i : ℕ}, i < A.length → A.getD i 0 = B.getD i 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.rho",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a107793.rho_sigma",
+      "kind": "theorem",
+      "statement": "∀ {L : List ℕ},\n  (∀ x ∈ L, OMA.S_oeis_a107793.Letter x) →\n    [3] ++ List.flatMap OMA.S_oeis_a107793.rho L = List.flatMap OMA.S_oeis_a107793.sigma L ++ [3]",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.rho"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.separate",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ), ¬∀ (k : ℕ), OMA.S_oeis_a107793.N (i + k) = OMA.S_oeis_a107793.t (j + k)",
+      "deps": [
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.N_zero",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_ge",
+        "OMA.S_oeis_a107793.bs_zero",
+        "OMA.S_oeis_a107793.img_N",
+        "OMA.S_oeis_a107793.img_inj",
+        "OMA.S_oeis_a107793.img_shift",
+        "OMA.S_oeis_a107793.img_t",
+        "OMA.S_oeis_a107793.nextMarker",
+        "OMA.S_oeis_a107793.t_letter",
+        "OMA.S_oeis_a107793.three_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.sigma_len",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, OMA.S_oeis_a107793.Letter y → 4 ≤ (OMA.S_oeis_a107793.sigma y).length",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.sigma_len_inj",
+      "kind": "theorem",
+      "statement": "∀ {y y' : ℕ},\n  OMA.S_oeis_a107793.Letter y →\n    OMA.S_oeis_a107793.Letter y' → (OMA.S_oeis_a107793.sigma y).length = (OMA.S_oeis_a107793.sigma y').length → y = y'",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.sigma_letters",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, OMA.S_oeis_a107793.Letter y → ∀ x ∈ OMA.S_oeis_a107793.sigma y, OMA.S_oeis_a107793.Letter x",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.sigma_ne_three",
+      "kind": "theorem",
+      "statement": "∀ {y r : ℕ},\n  OMA.S_oeis_a107793.Letter y →\n    0 < r → r < (OMA.S_oeis_a107793.sigma y).length → (OMA.S_oeis_a107793.sigma y).getD r 0 ≠ 3",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.sigma_prefix",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, OMA.S_oeis_a107793.Letter y → [3, 6, 5, 6] <+: OMA.S_oeis_a107793.sigma y",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.sigma_zero",
+      "kind": "theorem",
+      "statement": "∀ {y : ℕ}, OMA.S_oeis_a107793.Letter y → (OMA.S_oeis_a107793.sigma y).getD 0 0 = 3",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.t_letter",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), OMA.S_oeis_a107793.Letter (OMA.S_oeis_a107793.t j)",
+      "deps": [
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.T_len",
+        "OMA.S_oeis_a107793.T_letter"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.three_iff",
+      "kind": "theorem",
+      "statement": "∀ {X Y : ℕ → ℕ},\n  OMA.S_oeis_a107793.Img X Y → ∀ (x : ℕ), X x = 3 ↔ ∃ k, x = OMA.S_oeis_a107793.bs OMA.S_oeis_a107793.sigma Y k",
+      "deps": [
+        "OMA.S_oeis_a107793.Img",
+        "OMA.S_oeis_a107793.Letter",
+        "OMA.S_oeis_a107793.block_exists",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.sigma_len",
+        "OMA.S_oeis_a107793.sigma_ne_three",
+        "OMA.S_oeis_a107793.sigma_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.u_eq",
+      "kind": "theorem",
+      "statement": "∀ {x K : ℕ},\n  x < (OMA.S_oeis_a107793.S (3 * K + 1)).length → OMA.S_oeis_a107793.u x = (OMA.S_oeis_a107793.S (3 * K + 1)).getD x 0",
+      "deps": [
+        "OMA.S_oeis_a107793.S_len",
+        "OMA.S_oeis_a107793.S_prefix_le",
+        "OMA.S_oeis_a107793.prefix_getD"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.u_eq_E",
+      "kind": "theorem",
+      "statement": "∀ {x K : ℕ},\n  x < 2 + (List.flatMap OMA.S_oeis_a107793.R (OMA.S_oeis_a107793.E K)).length →\n    OMA.S_oeis_a107793.u x =\n      ([2, 3] ++ List.flatMap OMA.S_oeis_a107793.R (OMA.S_oeis_a107793.E K) ++ [1, 2, 3]).getD x 0",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.S_E",
+        "OMA.S_oeis_a107793.u_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a107793.u_one_iff",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), OMA.S_oeis_a107793.u x = 1 ↔ ∃ n, x = 2 + OMA.S_oeis_a107793.Q n",
+      "deps": [
+        "OMA.S_oeis_a107793.E",
+        "OMA.S_oeis_a107793.E_getD",
+        "OMA.S_oeis_a107793.E_len",
+        "OMA.S_oeis_a107793.N",
+        "OMA.S_oeis_a107793.N_letter",
+        "OMA.S_oeis_a107793.Q",
+        "OMA.S_oeis_a107793.Q_ge",
+        "OMA.S_oeis_a107793.Q_strict",
+        "OMA.S_oeis_a107793.R",
+        "OMA.S_oeis_a107793.R_len",
+        "OMA.S_oeis_a107793.R_ne_one",
+        "OMA.S_oeis_a107793.R_zero",
+        "OMA.S_oeis_a107793.block_exists",
+        "OMA.S_oeis_a107793.bs",
+        "OMA.S_oeis_a107793.bs_mono",
+        "OMA.S_oeis_a107793.bs_succ",
+        "OMA.S_oeis_a107793.flatMap_getD_block",
+        "OMA.S_oeis_a107793.flatMap_length_eq",
+        "OMA.S_oeis_a107793.u_eq_E"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∃ s, ∀ (i j : ℕ), ↑j = ↑i + s → OMA.S_oeis_a107793.M i = OMA.S_oeis_a107793.t j",
+      "deps": [
+        "OMA.S_oeis_a107793.disproof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.card",
+    "Finset.card_eq_one",
+    "Finset.card_eq_zero",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_eq_empty_iff",
+    "Finset.instEmptyCollection",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_range",
+    "Finset.mem_singleton",
+    "Finset.range",
+    "Finset.range_subset_range",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_le_sum_of_subset",
+    "Finset.sum_range_add",
+    "Finset.sum_range_succ",
+    "Finset.sum_singleton",
+    "Function.iterate_succ_apply'",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.IsPrefix",
+    "List.IsPrefix.trans",
+    "List.append_assoc",
+    "List.append_nil",
+    "List.cons",
+    "List.decidableBAll",
+    "List.exists_cons_of_ne_nil",
+    "List.flatMap",
+    "List.flatMap_append",
+    "List.flatMap_cons",
+    "List.flatMap_nil",
+    "List.getD",
+    "List.getD_append",
+    "List.getD_append_right",
+    "List.getD_eq_getElem",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem_mem",
+    "List.instAppend",
+    "List.instDecidableIsPrefixOfDecidableEq",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_cons",
+    "List.length_flatMap",
+    "List.map",
+    "List.mem_append",
+    "List.mem_append._simp_1",
+    "List.mem_cons._simp_1",
+    "List.mem_flatMap",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.prefix_append",
+    "List.prefix_append_right_inj",
+    "List.prefix_refl",
+    "List.rec",
+    "List.sum",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_sub_cancel_left",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.count",
+    "Nat.count_add",
+    "Nat.count_eq_card_filter_range",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_zero_or_pos",
+    "Nat.find",
+    "Nat.find_min",
+    "Nat.find_spec",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.iterate",
+    "Nat.le_of_not_lt",
+    "Nat.le_total",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_trichotomy",
+    "Nat.nth",
+    "Nat.nth_count",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a107793.M",
+    "OMA.S_oeis_a107793.S",
+    "OMA.S_oeis_a107793.T",
+    "OMA.S_oeis_a107793.d",
+    "OMA.S_oeis_a107793.f",
+    "OMA.S_oeis_a107793.g",
+    "OMA.S_oeis_a107793.sigma",
+    "OMA.S_oeis_a107793.sigma.match_1",
+    "OMA.S_oeis_a107793.t",
+    "OMA.S_oeis_a107793.u",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_comm",
+    "add_lt_add_iff_right._simp_1",
+    "add_pos_iff._simp_1",
+    "add_tsub_cancel_left",
+    "add_zero",
+    "and_self",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dif_neg",
+    "dite",
+    "eq_false_of_decide",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_eq._simp_1",
+    "forall_eq_or_imp._simp_1",
+    "getElem?_pos",
+    "id",
+    "implies_congr",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_irrefl",
+    "lt_trichotomy",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "or_self",
+    "or_self_left._simp_1",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1"
+  ]
+}
