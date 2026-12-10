@@ -14,11 +14,23 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { canonicalHash, Declarations } from '@expositions/schema';
-import { MAX_ATTEMPTS, nextFailure, proofStates, selectArtifacts, type FailureRecord } from './extract-plan';
+import { declarationsToSend, MAX_ATTEMPTS, nextFailure, proofStates, selectArtifacts, type FailureRecord } from './extract-plan';
 
 const BOT = { name: 'expositions-bot', email: 'expositions-bot@users.noreply.github.com' };
 
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+
+/** The proofs the desk still waits on for declarations; an empty set when no desk is configured. */
+async function waitingAtDesk(): Promise<Set<string>> {
+  const url = process.env.DESK_URL;
+  const token = process.env.DESK_ADMIN_TOKEN;
+  if (!url || !token) return new Set();
+  const r = await fetch(url.replace(/\/$/, '') + '/api/admin/proofs/waiting', { headers: { authorization: `Bearer ${token}` } });
+  if (!r.ok) throw new Error(`/api/admin/proofs/waiting → ${r.status}`);
+  const b = (await r.json()) as { ids?: unknown };
+  if (!Array.isArray(b.ids)) throw new Error('/api/admin/proofs/waiting: no ids');
+  return new Set(b.ids.filter((x): x is string => typeof x === 'string'));
+}
 
 async function desk(route: string, body: unknown): Promise<void> {
   const url = process.env.DESK_URL;
@@ -95,15 +107,22 @@ async function main() {
     console.log(msg);
   }
 
-  // Only after the content is on main. Every run resends the declarations of every open proof, so a
-  // lost call is retried; the desk treats a repeat as a no-op.
+  // Only after the content is on main. The desk says which proofs still wait for declarations, and only those
+  // are sent: normally this run's, plus any whose call was lost before (a repeat is a no-op at the desk).
+  // If the desk can't be asked, nothing is sent; the next run asks again.
   let failedCalls = 0;
   const calls: [string, unknown][] = [];
-  for (const s of proofStates(path.join(process.cwd(), 'content')))
-    if (s.hasDeclarations && !s.withdrawn) {
-      const d = Declarations.parse(JSON.parse(readFileSync(path.join(proofsDir, s.id, 'declarations.json'), 'utf8')));
-      calls.push([`/api/admin/proofs/${s.id}/declarations`, { sha: await canonicalHash(d) }]);
+  const waiting = await waitingAtDesk().catch((e) => {
+    failedCalls++;
+    console.error(`desk: could not list waiting proofs: ${(e as Error).message}`);
+    return null;
+  });
+  if (waiting)
+    for (const id of declarationsToSend(proofStates(path.join(process.cwd(), 'content')), waiting)) {
+      const d = Declarations.parse(JSON.parse(readFileSync(path.join(proofsDir, id, 'declarations.json'), 'utf8')));
+      calls.push([`/api/admin/proofs/${id}/declarations`, { sha: await canonicalHash(d) }]);
     }
+  console.log(`desk: ${calls.length} call(s) to send`);
   for (const f of frozen) calls.push([`/api/admin/proofs/${f.id}/freeze`, { reason: f.reason }]);
   for (const [route, body] of calls)
     try {

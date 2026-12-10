@@ -93,3 +93,11 @@ export function selectArtifacts(dir: string, ids: string[], proofsDir: string): 
   }
   return out;
 }
+
+/**
+ * Proofs whose declarations the desk should hear about: committed here, not withdrawn, and still waiting at the desk.
+ * Asking the desk first keeps a run to a few requests, while a lost call is still retried on the next run.
+ */
+export function declarationsToSend(states: ProofState[], waiting: Set<string>): string[] {
+  return states.filter((s) => s.hasDeclarations && !s.withdrawn && waiting.has(s.id)).map((s) => s.id);
+}

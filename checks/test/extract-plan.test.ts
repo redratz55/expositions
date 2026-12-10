@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { nextFailure, pickProofs, planBatch, selectArtifacts, type FailureRecord } from '../src/extract-plan';
+import { declarationsToSend, nextFailure, pickProofs, planBatch, selectArtifacts, type FailureRecord } from '../src/extract-plan';
 
 const today = '2026-12-06';
 const fail = (attempts: number, date: string): FailureRecord => ({ attempts, lastExit: 1, lastLog: 'x', upstreamCommit: 'abc1234', date });
@@ -78,5 +78,15 @@ describe('selectArtifacts', () => {
     const { proofs, art } = setup();
     writeFileSync(path.join(art, 'extract-x', 'x.failed.json'), '{}');
     expect(selectArtifacts(art, ['x'], proofs)).toEqual([{ id: 'x', file: path.join(art, 'extract-x', 'x.failed.json'), failed: true }]);
+  });
+});
+
+describe('declarationsToSend', () => {
+  it('sends only proofs with declarations that the desk is still waiting for', () => {
+    const states = [p('a', { hasDeclarations: true }), p('b', { hasDeclarations: true }), p('c'), p('d', { hasDeclarations: true, withdrawn: true })];
+    expect(declarationsToSend(states, new Set(['a', 'c', 'd', 'unknown']))).toEqual(['a']);
+  });
+  it('sends nothing when the desk waits for nothing', () => {
+    expect(declarationsToSend([p('a', { hasDeclarations: true })], new Set())).toEqual([]);
   });
 });

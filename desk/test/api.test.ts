@@ -188,6 +188,16 @@ describe('admin desk API', () => {
     expect((await post('/api/admin/proofs', { proof_id: 'p1' }, admin)).status).toBe(201);
   });
 
+  it('lists the proofs still waiting for declarations, for the extract job', async () => {
+    const get = (h: Record<string, string> = {}) => SELF.fetch(`${BASE}/api/admin/proofs/waiting`, { headers: h });
+    expect((await get()).status).toBe(401);
+    await post('/api/admin/proofs/bulk', { proof_ids: ['w1', 'w2'] }, admin);
+    await post('/api/admin/proofs/w2/declarations', { sha: SHA }, admin);
+    const r = await get(admin);
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({ ids: ['w1'] });
+  });
+
   it('bulk ingest adds many proofs in one request and leaves existing ones alone', async () => {
     expect((await post('/api/admin/proofs/bulk', { proof_ids: ['b1'] })).status).toBe(401);
     await post('/api/admin/proofs', { proof_id: 'b1' }, admin);

@@ -301,6 +301,12 @@ app.post('/api/admin/proofs/bulk', async (c) => {
   return c.json({ ok: true, count: b.proof_ids.length }, 201);
 });
 
+// For extract.yml: the proofs still waiting for declarations, so a run sends only those (not one request per proof).
+app.get('/api/admin/proofs/waiting', async (c) => {
+  const r = await c.env.DB.prepare(`SELECT id FROM proofs WHERE status = 'extracting' ORDER BY id`).all<{ id: string }>();
+  return c.json({ ids: r.results.map((x) => x.id) });
+});
+
 // Called by extract.yml once declarations.json is committed.
 app.post('/api/admin/proofs/:id/declarations', async (c) => {
   const b = await body(c, z.object({ sha: z.string().regex(/^[0-9a-f]{64}$/) }));
