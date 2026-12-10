@@ -1,0 +1,1081 @@
+{
+  "proofId": "oeis-a092434",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a092434_Proof.Param",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOneDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.binEntry",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.binEntry_diag_false",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → Bool} {n : ℕ},\n  (∀ r < n, OMA.S_oeis_a092434_Proof.binEntry b r 0 = b r) →\n    ∀ {j : ℕ}, 2 * j + 1 < n → OMA.S_oeis_a092434_Proof.binEntry b j j = false",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binEntry_symm",
+        "OMA.S_oeis_a092434_Proof.xor_eq_right_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.binEntry_symm",
+      "kind": "theorem",
+      "statement": "∀ {b : ℕ → Bool} {n : ℕ},\n  (∀ r < n, OMA.S_oeis_a092434_Proof.binEntry b r 0 = b r) →\n    ∀ (i r : ℕ), r + i < n → OMA.S_oeis_a092434_Proof.binEntry b r i = OMA.S_oeis_a092434_Proof.binEntry b i r",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.xor_cancel_left"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.binEntry_wordFromDiag",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool) (r i : ℕ),\n  r + i < n →\n    OMA.S_oeis_a092434_Proof.binEntry (OMA.S_oeis_a092434_Proof.binExtend (OMA.S_oeis_a092434_Proof.wordFromDiag n v)) r\n        i =\n      OMA.S_oeis_a092434_Proof.symTri n v r i",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.symTri",
+        "OMA.S_oeis_a092434_Proof.symTri_succ",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.binExtend",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Bool) → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.card_param",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → Fintype.card (OMA.S_oeis_a092434_Proof.Param n) = (n + 2) * 2 ^ ((n - 1) / 2)",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx",
+        "OMA.S_oeis_a092434_Proof.sum_by_firstOne"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.consBool",
+      "kind": "def",
+      "statement": "{M : ℕ} → Bool → (Fin M → Bool) → Fin (M + 1) → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.consBoolEquiv",
+      "kind": "def",
+      "statement": "(M : ℕ) → Bool × (Fin M → Bool) ≃ (Fin (M + 1) → Bool)",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.consBool"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.diagOf",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin n → Bool) → Fin ((n + 1) / 2) → Bool",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binExtend"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.diagOf_wordFromDiag",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool),\n  OMA.S_oeis_a092434_Proof.diagOf n (OMA.S_oeis_a092434_Proof.wordFromDiag n v) = v",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binEntry_wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.diagOf",
+        "OMA.S_oeis_a092434_Proof.symTri",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.dist_mod_two",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), (a.dist b % 2 == 1) = (a % 2 == 1 ^^ b % 2 == 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_antidiag_crushed",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {j r₀ : ℕ},\n  (∀ r < j, OMA.S_oeis_a092434.entry w r (j - 1 - r) ≤ 1) →\n    (∀ r ≤ j, OMA.S_oeis_a092434.entry w r (j - r) ≤ 2) →\n      r₀ < j →\n        OMA.S_oeis_a092434.entry w r₀ (j - 1 - r₀) = 1 →\n          ∀ (r : ℕ), r₀ + 1 ≤ r → r ≤ j → OMA.S_oeis_a092434.entry w r (j - r) ≤ 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_antidiag_le_two",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {j : ℕ},\n  w j ≤ 2 → (∀ r < j, OMA.S_oeis_a092434.entry w r (j - 1 - r) ≤ 1) → ∀ r ≤ j, OMA.S_oeis_a092434.entry w r (j - r) ≤ 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_antidiag_one",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {k : ℕ}, (∀ i < k, w i = 0 ∨ w i = 2) → w k = 1 → ∀ r ≤ k, OMA.S_oeis_a092434.entry w r (k - r) = 1",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.entry_even_lt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_bool_toNat",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → Bool) (r i : ℕ),\n  OMA.S_oeis_a092434.entry (fun j => (b j).toNat) r i = (OMA.S_oeis_a092434_Proof.binEntry b r i).toNat",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_congr",
+      "kind": "theorem",
+      "statement": "∀ {w₁ w₂ : ℕ → ℕ} {r i : ℕ},\n  (∀ (j : ℕ), i ≤ j → j ≤ i + r → w₁ j = w₂ j) → OMA.S_oeis_a092434.entry w₁ r i = OMA.S_oeis_a092434.entry w₂ r i",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_even_lt",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {k : ℕ},\n  (∀ i < k, w i = 0 ∨ w i = 2) →\n    ∀ (r i : ℕ), i + r < k → OMA.S_oeis_a092434.entry w r i = 0 ∨ OMA.S_oeis_a092434.entry w r i = 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_le_one_between",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {k j : ℕ},\n  (∀ i < k, w i = 0 ∨ w i = 2) →\n    w k = 1 →\n      (∀ (i : ℕ), k ≤ i → i < j → w i ≤ 1) → ∀ (r i : ℕ), k ≤ i + r → i + r < j → OMA.S_oeis_a092434.entry w r i ≤ 1",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.entry_antidiag_one"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_mod_two",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ → ℕ) (r i : ℕ),\n  (OMA.S_oeis_a092434.entry w r i % 2 == 1) = OMA.S_oeis_a092434_Proof.binEntry (fun j => w j % 2 == 1) r i",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.dist_mod_two"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_two_mul",
+      "kind": "theorem",
+      "statement": "∀ (u : ℕ → ℕ) (r i : ℕ), OMA.S_oeis_a092434.entry (fun j => 2 * u j) r i = 2 * OMA.S_oeis_a092434.entry u r i",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.entry_zero_backprop",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ → ℕ} {s : ℕ},\n  (∀ r ≤ s, OMA.S_oeis_a092434.entry w r (s - r) = 0) →\n    ∀ d ≤ s, ∀ (r i : ℕ), i + r = s - d → OMA.S_oeis_a092434.entry w r i = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Bool) → ℕ",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.firstOneAux"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneAux",
+      "kind": "def",
+      "statement": "(ℕ → Bool) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneAux_le",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → Bool) (n : ℕ), OMA.S_oeis_a092434_Proof.firstOneAux b n ≤ n",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOneAux"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneAux_lt_false",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → Bool) (n : ℕ) {i : ℕ}, i < OMA.S_oeis_a092434_Proof.firstOneAux b n → b i = false",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOneAux",
+        "OMA.S_oeis_a092434_Proof.firstOneAux_le"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneAux_spec_true",
+      "kind": "theorem",
+      "statement": "∀ (b : ℕ → Bool) (n : ℕ),\n  OMA.S_oeis_a092434_Proof.firstOneAux b n < n → b (OMA.S_oeis_a092434_Proof.firstOneAux b n) = true",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOneAux"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneDiag",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin ((n + 1) / 2) → Bool) → ℕ",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx_le",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx n k ≤ n",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOneDiag_le",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool), OMA.S_oeis_a092434_Proof.firstOneDiag n v ≤ n",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx_le"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_consBool_false",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} (t : Fin M → Bool),\n  OMA.S_oeis_a092434_Proof.firstOne (OMA.S_oeis_a092434_Proof.consBool false t) =\n    OMA.S_oeis_a092434_Proof.firstOne t + 1",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.consBool",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOne_eq_n",
+        "OMA.S_oeis_a092434_Proof.firstOne_eq_of_spec",
+        "OMA.S_oeis_a092434_Proof.firstOne_le",
+        "OMA.S_oeis_a092434_Proof.firstOne_lt_false",
+        "OMA.S_oeis_a092434_Proof.firstOne_spec_true"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_consBool_true",
+      "kind": "theorem",
+      "statement": "∀ {M : ℕ} (t : Fin M → Bool), OMA.S_oeis_a092434_Proof.firstOne (OMA.S_oeis_a092434_Proof.consBool true t) = 0",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.consBool",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOne_eq_of_spec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_eq_n",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (b : Fin n → Bool), (∀ (i : Fin n), b i = false) → OMA.S_oeis_a092434_Proof.firstOne b = n",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOne_le",
+        "OMA.S_oeis_a092434_Proof.firstOne_spec_true"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_eq_of_spec",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (b : Fin n → Bool) {k : ℕ} (hk : k < n),\n  b ⟨k, hk⟩ = true → (∀ (i : Fin n), ↑i < k → b i = false) → OMA.S_oeis_a092434_Proof.firstOne b = k",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOne_lt_false",
+        "OMA.S_oeis_a092434_Proof.firstOne_spec_true"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (b : Fin n → Bool), OMA.S_oeis_a092434_Proof.firstOne b ≤ n",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneAux_le"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_lt_false",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (b : Fin n → Bool) {i : Fin n}, ↑i < OMA.S_oeis_a092434_Proof.firstOne b → b i = false",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneAux_lt_false"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_spec_true",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (b : Fin n → Bool) (h : OMA.S_oeis_a092434_Proof.firstOne b < n),\n  b ⟨OMA.S_oeis_a092434_Proof.firstOne b, h⟩ = true",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneAux",
+        "OMA.S_oeis_a092434_Proof.firstOneAux_spec_true"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.firstOne_wordFromDiag",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool),\n  OMA.S_oeis_a092434_Proof.firstOne (OMA.S_oeis_a092434_Proof.wordFromDiag n v) =\n    OMA.S_oeis_a092434_Proof.firstOneDiag n v",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx",
+        "OMA.S_oeis_a092434_Proof.firstOne_eq_n",
+        "OMA.S_oeis_a092434_Proof.firstOne_eq_of_spec",
+        "OMA.S_oeis_a092434_Proof.firstOne_le",
+        "OMA.S_oeis_a092434_Proof.firstOne_lt_false",
+        "OMA.S_oeis_a092434_Proof.firstOne_spec_true",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.tri_eq_false_lt",
+        "OMA.S_oeis_a092434_Proof.tri_eq_val_at",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.fixedCount_eq_card_param",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a092434.fixedCount n = Fintype.card (OMA.S_oeis_a092434_Proof.Param n)",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.fromParam_mem",
+        "OMA.S_oeis_a092434_Proof.fromParam_toParam",
+        "OMA.S_oeis_a092434_Proof.toParam",
+        "OMA.S_oeis_a092434_Proof.toParam_fromParam"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.fromParam",
+      "kind": "def",
+      "statement": "(n : ℕ) → OMA.S_oeis_a092434_Proof.Param n → Fin n → Fin 3",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.fromParam_ge",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : OMA.S_oeis_a092434_Proof.Param n) (i : Fin n),\n  ¬↑i < OMA.S_oeis_a092434_Proof.firstOneDiag n x.fst →\n    ↑(OMA.S_oeis_a092434_Proof.fromParam n x i) = (OMA.S_oeis_a092434_Proof.wordFromDiag n x.fst i).toNat",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.fromParam_lt",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : OMA.S_oeis_a092434_Proof.Param n) (i : Fin n) (h : ↑i < OMA.S_oeis_a092434_Proof.firstOneDiag n x.fst),\n  ↑(OMA.S_oeis_a092434_Proof.fromParam n x i) =\n    2 * (OMA.S_oeis_a092434_Proof.wordFromDiag (OMA.S_oeis_a092434_Proof.firstOneDiag n x.fst) x.snd ⟨↑i, h⟩).toNat",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.fromParam_mem",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : OMA.S_oeis_a092434_Proof.Param n) (i : Fin n),\n  OMA.S_oeis_a092434.entry (OMA.S_oeis_a092434.extend (OMA.S_oeis_a092434_Proof.fromParam n x)) (↑i) 0 =\n    ↑(OMA.S_oeis_a092434_Proof.fromParam n x i)",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.entry_bool_toNat",
+        "OMA.S_oeis_a092434_Proof.entry_congr",
+        "OMA.S_oeis_a092434_Proof.entry_le_one_between",
+        "OMA.S_oeis_a092434_Proof.entry_mod_two",
+        "OMA.S_oeis_a092434_Proof.entry_two_mul",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag_le",
+        "OMA.S_oeis_a092434_Proof.firstOne_spec_true",
+        "OMA.S_oeis_a092434_Proof.firstOne_wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.fromParam_ge",
+        "OMA.S_oeis_a092434_Proof.fromParam_lt",
+        "OMA.S_oeis_a092434_Proof.fromParam_parity",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag_fixed"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.fromParam_parity",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : OMA.S_oeis_a092434_Proof.Param n),\n  (fun i => ↑(OMA.S_oeis_a092434_Proof.fromParam n x i) % 2 == 1) = OMA.S_oeis_a092434_Proof.wordFromDiag n x.fst",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOne_lt_false",
+        "OMA.S_oeis_a092434_Proof.firstOne_wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.fromParam_ge",
+        "OMA.S_oeis_a092434_Proof.fromParam_lt",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.fromParam_toParam",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {w : Fin n → Fin 3},\n  (∀ (i : Fin n), OMA.S_oeis_a092434.entry (OMA.S_oeis_a092434.extend w) (↑i) 0 = ↑(w i)) →\n    OMA.S_oeis_a092434_Proof.fromParam n (OMA.S_oeis_a092434_Proof.toParam n w) = w",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.diagOf",
+        "OMA.S_oeis_a092434_Proof.entry_bool_toNat",
+        "OMA.S_oeis_a092434_Proof.entry_congr",
+        "OMA.S_oeis_a092434_Proof.entry_mod_two",
+        "OMA.S_oeis_a092434_Proof.entry_two_mul",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag_le",
+        "OMA.S_oeis_a092434_Proof.firstOne_lt_false",
+        "OMA.S_oeis_a092434_Proof.firstOne_spec_true",
+        "OMA.S_oeis_a092434_Proof.firstOne_wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.fromParam_ge",
+        "OMA.S_oeis_a092434_Proof.fromParam_lt",
+        "OMA.S_oeis_a092434_Proof.no_two_after_first_one",
+        "OMA.S_oeis_a092434_Proof.toParam",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag_diagOf"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.no_two_after_first_one",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ} {w : Fin n → Fin 3},\n  (∀ (i : Fin n), OMA.S_oeis_a092434.entry (OMA.S_oeis_a092434.extend w) (↑i) 0 = ↑(w i)) →\n    k < n →\n      (∀ i < k, OMA.S_oeis_a092434.extend w i = 0 ∨ OMA.S_oeis_a092434.extend w i = 2) →\n        OMA.S_oeis_a092434.extend w k = 1 → ∀ j < n, k ≤ j → OMA.S_oeis_a092434.extend w j ≤ 1",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.entry_antidiag_crushed",
+        "OMA.S_oeis_a092434_Proof.entry_antidiag_le_two",
+        "OMA.S_oeis_a092434_Proof.entry_le_one_between",
+        "OMA.S_oeis_a092434_Proof.entry_zero_backprop"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.sum_by_firstOne",
+      "kind": "theorem",
+      "statement": "∀ (M : ℕ) (f : ℕ → ℕ), ∑ v, f (OMA.S_oeis_a092434_Proof.firstOne v) = f M + ∑ j, 2 ^ (M - 1 - ↑j) * f ↑j",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.consBool",
+        "OMA.S_oeis_a092434_Proof.consBoolEquiv",
+        "OMA.S_oeis_a092434_Proof.firstOne",
+        "OMA.S_oeis_a092434_Proof.firstOne_consBool_false",
+        "OMA.S_oeis_a092434_Proof.firstOne_consBool_true",
+        "OMA.S_oeis_a092434_Proof.firstOne_le"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.symTri",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin ((n + 1) / 2) → Bool) → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.tri"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.symTri_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool) (r i : ℕ),\n  r + i + 1 < n →\n    OMA.S_oeis_a092434_Proof.symTri n v (r + 1) i =\n      (OMA.S_oeis_a092434_Proof.symTri n v r i ^^ OMA.S_oeis_a092434_Proof.symTri n v r (i + 1))",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.symTri",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.xor_cancel_left"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.toParam",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin n → Fin 3) → OMA.S_oeis_a092434_Proof.Param n",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.diagOf",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag_le"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.toParam_fromParam",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : OMA.S_oeis_a092434_Proof.Param n),\n  OMA.S_oeis_a092434_Proof.toParam n (OMA.S_oeis_a092434_Proof.fromParam n x) = x",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.diagOf",
+        "OMA.S_oeis_a092434_Proof.diagOf_wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.fromParam_parity",
+        "OMA.S_oeis_a092434_Proof.toParam",
+        "OMA.S_oeis_a092434_Proof.toParam_fromParam_aux",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.toParam_fromParam_aux",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool) (u : Fin ((OMA.S_oeis_a092434_Proof.firstOneDiag n v + 1) / 2) → Bool)\n  (v' : Fin ((n + 1) / 2) → Bool),\n  v' = v →\n    ⟨v',\n        OMA.S_oeis_a092434_Proof.diagOf (OMA.S_oeis_a092434_Proof.firstOneDiag n v') fun i =>\n          ↑(OMA.S_oeis_a092434_Proof.fromParam n ⟨v, u⟩ ⟨↑i, ⋯⟩) == 2⟩ =\n      ⟨v, u⟩",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.diagOf",
+        "OMA.S_oeis_a092434_Proof.diagOf_wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag_le",
+        "OMA.S_oeis_a092434_Proof.fromParam",
+        "OMA.S_oeis_a092434_Proof.fromParam_lt",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.tri",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin ((n + 1) / 2) → Bool) → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.tri_diagOf",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {b : Fin n → Bool},\n  (∀ (i : Fin n), OMA.S_oeis_a092434_Proof.binEntry (OMA.S_oeis_a092434_Proof.binExtend b) (↑i) 0 = b i) →\n    ∀ (d r : ℕ),\n      2 * r + d < n →\n        OMA.S_oeis_a092434_Proof.tri n (OMA.S_oeis_a092434_Proof.diagOf n b) r d =\n          OMA.S_oeis_a092434_Proof.binEntry (OMA.S_oeis_a092434_Proof.binExtend b) r (r + d)",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binEntry_diag_false",
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.diagOf",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.xor_cancel_left"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.tri_eq_false_lt",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool) (j₀ : ℕ),\n  (∀ (j : Fin ((n + 1) / 2)), ↑j < j₀ → v j = false) →\n    ∀ (d r : ℕ),\n      2 * r + d < OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx n j₀ → OMA.S_oeis_a092434_Proof.tri n v r d = false",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx",
+        "OMA.S_oeis_a092434_Proof.tri"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.tri_eq_val_at",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool) (j₀ : Fin ((n + 1) / 2)),\n  (∀ (j : Fin ((n + 1) / 2)), ↑j < ↑j₀ → v j = false) →\n    ∀ (d r : ℕ),\n      2 * r + d = OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx n ↑j₀ → OMA.S_oeis_a092434_Proof.tri n v r d = v j₀",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.firstOneDiagOfIdx",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.tri_eq_false_lt"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.wordFromDiag",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin ((n + 1) / 2) → Bool) → Fin n → Bool",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.tri"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.wordFromDiag_diagOf",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {b : Fin n → Bool},\n  (∀ (i : Fin n), OMA.S_oeis_a092434_Proof.binEntry (OMA.S_oeis_a092434_Proof.binExtend b) (↑i) 0 = b i) →\n    OMA.S_oeis_a092434_Proof.wordFromDiag n (OMA.S_oeis_a092434_Proof.diagOf n b) = b",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.diagOf",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.tri_diagOf",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.wordFromDiag_fixed",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (v : Fin ((n + 1) / 2) → Bool) (i : Fin n),\n  OMA.S_oeis_a092434_Proof.binEntry (OMA.S_oeis_a092434_Proof.binExtend (OMA.S_oeis_a092434_Proof.wordFromDiag n v))\n      (↑i) 0 =\n    OMA.S_oeis_a092434_Proof.wordFromDiag n v i",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.binEntry",
+        "OMA.S_oeis_a092434_Proof.binEntry_wordFromDiag",
+        "OMA.S_oeis_a092434_Proof.binExtend",
+        "OMA.S_oeis_a092434_Proof.symTri",
+        "OMA.S_oeis_a092434_Proof.tri",
+        "OMA.S_oeis_a092434_Proof.wordFromDiag"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.xor_cancel_left",
+      "kind": "theorem",
+      "statement": "∀ (a b : Bool), (a ^^ (a ^^ b)) = b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a092434_Proof.xor_eq_right_iff",
+      "kind": "theorem",
+      "statement": "∀ (a b : Bool), (a ^^ b) = b ↔ a = false",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMA.S_oeis_a092434.fixedCount n = (n + 2) * 2 ^ ((n - 1) / 2)",
+      "deps": [
+        "OMA.S_oeis_a092434_Proof.Param",
+        "OMA.S_oeis_a092434_Proof.card_param",
+        "OMA.S_oeis_a092434_Proof.firstOneDiag",
+        "OMA.S_oeis_a092434_Proof.fixedCount_eq_card_param"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddLeftReflectLT",
+    "AddLeftStrictMono",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.bne_false",
+    "Bool.bne_true",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.eq_false_or_eq_true_self._simp_1",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_xor",
+    "Bool.fintype",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.toNat",
+    "Bool.toNat_eq_one._simp_1",
+    "Bool.toNat_eq_zero._simp_1",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Bool.xor",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.sum_comp",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.cases",
+    "Fin.castSucc",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.succ",
+    "Fin.sum_univ_castSucc",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_bij",
+    "Finset.card_singleton",
+    "Finset.card_univ",
+    "Finset.filter",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_univ",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "Finset.univ_unique",
+    "Fintype.card",
+    "Fintype.card_bool",
+    "Fintype.card_fin",
+    "Fintype.card_fun",
+    "Fintype.card_sigma",
+    "Fintype.sum_bool",
+    "Fintype.sum_prod_type",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsDomain.to_noZeroDivisors",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "LE.le",
+    "LT",
+    "LT.lt",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.add_sub_cancel_left",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsLT",
+    "Nat.decidableForallFin",
+    "Nat.dist",
+    "Nat.eq_zero_of_le_zero",
+    "Nat.even_or_odd",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instIsCancelMulZero",
+    "Nat.instIsDomain",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instMulZeroOneClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_or_eq_of_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff",
+    "Nat.lt_trichotomy",
+    "Nat.mod_self",
+    "Nat.mod_succ",
+    "Nat.mod_two_eq_zero_or_one",
+    "Nat.strong_induction_on",
+    "Nat.sub_add_eq",
+    "Nat.sub_eq_zero_of_le",
+    "Nat.sub_self",
+    "Nat.succ",
+    "Nat.succ_lt_succ",
+    "Nat.zero",
+    "Nat.zero_lt_succ",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a092434.entry",
+    "OMA.S_oeis_a092434.extend",
+    "OMA.S_oeis_a092434.fixedCount",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Ord.compare",
+    "PartialOrder",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Semigroup.toMul",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.le_refl._simp_1",
+    "Trans.trans",
+    "True",
+    "Unique.instInhabited",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "ZeroLEOneClass",
+    "add_mul",
+    "add_tsub_cancel_left",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "beq_eq_false_iff_ne",
+    "beq_iff_eq",
+    "bne",
+    "bne_self_eq_false",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "false_or",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsBotZeroClass",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEqBool",
+    "instMulNat",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instReflLe",
+    "instSMulOfMul",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "lt_add_iff_pos_right",
+    "lt_of_le_of_ne",
+    "lt_of_lt_of_le",
+    "lt_self_iff_false._simp_1",
+    "lt_trans",
+    "mul_assoc",
+    "mul_eq_left₀._simp_1",
+    "mul_eq_zero._simp_1",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_false",
+    "or_true",
+    "pow_add",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "smul_eq_mul",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_lt_one",
+    "zero_tsub"
+  ]
+}
