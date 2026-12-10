@@ -1,0 +1,740 @@
+{
+  "proofId": "oeis-a120860",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A120860Proof.A_cases",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  A187967 m = 0 ∧ 2 * (m + 2) * (m + 2) < ((2 * m * m).sqrt + 3) * ((2 * m * m).sqrt + 3) ∨\n    A187967 m = 1 ∧ ¬2 * (m + 2) * (m + 2) < ((2 * m * m).sqrt + 3) * ((2 * m * m).sqrt + 3)",
+      "deps": [
+        "OMA.A120860Proof.T_bounds",
+        "OMA.A120860Proof.T_low_iff",
+        "OMA.A120860Proof.a_eq"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.A_one_iff",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), A187967 m = 1 ↔ ¬∃ n, f n = m",
+      "deps": [
+        "OMA.A120860Proof.A_cases",
+        "OMA.A120860Proof.range_iff"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.A_zero_iff",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), A187967 m = 0 ↔ ∃ n, f n = m",
+      "deps": [
+        "OMA.A120860Proof.A_cases",
+        "OMA.A120860Proof.range_iff"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.T_bounds",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), (2 * m * m).sqrt + 2 ≤ (2 * (m + 2) * (m + 2)).sqrt ∧ (2 * (m + 2) * (m + 2)).sqrt ≤ (2 * m * m).sqrt + 3",
+      "deps": [
+        "OMA.A120860Proof.T_core",
+        "OMA.A120860Proof.sq_spec"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.T_core",
+      "kind": "theorem",
+      "statement": "∀ (m M : ℕ),\n  M * M ≤ 2 * m * m →\n    2 * m * m < (M + 1) * (M + 1) →\n      (M + 2) * (M + 2) ≤ 2 * (m + 2) * (m + 2) ∧ 2 * (m + 2) * (m + 2) < (M + 4) * (M + 4)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.T_low_iff",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  (2 * (m + 2) * (m + 2)).sqrt = (2 * m * m).sqrt + 2 ↔\n    2 * (m + 2) * (m + 2) < ((2 * m * m).sqrt + 3) * ((2 * m * m).sqrt + 3)",
+      "deps": [
+        "OMA.A120860Proof.T_bounds"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), A187967 m = ↑(2 * (m + 2) * (m + 2)).sqrt - ↑(2 * m * m).sqrt - 2",
+      "deps": [
+        "OMA.A120860Proof.ifloor"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.back_core",
+      "kind": "theorem",
+      "statement": "∀ (m M : ℕ),\n  M * M ≤ 2 * m * m →\n    2 * (m + 2) * (m + 2) < (M + 3) * (M + 3) →\n      ∃ n s, m = 3 * n + 2 * s ∧ s * s ≤ 2 * n * n ∧ 2 * n * n < (s + 1) * (s + 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.col_iff",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ((∃ g, 1 ≤ g ∧ D g 1 = m) ↔ ¬∃ n, f n = m)",
+      "deps": [
+        "OMA.A120860Proof.row_one",
+        "OMA.A120860Proof.rs_not_range",
+        "OMA.A120860Proof.rs_surj"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.f_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), f n = 3 * n + 2 * (2 * n * n).sqrt",
+      "deps": [
+        "OMA.A120860Proof.nfloor"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.f_gap",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), f k ≠ f n + 1",
+      "deps": [
+        "OMA.A120860Proof.f_eq"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.f_ge",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 3 * n ≤ f n",
+      "deps": [
+        "OMA.A120860Proof.f_eq"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.f_lt",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n < f n",
+      "deps": [
+        "OMA.A120860Proof.f_ge"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.f_zero",
+      "kind": "theorem",
+      "statement": "f 0 = 0",
+      "deps": [
+        "OMA.A120860Proof.f_eq",
+        "OMA.A120860Proof.sqrt_eq_of"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.hc_of_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 2 * (f n + 2) * (f n + 2) < ((2 * f n * f n).sqrt + 3) * ((2 * f n * f n).sqrt + 3)",
+      "deps": [
+        "OMA.A120860Proof.f_eq",
+        "OMA.A120860Proof.lemA",
+        "OMA.A120860Proof.sq_spec"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.ifloor",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ⌊√2 * ↑k⌋ = ↑(2 * k * k).sqrt",
+      "deps": [
+        "OMA.A120860Proof.sqrt_cast_eq"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.lemA",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (2 * (3 * n + 2 * (2 * n * n).sqrt) * (3 * n + 2 * (2 * n * n).sqrt)).sqrt = 4 * n + 3 * (2 * n * n).sqrt",
+      "deps": [
+        "OMA.A120860Proof.sq_spec",
+        "OMA.A120860Proof.sqrt_eq_of"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.lemB",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), f (f n) + n = 6 * f n",
+      "deps": [
+        "OMA.A120860Proof.f_eq",
+        "OMA.A120860Proof.lemA"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.mem_missSet",
+      "kind": "theorem",
+      "statement": "∀ (g m : ℕ), m ∈ missSet g ↔ 0 < m ∧ ∀ (r : ℕ), 1 ≤ r → r < g → ∀ (h : ℕ), 1 ≤ h → row (rowStart r) h ≠ m",
+      "deps": [
+        "OMA.A120860Proof.missSet"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.missSet",
+      "kind": "def",
+      "statement": "ℕ → Set ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.missSet_nonempty",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ), (missSet g).Nonempty",
+      "deps": [
+        "OMA.A120860Proof.f_gap",
+        "OMA.A120860Proof.f_ge",
+        "OMA.A120860Proof.mem_missSet",
+        "OMA.A120860Proof.missSet",
+        "OMA.A120860Proof.row_one",
+        "OMA.A120860Proof.row_range"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.nfloor",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ⌊↑k * √2⌋₊ = (2 * k * k).sqrt",
+      "deps": [
+        "OMA.A120860Proof.sqrt_cast_eq"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.range_iff",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), (∃ n, f n = m) ↔ 2 * (m + 2) * (m + 2) < ((2 * m * m).sqrt + 3) * ((2 * m * m).sqrt + 3)",
+      "deps": [
+        "OMA.A120860Proof.back_core",
+        "OMA.A120860Proof.f_eq",
+        "OMA.A120860Proof.hc_of_range",
+        "OMA.A120860Proof.sq_spec",
+        "OMA.A120860Proof.sqrt_eq_of"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.row_one",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), row x 1 = x",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.row_range",
+      "kind": "theorem",
+      "statement": "∀ (x h : ℕ), 2 ≤ h → ∃ k, f k = row x h",
+      "deps": [
+        "OMA.A120860Proof.row_succ"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.row_rec",
+      "kind": "theorem",
+      "statement": "∀ (x k : ℕ), row x (k + 3) = 6 * row x (k + 2) - row x (k + 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.row_step",
+      "kind": "theorem",
+      "statement": "∀ (x h : ℕ), 1 ≤ h → row x (h + 1) = f (row x h)",
+      "deps": [
+        "OMA.A120860Proof.row_succ"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.row_succ",
+      "kind": "theorem",
+      "statement": "∀ (x k : ℕ), row x (k + 2) = f (row x (k + 1)) ∧ row x (k + 3) = f (row x (k + 2))",
+      "deps": [
+        "OMA.A120860Proof.lemB",
+        "OMA.A120860Proof.row_one",
+        "OMA.A120860Proof.row_rec",
+        "OMA.A120860Proof.row_two"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.row_two",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), row x 2 = f x",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.rs_eq",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ), rowStart g = sInf (missSet g)",
+      "deps": [
+        "OMA.A120860Proof.missSet"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.rs_ge",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n + 1 ≤ rowStart (n + 1)",
+      "deps": [
+        "OMA.A120860Proof.rs_pos",
+        "OMA.A120860Proof.rs_strict"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.rs_le",
+      "kind": "theorem",
+      "statement": "∀ (g m : ℕ), m ∈ missSet g → rowStart g ≤ m",
+      "deps": [
+        "OMA.A120860Proof.missSet",
+        "OMA.A120860Proof.rs_eq"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.rs_mem",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ), rowStart g ∈ missSet g",
+      "deps": [
+        "OMA.A120860Proof.missSet",
+        "OMA.A120860Proof.missSet_nonempty",
+        "OMA.A120860Proof.rs_eq"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.rs_not_range",
+      "kind": "theorem",
+      "statement": "∀ (g k : ℕ), f k ≠ rowStart g",
+      "deps": [
+        "OMA.A120860Proof.f_lt",
+        "OMA.A120860Proof.f_zero",
+        "OMA.A120860Proof.mem_missSet",
+        "OMA.A120860Proof.missSet",
+        "OMA.A120860Proof.row_step",
+        "OMA.A120860Proof.rs_le",
+        "OMA.A120860Proof.rs_mem",
+        "OMA.A120860Proof.rs_pos"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.rs_pos",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ), 0 < rowStart g",
+      "deps": [
+        "OMA.A120860Proof.mem_missSet",
+        "OMA.A120860Proof.missSet",
+        "OMA.A120860Proof.rs_mem"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.rs_strict",
+      "kind": "theorem",
+      "statement": "∀ (g g' : ℕ), 1 ≤ g → g < g' → rowStart g < rowStart g'",
+      "deps": [
+        "OMA.A120860Proof.mem_missSet",
+        "OMA.A120860Proof.missSet",
+        "OMA.A120860Proof.row_one",
+        "OMA.A120860Proof.rs_le",
+        "OMA.A120860Proof.rs_mem"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.rs_surj",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1 ≤ m → (∀ (k : ℕ), f k ≠ m) → ∃ g, 1 ≤ g ∧ rowStart g = m",
+      "deps": [
+        "OMA.A120860Proof.mem_missSet",
+        "OMA.A120860Proof.missSet",
+        "OMA.A120860Proof.row_one",
+        "OMA.A120860Proof.row_range",
+        "OMA.A120860Proof.rs_ge",
+        "OMA.A120860Proof.rs_le"
+      ]
+    },
+    {
+      "id": "OMA.A120860Proof.sq_spec",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), x.sqrt * x.sqrt ≤ x ∧ x < (x.sqrt + 1) * (x.sqrt + 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.sqrt_cast_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), √↑(2 * k * k) = ↑k * √2",
+      "deps": []
+    },
+    {
+      "id": "OMA.A120860Proof.sqrt_eq_of",
+      "kind": "theorem",
+      "statement": "∀ (a x : ℕ), a * a ≤ x → x < (a + 1) * (a + 1) → x.sqrt = a",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (m : ℕ), 1 ≤ m → ((∃ g, 1 ≤ g ∧ D g 1 = m) ↔ A187967 m = 1)) ∧\n  (∀ (m : ℕ), 1 ≤ m → (A187967 m = 1 ↔ ¬A187967 m = 0)) ∧ ∀ (m : ℕ), 1 ≤ m → (A187967 m = 0 ↔ ¬∃ g, 1 ≤ g ∧ D g 1 = m)",
+      "deps": [
+        "OMA.A120860Proof.A_one_iff",
+        "OMA.A120860Proof.A_zero_iff",
+        "OMA.A120860Proof.col_iff"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.not_imp._simp_2",
+    "Classical.not_not",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.instSetLike",
+    "Finset.le_sup",
+    "Finset.mem_range",
+    "Finset.range",
+    "Finset.sup",
+    "FloorRing.toFloorSemiring",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.floor",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toPosMulMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Push.not_forall_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_nonneg",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.eq_sqrt",
+    "Nat.eq_zero_or_pos",
+    "Nat.floor",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instInfSet",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instNeZeroSucc",
+    "Nat.instOrderBot",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_not_lt",
+    "Nat.le_sqrt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_self_le_mul_self",
+    "Nat.notMem_of_lt_sInf",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.sqrt",
+    "Nat.sqrt_le_sqrt",
+    "Nat.sqrt_lt",
+    "Nat.sub_add_cancel",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a120860.A187967",
+    "OMA.S_oeis_a120860.D",
+    "OMA.S_oeis_a120860.f",
+    "OMA.S_oeis_a120860.f._proof_1",
+    "OMA.S_oeis_a120860.row",
+    "OMA.S_oeis_a120860.rowStart",
+    "OMA.S_oeis_a120860.rowStart.eq_def",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Real",
+    "Real.commRing",
+    "Real.floor_real_sqrt_eq_nat_sqrt",
+    "Real.instAdd",
+    "Real.instAddCommMonoid",
+    "Real.instCommSemiring",
+    "Real.instFloorRing",
+    "Real.instIsOrderedAddMonoid",
+    "Real.instIsOrderedRing",
+    "Real.instMonoid",
+    "Real.instMul",
+    "Real.instNatCast",
+    "Real.instPreorder",
+    "Real.instRing",
+    "Real.instStarOrderedRing",
+    "Real.linearOrder",
+    "Real.nat_floor_real_sqrt_eq_nat_sqrt",
+    "Real.partialOrder",
+    "Real.semiring",
+    "Real.sqrt",
+    "Real.sqrt_mul",
+    "Real.sqrt_sq",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Nonempty",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Zero.toOfNat0",
+    "absurd",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "dite",
+    "funext",
+    "id",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instStarRingReal",
+    "instSubNat",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_rfl",
+    "le_total",
+    "lt_of_not_ge",
+    "mul_comm",
+    "mul_self_nonneg",
+    "neg_neg_of_pos",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "of_decide_eq_true",
+    "one_ne_zero",
+    "propext",
+    "rfl",
+    "sq_nonneg",
+    "zero_ne_one"
+  ]
+}
