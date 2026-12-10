@@ -408,12 +408,12 @@ describe('build', () => {
       expect(about).toContain('Making machine-generated mathematics understandable');
       expect(about).toContain('Expositions is an open research initiative.');
       expect(about).toContain('independent research into how humans and AI systems understand formal mathematics');
-      expect(about).toContain('Not the final answer');
+      expect(about).not.toContain('Not the final answer');
       expect(about).not.toContain('Verifying a proof and understanding it are different things');
       for (const href of ['href="/desk/"', 'href="https://github.com/redratz55/expositions/discussions"', 'href="mailto:contact@expositions.dev"', 'href="https://lefttosolve.com/join"'])
         expect(about).toContain(href);
-      expect(about).toContain('This is not the final form of the idea');
-      expect(about).not.toContain('likely not the final form');
+      expect(about).not.toContain('final form of the idea');
+      expect(about).toContain('This is an early attempt, and it may not be the right one: I welcome feedback, criticism, and collaboration.');
       expect(about).toContain('href="/roadmap/"');
       for (const h of [home, deskPage, openProofPage, about]) {
         expect(h).toContain('href="/about/"');
