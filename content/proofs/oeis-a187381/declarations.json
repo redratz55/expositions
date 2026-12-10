@@ -1,0 +1,1542 @@
+{
+  "proofId": "oeis-a187381",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.TourCount.GoodShift",
+      "kind": "def",
+      "statement": "{k : ℕ} → ℕ → (Fin (k + 1) → ℤ) → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.TourCount.IndexedPlacement",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {k : ℕ} → ℕ → OMA.TourCount.MoveWord moves k → Type",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.height",
+        "OMA.TourCount.width"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.Inside",
+      "kind": "def",
+      "statement": "ℕ → OMA.TourCount.Point → Prop",
+      "deps": [
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.IsTour",
+      "kind": "def",
+      "statement": "Finset OMA.TourCount.Point → (n k : ℕ) → (Fin (k + 1) → Fin n × Fin n) → Prop",
+      "deps": [
+        "OMA.TourCount.Point",
+        "OMA.TourCount.coordinates"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.MoveWord",
+      "kind": "def",
+      "statement": "Finset OMA.TourCount.Point → ℕ → Type",
+      "deps": [
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.Offsets",
+      "kind": "def",
+      "statement": "{k : ℕ} → ℕ → (Fin (k + 1) → OMA.TourCount.Point) → Type",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.Point",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.TourCount.ShiftedWord",
+      "kind": "def",
+      "statement": "Finset OMA.TourCount.Point → ℕ → ℕ → Type",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.relative"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.Simple",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {k : ℕ} → OMA.TourCount.MoveWord moves k → Prop",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.relative"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.SimpleWord",
+      "kind": "def",
+      "statement": "Finset OMA.TourCount.Point → ℕ → Type",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.Tours",
+      "kind": "def",
+      "statement": "Finset OMA.TourCount.Point → ℕ → ℕ → Type",
+      "deps": [
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.at_high",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (f : Fin (k + 1) → ℤ), ∃ i, f i = OMA.TourCount.high f",
+      "deps": [
+        "OMA.TourCount.coordValues",
+        "OMA.TourCount.coord_nonempty",
+        "OMA.TourCount.high"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.at_low",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (f : Fin (k + 1) → ℤ), ∃ i, f i = OMA.TourCount.low f",
+      "deps": [
+        "OMA.TourCount.coordValues",
+        "OMA.TourCount.coord_nonempty",
+        "OMA.TourCount.low"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.board",
+      "kind": "def",
+      "statement": "{n : ℕ} → (p : OMA.TourCount.Point) → OMA.TourCount.Inside n p → Fin n × Fin n",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.card_tours",
+      "kind": "theorem",
+      "statement": "∀ (moves : Finset OMA.TourCount.Point) (n k : ℕ),\n  Fintype.card (OMA.TourCount.Tours moves n k) = ∑ u, (n - OMA.TourCount.width ↑u) * (n - OMA.TourCount.height ↑u)",
+      "deps": [
+        "OMA.TourCount.IndexedPlacement",
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.height",
+        "OMA.TourCount.instDecidablePredForallFinHAddNatOfNatProdIsTour",
+        "OMA.TourCount.instDecidablePredMoveWordSimple",
+        "OMA.TourCount.tourEquiv",
+        "OMA.TourCount.width"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.coordValues",
+      "kind": "def",
+      "statement": "{k : ℕ} → (Fin (k + 1) → ℤ) → Finset ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.TourCount.coord_nonempty",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (f : Fin (k + 1) → ℤ), (OMA.TourCount.coordValues f).Nonempty",
+      "deps": [
+        "OMA.TourCount.coordValues",
+        "OMA.TourCount.value_member"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.coordinates",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin n × Fin n → OMA.TourCount.Point",
+      "deps": [
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.coordinates_board",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : OMA.TourCount.Point) (h : OMA.TourCount.Inside n p),\n  OMA.TourCount.coordinates (OMA.TourCount.board p h) = p",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.board",
+        "OMA.TourCount.coordinates"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.coordinates_injective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, Function.Injective OMA.TourCount.coordinates",
+      "deps": [
+        "OMA.TourCount.Point",
+        "OMA.TourCount.coordinates"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.coordinates_inside",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Fin n × Fin n), OMA.TourCount.Inside n (OMA.TourCount.coordinates p)",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.coordinates"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.count",
+      "kind": "theorem",
+      "statement": "∀ (moves : Finset OMA.TourCount.Point) (n k : ℕ),\n  (Finset.filter (OMA.TourCount.IsTour moves n k) Finset.univ).card =\n    ∑ u, (n - OMA.TourCount.width ↑u) * (n - OMA.TourCount.height ↑u)",
+      "deps": [
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.card_tours",
+        "OMA.TourCount.height",
+        "OMA.TourCount.instDecidablePredForallFinHAddNatOfNatProdIsTour",
+        "OMA.TourCount.instDecidablePredMoveWordSimple",
+        "OMA.TourCount.width"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.countList",
+      "kind": "theorem",
+      "statement": "∀ (moves : List OMA.TourCount.Point) (n k : ℕ),\n  {p |\n        Function.Injective p ∧\n          ∀ (i j : Fin (k + 1)),\n            ↑j = ↑i + 1 → OMA.TourCount.coordinates (p j) - OMA.TourCount.coordinates (p i) ∈ moves}.card =\n    ∑ u, (n - OMA.TourCount.width ↑u) * (n - OMA.TourCount.height ↑u)",
+      "deps": [
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.count",
+        "OMA.TourCount.height",
+        "OMA.TourCount.instDecidablePredForallFinHAddNatOfNatProdIsTour",
+        "OMA.TourCount.instDecidablePredMoveWordSimple",
+        "OMA.TourCount.width"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.extract",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {n k : ℕ} → OMA.TourCount.Tours moves n k → OMA.TourCount.ShiftedWord moves n k",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.ShiftedWord",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.coordinates_inside",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.relative_steps",
+        "OMA.TourCount.simple_steps",
+        "OMA.TourCount.steps"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.extract_reconstruct",
+      "kind": "theorem",
+      "statement": "∀ {moves : Finset OMA.TourCount.Point} {n k : ℕ} (x : OMA.TourCount.ShiftedWord moves n k),\n  OMA.TourCount.extract (OMA.TourCount.reconstruct x) = x",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.ShiftedWord",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.extract",
+        "OMA.TourCount.offset_heq",
+        "OMA.TourCount.reconstruct",
+        "OMA.TourCount.reconstruct_coord",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.walk",
+        "OMA.TourCount.walk_succ",
+        "OMA.TourCount.walk_zero"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.height",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {k : ℕ} → OMA.TourCount.MoveWord moves k → ℕ",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.span"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.high",
+      "kind": "def",
+      "statement": "{k : ℕ} → (Fin (k + 1) → ℤ) → ℤ",
+      "deps": [
+        "OMA.TourCount.coordValues",
+        "OMA.TourCount.coord_nonempty"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.indexShift",
+      "kind": "def",
+      "statement": "{k : ℕ} → (n : ℕ) → (f : Fin (k + 1) → ℤ) → Fin (n - OMA.TourCount.span f) → OMA.TourCount.GoodShift n f",
+      "deps": [
+        "OMA.TourCount.GoodShift",
+        "OMA.TourCount.high",
+        "OMA.TourCount.le_high",
+        "OMA.TourCount.low",
+        "OMA.TourCount.low_le",
+        "OMA.TourCount.span",
+        "OMA.TourCount.span_cast"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.instDecidablePredForallFinHAddNatOfNatProdIsTour",
+      "kind": "def",
+      "statement": "(moves : Finset OMA.TourCount.Point) → (n k : ℕ) → DecidablePred (OMA.TourCount.IsTour moves n k)",
+      "deps": [
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.coordinates"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.instDecidablePredMoveWordSimple",
+      "kind": "def",
+      "statement": "(moves : Finset OMA.TourCount.Point) → (k : ℕ) → DecidablePred OMA.TourCount.Simple",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.relative"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.le_high",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (f : Fin (k + 1) → ℤ) (i : Fin (k + 1)), f i ≤ OMA.TourCount.high f",
+      "deps": [
+        "OMA.TourCount.coordValues",
+        "OMA.TourCount.high",
+        "OMA.TourCount.value_member"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.low",
+      "kind": "def",
+      "statement": "{k : ℕ} → (Fin (k + 1) → ℤ) → ℤ",
+      "deps": [
+        "OMA.TourCount.coordValues",
+        "OMA.TourCount.coord_nonempty"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.low_le",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (f : Fin (k + 1) → ℤ) (i : Fin (k + 1)), OMA.TourCount.low f ≤ f i",
+      "deps": [
+        "OMA.TourCount.coordValues",
+        "OMA.TourCount.low",
+        "OMA.TourCount.value_member"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.offset_heq",
+      "kind": "theorem",
+      "statement": "∀ {k n : ℕ} {u v : Fin (k + 1) → OMA.TourCount.Point},\n  u = v → ∀ {x : OMA.TourCount.Offsets n u} {y : OMA.TourCount.Offsets n v}, ↑x = ↑y → x ≍ y",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.placements",
+      "kind": "def",
+      "statement": "{k : ℕ} →\n  (n : ℕ) →\n    (walk : Fin (k + 1) → OMA.TourCount.Point) →\n      OMA.TourCount.Offsets n walk ≃\n        Fin (n - OMA.TourCount.span fun i => (walk i).1) × Fin (n - OMA.TourCount.span fun i => (walk i).2)",
+      "deps": [
+        "OMA.TourCount.GoodShift",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.separate",
+        "OMA.TourCount.shifts",
+        "OMA.TourCount.span"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.reconstruct",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {n k : ℕ} → OMA.TourCount.ShiftedWord moves n k → OMA.TourCount.Tours moves n k",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.ShiftedWord",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.board",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.coordinates_board",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.walk",
+        "OMA.TourCount.walk_succ"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.reconstruct_coord",
+      "kind": "theorem",
+      "statement": "∀ {moves : Finset OMA.TourCount.Point} {n k : ℕ} (x : OMA.TourCount.ShiftedWord moves n k) (i : Fin (k + 1)),\n  OMA.TourCount.coordinates (↑(OMA.TourCount.reconstruct x) i) = ↑x.snd + OMA.TourCount.relative (↑x.fst) i",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.ShiftedWord",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.coordinates_board",
+        "OMA.TourCount.reconstruct",
+        "OMA.TourCount.relative"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.reconstruct_extract",
+      "kind": "theorem",
+      "statement": "∀ {moves : Finset OMA.TourCount.Point} {n k : ℕ} (p : OMA.TourCount.Tours moves n k),\n  OMA.TourCount.reconstruct (OMA.TourCount.extract p) = p",
+      "deps": [
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.coordinates_injective",
+        "OMA.TourCount.extract",
+        "OMA.TourCount.reconstruct",
+        "OMA.TourCount.reconstruct_coord",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.relative_steps",
+        "OMA.TourCount.steps"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.relative",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {k : ℕ} → OMA.TourCount.MoveWord moves k → Fin (k + 1) → OMA.TourCount.Point",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.walk"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.relative_steps",
+      "kind": "theorem",
+      "statement": "∀ {moves : Finset OMA.TourCount.Point} {n k : ℕ} (p : OMA.TourCount.Tours moves n k) (i : Fin (k + 1)),\n  OMA.TourCount.relative (OMA.TourCount.steps p) i = OMA.TourCount.coordinates (↑p i) - OMA.TourCount.coordinates (↑p 0)",
+      "deps": [
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.steps",
+        "OMA.TourCount.walk",
+        "OMA.TourCount.walk_succ",
+        "OMA.TourCount.walk_zero"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.separate",
+      "kind": "def",
+      "statement": "{k : ℕ} →\n  (n : ℕ) →\n    (walk : Fin (k + 1) → OMA.TourCount.Point) →\n      OMA.TourCount.Offsets n walk ≃\n        (OMA.TourCount.GoodShift n fun i => (walk i).1) × OMA.TourCount.GoodShift n fun i => (walk i).2",
+      "deps": [
+        "OMA.TourCount.GoodShift",
+        "OMA.TourCount.Inside",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.shiftIndex",
+      "kind": "def",
+      "statement": "{k : ℕ} → (n : ℕ) → (f : Fin (k + 1) → ℤ) → OMA.TourCount.GoodShift n f → Fin (n - OMA.TourCount.span f)",
+      "deps": [
+        "OMA.TourCount.GoodShift",
+        "OMA.TourCount.high",
+        "OMA.TourCount.low",
+        "OMA.TourCount.shift_high",
+        "OMA.TourCount.shift_low",
+        "OMA.TourCount.span",
+        "OMA.TourCount.span_cast"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.shift_high",
+      "kind": "theorem",
+      "statement": "∀ {k n : ℕ} {f : Fin (k + 1) → ℤ} (c : OMA.TourCount.GoodShift n f), ↑c + OMA.TourCount.high f < ↑n",
+      "deps": [
+        "OMA.TourCount.GoodShift",
+        "OMA.TourCount.at_high",
+        "OMA.TourCount.high"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.shift_low",
+      "kind": "theorem",
+      "statement": "∀ {k n : ℕ} {f : Fin (k + 1) → ℤ} (c : OMA.TourCount.GoodShift n f), 0 ≤ ↑c + OMA.TourCount.low f",
+      "deps": [
+        "OMA.TourCount.GoodShift",
+        "OMA.TourCount.at_low",
+        "OMA.TourCount.low"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.shiftedTours",
+      "kind": "def",
+      "statement": "(moves : Finset OMA.TourCount.Point) → (n k : ℕ) → OMA.TourCount.Tours moves n k ≃ OMA.TourCount.ShiftedWord moves n k",
+      "deps": [
+        "OMA.TourCount.Point",
+        "OMA.TourCount.ShiftedWord",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.extract",
+        "OMA.TourCount.extract_reconstruct",
+        "OMA.TourCount.reconstruct",
+        "OMA.TourCount.reconstruct_extract"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.shifts",
+      "kind": "def",
+      "statement": "{k : ℕ} → (n : ℕ) → (f : Fin (k + 1) → ℤ) → OMA.TourCount.GoodShift n f ≃ Fin (n - OMA.TourCount.span f)",
+      "deps": [
+        "OMA.TourCount.GoodShift",
+        "OMA.TourCount.indexShift",
+        "OMA.TourCount.low",
+        "OMA.TourCount.shiftIndex",
+        "OMA.TourCount.shift_low",
+        "OMA.TourCount.span"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.simple_steps",
+      "kind": "theorem",
+      "statement": "∀ {moves : Finset OMA.TourCount.Point} {n k : ℕ} (p : OMA.TourCount.Tours moves n k),\n  OMA.TourCount.Simple (OMA.TourCount.steps p)",
+      "deps": [
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.coordinates",
+        "OMA.TourCount.coordinates_injective",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.relative_steps",
+        "OMA.TourCount.steps"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.span",
+      "kind": "def",
+      "statement": "{k : ℕ} → (Fin (k + 1) → ℤ) → ℕ",
+      "deps": [
+        "OMA.TourCount.high",
+        "OMA.TourCount.low"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.span_cast",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (f : Fin (k + 1) → ℤ), ↑(OMA.TourCount.span f) = OMA.TourCount.high f - OMA.TourCount.low f",
+      "deps": [
+        "OMA.TourCount.high",
+        "OMA.TourCount.le_high",
+        "OMA.TourCount.low",
+        "OMA.TourCount.low_le",
+        "OMA.TourCount.span"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.steps",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {n k : ℕ} → OMA.TourCount.Tours moves n k → OMA.TourCount.MoveWord moves k",
+      "deps": [
+        "OMA.TourCount.IsTour",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.coordinates"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.tourEquiv",
+      "kind": "def",
+      "statement": "(moves : Finset OMA.TourCount.Point) →\n  (n k : ℕ) →\n    OMA.TourCount.Tours moves n k ≃ (u : OMA.TourCount.SimpleWord moves k) × OMA.TourCount.IndexedPlacement n ↑u",
+      "deps": [
+        "OMA.TourCount.IndexedPlacement",
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Offsets",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.ShiftedWord",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.SimpleWord",
+        "OMA.TourCount.Tours",
+        "OMA.TourCount.placements",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.shiftedTours"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.value_member",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (f : Fin (k + 1) → ℤ) (i : Fin (k + 1)), f i ∈ OMA.TourCount.coordValues f",
+      "deps": [
+        "OMA.TourCount.coordValues"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.walk",
+      "kind": "def",
+      "statement": "{k : ℕ} → (Fin k → OMA.TourCount.Point) → Fin (k + 1) → OMA.TourCount.Point",
+      "deps": [
+        "OMA.TourCount.Point"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.walk_succ",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (u : Fin k → OMA.TourCount.Point) (i : Fin k),\n  OMA.TourCount.walk u i.succ = OMA.TourCount.walk u i.castSucc + u i",
+      "deps": [
+        "OMA.TourCount.Point",
+        "OMA.TourCount.walk"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.walk_zero",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (u : Fin k → OMA.TourCount.Point), OMA.TourCount.walk u 0 = 0",
+      "deps": [
+        "OMA.TourCount.Point",
+        "OMA.TourCount.walk"
+      ]
+    },
+    {
+      "id": "OMA.TourCount.width",
+      "kind": "def",
+      "statement": "{moves : Finset OMA.TourCount.Point} → {k : ℕ} → OMA.TourCount.MoveWord moves k → ℕ",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.relative",
+        "OMA.TourCount.span"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.Words",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "OMA.TourCount.SimpleWord"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.allWords",
+      "kind": "def",
+      "statement": "Finset OMA.TourExample187381.Words",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.instDecidablePredMoveWordSimple",
+        "OMA.TourExample187381.Words"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.coefficients",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 9),\n  OMA.TourSeries.thirdDifference (fun n => ↑(OMA.S_oeis_a187381.a n)) ↑i = OMA.TourExample187381.polynomial.coeff ↑i",
+      "deps": [
+        "OMA.TourExample187381.polynomial",
+        "OMA.TourExample187381.polynomial_coefficient",
+        "OMA.TourExample187381.table",
+        "OMA.TourExample187381.table_coefficients",
+        "OMA.TourExample187381.targetCoefficient",
+        "OMA.TourExample187381.values",
+        "OMA.TourSeries.shift",
+        "OMA.TourSeries.thirdDifference"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.main",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), 5 < n → ↑(OMA.S_oeis_a187381.a n) = 487 * ↑n ^ 2 - 3198 * ↑n + 5104) ∧\n  (PowerSeries.mk fun n => ↑(OMA.S_oeis_a187381.a n)) * (1 - PowerSeries.X) ^ 3 =\n      PowerSeries.X ^ 3 *\n        (18 + 270 * PowerSeries.X + 500 * PowerSeries.X ^ 2 + 148 * PowerSeries.X ^ 3 + 167 * PowerSeries.X ^ 4 -\n          129 * PowerSeries.X ^ 5) ∧\n    ∀ (n : ℕ),\n      8 < n →\n        ↑(OMA.S_oeis_a187381.a n) =\n          3 * ↑(OMA.S_oeis_a187381.a (n - 1)) - 3 * ↑(OMA.S_oeis_a187381.a (n - 2)) + ↑(OMA.S_oeis_a187381.a (n - 3))",
+      "deps": [
+        "OMA.TourExample187381.coefficients",
+        "OMA.TourExample187381.polynomial",
+        "OMA.TourExample187381.tail",
+        "OMA.TourSeries.eq_polynomial_of_prefix",
+        "OMA.TourSeries.recurrence_of_quadratic"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.moments",
+      "kind": "theorem",
+      "statement": "OMA.TourExample187381.allWords.card = 487 ∧\n  TourMoments.sums OMA.TourExample187381.allWords OMA.TourExample187381.wide OMA.TourExample187381.tall = 3198 ∧\n    TourMoments.products OMA.TourExample187381.allWords OMA.TourExample187381.wide OMA.TourExample187381.tall = 5104",
+      "deps": [
+        "OMA.TourExample187381.Words",
+        "OMA.TourExample187381.allWords",
+        "OMA.TourExample187381.tall",
+        "OMA.TourExample187381.wide",
+        "TourMoments.products",
+        "TourMoments.sums"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.placements_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a187381.a n =\n    TourMoments.placements OMA.TourExample187381.allWords OMA.TourExample187381.wide OMA.TourExample187381.tall n",
+      "deps": [
+        "OMA.TourCount.countList",
+        "OMA.TourExample187381.Words",
+        "OMA.TourExample187381.allWords",
+        "OMA.TourExample187381.tall",
+        "OMA.TourExample187381.wide",
+        "TourMoments.placements"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.polynomial",
+      "kind": "def",
+      "statement": "Polynomial ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.TourExample187381.polynomial_coefficient",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.TourExample187381.polynomial.coeff n = OMA.TourExample187381.targetCoefficient n",
+      "deps": [
+        "OMA.TourExample187381.polynomial",
+        "OMA.TourExample187381.targetCoefficient"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.prefix_check",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 9),\n  TourMoments.placements OMA.TourExample187381.allWords OMA.TourExample187381.wide OMA.TourExample187381.tall ↑i =\n    OMA.TourExample187381.table ↑i",
+      "deps": [
+        "OMA.TourExample187381.Words",
+        "OMA.TourExample187381.allWords",
+        "OMA.TourExample187381.table",
+        "OMA.TourExample187381.tall",
+        "OMA.TourExample187381.wide",
+        "TourMoments.placements"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.table",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.TourExample187381.table_coefficients",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 9),\n  OMA.TourSeries.thirdDifference (fun n => ↑(OMA.TourExample187381.table n)) ↑i =\n    OMA.TourExample187381.targetCoefficient ↑i",
+      "deps": [
+        "OMA.TourExample187381.table",
+        "OMA.TourExample187381.targetCoefficient",
+        "OMA.TourSeries.thirdDifference"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.tail",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 6 ≤ n → ↑(OMA.S_oeis_a187381.a n) = 487 * ↑n ^ 2 + -3198 * ↑n + 5104",
+      "deps": [
+        "OMA.TourExample187381.Words",
+        "OMA.TourExample187381.allWords",
+        "OMA.TourExample187381.moments",
+        "OMA.TourExample187381.placements_eq",
+        "OMA.TourExample187381.tall",
+        "OMA.TourExample187381.wide",
+        "OMA.TourExample187381.width_bound",
+        "TourMoments.placements",
+        "TourMoments.products",
+        "TourMoments.quadratic",
+        "TourMoments.sums"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.tall",
+      "kind": "def",
+      "statement": "OMA.TourExample187381.Words → ℕ",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.height",
+        "OMA.TourExample187381.Words"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.targetCoefficient",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.TourExample187381.values",
+      "kind": "theorem",
+      "statement": "∀ i < 9, ↑(OMA.S_oeis_a187381.a i) = ↑(OMA.TourExample187381.table i)",
+      "deps": [
+        "OMA.TourExample187381.Words",
+        "OMA.TourExample187381.allWords",
+        "OMA.TourExample187381.placements_eq",
+        "OMA.TourExample187381.prefix_check",
+        "OMA.TourExample187381.table",
+        "OMA.TourExample187381.tall",
+        "OMA.TourExample187381.wide",
+        "TourMoments.placements"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.wide",
+      "kind": "def",
+      "statement": "OMA.TourExample187381.Words → ℕ",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.width",
+        "OMA.TourExample187381.Words"
+      ]
+    },
+    {
+      "id": "OMA.TourExample187381.width_bound",
+      "kind": "theorem",
+      "statement": "∀ (w : OMA.TourExample187381.Words), OMA.TourExample187381.wide w ≤ 6 ∧ OMA.TourExample187381.tall w ≤ 6",
+      "deps": [
+        "OMA.TourCount.MoveWord",
+        "OMA.TourCount.Point",
+        "OMA.TourCount.Simple",
+        "OMA.TourCount.instDecidablePredMoveWordSimple",
+        "OMA.TourExample187381.Words",
+        "OMA.TourExample187381.tall",
+        "OMA.TourExample187381.wide"
+      ]
+    },
+    {
+      "id": "OMA.TourSeries.coeff_denominator",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (n : ℕ),\n  (PowerSeries.coeff n) (PowerSeries.mk a * (1 - PowerSeries.X) ^ 3) = OMA.TourSeries.thirdDifference a n",
+      "deps": [
+        "OMA.TourSeries.thirdDifference"
+      ]
+    },
+    {
+      "id": "OMA.TourSeries.eq_of_prefix",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (cutoff length : ℕ) (A B C : ℤ) (p : PowerSeries ℤ),\n  (∀ (n : ℕ), cutoff ≤ n → a n = A * ↑n ^ 2 + B * ↑n + C) →\n    cutoff + 3 ≤ length →\n      (∀ (i : Fin length), OMA.TourSeries.thirdDifference a ↑i = (PowerSeries.coeff ↑i) p) →\n        (∀ (n : ℕ), length ≤ n → (PowerSeries.coeff n) p = 0) → PowerSeries.mk a * (1 - PowerSeries.X) ^ 3 = p",
+      "deps": [
+        "OMA.TourSeries.coeff_denominator",
+        "OMA.TourSeries.thirdDifference",
+        "OMA.TourSeries.thirdDifference_zero_of_quadratic"
+      ]
+    },
+    {
+      "id": "OMA.TourSeries.eq_polynomial_of_prefix",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (cutoff length : ℕ) (A B C : ℤ) (p : Polynomial ℤ),\n  (∀ (n : ℕ), cutoff ≤ n → a n = A * ↑n ^ 2 + B * ↑n + C) →\n    cutoff + 3 ≤ length →\n      p.natDegree < length →\n        (∀ (i : Fin length), OMA.TourSeries.thirdDifference a ↑i = p.coeff ↑i) →\n          PowerSeries.mk a * (1 - PowerSeries.X) ^ 3 = ↑p",
+      "deps": [
+        "OMA.TourSeries.eq_of_prefix",
+        "OMA.TourSeries.thirdDifference"
+      ]
+    },
+    {
+      "id": "OMA.TourSeries.recurrence_of_quadratic",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (cutoff : ℕ) (A B C : ℤ),\n  (∀ (n : ℕ), cutoff ≤ n → a n = A * ↑n ^ 2 + B * ↑n + C) →\n    ∀ (n : ℕ), cutoff + 3 ≤ n → a n = 3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)",
+      "deps": [
+        "OMA.TourSeries.recurrence_of_thirdDifference_zero",
+        "OMA.TourSeries.thirdDifference_zero_of_quadratic"
+      ]
+    },
+    {
+      "id": "OMA.TourSeries.recurrence_of_thirdDifference_zero",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (n : ℕ), 3 ≤ n → OMA.TourSeries.thirdDifference a n = 0 → a n = 3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)",
+      "deps": [
+        "OMA.TourSeries.shift",
+        "OMA.TourSeries.thirdDifference"
+      ]
+    },
+    {
+      "id": "OMA.TourSeries.shift",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.TourSeries.thirdDifference",
+      "kind": "def",
+      "statement": "(ℕ → ℤ) → ℕ → ℤ",
+      "deps": [
+        "OMA.TourSeries.shift"
+      ]
+    },
+    {
+      "id": "OMA.TourSeries.thirdDifference_zero_of_quadratic",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (cutoff : ℕ) (A B C : ℤ),\n  (∀ (n : ℕ), cutoff ≤ n → a n = A * ↑n ^ 2 + B * ↑n + C) →\n    ∀ (n : ℕ), cutoff + 3 ≤ n → OMA.TourSeries.thirdDifference a n = 0",
+      "deps": [
+        "OMA.TourSeries.shift",
+        "OMA.TourSeries.thirdDifference"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), 5 < n → ↑(OMA.S_oeis_a187381.a n) = 487 * ↑n ^ 2 - 3198 * ↑n + 5104) ∧\n  (PowerSeries.mk fun n => ↑(OMA.S_oeis_a187381.a n)) * (1 - PowerSeries.X) ^ 3 =\n      PowerSeries.X ^ 3 *\n        (18 + 270 * PowerSeries.X + 500 * PowerSeries.X ^ 2 + 148 * PowerSeries.X ^ 3 + 167 * PowerSeries.X ^ 4 -\n          129 * PowerSeries.X ^ 5) ∧\n    ∀ (n : ℕ),\n      8 < n →\n        ↑(OMA.S_oeis_a187381.a n) =\n          3 * ↑(OMA.S_oeis_a187381.a (n - 1)) - 3 * ↑(OMA.S_oeis_a187381.a (n - 2)) + ↑(OMA.S_oeis_a187381.a (n - 3))",
+      "deps": [
+        "OMA.TourExample187381.main"
+      ]
+    },
+    {
+      "id": "TourMoments.placements",
+      "kind": "def",
+      "statement": "{α : Type u_1} → Finset α → (α → ℕ) → (α → ℕ) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "TourMoments.products",
+      "kind": "def",
+      "statement": "{α : Type u_1} → Finset α → (α → ℕ) → (α → ℕ) → ℤ",
+      "deps": []
+    },
+    {
+      "id": "TourMoments.quadratic",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} (walks : Finset α) (width height : α → ℕ) (n : ℕ),\n  (∀ w ∈ walks, width w ≤ n) →\n    (∀ w ∈ walks, height w ≤ n) →\n      ↑(TourMoments.placements walks width height n) =\n        ↑walks.card * ↑n ^ 2 - TourMoments.sums walks width height * ↑n + TourMoments.products walks width height",
+      "deps": [
+        "TourMoments.placements",
+        "TourMoments.products",
+        "TourMoments.sums"
+      ]
+    },
+    {
+      "id": "TourMoments.sums",
+      "kind": "def",
+      "statement": "{α : Type u_1} → Finset α → (α → ℕ) → (α → ℕ) → ℤ",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toAddCommMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.mk",
+    "Equiv.prodCongr",
+    "Equiv.sigmaCongrRight",
+    "Equiv.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.elim",
+    "Exists.intro",
+    "False",
+    "Fin",
+    "Fin.castSucc",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.induction",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.val",
+    "Fin.val_fin_lt._simp_1",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.Subtype.fintype",
+    "Finset.card",
+    "Finset.card_eq_sum_ones",
+    "Finset.decidableMem",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.filter_false",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.le_max'",
+    "Finset.max'",
+    "Finset.max'_mem",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_insert",
+    "Finset.sum_mul",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_fin",
+    "Fintype.card_prod",
+    "Fintype.card_sigma",
+    "Fintype.card_subtype",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidableInjectiveFintype",
+    "Function.Injective",
+    "GT.gt",
+    "GetElem?.getElem!",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLawfulBEq",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "InvolutiveNeg.toNeg",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.mem_toFinset._simp_1",
+    "List.nil",
+    "List.toFinset",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Abel.subst_into_addg",
+    "Mathlib.Tactic.Abel.subst_into_negg",
+    "Mathlib.Tactic.Abel.term_add_constg",
+    "Mathlib.Tactic.Abel.term_add_termg",
+    "Mathlib.Tactic.Abel.term_atomg",
+    "Mathlib.Tactic.Abel.term_neg",
+    "Mathlib.Tactic.Abel.termg",
+    "Mathlib.Tactic.Abel.unfold_sub",
+    "Mathlib.Tactic.Abel.zero_termg",
+    "Mathlib.Tactic.ComputeDegree.natDegree_natCast_le",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.cast",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCommSemiring",
+    "Nat.instLattice",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.rawCast",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a187381.IsTour",
+    "OMA.S_oeis_a187381.a",
+    "OMA.S_oeis_a187381.instDecidablePredForallFinProdIsTour",
+    "OMA.S_oeis_a187381.moves",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Polynomial",
+    "Polynomial.C",
+    "Polynomial.X",
+    "Polynomial.coeToPowerSeries.ringHom",
+    "Polynomial.coe_X",
+    "Polynomial.coe_add",
+    "Polynomial.coe_mul",
+    "Polynomial.coe_pow",
+    "Polynomial.coe_sub",
+    "Polynomial.coeff",
+    "Polynomial.coeff_C_mul",
+    "Polynomial.coeff_X_pow",
+    "Polynomial.coeff_add",
+    "Polynomial.coeff_coe",
+    "Polynomial.coeff_eq_zero_of_natDegree_lt",
+    "Polynomial.coeff_sub",
+    "Polynomial.commRing",
+    "Polynomial.commSemiring",
+    "Polynomial.instAdd",
+    "Polynomial.instMul",
+    "Polynomial.instNatCast",
+    "Polynomial.instSub",
+    "Polynomial.natDegree",
+    "Polynomial.natDegree_X_le",
+    "Polynomial.natDegree_add_le_of_le",
+    "Polynomial.natDegree_mul_le_of_le",
+    "Polynomial.natDegree_pow_le_of_le",
+    "Polynomial.natDegree_sub_le_of_le",
+    "Polynomial.ring",
+    "Polynomial.semiring",
+    "Polynomial.toPowerSeries",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.addCommMagma",
+    "Prod.ext",
+    "Prod.ext_iff",
+    "Prod.fst",
+    "Prod.instAdd",
+    "Prod.instAddCommGroup",
+    "Prod.instAddCommMonoid",
+    "Prod.instAddGroup",
+    "Prod.instAddZeroClass",
+    "Prod.instIsLeftCancelAdd",
+    "Prod.instLawfulBEq",
+    "Prod.instNeg",
+    "Prod.instSub",
+    "Prod.instSubtractionMonoid",
+    "Prod.instZero",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.ext",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "True",
+    "Unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "add_comm",
+    "add_right_inj",
+    "add_sub_add_left_eq_sub",
+    "add_sub_cancel",
+    "add_sub_cancel_left",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "eq_intCast",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "heq_of_eq",
+    "id",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInhabitedNat",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite_congr",
+    "le_of_le_of_eq",
+    "lt_of_le_of_lt",
+    "lt_self_iff_false._simp_1",
+    "map_add",
+    "map_ofNat",
+    "map_sub",
+    "mul_ite",
+    "mul_one",
+    "neg_mul",
+    "neg_zero",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "pow_one",
+    "propext",
+    "rfl",
+    "sub_add_cancel",
+    "sub_add_sub_cancel'",
+    "sub_eq_add_neg",
+    "sub_left_inj",
+    "sub_nonneg",
+    "sub_self",
+    "sup_of_le_right",
+    "true_and",
+    "zero_add"
+  ]
+}
