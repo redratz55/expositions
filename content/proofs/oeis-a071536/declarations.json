@@ -1,0 +1,152 @@
+{
+  "proofId": "oeis-a071536",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "H",
+      "kind": "def",
+      "statement": "P → P → Type",
+      "deps": [
+        "P",
+        "P.a",
+        "P.b"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (C : Type) [inst : SmallCategory C],\n    ∃ mul,\n      (∀ (a b c : Arr C), mul (mul a b) c = mul a (mul b c)) ∧\n        ∀ (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z), mul ⟨Y, ⟨Z, g⟩⟩ ⟨X, ⟨Y, f⟩⟩ = ⟨X, ⟨Z, f ≫ g⟩⟩",
+      "deps": [
+        "P",
+        "P.a",
+        "P.b",
+        "instSmallCategoryP"
+      ]
+    },
+    {
+      "id": "P",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "P.a",
+        "P.b"
+      ]
+    },
+    {
+      "id": "P.a",
+      "kind": "other",
+      "statement": "P",
+      "deps": [
+        "P"
+      ]
+    },
+    {
+      "id": "P.b",
+      "kind": "other",
+      "statement": "P",
+      "deps": [
+        "P"
+      ]
+    },
+    {
+      "id": "P.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : P → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "P",
+        "P.a",
+        "P.b"
+      ]
+    },
+    {
+      "id": "P.toCtorIdx",
+      "kind": "def",
+      "statement": "P → ℕ",
+      "deps": [
+        "P",
+        "P.a",
+        "P.b"
+      ]
+    },
+    {
+      "id": "cp",
+      "kind": "def",
+      "statement": "{X Y Z : P} → H X Y → H Y Z → H X Z",
+      "deps": [
+        "H",
+        "P",
+        "P.a",
+        "P.b"
+      ]
+    },
+    {
+      "id": "instSmallCategoryP",
+      "kind": "def",
+      "statement": "SmallCategory P",
+      "deps": [
+        "H",
+        "P",
+        "P.a",
+        "P.b",
+        "cp"
+      ]
+    }
+  ],
+  "premises": [
+    "And",
+    "And.casesOn",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.false",
+    "Bool.true",
+    "Bool.xor",
+    "CategoryTheory.Category.mk",
+    "CategoryTheory.Category.toCategoryStruct",
+    "CategoryTheory.CategoryStruct.comp",
+    "CategoryTheory.CategoryStruct.mk",
+    "CategoryTheory.ReflQuiver.toQuiver",
+    "CategoryTheory.SmallCategory",
+    "CategoryTheory.catToReflQuiver",
+    "Empty",
+    "Empty.casesOn",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Exists",
+    "Exists.casesOn",
+    "False",
+    "False.elim",
+    "HEq",
+    "HEq.refl",
+    "Nat",
+    "Nat.ble",
+    "Not",
+    "OMA.S_oeis_a071536.Arr",
+    "PULift",
+    "Quiver.Hom",
+    "Quiver.mk",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.mk",
+    "Sigma.mk.noConfusion",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.inl",
+    "Sum.inl.noConfusion",
+    "Sum.inr",
+    "Sum.inr.noConfusion",
+    "Unit",
+    "Unit.unit",
+    "cond",
+    "congrArg",
+    "eq_of_heq",
+    "id",
+    "noConfusion_of_Nat"
+  ]
+}
