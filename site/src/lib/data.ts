@@ -20,9 +20,26 @@ async function fetchLeaders(): Promise<Leaders> {
   return {};
 }
 
+/** "Want this explained" counts, read from the desk once per build; without the desk, none (every proof 0). */
+export async function interestCounts(): Promise<Record<string, number>> {
+  if (!DESK_URL) return {};
+  try {
+    const r = await fetch(`${DESK_URL}/api/interest/counts`, { signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const c = ((await r.json()) as { counts?: unknown }).counts;
+    if (c && typeof c === 'object')
+      return Object.fromEntries(Object.entries(c).filter(([, v]) => typeof v === 'number' && Number.isFinite(v) && v > 0)) as Record<string, number>;
+  } catch (e) {
+    console.warn(`interest: could not read want counts from the desk (${(e as Error).message}); every proof counts 0`);
+  }
+  return {};
+}
+
 let cache: Promise<ProofView[]> | null = null;
 export function proofs(): Promise<ProofView[]> {
-  return (cache ??= fetchLeaders().then((leaders) => loadProofs(CONTENT_DIR, mergedAtFromGit(path.dirname(CONTENT_DIR)), leaders)));
+  return (cache ??= Promise.all([fetchLeaders(), interestCounts()]).then(([leaders, wants]) =>
+    loadProofs(CONTENT_DIR, mergedAtFromGit(path.dirname(CONTENT_DIR)), leaders, wants),
+  ));
 }
 
 export const isHttpUrl = (s: string) => /^https?:\/\/[^\s]+$/.test(s);

@@ -65,6 +65,21 @@ describe('planSync', () => {
     const moved = planSync({ ...base, fields: new Map([['oeis-a000001', ['Combinatorics']]]), ingested: { 'oeis-a000001': noted } });
     expect(moved.refresh.map((x) => [x.fields, x.verdict.note])).toEqual([[['Combinatorics'], 'kept']]);
   });
+  it("copies LeftToSolve's attention, and refreshes it when it changes", () => {
+    const attention = new Map([['oeis-a000001', { fame: 42, source: 'OEIS' }]]);
+    expect(planSync({ ...base, attention, only: 'oeis-a000001' }).ingest[0].attention).toEqual({ fame: 42, source: 'OEIS' });
+    expect(planSync({ ...base, attention, only: 'opg-switching-reconstruction-of-digraphs' }).ingest[0]).not.toHaveProperty('attention');
+    const old = planSync({ ...base, attention, ingested: { 'oeis-a000001': rec('oeis-a000001') } });
+    expect(old.refresh.map((x) => [x.id, x.attention])).toEqual([['oeis-a000001', { fame: 42, source: 'OEIS' }]]);
+    const same = { ...rec('oeis-a000001'), attention: { source: 'OEIS', fame: 42 } };
+    expect(planSync({ ...base, attention, ingested: { 'oeis-a000001': same } }).refresh).toEqual([]);
+    const moved = planSync({ ...base, attention: new Map([['oeis-a000001', { fame: 50, source: 'OEIS' }]]), ingested: { 'oeis-a000001': same } });
+    expect(moved.refresh.map((x) => x.attention?.fame)).toEqual([50]);
+  });
+  it('keeps attention when the catalogue drops the proof', () => {
+    const same = { ...rec('oeis-a000001'), attention: { fame: 42 } };
+    expect(planSync({ ...base, attention: new Map(), ingested: { 'oeis-a000001': same } }).refresh).toEqual([]);
+  });
   it('counts the proofs still waiting after this run, so the workflow can start the next one', () => {
     expect(planSync({ ...base, max: 1 }).waiting).toBe(1);
     expect(planSync(base).waiting).toBe(0);

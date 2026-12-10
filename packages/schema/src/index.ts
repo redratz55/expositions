@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import matter from 'gray-matter';
 import type { KeyedStructure } from './structure';
+import { Attention } from './proof-value';
 
 /** structure: group a proof's declarations; draft: explain one claim; why: say in plain language why the result matters. */
 export const TaskType = z.enum(['structure', 'draft', 'why']);
@@ -38,6 +39,8 @@ export const SourceRecord = z.object({
   license: z.literal(LICENSE),
   /** The problem's fields (areas of mathematics) from LeftToSolve's catalogue, e.g. "Number Theory". */
   fields: z.array(z.string().min(1).max(80)).max(10).optional(),
+  /** How well known the problem is, from LeftToSolve's catalogue (docs/superpowers/specs/2026-12-10-proof-value-scoring-design.md). */
+  attention: Attention.optional(),
   withdrawn: z.object({ reason: z.string().min(1), date: isoDate }).optional(),
 });
 export type SourceRecord = z.infer<typeof SourceRecord>;
@@ -172,3 +175,4 @@ export * from './structure';
 export * from './votes';
 export * from './ratings';
 export * from './gate-codes';
+export * from './proof-value';

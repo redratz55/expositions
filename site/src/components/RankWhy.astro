@@ -1,0 +1,87 @@
+---
+// "Why it ranks here" and the "Want this explained" button on a proof page
+// (docs/superpowers/specs/2026-12-09-interest-ranking-design.md, score from 2026-12-10-proof-value-scoring-design.md).
+// The page makes no desk request when it loads: the count comes from the build, and the reader's own press is
+// remembered in this browser. The desk is called only when the button is pressed (the free plan has 100k requests a day).
+import type { ProofView } from '../lib/content';
+import { DESK_URL } from '../lib/data';
+
+interface Props { proof: ProofView; open: boolean }
+const { proof, open } = Astro.props;
+const { score, parts, wants, why } = proof.interest;
+const pts = (n: number) => Math.round(n * 10) / 10;
+// The site links every mention of LeftToSolve.
+const whyParts = why.split('LeftToSolve');
+const breakdown = `Interest ${score} of 100: how well known ${pts(parts.attention)}, how hard to follow ${pts(parts.tangle)}, both ${pts(parts.synergy)}, readers' requests ${pts(parts.demand)}.`;
+---
+<div class="rank ui">
+  <p class="rank-why"><strong>Why it ranks here:</strong> {whyParts.map((t, i) => (i === 0 ? t : <><a href="https://lefttosolve.com">LeftToSolve</a>{t}</>))}</p>
+  <p class="rank-score" title={breakdown}>{breakdown}</p>
+  {open && DESK_URL && (
+    <button type="button" class="want" data-want data-desk={DESK_URL} data-proof={proof.id} data-count={wants} aria-pressed="false">
+      <span data-want-label>Want this explained</span> · <span data-want-n>{wants}</span>
+    </button>
+  )}
+  <p class="want-msg" data-want-msg hidden></p>
+</div>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-want]')) {
+    const { desk, proof } = b.dataset as { desk: string; proof: string };
+    const key = `exp-want:${proof}`;
+    const label = b.querySelector<HTMLElement>('[data-want-label]')!;
+    const count = b.querySelector<HTMLElement>('[data-want-n]')!;
+    const msg = b.parentElement!.querySelector<HTMLElement>('[data-want-msg]')!;
+    let n = Number(b.dataset.count ?? 0);
+    const stored = () => {
+      try {
+        return localStorage.getItem(key) === '1';
+      } catch {
+        return false;
+      }
+    };
+    const show = (on: boolean) => {
+      b.setAttribute('aria-pressed', String(on));
+      label.textContent = on ? 'You want this explained' : 'Want this explained';
+      count.textContent = String(n);
+    };
+    show(stored());
+    b.addEventListener('click', async () => {
+      const want = !stored();
+      b.disabled = true;
+      msg.hidden = true;
+      const r = await fetch(`${desk}/api/interest`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ proof_id: proof, want }),
+      }).catch(() => null);
+      b.disabled = false;
+      if (r?.status === 401) {
+        location.href = `${desk}/api/auth/login?return=${encodeURIComponent(location.pathname)}`;
+        return;
+      }
+      if (!r || !r.ok) {
+        msg.textContent = 'Could not save that. Please try again.';
+        msg.hidden = false;
+        return;
+      }
+      try {
+        if (want) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch {
+        /* private mode: the press is saved on the desk anyway */
+      }
+      n = Math.max(0, n + (want ? 1 : -1));
+      show(want);
+    });
+  }
+</script>
+<style>
+  .rank { margin-top: 18px; font-size: 14px; max-width: 900px; }
+  .rank-why { margin: 0; line-height: 1.5; }
+  .rank-score { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .want { margin-top: 10px; padding: 6px 12px; font: inherit; font-size: 13px; background: transparent; border: 1px solid var(--rule); color: var(--ink); cursor: pointer; }
+  .want:hover { border-color: var(--accent); color: var(--accent); }
+  .want[aria-pressed='true'] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+  .want-msg { margin: 6px 0 0; font-size: 12px; color: var(--error); }
+</style>

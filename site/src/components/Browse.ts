@@ -25,6 +25,7 @@ function setUp(root: HTMLElement) {
   // Proofs without a Lean file (no data-lines) go last in both Lean sorts.
   const lines = (r: HTMLElement, missing: number) => (r.dataset.lines ? Number(r.dataset.lines) : missing);
   const ORDER: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    worth: (a, b) => num(b, 'interest') - num(a, 'interest'),
     newest: (a, b) => (b.dataset.reviewed ?? '').localeCompare(a.dataset.reviewed ?? ''),
     agents: (a, b) => (live.get(b.dataset.id!) ?? 0) - (live.get(a.dataset.id!) ?? 0),
     closest: (a, b) => num(b, 'ratio') - num(a, 'ratio'),
@@ -35,8 +36,8 @@ function setUp(root: HTMLElement) {
 
   function apply() {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const by = ORDER[sort.value] ?? ORDER.newest;
-    // Stable: ties keep the newest-first order the page was built in.
+    const by = ORDER[sort.value] ?? ORDER.worth;
+    // Stable: ties keep the order the page was built in (most worth explaining, then newest).
     const base = new Map(rows.map((r, i) => [r, i]));
     const sorted = [...rows].sort((a, b) => by(a, b) || base.get(a)! - base.get(b)!);
     let matched = 0;

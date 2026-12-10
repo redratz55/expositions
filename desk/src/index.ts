@@ -6,6 +6,7 @@ import { freezeProof, ingestProof, ingestProofs, liveGroupings, onMerged, setDec
 import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
 import { gateResult, hideNote, listNotes, notesSince, postNote, team, tips } from './team';
 import { auth, requireSiteOrigin, sessionUser, type AuthEnv, type Voter } from './auth';
+import { myWants, setWant, wantCounts } from './interest';
 import { allLeaders, castVote, deskBoard, nextPair, proofRatings } from './votes';
 import { DeskError, type DeskErrorCode, type Task } from './types';
 
@@ -93,6 +94,8 @@ app.use('/api/auth/*', siteCors);
 app.route('/api/auth', auth);
 app.use('/api/votes', siteCors);
 app.use('/api/votes/*', siteCors);
+app.use('/api/interest', siteCors);
+app.use('/api/interest/*', siteCors);
 
 async function voter(c: Context<{ Bindings: Env }>): Promise<Voter> {
   const v = await sessionUser(c);
@@ -129,6 +132,17 @@ app.get('/api/votes/ratings', async (c) => {
 
 app.get('/api/votes/leaders', async (c) => c.json({ leaders: await allLeaders(c.env.DB, Date.now()) }));
 app.get('/api/votes/board', async (c) => c.json(await deskBoard(c.env.DB, Date.now())));
+
+// "Want this explained": one per reader per proof. Counts are public; the site reads them once per build.
+app.post('/api/interest', async (c) => {
+  requireSiteOrigin(c);
+  const who = await voter(c);
+  const b = await body(c, z.object({ proof_id: ProofId, want: z.boolean() }));
+  await setWant(c.env.DB, who.id, b.proof_id, b.want, Date.now());
+  return c.body(null, 204);
+});
+app.get('/api/interest/counts', async (c) => c.json({ counts: await wantCounts(c.env.DB, Date.now()) }));
+app.get('/api/interest/mine', async (c) => c.json({ proof_ids: await myWants(c.env.DB, (await voter(c)).id) }));
 
 app.get('/api/desk/next', async (c) => {
   const q = z

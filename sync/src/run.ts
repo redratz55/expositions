@@ -14,6 +14,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 import { SourceRecord } from '@expositions/schema';
+import { attentionIndex } from './attention';
 import { fieldIndex } from './fields';
 import { deskCalls, planSync, type OpenReview } from './plan';
 import { pushRebasing } from './push';
@@ -24,23 +25,24 @@ const BOT = { name: 'expositions-bot', email: 'expositions-bot@users.noreply.git
 const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'inherit'] });
 
-/** LeftToSolve's catalogue files, for fields. A file that is missing or unreadable is left out (logged), never fatal. */
+/** LeftToSolve's catalogue files, read once for fields and attention. A file that is missing or unreadable is left out (logged), never fatal. */
 function readCatalog(oma: string) {
   const read = (file: string, gz = false): unknown => {
     try {
       const buf = execFileSync('git', ['show', `HEAD:${file}`], { cwd: oma, maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] });
       return JSON.parse((gz ? gunzipSync(buf) : buf).toString('utf8'));
     } catch (e) {
-      console.warn(`sync: could not read ${file} for fields: ${(e as Error).message.split('\n')[0]}`);
+      console.warn(`sync: could not read ${file} for fields and attention: ${(e as Error).message.split('\n')[0]}`);
       return undefined;
     }
   };
-  return fieldIndex({
+  const files = {
     catalog: read('data/catalog.json'),
     extra: read('data/extra.json'),
     extra2: read('data/extra2.json'),
     extra3: read('data/extra3.json.gz', true),
-  });
+  };
+  return { fields: fieldIndex(files), attention: attentionIndex(files) };
 }
 
 function readIngested(contentDir: string): Record<string, SourceRecord> {
@@ -112,9 +114,10 @@ async function main() {
     const available = new Set([...listed('proofs')].filter((id) => statements.has(id)));
 
     const today = new Date().toISOString().slice(0, 10);
-    const fields = readCatalog(oma);
+    const { fields, attention } = readCatalog(oma);
     console.log(`sync: fields known for ${fields.size} problems`);
-    const plan = planSync({ review, ingested: readIngested(contentDir), available, commit, today, max, only: values.only, fields });
+    console.log(`sync: attention known for ${attention.size} problems`);
+    const plan = planSync({ review, ingested: readIngested(contentDir), available, commit, today, max, only: values.only, fields, attention });
 
     for (const k of plan.skipped) console.warn(`sync: skipping ${k.id}: ${k.error}`);
     if (values['dry-run']) {

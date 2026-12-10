@@ -5,8 +5,9 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import {
   byCodePoint, canonicalHash, Declarations, groupingHash, nodeKey, parseDraft, parseWhy, rootNodeId, SourceRecord, Structure,
-  structureDeps, validateStructure, type Level,
+  structureDeps, validateStructure, type Level, computeShare, interestScore, tangleRaw, tangleScores, type InterestScore, type TangleRaw,
 } from '@expositions/schema';
+import { rankWhy } from './interest';
 import { leanLines, parseStatementHeader, proofKind, sourceLabel, type ProofKind } from './browse';
 import { renderMarkdown } from './markdown';
 
@@ -55,6 +56,26 @@ export type ProofView = {
   verified: Verified | null;
   /** What the proof is about, for finding it: from statement.lean's header, the id and the main theorem. */
   label: ProofLabel;
+  /** How worth explaining it is (docs/superpowers/specs/2026-12-10-proof-value-scoring-design.md). */
+  interest: ProofInterest;
+};
+export type ProofInterest = {
+  /** 0–100. */
+  score: number;
+  /** Points per term; they sum to the score before rounding. */
+  parts: InterestScore['parts'];
+  /** Share of code lines that are computation; null without original.lean. */
+  computeShare: number | null;
+  /** 0–1 against every proof on the site; null without original.lean. Never shown as a number. */
+  tangle: number | null;
+  /** Signals in the top fifth, e.g. "deeply nested". */
+  tangleTags: string[];
+  /** The raw tangle signals, kept in the build output so the weights can be checked later. */
+  tangleRaw: TangleRaw | null;
+  /** "Want this explained" presses, from the desk at build time. */
+  wants: number;
+  /** The parts in words: "Well known on MathOverflow (12 votes, 900 views) · deeply nested". */
+  why: string;
 };
 export type ProofLabel = { title: string; excerpt: string; source: string; sourceUrl: string | null; kind: ProofKind; fields: string[]; leanLines: number | null };
 /** Pool key → leading item id, from the desk's /api/votes/leaders (see @expositions/schema votes). */
@@ -196,10 +217,17 @@ async function loadStructures(
  * Load every proof under `<dir>/proofs`. `mergedAt` receives paths relative to `dir`'s parent
  * (i.e. `content/proofs/...` when `dir` is the repo's content directory).
  */
-export async function loadProofs(dir: string, mergedAt: (relPath: string) => Promise<number>, leaders: Leaders = {}): Promise<ProofView[]> {
+export async function loadProofs(
+  dir: string,
+  mergedAt: (relPath: string) => Promise<number>,
+  leaders: Leaders = {},
+  wants: Record<string, number> = {},
+): Promise<ProofView[]> {
   const proofsDir = path.join(dir, 'proofs');
   const rel = (abs: string) => path.relative(path.dirname(dir), abs).split(path.sep).join('/');
-  const out: ProofView[] = [];
+  const out: Omit<ProofView, 'interest'>[] = [];
+  const raws: Record<string, TangleRaw | null> = {};
+  const shares: Record<string, number | null> = {};
   for (const id of await subdirs(proofsDir)) {
     const pdir = path.join(proofsDir, id);
     const sourceFile = path.join(pdir, 'source.json');
@@ -293,9 +321,25 @@ export async function loadProofs(dir: string, mergedAt: (relPath: string) => Pro
       fields: source.fields ?? [],
       leanLines: leanLines(original),
     };
+    raws[id] = tangleRaw(original, declarations);
+    shares[id] = computeShare(original);
     out.push({ id, source, declarations, structures, drafts, wordings, why, verified, label });
   }
-  return out;
+  // Tangle is relative to every proof on the site, so it is scored once the whole corpus is read.
+  const tangles = tangleScores(raws);
+  return out.map((p) => {
+    const t = tangles[p.id] ?? null;
+    const n = Math.max(0, Math.floor(Number(wants[p.id]) || 0));
+    const s = interestScore({ fame: p.source.attention?.fame, computeShare: shares[p.id], tangle: t?.score ?? null, wants: n });
+    const tags = t?.tags ?? [];
+    return {
+      ...p,
+      interest: {
+        score: s.score, parts: s.parts, computeShare: shares[p.id], tangle: t?.score ?? null, tangleTags: tags, tangleRaw: raws[p.id],
+        wants: n, why: rankWhy(p.source.attention, shares[p.id], tags, n),
+      },
+    };
+  });
 }
 
 /**
