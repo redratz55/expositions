@@ -1,0 +1,2462 @@
+{
+  "proofId": "oeis-a089696",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "MagnanimousProduct.admissible",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": [
+        "MagnanimousProduct.value"
+      ]
+    },
+    {
+      "id": "MagnanimousProduct.flatten_singles",
+      "kind": "theorem",
+      "statement": "∀ (w : List ℕ), (List.map (fun a => [a]) w).flatten = w",
+      "deps": []
+    },
+    {
+      "id": "MagnanimousProduct.no_zero",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ}, MagnanimousProduct.admissible w → 0 ∉ w",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.flatten_singles",
+        "MagnanimousProduct.value"
+      ]
+    },
+    {
+      "id": "MagnanimousProduct.value",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "{n | OMA.S_oeis_a089696.allProductsPrime n}.Finite",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "ProductEnumeration.classification",
+        "ProductEnumeration.termList"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.CutProduct",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Prop",
+      "deps": [
+        "MagnanimousProduct.value"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.admissible_of_mem_terms",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ∈ ProductEnumeration.termList → 0 < n ∧ MagnanimousProduct.admissible (Nat.digits 10 n).reverse",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.cutValues",
+        "ProductEnumeration.mem_cutValues",
+        "ProductEnumeration.termList",
+        "ProductEnumeration.terms_pass"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.allExtensions",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {w : List ℕ},\n  (∀ (d : Fin 9),\n      ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal k ((↑d + 1) :: w) = true) →\n    ([1, 2, 3, 4, 5, 6, 7, 8, 9].all fun d =>\n        ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal k (d :: w)) =\n      true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.allProductCuts",
+      "kind": "def",
+      "statement": "List ℕ → List (List (List ℕ))",
+      "deps": [
+        "ProductEnumeration.prependCut"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.allProductCuts_valid",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ} {bs : List (List ℕ)}, bs ∈ ProductEnumeration.allProductCuts w → bs.flatten = w ∧ ∀ b ∈ bs, b ≠ []",
+      "deps": [
+        "ProductEnumeration.allProductCuts",
+        "ProductEnumeration.prependCut"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.blocked",
+      "kind": "def",
+      "statement": "List ℕ → Bool",
+      "deps": [
+        "ProductEnumeration.covers",
+        "ProductEnumeration.cutValues",
+        "ProductEnumeration.five",
+        "ProductEnumeration.moduli"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.blocked_five",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ},\n  w ≠ [] →\n    (∃ v, ProductEnumeration.CutProduct w v ∧ 5 ≤ v ∧ (v + 1) % 5 = 0) →\n      ∀ (pre : List ℕ), ¬MagnanimousProduct.admissible (pre ++ w)",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.CutProduct",
+        "ProductEnumeration.lift_product",
+        "ProductEnumeration.reject"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.blocked_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ} {w : List ℕ},\n  Nat.Prime p →\n    w ≠ [] →\n      (∀ (a : ℕ), 0 < a → a < p → ∃ v, ProductEnumeration.CutProduct w v ∧ p ≤ v ∧ (a * v + 1) % p = 0) →\n        ∀ (pre : List ℕ), ¬MagnanimousProduct.admissible (pre ++ w)",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.CutProduct",
+        "ProductEnumeration.lift_product",
+        "ProductEnumeration.reject",
+        "ProductEnumeration.split_prefix"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.blocked_sound",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ},\n  w ≠ [] → ProductEnumeration.blocked w = true → ∀ (pre : List ℕ), ¬MagnanimousProduct.admissible (pre ++ w)",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.CutProduct",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.blocked_five",
+        "ProductEnumeration.blocked_prime",
+        "ProductEnumeration.covers",
+        "ProductEnumeration.cutValues",
+        "ProductEnumeration.five",
+        "ProductEnumeration.mem_cutValues",
+        "ProductEnumeration.moduli",
+        "ProductEnumeration.moduli_prime"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.checked_roots",
+      "kind": "theorem",
+      "statement": "∀ d ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9],\n  ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [d] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix1",
+        "ProductEnumeration.suffix2",
+        "ProductEnumeration.suffix3",
+        "ProductEnumeration.suffix4",
+        "ProductEnumeration.suffix5",
+        "ProductEnumeration.suffix6",
+        "ProductEnumeration.suffix7",
+        "ProductEnumeration.suffix8",
+        "ProductEnumeration.suffix9",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.classification",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < n ∧ MagnanimousProduct.admissible (Nat.digits 10 n).reverse ↔ n ∈ ProductEnumeration.termList",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "ProductEnumeration.admissible_of_mem_terms",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.blocked_sound",
+        "ProductEnumeration.checked_roots",
+        "ProductEnumeration.nat_mem_of_checked_roots",
+        "ProductEnumeration.termList",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.terminal_sound"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.compositeWitness",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "ProductEnumeration.divisors"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.covers",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "ProductEnumeration.cutValues",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ",
+      "deps": [
+        "MagnanimousProduct.value",
+        "ProductEnumeration.allProductCuts"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.divisors",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "ProductEnumeration.extensions12",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 1, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions16",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 1, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions266",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 2, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions28",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 2, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions32",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 3, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions352",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 3, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions356",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 3, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions526",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 5, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions556",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 5, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions562",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 5, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions566",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 5, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions58",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 5, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions636",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 6, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions652",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 6, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions6656",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9),\n  ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 3 [↑d + 1, 6, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions666",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 6, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions668",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 6, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions692",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 6, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions698",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 6, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions76",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 7, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions82",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 8, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions86",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [↑d + 1, 8, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions952",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 9, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions992",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 9, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.extensions998",
+      "kind": "theorem",
+      "statement": "∀ (d : Fin 9), ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [↑d + 1, 9, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.five",
+      "kind": "def",
+      "statement": "List ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "ProductEnumeration.lift_product",
+      "kind": "theorem",
+      "statement": "∀ {w z : List ℕ} {v p : ℕ} (bs : List (List ℕ)),\n  (∀ c ∈ bs, c ≠ []) →\n    w ≠ [] →\n      ProductEnumeration.CutProduct w v →\n        (∀ (c : List ℕ), c ≠ [] → p ∣ 10 ^ c.length * MagnanimousProduct.value z) →\n          ∃ t,\n            ProductEnumeration.CutProduct (bs.flatten ++ z ++ w) t ∧\n              (List.map MagnanimousProduct.value bs).prod * v ≤ t ∧\n                t % p = (List.map MagnanimousProduct.value bs).prod * v % p",
+      "deps": [
+        "MagnanimousProduct.value",
+        "ProductEnumeration.CutProduct",
+        "ProductEnumeration.value_append"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.mem_allProductCuts",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ} {bs : List (List ℕ)}, bs.flatten = w → (∀ b ∈ bs, b ≠ []) → bs ∈ ProductEnumeration.allProductCuts w",
+      "deps": [
+        "ProductEnumeration.allProductCuts",
+        "ProductEnumeration.prependCut"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.mem_cutValues",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ} {v : ℕ},\n  v ∈ ProductEnumeration.cutValues w ↔\n    ∃ bs, bs.flatten = w ∧ (∀ c ∈ bs, c ≠ []) ∧ (List.map MagnanimousProduct.value bs).prod = v",
+      "deps": [
+        "MagnanimousProduct.value",
+        "ProductEnumeration.allProductCuts",
+        "ProductEnumeration.allProductCuts_valid",
+        "ProductEnumeration.cutValues",
+        "ProductEnumeration.mem_allProductCuts"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.moduli",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "ProductEnumeration.moduli_prime",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, p ∈ ProductEnumeration.moduli → Nat.Prime p",
+      "deps": [
+        "ProductEnumeration.moduli"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.nat_mem_of_checked_roots",
+      "kind": "theorem",
+      "statement": "∀ {blocked terminal : List ℕ → Bool} {terms : List ℕ},\n  (∀ {w : List ℕ}, w ≠ [] → blocked w = true → ∀ (pre : List ℕ), ¬MagnanimousProduct.admissible (pre ++ w)) →\n    (∀ {w : List ℕ}, terminal w = true → MagnanimousProduct.admissible w → MagnanimousProduct.value w ∈ terms) →\n      ∀ {k : ℕ},\n        (∀ d ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9], ProductEnumeration.walk blocked terminal k [d] = true) →\n          ∀ {n : ℕ}, 0 < n → MagnanimousProduct.admissible (Nat.digits 10 n).reverse → n ∈ terms",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.no_zero",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.walk",
+        "ProductEnumeration.walk_sound"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.prependCut",
+      "kind": "def",
+      "statement": "ℕ → List (List ℕ) → List (List (List ℕ))",
+      "deps": []
+    },
+    {
+      "id": "ProductEnumeration.reject",
+      "kind": "theorem",
+      "statement": "∀ {p t : ℕ} {w : List ℕ},\n  Nat.Prime p → p ≤ t → (t + 1) % p = 0 → ProductEnumeration.CutProduct w t → ¬MagnanimousProduct.admissible w",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.CutProduct"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.split_prefix",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ},\n  Nat.Prime p →\n    ∀ (pre : List ℕ),\n      ∃ bs z,\n        bs.flatten ++ z = pre ∧\n          (∀ c ∈ bs, c ≠ []) ∧ ¬p ∣ (List.map MagnanimousProduct.value bs).prod ∧ p ∣ MagnanimousProduct.value z",
+      "deps": [
+        "MagnanimousProduct.value"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix1",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [1] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix12",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [1, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions12",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix126",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix136",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix152",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix156",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix16",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [1, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions16",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix162",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix1656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [1, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix166",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix168",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix18",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [1, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix192",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix198",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [1, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix2",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix12",
+        "ProductEnumeration.suffix22",
+        "ProductEnumeration.suffix32",
+        "ProductEnumeration.suffix42",
+        "ProductEnumeration.suffix52",
+        "ProductEnumeration.suffix62",
+        "ProductEnumeration.suffix72",
+        "ProductEnumeration.suffix82",
+        "ProductEnumeration.suffix92",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix22",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [2, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix226",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix236",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix252",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix256",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix26",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix126",
+        "ProductEnumeration.suffix226",
+        "ProductEnumeration.suffix326",
+        "ProductEnumeration.suffix426",
+        "ProductEnumeration.suffix526",
+        "ProductEnumeration.suffix626",
+        "ProductEnumeration.suffix726",
+        "ProductEnumeration.suffix826",
+        "ProductEnumeration.suffix926",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix262",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix2656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [2, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix266",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions266",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix268",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix28",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [2, 8] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions28",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix292",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix298",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [2, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix3",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [3] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix32",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [3, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions32",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix326",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix336",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix352",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions352",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix356",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions356",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix36",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix136",
+        "ProductEnumeration.suffix236",
+        "ProductEnumeration.suffix336",
+        "ProductEnumeration.suffix436",
+        "ProductEnumeration.suffix536",
+        "ProductEnumeration.suffix636",
+        "ProductEnumeration.suffix736",
+        "ProductEnumeration.suffix836",
+        "ProductEnumeration.suffix936",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix362",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix3656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [3, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix366",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix368",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix38",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [3, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix392",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix398",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [3, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix4",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [4] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix42",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [4, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix426",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix436",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix452",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix456",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix46",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [4, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix462",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix4656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [4, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix466",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix468",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix48",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [4, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix492",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix498",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [4, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix5",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [5] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix52",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix152",
+        "ProductEnumeration.suffix252",
+        "ProductEnumeration.suffix352",
+        "ProductEnumeration.suffix452",
+        "ProductEnumeration.suffix552",
+        "ProductEnumeration.suffix652",
+        "ProductEnumeration.suffix752",
+        "ProductEnumeration.suffix852",
+        "ProductEnumeration.suffix952",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix526",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions526",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix536",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix552",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix556",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions556",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix56",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix156",
+        "ProductEnumeration.suffix256",
+        "ProductEnumeration.suffix356",
+        "ProductEnumeration.suffix456",
+        "ProductEnumeration.suffix556",
+        "ProductEnumeration.suffix656",
+        "ProductEnumeration.suffix756",
+        "ProductEnumeration.suffix856",
+        "ProductEnumeration.suffix956",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix562",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions562",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix5656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [5, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix566",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions566",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix568",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix58",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [5, 8] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions58",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix592",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix598",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [5, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix6",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix16",
+        "ProductEnumeration.suffix26",
+        "ProductEnumeration.suffix36",
+        "ProductEnumeration.suffix46",
+        "ProductEnumeration.suffix56",
+        "ProductEnumeration.suffix66",
+        "ProductEnumeration.suffix76",
+        "ProductEnumeration.suffix86",
+        "ProductEnumeration.suffix96",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix62",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix162",
+        "ProductEnumeration.suffix262",
+        "ProductEnumeration.suffix362",
+        "ProductEnumeration.suffix462",
+        "ProductEnumeration.suffix562",
+        "ProductEnumeration.suffix662",
+        "ProductEnumeration.suffix762",
+        "ProductEnumeration.suffix862",
+        "ProductEnumeration.suffix962",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix626",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix636",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions636",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix652",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions652",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix1656",
+        "ProductEnumeration.suffix2656",
+        "ProductEnumeration.suffix3656",
+        "ProductEnumeration.suffix4656",
+        "ProductEnumeration.suffix5656",
+        "ProductEnumeration.suffix6656",
+        "ProductEnumeration.suffix7656",
+        "ProductEnumeration.suffix8656",
+        "ProductEnumeration.suffix9656",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix66",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix166",
+        "ProductEnumeration.suffix266",
+        "ProductEnumeration.suffix366",
+        "ProductEnumeration.suffix466",
+        "ProductEnumeration.suffix566",
+        "ProductEnumeration.suffix666",
+        "ProductEnumeration.suffix766",
+        "ProductEnumeration.suffix866",
+        "ProductEnumeration.suffix966",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix662",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix6656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [6, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions6656",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix666",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions666",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix668",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions668",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix68",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix168",
+        "ProductEnumeration.suffix268",
+        "ProductEnumeration.suffix368",
+        "ProductEnumeration.suffix468",
+        "ProductEnumeration.suffix568",
+        "ProductEnumeration.suffix668",
+        "ProductEnumeration.suffix768",
+        "ProductEnumeration.suffix868",
+        "ProductEnumeration.suffix968",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix692",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions692",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix698",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [6, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions698",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix7",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [7] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix72",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [7, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix726",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix736",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix752",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix756",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix76",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [7, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions76",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix762",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix7656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [7, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix766",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix768",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix78",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [7, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix792",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix798",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [7, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix8",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix18",
+        "ProductEnumeration.suffix28",
+        "ProductEnumeration.suffix38",
+        "ProductEnumeration.suffix48",
+        "ProductEnumeration.suffix58",
+        "ProductEnumeration.suffix68",
+        "ProductEnumeration.suffix78",
+        "ProductEnumeration.suffix88",
+        "ProductEnumeration.suffix98",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix82",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [8, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions82",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix826",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix836",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix852",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix856",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix86",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [8, 6] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions86",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix862",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix8656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [8, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix866",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix868",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix88",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [8, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix892",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix898",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [8, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix9",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 7 [9] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix92",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [9, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix192",
+        "ProductEnumeration.suffix292",
+        "ProductEnumeration.suffix392",
+        "ProductEnumeration.suffix492",
+        "ProductEnumeration.suffix592",
+        "ProductEnumeration.suffix692",
+        "ProductEnumeration.suffix792",
+        "ProductEnumeration.suffix892",
+        "ProductEnumeration.suffix992",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix926",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 2, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix936",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 3, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix952",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 5, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions952",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix956",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix96",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [9, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix962",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 6, 2] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix9656",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 4 [9, 6, 5, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix966",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 6, 6] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix968",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 6, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix98",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 6 [9, 8] = true",
+      "deps": [
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.suffix198",
+        "ProductEnumeration.suffix298",
+        "ProductEnumeration.suffix398",
+        "ProductEnumeration.suffix498",
+        "ProductEnumeration.suffix598",
+        "ProductEnumeration.suffix698",
+        "ProductEnumeration.suffix798",
+        "ProductEnumeration.suffix898",
+        "ProductEnumeration.suffix998",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix992",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 9, 2] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions992",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.suffix998",
+      "kind": "theorem",
+      "statement": "ProductEnumeration.walk ProductEnumeration.blocked ProductEnumeration.terminal 5 [9, 9, 8] = true",
+      "deps": [
+        "ProductEnumeration.allExtensions",
+        "ProductEnumeration.blocked",
+        "ProductEnumeration.extensions998",
+        "ProductEnumeration.terminal",
+        "ProductEnumeration.walk"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.termList",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "ProductEnumeration.terminal",
+      "kind": "def",
+      "statement": "List ℕ → Bool",
+      "deps": [
+        "MagnanimousProduct.value",
+        "ProductEnumeration.compositeWitness",
+        "ProductEnumeration.cutValues",
+        "ProductEnumeration.termList"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.terminal_sound",
+      "kind": "theorem",
+      "statement": "∀ {w : List ℕ},\n  ProductEnumeration.terminal w = true →\n    MagnanimousProduct.admissible w → MagnanimousProduct.value w ∈ ProductEnumeration.termList",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.compositeWitness",
+        "ProductEnumeration.cutValues",
+        "ProductEnumeration.divisors",
+        "ProductEnumeration.mem_cutValues",
+        "ProductEnumeration.termList",
+        "ProductEnumeration.terminal"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.terms_pass",
+      "kind": "theorem",
+      "statement": "(ProductEnumeration.termList.all fun n =>\n    decide (0 < n) &&\n      (ProductEnumeration.cutValues (Nat.digits 10 n).reverse).all fun v => decide (Nat.Prime (v + 1))) =\n  true",
+      "deps": [
+        "ProductEnumeration.cutValues",
+        "ProductEnumeration.termList"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.value_append",
+      "kind": "theorem",
+      "statement": "∀ (a b : List ℕ),\n  MagnanimousProduct.value (a ++ b) = MagnanimousProduct.value b + 10 ^ b.length * MagnanimousProduct.value a",
+      "deps": [
+        "MagnanimousProduct.value"
+      ]
+    },
+    {
+      "id": "ProductEnumeration.walk",
+      "kind": "def",
+      "statement": "(List ℕ → Bool) → (List ℕ → Bool) → ℕ → List ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "ProductEnumeration.walk_sound",
+      "kind": "theorem",
+      "statement": "∀ {blocked terminal : List ℕ → Bool} {terms : List ℕ},\n  (∀ {w : List ℕ}, w ≠ [] → blocked w = true → ∀ (pre : List ℕ), ¬MagnanimousProduct.admissible (pre ++ w)) →\n    (∀ {w : List ℕ}, terminal w = true → MagnanimousProduct.admissible w → MagnanimousProduct.value w ∈ terms) →\n      ∀ (pre : List ℕ),\n        (∀ d ∈ pre, d ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9]) →\n          ∀ (k : ℕ) (w : List ℕ),\n            w ≠ [] →\n              MagnanimousProduct.admissible (pre ++ w) →\n                ProductEnumeration.walk blocked terminal k w = true → MagnanimousProduct.value (pre ++ w) ∈ terms",
+      "deps": [
+        "MagnanimousProduct.admissible",
+        "MagnanimousProduct.value",
+        "ProductEnumeration.walk"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddZeroClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_eq_true_iff",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.decide_and",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true_iff",
+    "Bool.true",
+    "Bool.true_and",
+    "CommMagma.toMul",
+    "CommSemigroup.toCommMagma",
+    "CommSemigroup.toSemigroup",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Distrib.leftDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.fintype",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.finite_toSet",
+    "Finset.instSetLike",
+    "Fintype.complete",
+    "Fintype.elems",
+    "Function.comp",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.all",
+    "List.all_eq_true",
+    "List.any",
+    "List.any_eq_true",
+    "List.append",
+    "List.append_assoc",
+    "List.append_eq_nil_iff",
+    "List.append_eq_nil_iff._simp_1",
+    "List.append_nil",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.cons.noConfusion",
+    "List.cons_ne_nil",
+    "List.cons_ne_self._simp_1",
+    "List.contains",
+    "List.contains_eq_mem",
+    "List.ctorIdx",
+    "List.finRange",
+    "List.flatMap",
+    "List.flatten",
+    "List.flatten_append",
+    "List.instAppend",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instMembership",
+    "List.length",
+    "List.length_reverse",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_id_fun'",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_append",
+    "List.mem_append._simp_1",
+    "List.mem_append_left",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_flatMap",
+    "List.mem_map",
+    "List.mem_map._simp_1",
+    "List.mem_range",
+    "List.mem_reverse",
+    "List.mem_reverse._simp_1",
+    "List.mem_singleton",
+    "List.mem_toFinset",
+    "List.ne_cons_self._simp_1",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.prod",
+    "List.prod_append",
+    "List.prod_eq_zero",
+    "List.prod_singleton",
+    "List.range",
+    "List.rec",
+    "List.reverse",
+    "List.reverseRecOn",
+    "List.reverse_append",
+    "List.reverse_cons",
+    "List.reverse_reverse",
+    "List.toFinset",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.ModEq",
+    "Nat.ModEq.add_right",
+    "Nat.ModEq.mul_right",
+    "Nat.ModEq.symm",
+    "Nat.ModEq.trans",
+    "Nat.Prime",
+    "Nat.Prime.dvd_mul",
+    "Nat.Prime.eq_one_or_self_of_dvd",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.not_dvd_one",
+    "Nat.Prime.pos",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul_mod_self_left",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.digits",
+    "Nat.digits_lt_base",
+    "Nat.digits_ne_nil_iff_ne_zero",
+    "Nat.digits_of_two_le_of_pos",
+    "Nat.dvd_add_iff_left",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.dvd_one._simp_1",
+    "Nat.dvd_prime",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHMul",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDistrib",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instLawfulBEq",
+    "Nat.instLawfulIdentityHMulOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemigroupWithZero",
+    "Nat.instSemiring",
+    "Nat.instSuccAddOrder",
+    "Nat.le_mul_of_pos_left",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_add_mod",
+    "Nat.mod_lt",
+    "Nat.mod_modEq",
+    "Nat.mul_le_mul_left",
+    "Nat.mul_le_mul_right",
+    "Nat.not_prime_one",
+    "Nat.ofDigits",
+    "Nat.ofDigits_append",
+    "Nat.ofDigits_digits",
+    "Nat.ofDigits_singleton",
+    "Nat.pos_of_ne_zero",
+    "Nat.rawCast",
+    "Nat.succ",
+    "Nat.succ_ne_self._simp_1",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a089696.allProductsPrime",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "SemigroupWithZero.toMulZeroClass",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Finite",
+    "Set.Finite.subset",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "Std.LawfulIdentity.toLawfulRightIdentity",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "and_false",
+    "and_imp._simp_1",
+    "and_self",
+    "beq_iff_eq._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "decide_eq_true_eq",
+    "dite",
+    "dvd_add",
+    "dvd_mul_of_dvd_left",
+    "dvd_mul_of_dvd_right",
+    "dvd_zero",
+    "dvd_zero._simp_1",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "forall_apply_eq_imp_iff₂._simp_1",
+    "forall_congr",
+    "forall_eq_or_imp._simp_1",
+    "forall_exists_index._simp_1",
+    "funext",
+    "id",
+    "if_false",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "noConfusion_of_Nat",
+    "not_and._simp_1",
+    "not_false_eq_true",
+    "not_or",
+    "not_or._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_succ",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "true_or",
+    "zero_add"
+  ]
+}
