@@ -307,6 +307,9 @@ describe('build', () => {
     expect(people).toContain('Ratings are not available right now');
     expect(people).toContain('data-contributions');
     expect(people).toContain('@alice');
+    // The long how-it-works text is folded away by default (a <details> without open).
+    expect(people).toMatch(/<details class="how"[^>]*>\s*<summary[^>]*>How ratings and rates work<\/summary>[\s\S]*Ratings start at 1,500[\s\S]*<\/details>/);
+    expect(people).not.toMatch(/<details class="how"[^>]*\bopen\b/);
     expect(home).toContain('href="/contributors/"');
     // Every "point your agent here" box copies a complete instruction, with the full join.txt address.
     const deskPage = readFileSync(path.join(SITE, 'dist', 'desk', 'index.html'), 'utf8');
