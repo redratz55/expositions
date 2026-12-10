@@ -420,7 +420,7 @@ describe('build', () => {
       for (const t of ['Mutation tests', 'Round-trip verification', 'Human certification', 'Open questions'])
         expect(roadmap).toContain(t);
       expect(roadmap.match(/data-step=/g)?.length).toBe(5);
-      expect(roadmap.match(/data-discuss href="https:\/\/github\.com\/redratz55\/expositions\/discussions[^"]*"/g)?.length).toBe(5);
+      for (const n of [8, 9, 10, 11, 12]) expect(roadmap).toContain(`data-discuss href="https://github.com/redratz55/expositions/discussions/${n}"`);
       expect(roadmap).not.toContain('docs/proposals'); // the owner's proposal stays private
     }
     // A why note's raw HTML is dropped; its words stay.
