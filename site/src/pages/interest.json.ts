@@ -1,6 +1,6 @@
 // Every proof's interest score with its parts and raw tangle signals, most worth explaining first. Built once, served
-// as a static file: tools/dev/rank.mjs reads it to help pick Featured proofs, and the raw signals let the tangle
-// weights be checked later (docs/superpowers/specs/2026-12-10-proof-value-scoring-design.md, Known gaps 4).
+// as a static file, so the ranking can be inspected; the raw signals let the tangle weights be checked later
+// (docs/superpowers/specs/2026-12-10-proof-value-scoring-design.md, Known gaps 4).
 import type { APIRoute } from 'astro';
 import { proofs } from '../lib/data';
 

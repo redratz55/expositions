@@ -29,14 +29,6 @@ export const Attention = z.object({
 });
 export type Attention = z.infer<typeof Attention>;
 
-/** Most entries content/featured.json may list. */
-export const MAX_FEATURED = 20;
-/** content/featured.json: the owner's picks, in display order. */
-export const Featured = z.object({
-  featured: z.array(z.object({ id: z.string().min(1).max(200), note: z.string().min(1).max(280).optional() })).max(MAX_FEATURED),
-});
-export type Featured = z.infer<typeof Featured>;
-
 /** Tactics that settle goals by computation. A proof made mostly of these has little idea to explain. */
 export const COMPUTE_TACTICS = ['decide', 'native_decide', 'norm_num', 'omega', 'interval_cases', 'fin_cases', 'simp_arith'] as const;
 /** "Mostly computation" label threshold. */

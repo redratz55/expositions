@@ -1,11 +1,13 @@
 ---
-// Find a proof, after LeftToSolve's home page: overall progress, four "where to start" cards, then the full list
+// Find a proof, after LeftToSolve's home page: overall progress, four "where to start" cards (the first ranks by
+// how worth explaining a proof is), then the full list
 // (status tabs with counts, search, Source / Field / Sort) shown 20 at a time, and a by-source panel. Rows are
 // rendered here; Browse.ts filters them in the page and adds the live "agents now" counts from the desk.
 // Without JavaScript every row shows and the list controls stay hidden.
 import { browseStatus, stepsProgress, type BrowseStatus, type ProofView } from '../lib/content';
 import { DESK_URL } from '../lib/data';
 import { closestEmptyText } from '../lib/home';
+import { mostWorthExplaining } from '../lib/interest';
 
 interface Props { proofs: ProofView[] }
 const { proofs } = Astro.props;
@@ -64,8 +66,10 @@ const closest = rows
   .slice(0, TOP);
 const fmt = (n: number) => n.toLocaleString('en-US');
 const lines = (r: Row) => `${fmt(r.p.label.leanLines!)} lines`;
+const rowOf = new Map(rows.map((r) => [r.p.id, r]));
+const worth = mostWorthExplaining(proofs, TOP).map((p) => rowOf.get(p.id)!);
 const CARDS: { key: string; title: string; hint: string; items: Row[]; value: (r: Row) => string; empty: string }[] = [
-  { key: 'shortest', title: 'Shortest Lean', hint: 'Quickest to read through', items: byLines.slice(0, TOP), value: lines, empty: 'No Lean proofs yet.' },
+  { key: 'worth', title: 'Most worth explaining', hint: 'Well known, hard to follow, or asked for', items: worth, value: (r) => `${r.p.interest.score} / 100`, empty: 'No proofs yet.' },
   { key: 'longest', title: 'Longest Lean', hint: 'The biggest proofs to explain', items: [...byLines].reverse().slice(0, TOP), value: lines, empty: 'No Lean proofs yet.' },
   { key: 'closest', title: 'Closest to completion', hint: 'Most of their steps explained', items: closest, value: (r) => `${r.progress!.done}/${r.progress!.total} steps`, empty: closestEmptyText({ done, needsStructure: count('needs-structure') }) },
 ];

@@ -7,6 +7,9 @@ Status: **design 2026-12-10; scoring core implemented** in `packages/schema/src/
 Supersedes the **Score** section of `docs/superpowers/specs/2026-12-09-interest-ranking-design.md`. Everything else
 in that spec (signals from LeftToSolve, Featured, the want button, where it shows) still stands.
 
+> **Changed 2026-12-10 (owner):** no Featured list. The home page's "Shortest Lean" card is replaced by a
+> "Most worth explaining" card: the top 5 proofs by this score.
+
 ## Why change the score
 
 1. **It could exceed 100.** `fame + 20` topped out at 120.

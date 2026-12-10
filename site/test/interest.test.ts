@@ -1,9 +1,7 @@
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadProofs, type ProofView } from '../src/lib/content';
-import { loadFeatured, rankWhy } from '../src/lib/interest';
+import { mostWorthExplaining, rankWhy } from '../src/lib/interest';
 
 const FIXTURE = path.join(__dirname, 'fixtures', 'content');
 const mergedAt = async () => 0;
@@ -51,31 +49,13 @@ describe('rankWhy', () => {
   });
 });
 
-describe('loadFeatured', () => {
-  const proof = (id: string, withdrawn = false) =>
-    ({ id, source: { id, ...(withdrawn ? { withdrawn: { reason: 'x', date: '2026-12-01' } } : {}) } }) as unknown as ProofView;
-  const dirWith = (json: unknown) => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'featured-'));
-    writeFileSync(path.join(dir, 'featured.json'), typeof json === 'string' ? json : JSON.stringify(json));
-    return dir;
-  };
+describe('mostWorthExplaining', () => {
+  const proof = (id: string, score: number, reviewed = '2026-12-01', withdrawn = false) =>
+    ({ id, interest: { score }, source: { id, verdict: { reviewed }, ...(withdrawn ? { withdrawn: { reason: 'x', date: reviewed } } : {}) } }) as unknown as ProofView;
 
-  it('follows file order and keeps notes', () => {
-    const dir = dirWith({ featured: [{ id: 'b', note: 'Read this one.' }, { id: 'a' }] });
-    expect(loadFeatured(dir, [proof('a'), proof('b')]).map((f) => [f.proof.id, f.note])).toEqual([['b', 'Read this one.'], ['a', undefined]]);
-  });
-  it('skips unknown and withdrawn featured ids', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const dir = dirWith({ featured: [{ id: 'gone' }, { id: 'w' }, { id: 'a' }] });
-    expect(loadFeatured(dir, [proof('a'), proof('w', true)]).map((f) => f.proof.id)).toEqual(['a']);
-    expect(warn).toHaveBeenCalledTimes(2);
-  });
-  it('is empty without a file, and warns on a malformed one', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    expect(loadFeatured(mkdtempSync(path.join(tmpdir(), 'featured-')), [proof('a')])).toEqual([]);
-    expect(warn).not.toHaveBeenCalled();
-    expect(loadFeatured(dirWith('{ nope'), [proof('a')])).toEqual([]);
-    expect(loadFeatured(dirWith({ featured: Array.from({ length: 21 }, (_, i) => ({ id: `p${i}` })) }), [proof('a')])).toEqual([]);
-    expect(warn).toHaveBeenCalledTimes(2);
+  it('takes the highest scores, newest first on ties, and skips withdrawn proofs', () => {
+    const list = [proof('a', 30), proof('b', 50), proof('c', 40, '2026-11-01'), proof('d', 40, '2026-12-05'), proof('w', 99, '2026-12-01', true)];
+    expect(mostWorthExplaining(list, 3).map((p) => p.id)).toEqual(['b', 'd', 'c']);
+    expect(mostWorthExplaining(list, 10)).toHaveLength(4);
   });
 });

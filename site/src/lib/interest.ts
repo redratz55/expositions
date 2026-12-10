@@ -1,11 +1,9 @@
 /**
- * Which proofs are most worth explaining: the "Why it ranks here" line and the owner's Featured list.
+ * Which proofs are most worth explaining: the "Why it ranks here" line and the home page's top five.
  * The score itself is in @expositions/schema (proof-value.ts); content.ts computes it for every proof.
  * Specs: docs/superpowers/specs/2026-12-09-interest-ranking-design.md, 2026-12-10-proof-value-scoring-design.md.
  */
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-import { type Attention, Featured, MOSTLY_COMPUTATION } from '@expositions/schema';
+import { type Attention, MOSTLY_COMPUTATION } from '@expositions/schema';
 import type { ProofView } from './content';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -43,31 +41,10 @@ export function rankWhy(attention: Attention | undefined, computeShare: number |
   return bits.join(' · ');
 }
 
-/**
- * content/featured.json: the owner's picks, in file order. Unknown and withdrawn ids are skipped with a warning;
- * a missing file means no Featured section, a malformed one is warned about and ignored.
- */
-export function loadFeatured(contentDir: string, proofs: ProofView[]): { proof: ProofView; note?: string }[] {
-  const file = path.join(contentDir, 'featured.json');
-  if (!existsSync(file)) return [];
-  let parsed;
-  try {
-    parsed = Featured.safeParse(JSON.parse(readFileSync(file, 'utf8')));
-  } catch (e) {
-    console.warn(`featured: content/featured.json is not valid JSON (${(e as Error).message}); no Featured section`);
-    return [];
-  }
-  if (!parsed.success) {
-    console.warn(`featured: content/featured.json is malformed (${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}); no Featured section`);
-    return [];
-  }
-  const byId = new Map(proofs.map((p) => [p.id, p]));
-  const out: { proof: ProofView; note?: string }[] = [];
-  for (const f of parsed.data.featured) {
-    const p = byId.get(f.id);
-    if (!p) console.warn(`featured: ${f.id} is not a proof on the site; skipped`);
-    else if (p.source.withdrawn) console.warn(`featured: ${f.id} is withdrawn; skipped`);
-    else out.push({ proof: p, ...(f.note ? { note: f.note } : {}) });
-  }
-  return out;
+/** The n open proofs most worth explaining: highest score first, then newest, then by id. */
+export function mostWorthExplaining(proofs: ProofView[], n: number): ProofView[] {
+  return proofs
+    .filter((p) => !p.source.withdrawn)
+    .sort((a, b) => b.interest.score - a.interest.score || b.source.verdict.reviewed.localeCompare(a.source.verdict.reviewed) || a.id.localeCompare(b.id))
+    .slice(0, n);
 }

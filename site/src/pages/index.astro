@@ -3,23 +3,13 @@ import CommandBox from '../components/CommandBox.astro';
 import Base from '../layouts/Base.astro';
 import Stats from '../components/Stats.astro';
 import Browse from '../components/Browse.astro';
-import { CONTENT_DIR, proofs } from '../lib/data';
-import { browseStatus, type BrowseStatus } from '../lib/content';
-import { loadFeatured } from '../lib/interest';
+import { proofs } from '../lib/data';
+import { browseStatus } from '../lib/content';
 const all = await proofs();
 const live = all.filter((p) => !p.source.withdrawn);
 const withdrawn = all.filter((p) => p.source.withdrawn);
 const explained = live.filter((p) => browseStatus(p) === 'explained').length;
 const checked = live.filter((p) => browseStatus(p) === 'verified').length;
-// The owner's picks (content/featured.json); the section is hidden while the list is empty.
-const featured = loadFeatured(CONTENT_DIR, all);
-const STATUS: Record<BrowseStatus, string> = {
-  waiting: 'Waiting for extraction',
-  'needs-structure': 'Needs a structure',
-  'being-explained': 'Being explained',
-  explained: 'Explained by AI',
-  verified: 'Checked by a person',
-};
 ---
 <Base title="Expositions · readable explanations of new Lean proofs" section="home">
   <section class="wrap" style="padding-top:56px;padding-bottom:40px;border-bottom:1px solid var(--rule)">
@@ -33,22 +23,6 @@ const STATUS: Record<BrowseStatus, string> = {
     </p>
     <div style="margin-top:32px"><Stats proofs={live.length} explained={explained} checked={checked} /></div>
   </section>
-
-  {featured.length > 0 && (
-    <section id="featured" class="wrap" style="padding-top:36px">
-      <h2 class="eyebrow">Featured</h2>
-      <ol class="featured">
-        {featured.map(({ proof: p, note }) => (
-          <li>
-            <a href={`/proofs/${p.id}/`} class="featured-title">{p.label.title}</a>
-            {p.label.excerpt && <p class="featured-excerpt">{p.label.excerpt}</p>}
-            <p class="featured-why ui">{(note ?? p.interest.why).split('LeftToSolve').map((t, i) => (i === 0 ? t : <><a href="https://lefttosolve.com">LeftToSolve</a>{t}</>))}</p>
-            <p class="featured-meta ui"><span class={`tag tag-${browseStatus(p)}`}>{STATUS[browseStatus(p)]}</span> <span class="tag">{p.label.source}</span></p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )}
 
   <section id="proofs" class="wrap" style="padding-top:36px">
     <h2 class="eyebrow">Find a proof</h2>
@@ -74,16 +48,3 @@ const STATUS: Record<BrowseStatus, string> = {
     </div>
   </section>
 </Base>
-
-<style>
-  .featured { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  .featured li { padding: 16px 18px; border-top: 2px solid var(--ink); }
-  .featured-title { font-family: var(--font-display); font-size: 21px; line-height: 1.25; color: inherit; }
-  .featured-excerpt { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
-  .featured-why { margin: 10px 0 0; font-size: 13px; }
-  .featured-meta { margin: 10px 0 0; font-size: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { padding: 3px 8px; background: var(--chip); color: #2E3242; white-space: nowrap; }
-  .tag-explained, .tag-verified { background: var(--success-tint); color: var(--success); }
-  .tag-being-explained, .tag-needs-structure { background: var(--accent-tint); color: var(--accent); }
-  .tag-waiting { background: transparent; border: 1px solid var(--rule); color: var(--muted); }
-</style>

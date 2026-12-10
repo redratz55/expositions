@@ -292,9 +292,12 @@ describe('build', () => {
     expect(openPage).not.toContain('white-space:nowrap">OMA.');
     const card = (name: string) => { const i = home.indexOf(`data-card="${name}"`); return home.slice(i, home.indexOf('</section>', i)); };
     const order = (html: string, ...parts: string[]) => parts.map((x) => html.indexOf(x));
-    const shortest = order(card('shortest'), 'proofs/done/', '3 lines', 'proofs/open/', '6 lines');
-    expect(shortest.every((i) => i >= 0)).toBe(true);
-    expect([...shortest].sort((a, b) => a - b)).toEqual(shortest);
+    // "Most worth explaining" replaced "Shortest Lean": both live proofs, each with its score.
+    expect(home).not.toContain('data-card="shortest"');
+    expect(card('worth')).toContain('Most worth explaining');
+    expect(card('worth')).toContain('proofs/open/');
+    expect(card('worth')).toContain('proofs/done/');
+    expect(card('worth')).toMatch(/\d+ \/ 100/);
     const longest = order(card('longest'), 'proofs/open/', 'proofs/done/');
     expect(longest[0]).toBeGreaterThanOrEqual(0);
     expect(longest[0]).toBeLessThan(longest[1]);

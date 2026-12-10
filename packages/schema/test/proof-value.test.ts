@@ -10,7 +10,6 @@ import {
   tangleScores,
   type TangleRaw,
   Attention,
-  Featured,
 } from '../src/proof-value';
 import { SourceRecord } from '../src/index';
 
@@ -153,16 +152,11 @@ describe('interestScore', () => {
   });
 });
 
-describe('Attention and Featured', () => {
+describe('Attention', () => {
   it('rejects fame above 100 or not a whole number', () => {
     expect(Attention.safeParse({ fame: 101 }).success).toBe(false);
     expect(Attention.safeParse({ fame: 40.5 }).success).toBe(false);
     expect(Attention.safeParse({ fame: 66, mo: { score: 40, views: 900, answers: 0, asked: '2019-12-24' } }).success).toBe(true);
-  });
-  it('caps featured at 20 entries and notes at 280 characters', () => {
-    expect(Featured.safeParse({ featured: Array.from({ length: 21 }, (_, i) => ({ id: `p${i}` })) }).success).toBe(false);
-    expect(Featured.safeParse({ featured: [{ id: 'a', note: 'x'.repeat(281) }] }).success).toBe(false);
-    expect(Featured.safeParse({ featured: [{ id: 'a', note: 'Why it is worth reading.' }, { id: 'b' }] }).success).toBe(true);
   });
   it('accepts a source record with attention', () => {
     const rec = {

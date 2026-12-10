@@ -10,6 +10,10 @@ Featured list and a "Most worth explaining" sort, and readers can press "Want th
 `docs/superpowers/plans/2026-12-09-interest-ranking.md`. This plan is that plan's Tasks 1–5 with the amendments
 applied; Task 6 (the owner's first Featured picks) stays the owner's.
 
+> **Changed 2026-12-10 (owner):** the Featured list was dropped (no `content/featured.json`, `Featured` schema,
+> `loadFeatured` or `tools/dev/rank.mjs`). Instead the home page's "Shortest Lean" card became "Most worth
+> explaining", the top 5 by score (`mostWorthExplaining` in `site/src/lib/interest.ts`).
+
 ## Global constraints
 
 - Ranking changes order only. Never hide or drop a proof.
