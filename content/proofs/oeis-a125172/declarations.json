@@ -1,0 +1,1014 @@
+{
+  "proofId": "oeis-a125172",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.P125172.GROW",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (P : ℕ → Prop),\n  (OMA.P125172.S (n + 1) fun j => P j ∧ 2 ≤ j).ncard =\n    (OMA.P125172.S n fun j => P j ∧ 2 ≤ j).ncard + (OMA.P125172.S n fun j => P (j + 1) ∧ 1 ≤ j).ncard",
+      "deps": [
+        "OMA.P125172.ND_nest_add",
+        "OMA.P125172.RET_decomp",
+        "OMA.P125172.S",
+        "OMA.P125172.S_fin",
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_ne_nil",
+        "OMA.P125172.VA_nest_eq_nil",
+        "OMA.P125172.VA_zero",
+        "OMA.P125172.cap",
+        "OMA.P125172.decomp",
+        "OMA.P125172.grow",
+        "OMA.P125172.ins_na",
+        "OMA.P125172.out_na",
+        "OMA.P125172.returns_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ND_iff",
+      "kind": "theorem",
+      "statement": "∀ (p : DyckWord), OMA.S_oeis_a125172.IsNondecreasing p ↔ List.Pairwise (fun x1 x2 => x1 ≤ x2) (OMA.P125172.VA p)",
+      "deps": [
+        "OMA.P125172.VA"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ND_nest",
+      "kind": "theorem",
+      "statement": "∀ (q : DyckWord), OMA.S_oeis_a125172.IsNondecreasing q.nest ↔ OMA.S_oeis_a125172.IsNondecreasing q",
+      "deps": [
+        "OMA.P125172.ND_iff",
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_nest"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ND_nest_add",
+      "kind": "theorem",
+      "statement": "∀ (q r : DyckWord),\n  r ≠ 0 →\n    (OMA.S_oeis_a125172.IsNondecreasing (q.nest + r) ↔ OMA.P125172.VA q = [] ∧ OMA.S_oeis_a125172.IsNondecreasing r)",
+      "deps": [
+        "OMA.P125172.ND_iff",
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_decomp",
+        "OMA.P125172.VA_nonneg"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ND_of_VA_nil",
+      "kind": "theorem",
+      "statement": "∀ (p : DyckWord), OMA.P125172.VA p = [] → OMA.S_oeis_a125172.IsNondecreasing p",
+      "deps": [
+        "OMA.P125172.ND_iff",
+        "OMA.P125172.VA"
+      ]
+    },
+    {
+      "id": "OMA.P125172.NEST",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (OMA.P125172.S (n + 1) fun j => j = 1).ncard = (OMA.P125172.S n fun x => True).ncard",
+      "deps": [
+        "OMA.P125172.ND_nest",
+        "OMA.P125172.RET_decomp",
+        "OMA.P125172.S",
+        "OMA.P125172.returns_pos",
+        "OMA.P125172.returns_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.RET_decomp",
+      "kind": "theorem",
+      "statement": "∀ (q r : DyckWord), OMA.S_oeis_a125172.returns (q.nest + r) = OMA.S_oeis_a125172.returns r + 1",
+      "deps": [
+        "OMA.P125172.ht",
+        "OMA.P125172.ht_dyck",
+        "OMA.P125172.rt_U",
+        "OMA.P125172.rt_append_D",
+        "OMA.P125172.rt_pos",
+        "OMA.P125172.toList_nest_add"
+      ]
+    },
+    {
+      "id": "OMA.P125172.S",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → Prop) → Set DyckWord",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.SPLIT",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (OMA.P125172.S (n + 1) fun x => True).ncard =\n    (OMA.P125172.S (n + 1) fun j => j = 1).ncard + (OMA.P125172.S (n + 1) fun j => True ∧ 2 ≤ j).ncard",
+      "deps": [
+        "OMA.P125172.S",
+        "OMA.P125172.S_fin",
+        "OMA.P125172.returns_pos"
+      ]
+    },
+    {
+      "id": "OMA.P125172.S_congr",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (P Q : ℕ → Prop), (∀ (j : ℕ), P j ↔ Q j) → OMA.P125172.S n P = OMA.P125172.S n Q",
+      "deps": [
+        "OMA.P125172.S"
+      ]
+    },
+    {
+      "id": "OMA.P125172.S_fin",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (P : ℕ → Prop), (OMA.P125172.S n P).Finite",
+      "deps": [
+        "OMA.P125172.S",
+        "OMA.P125172.fin_sl"
+      ]
+    },
+    {
+      "id": "OMA.P125172.S_pos_true",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), (OMA.P125172.S (n + 1) fun j => True ∧ 1 ≤ j) = OMA.P125172.S (n + 1) fun x => True",
+      "deps": [
+        "OMA.P125172.S",
+        "OMA.P125172.returns_pos"
+      ]
+    },
+    {
+      "id": "OMA.P125172.S_zero_empty",
+      "kind": "theorem",
+      "statement": "∀ (P : ℕ → Prop), ¬P 0 → (OMA.P125172.S 0 P).ncard = 0",
+      "deps": [
+        "OMA.P125172.S",
+        "OMA.P125172.eq_zero_of_semilength",
+        "OMA.P125172.returns_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.S_zero_true",
+      "kind": "theorem",
+      "statement": "(OMA.P125172.S 0 fun x => True).ncard = 1",
+      "deps": [
+        "OMA.P125172.ND_of_VA_nil",
+        "OMA.P125172.S",
+        "OMA.P125172.VA_zero",
+        "OMA.P125172.eq_zero_of_semilength"
+      ]
+    },
+    {
+      "id": "OMA.P125172.T_one",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a125172.T (n + 1) 1 = Nat.fib (2 * (n + 1))",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.T_rec",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), 2 ≤ k → OMA.S_oeis_a125172.T (n + 1) k = OMA.S_oeis_a125172.T n (k - 1) + OMA.S_oeis_a125172.T n k",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.T_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a125172.T (n + 1) 2 + 1 = Nat.fib (2 * n + 1)",
+      "deps": [
+        "OMA.P125172.T_one",
+        "OMA.P125172.T_rec",
+        "OMA.P125172.T_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.T_zero",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a125172.T 0 k = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.VA",
+      "kind": "def",
+      "statement": "DyckWord → List ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.VA_decomp",
+      "kind": "theorem",
+      "statement": "∀ (q r : DyckWord),\n  OMA.P125172.VA (q.nest + r) =\n    List.map (fun x => x + 1) (OMA.P125172.VA q) ++ ((if r = 0 then [] else [0]) ++ OMA.P125172.VA r)",
+      "deps": [
+        "OMA.P125172.VA",
+        "OMA.P125172.ht",
+        "OMA.P125172.ht_dyck",
+        "OMA.P125172.toList_nest_add",
+        "OMA.P125172.va_U",
+        "OMA.P125172.va_append_D",
+        "OMA.P125172.va_nil",
+        "OMA.P125172.va_shift"
+      ]
+    },
+    {
+      "id": "OMA.P125172.VA_ne_nil",
+      "kind": "theorem",
+      "statement": "∀ (q r : DyckWord), r ≠ 0 → OMA.P125172.VA (q.nest + r) ≠ []",
+      "deps": [
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_decomp"
+      ]
+    },
+    {
+      "id": "OMA.P125172.VA_nest",
+      "kind": "theorem",
+      "statement": "∀ (q : DyckWord), OMA.P125172.VA q.nest = List.map (fun x => x + 1) (OMA.P125172.VA q)",
+      "deps": [
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_decomp",
+        "OMA.P125172.VA_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.VA_nest_eq_nil",
+      "kind": "theorem",
+      "statement": "∀ (q : DyckWord), OMA.P125172.VA q.nest = [] ↔ OMA.P125172.VA q = []",
+      "deps": [
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_nest"
+      ]
+    },
+    {
+      "id": "OMA.P125172.VA_nonneg",
+      "kind": "theorem",
+      "statement": "∀ (p : DyckWord), ∀ x ∈ OMA.P125172.VA p, 0 ≤ x",
+      "deps": [
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_nonneg_aux"
+      ]
+    },
+    {
+      "id": "OMA.P125172.VA_nonneg_aux",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : DyckWord), p.semilength < n → ∀ x ∈ OMA.P125172.VA p, 0 ≤ x",
+      "deps": [
+        "OMA.P125172.VA",
+        "OMA.P125172.VA_decomp",
+        "OMA.P125172.VA_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.VA_zero",
+      "kind": "theorem",
+      "statement": "OMA.P125172.VA 0 = []",
+      "deps": [
+        "OMA.P125172.VA",
+        "OMA.P125172.va_nil"
+      ]
+    },
+    {
+      "id": "OMA.P125172.a",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.P125172.S"
+      ]
+    },
+    {
+      "id": "OMA.P125172.a_one",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.P125172.a (n + 1) 1 = OMA.P125172.tot n",
+      "deps": [
+        "OMA.P125172.NEST",
+        "OMA.P125172.a",
+        "OMA.P125172.tot"
+      ]
+    },
+    {
+      "id": "OMA.P125172.a_pascal",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), OMA.P125172.a (n + 1) (k + 2) = OMA.P125172.a n (k + 2) + OMA.P125172.a n (k + 1)",
+      "deps": [
+        "OMA.P125172.GROW",
+        "OMA.P125172.S",
+        "OMA.P125172.S_congr",
+        "OMA.P125172.a"
+      ]
+    },
+    {
+      "id": "OMA.P125172.a_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.P125172.a (n + 2) 2 = 1 + Nat.fib (2 * n)",
+      "deps": [
+        "OMA.P125172.S_zero_true",
+        "OMA.P125172.a",
+        "OMA.P125172.a_one",
+        "OMA.P125172.a_pascal",
+        "OMA.P125172.a_zero",
+        "OMA.P125172.tot",
+        "OMA.P125172.tot_u",
+        "OMA.P125172.u"
+      ]
+    },
+    {
+      "id": "OMA.P125172.a_zero",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.P125172.a 0 (k + 1) = 0",
+      "deps": [
+        "OMA.P125172.S_zero_empty",
+        "OMA.P125172.a"
+      ]
+    },
+    {
+      "id": "OMA.P125172.cap",
+      "kind": "def",
+      "statement": "DyckWord → DyckWord",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.decomp",
+      "kind": "theorem",
+      "statement": "∀ (p : DyckWord),\n  OMA.S_oeis_a125172.IsNondecreasing p →\n    2 ≤ OMA.S_oeis_a125172.returns p →\n      p.outsidePart ≠ 0 ∧\n        OMA.P125172.VA p.insidePart = [] ∧\n          OMA.S_oeis_a125172.IsNondecreasing p.outsidePart ∧\n            OMA.S_oeis_a125172.returns p = OMA.S_oeis_a125172.returns p.outsidePart + 1 ∧\n              p.insidePart.nest + p.outsidePart = p ∧\n                p.insidePart.semilength + p.outsidePart.semilength + 1 = p.semilength",
+      "deps": [
+        "OMA.P125172.ND_nest_add",
+        "OMA.P125172.RET_decomp",
+        "OMA.P125172.VA",
+        "OMA.P125172.returns_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.eq_zero_of_semilength",
+      "kind": "theorem",
+      "statement": "∀ (p : DyckWord), p.semilength = 0 → p = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.fin_sl",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), {p | p.semilength = n}.Finite",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.grow",
+      "kind": "def",
+      "statement": "DyckWord → DyckWord",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.ht",
+      "kind": "def",
+      "statement": "List DyckStep → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.ht_D",
+      "kind": "theorem",
+      "statement": "∀ (l : List DyckStep), OMA.P125172.ht (DyckStep.D :: l) = OMA.P125172.ht l - 1",
+      "deps": [
+        "OMA.P125172.ht"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ht_U",
+      "kind": "theorem",
+      "statement": "∀ (l : List DyckStep), OMA.P125172.ht (DyckStep.U :: l) = OMA.P125172.ht l + 1",
+      "deps": [
+        "OMA.P125172.ht"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ht_dyck",
+      "kind": "theorem",
+      "statement": "∀ (q : DyckWord), OMA.P125172.ht ↑q = 0",
+      "deps": [
+        "OMA.P125172.ht"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ht_nil",
+      "kind": "theorem",
+      "statement": "OMA.P125172.ht [] = 0",
+      "deps": [
+        "OMA.P125172.ht"
+      ]
+    },
+    {
+      "id": "OMA.P125172.ins_na",
+      "kind": "theorem",
+      "statement": "∀ (q r : DyckWord), (q.nest + r).insidePart = q",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.key",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), 2 ≤ k → OMA.P125172.a (n + 1) k + OMA.S_oeis_a125172.T n k = OMA.S_oeis_a125172.T n (k - 1)",
+      "deps": [
+        "OMA.P125172.T_one",
+        "OMA.P125172.T_rec",
+        "OMA.P125172.T_two",
+        "OMA.P125172.T_zero",
+        "OMA.P125172.a",
+        "OMA.P125172.a_pascal",
+        "OMA.P125172.a_two",
+        "OMA.P125172.a_zero"
+      ]
+    },
+    {
+      "id": "OMA.P125172.out_na",
+      "kind": "theorem",
+      "statement": "∀ (q r : DyckWord), (q.nest + r).outsidePart = r",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.returns_pos",
+      "kind": "theorem",
+      "statement": "∀ (p : DyckWord), p ≠ 0 → 1 ≤ OMA.S_oeis_a125172.returns p",
+      "deps": [
+        "OMA.P125172.RET_decomp"
+      ]
+    },
+    {
+      "id": "OMA.P125172.returns_zero",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a125172.returns 0 = 0",
+      "deps": [
+        "OMA.P125172.rt_nil"
+      ]
+    },
+    {
+      "id": "OMA.P125172.rt_D",
+      "kind": "theorem",
+      "statement": "∀ (h : ℤ) (l : List DyckStep),\n  OMA.S_oeis_a125172.returnsFrom h (DyckStep.D :: l) =\n    (if h - 1 = 0 then 1 else 0) + OMA.S_oeis_a125172.returnsFrom (h - 1) l",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.rt_U",
+      "kind": "theorem",
+      "statement": "∀ (h : ℤ) (l : List DyckStep),\n  OMA.S_oeis_a125172.returnsFrom h (DyckStep.U :: l) =\n    (if h + 1 = 0 then 1 else 0) + OMA.S_oeis_a125172.returnsFrom (h + 1) l",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.rt_append_D",
+      "kind": "theorem",
+      "statement": "∀ (q r : List DyckStep) (h : ℤ),\n  OMA.S_oeis_a125172.returnsFrom h (q ++ DyckStep.D :: r) =\n    OMA.S_oeis_a125172.returnsFrom h q +\n      ((if h + OMA.P125172.ht q - 1 = 0 then 1 else 0) + OMA.S_oeis_a125172.returnsFrom (h + OMA.P125172.ht q - 1) r)",
+      "deps": [
+        "OMA.P125172.ht",
+        "OMA.P125172.ht_D",
+        "OMA.P125172.ht_U",
+        "OMA.P125172.ht_nil",
+        "OMA.P125172.rt_D",
+        "OMA.P125172.rt_U",
+        "OMA.P125172.rt_nil"
+      ]
+    },
+    {
+      "id": "OMA.P125172.rt_nil",
+      "kind": "theorem",
+      "statement": "∀ (h : ℤ), OMA.S_oeis_a125172.returnsFrom h [] = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.rt_pos",
+      "kind": "theorem",
+      "statement": "∀ (l : List DyckStep) (h : ℤ),\n  0 < h →\n    (∀ (i : ℕ), ↑(List.count DyckStep.D (List.take i l)) < ↑(List.count DyckStep.U (List.take i l)) + h) →\n      OMA.S_oeis_a125172.returnsFrom h l = 0",
+      "deps": [
+        "OMA.P125172.rt_D",
+        "OMA.P125172.rt_U",
+        "OMA.P125172.rt_nil"
+      ]
+    },
+    {
+      "id": "OMA.P125172.toList_nest_add",
+      "kind": "theorem",
+      "statement": "∀ (q r : DyckWord), ↑(q.nest + r) = DyckStep.U :: (↑q ++ DyckStep.D :: ↑r)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.tot",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.P125172.S"
+      ]
+    },
+    {
+      "id": "OMA.P125172.tot_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.P125172.tot (n + 1) = OMA.P125172.a (n + 1) 1 + OMA.P125172.u (n + 1)",
+      "deps": [
+        "OMA.P125172.SPLIT",
+        "OMA.P125172.a",
+        "OMA.P125172.tot",
+        "OMA.P125172.u"
+      ]
+    },
+    {
+      "id": "OMA.P125172.tot_u",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.P125172.tot (n + 1) = Nat.fib (2 * n + 1) ∧ OMA.P125172.u (n + 1) = Nat.fib (2 * n)",
+      "deps": [
+        "OMA.P125172.S_zero_true",
+        "OMA.P125172.a",
+        "OMA.P125172.a_one",
+        "OMA.P125172.tot",
+        "OMA.P125172.tot_succ",
+        "OMA.P125172.u",
+        "OMA.P125172.u_one",
+        "OMA.P125172.u_succ"
+      ]
+    },
+    {
+      "id": "OMA.P125172.u",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.P125172.S"
+      ]
+    },
+    {
+      "id": "OMA.P125172.u_one",
+      "kind": "theorem",
+      "statement": "OMA.P125172.u 1 = 0",
+      "deps": [
+        "OMA.P125172.GROW",
+        "OMA.P125172.S",
+        "OMA.P125172.S_zero_empty",
+        "OMA.P125172.u"
+      ]
+    },
+    {
+      "id": "OMA.P125172.u_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.P125172.u (n + 2) = OMA.P125172.u (n + 1) + OMA.P125172.tot (n + 1)",
+      "deps": [
+        "OMA.P125172.GROW",
+        "OMA.P125172.S",
+        "OMA.P125172.S_pos_true",
+        "OMA.P125172.tot",
+        "OMA.P125172.u"
+      ]
+    },
+    {
+      "id": "OMA.P125172.va_D",
+      "kind": "theorem",
+      "statement": "∀ (prev : DyckStep) (h : ℤ) (l : List DyckStep),\n  OMA.S_oeis_a125172.valleyAltitudes prev h (DyckStep.D :: l) = OMA.S_oeis_a125172.valleyAltitudes DyckStep.D (h - 1) l",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.va_U",
+      "kind": "theorem",
+      "statement": "∀ (prev : DyckStep) (h : ℤ) (l : List DyckStep),\n  OMA.S_oeis_a125172.valleyAltitudes prev h (DyckStep.U :: l) =\n    (if prev = DyckStep.D then [h] else []) ++ OMA.S_oeis_a125172.valleyAltitudes DyckStep.U (h + 1) l",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.va_append_D",
+      "kind": "theorem",
+      "statement": "∀ (q r : List DyckStep) (prev : DyckStep) (h : ℤ),\n  OMA.S_oeis_a125172.valleyAltitudes prev h (q ++ DyckStep.D :: r) =\n    OMA.S_oeis_a125172.valleyAltitudes prev h q ++\n      OMA.S_oeis_a125172.valleyAltitudes DyckStep.D (h + OMA.P125172.ht q - 1) r",
+      "deps": [
+        "OMA.P125172.ht",
+        "OMA.P125172.ht_D",
+        "OMA.P125172.ht_U",
+        "OMA.P125172.ht_nil",
+        "OMA.P125172.va_D",
+        "OMA.P125172.va_U",
+        "OMA.P125172.va_nil"
+      ]
+    },
+    {
+      "id": "OMA.P125172.va_nil",
+      "kind": "theorem",
+      "statement": "∀ (prev : DyckStep) (h : ℤ), OMA.S_oeis_a125172.valleyAltitudes prev h [] = []",
+      "deps": []
+    },
+    {
+      "id": "OMA.P125172.va_shift",
+      "kind": "theorem",
+      "statement": "∀ (c : ℤ) (l : List DyckStep) (prev : DyckStep) (h : ℤ),\n  OMA.S_oeis_a125172.valleyAltitudes prev (h + c) l =\n    List.map (fun x => x + c) (OMA.S_oeis_a125172.valleyAltitudes prev h l)",
+      "deps": [
+        "OMA.P125172.va_D",
+        "OMA.P125172.va_U",
+        "OMA.P125172.va_nil"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ),\n  2 ≤ k →\n    k ≤ n → ↑(OMA.S_oeis_a125172.T n k) = ↑(OMA.S_oeis_a125172.T n (k - 1)) - ↑(OMA.S_oeis_a125172.A121460 (n + 1) k)",
+      "deps": [
+        "OMA.P125172.a",
+        "OMA.P125172.key"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "BoundedOrder.toOrderBot",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra",
+    "CompleteBooleanAlgebra.toCompleteLattice",
+    "CompleteLattice.toCompletePartialOrder",
+    "CompletePartialOrder.toOrderBot",
+    "CompletePartialOrder.toPartialOrder",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DyckStep",
+    "DyckStep.D",
+    "DyckStep.U",
+    "DyckStep.casesOn",
+    "DyckWord",
+    "DyckWord.count_D_le_count_U",
+    "DyckWord.count_U_eq_count_D",
+    "DyckWord.insidePart",
+    "DyckWord.insidePart_add",
+    "DyckWord.insidePart_nest",
+    "DyckWord.instFintypeSubtypeEqNatSemilength",
+    "DyckWord.nest",
+    "DyckWord.nest_insidePart_add_outsidePart",
+    "DyckWord.nest_ne_zero",
+    "DyckWord.outsidePart",
+    "DyckWord.outsidePart_add",
+    "DyckWord.outsidePart_nest",
+    "DyckWord.semilength",
+    "DyckWord.semilength_add",
+    "DyckWord.semilength_insidePart_add_semilength_outsidePart_add_one",
+    "DyckWord.semilength_insidePart_lt",
+    "DyckWord.semilength_nest",
+    "DyckWord.semilength_outsidePart_lt",
+    "DyckWord.semilength_zero",
+    "DyckWord.toList",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finite",
+    "Finite.of_fintype",
+    "Function.Injective",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend",
+    "HAppend.hAppend",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "List",
+    "List.Pairwise",
+    "List.Pairwise.nil",
+    "List.Pairwise.nil._simp_1",
+    "List.append_assoc",
+    "List.append_eq_nil_iff._simp_1",
+    "List.append_nil",
+    "List.cons",
+    "List.cons_append",
+    "List.count",
+    "List.count_cons_of_ne",
+    "List.count_cons_self",
+    "List.ctorIdx",
+    "List.exists_mem_of_ne_nil",
+    "List.instAppend",
+    "List.instDecidableEqNil",
+    "List.instMembership",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_eq_nil_iff",
+    "List.map_eq_nil_iff._simp_1",
+    "List.map_nil",
+    "List.mem_append",
+    "List.mem_cons._simp_1",
+    "List.mem_map",
+    "List.nil",
+    "List.nil_append",
+    "List.not_mem_nil._simp_1",
+    "List.pairwise_append",
+    "List.pairwise_cons",
+    "List.pairwise_map",
+    "List.rec",
+    "List.singleton_append",
+    "List.take",
+    "List.take_succ_cons",
+    "List.take_zero",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.fib",
+    "Nat.fib_add_two",
+    "Nat.fib_one",
+    "Nat.fib_zero",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instPreorder",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_self",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a125172.A121460",
+    "OMA.S_oeis_a125172.IsNondecreasing",
+    "OMA.S_oeis_a125172.T",
+    "OMA.S_oeis_a125172.returns",
+    "OMA.S_oeis_a125172.returnsFrom",
+    "OMA.S_oeis_a125172.valleyAltitudes",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Elem",
+    "Set.Finite",
+    "Set.Finite.image",
+    "Set.Finite.subset",
+    "Set.InjOn",
+    "Set.disjoint_left",
+    "Set.ext",
+    "Set.finite_coe_iff",
+    "Set.image",
+    "Set.instBoundedOrder",
+    "Set.instCompleteAtomicBooleanAlgebra",
+    "Set.instDistribLattice",
+    "Set.instEmptyCollection",
+    "Set.instLE",
+    "Set.instMembership",
+    "Set.instSingletonSet",
+    "Set.instUnion",
+    "Set.mem_singleton_iff",
+    "Set.ncard",
+    "Set.ncard_empty",
+    "Set.ncard_image_of_injOn",
+    "Set.ncard_image_of_injective",
+    "Set.ncard_singleton",
+    "Set.ncard_union_eq",
+    "Set.ofPred",
+    "Set.subset_empty_iff",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "True",
+    "Union.union",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_assoc",
+    "add_le_add_iff_right._simp_1",
+    "add_left_cancel",
+    "add_zero",
+    "and_false",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "forall_congr",
+    "forall_eq_or_imp._simp_1",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddCancelMonoidDyckWord",
+    "instAddDyckWord",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqDyckStep",
+    "instDecidableEqDyckWord",
+    "instDecidableEqNat",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBEq",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instSubNat",
+    "instZeroDyckWord",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "le_of_le_of_eq",
+    "le_refl",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "or_false",
+    "propext",
+    "rfl",
+    "sub_self",
+    "trivial",
+    "true_or",
+    "zero_add"
+  ]
+}
