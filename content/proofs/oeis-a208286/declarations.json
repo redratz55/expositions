@@ -1,0 +1,1618 @@
+{
+  "proofId": "oeis-a208286",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n < 1 then 0 else ↑(OMA.S_oeis_a208286.a n)) * (1 - PowerSeries.X) ^ 8 =\n    2 * PowerSeries.X *\n      (21 + 714 * PowerSeries.X + 1005 * PowerSeries.X ^ 2 - 1156 * PowerSeries.X ^ 3 + 203 * PowerSeries.X ^ 4 +\n          86 * PowerSeries.X ^ 5 -\n        19 * PowerSeries.X ^ 6) ∧\n  ∀ (n : ℕ),\n    9 ≤ n →\n      ↑(OMA.S_oeis_a208286.a n) =\n        8 * ↑(OMA.S_oeis_a208286.a (n - 1)) - 28 * ↑(OMA.S_oeis_a208286.a (n - 2)) +\n                    56 * ↑(OMA.S_oeis_a208286.a (n - 3)) -\n                  70 * ↑(OMA.S_oeis_a208286.a (n - 4)) +\n                56 * ↑(OMA.S_oeis_a208286.a (n - 5)) -\n              28 * ↑(OMA.S_oeis_a208286.a (n - 6)) +\n            8 * ↑(OMA.S_oeis_a208286.a (n - 7)) -\n          ↑(OMA.S_oeis_a208286.a (n - 8))",
+      "deps": [
+        "Rows286.count_initial",
+        "Rows286.count_recurrence",
+        "Rows286.finish"
+      ]
+    },
+    {
+      "id": "Rows286.D",
+      "kind": "def",
+      "statement": "ℕ → Rows286.Row → Rows286.Row → ℤ",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.horiz",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.D_encoded",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (i j : Rows286.Small), Rows286.D t (Rows286.bits i) (Rows286.bits j) = Rows286.smallD t i j",
+      "deps": [
+        "Rows286.D",
+        "Rows286.Row",
+        "Rows286.Small",
+        "Rows286.allow",
+        "Rows286.bits",
+        "Rows286.bits_valid",
+        "Rows286.horiz",
+        "Rows286.invalid_state",
+        "Rows286.smallD",
+        "Rows286.sum_encoded",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.Row",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Rows286.Small",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Rows286.allEdges",
+      "kind": "theorem",
+      "statement": "∀ (i j : Rows286.Small), (Rows286.rowTags i j).Perm (Rows286.grouped (Rows286.kind i j))",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.edges_0",
+        "Rows286.edges_1",
+        "Rows286.edges_10",
+        "Rows286.edges_11",
+        "Rows286.edges_12",
+        "Rows286.edges_13",
+        "Rows286.edges_14",
+        "Rows286.edges_15",
+        "Rows286.edges_16",
+        "Rows286.edges_17",
+        "Rows286.edges_18",
+        "Rows286.edges_19",
+        "Rows286.edges_2",
+        "Rows286.edges_20",
+        "Rows286.edges_21",
+        "Rows286.edges_22",
+        "Rows286.edges_23",
+        "Rows286.edges_24",
+        "Rows286.edges_25",
+        "Rows286.edges_26",
+        "Rows286.edges_27",
+        "Rows286.edges_28",
+        "Rows286.edges_29",
+        "Rows286.edges_3",
+        "Rows286.edges_30",
+        "Rows286.edges_31",
+        "Rows286.edges_32",
+        "Rows286.edges_33",
+        "Rows286.edges_34",
+        "Rows286.edges_35",
+        "Rows286.edges_36",
+        "Rows286.edges_37",
+        "Rows286.edges_38",
+        "Rows286.edges_39",
+        "Rows286.edges_4",
+        "Rows286.edges_40",
+        "Rows286.edges_41",
+        "Rows286.edges_5",
+        "Rows286.edges_6",
+        "Rows286.edges_7",
+        "Rows286.edges_8",
+        "Rows286.edges_9",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.allow",
+      "kind": "def",
+      "statement": "Rows286.Small → Rows286.Small → Rows286.Small → Bool",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.bits",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.avoids_cons",
+      "kind": "theorem",
+      "statement": "∀ {t : ℕ} (u : Rows286.Row) (x : Fin (t + 2) → Rows286.Row),\n  OMA.S_oeis_a208286.avoids (Fin.cons u x) = true ↔\n    Rows286.horiz u = true ∧ Rows286.vert u (x 0) (x 1) = true ∧ OMA.S_oeis_a208286.avoids x = true",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.avoids_windows",
+        "Rows286.horiz",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.avoids_one",
+      "kind": "theorem",
+      "statement": "∀ (u : Rows286.Row), OMA.S_oeis_a208286.avoids ![u] = true ↔ Rows286.horiz u = true",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.avoids_windows",
+        "Rows286.horiz",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.avoids_two",
+      "kind": "theorem",
+      "statement": "∀ (u v : Rows286.Row), OMA.S_oeis_a208286.avoids ![u, v] = true ↔ Rows286.horiz u = true ∧ Rows286.horiz v = true",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.avoids_windows",
+        "Rows286.horiz",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.avoids_windows",
+      "kind": "theorem",
+      "statement": "∀ {r : ℕ} (x : Fin r → Rows286.Row),\n  OMA.S_oeis_a208286.avoids x = true ↔\n    (∀ (i : Fin r), Rows286.horiz (x i) = true) ∧\n      ∀ (i : ℕ) (hi : i + 2 < r), Rows286.vert (x ⟨i, ⋯⟩) (x ⟨i + 1, ⋯⟩) (x ⟨i + 2, hi⟩) = true",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.get_rowValue",
+        "Rows286.horiz",
+        "Rows286.horiz_windows",
+        "Rows286.rowValue",
+        "Rows286.vert",
+        "Rows286.vert_windows"
+      ]
+    },
+    {
+      "id": "Rows286.baseD",
+      "kind": "theorem",
+      "statement": "∀ t ≤ 8, ∀ (i j : Rows286.Small), Rows286.table t (Rows286.kind i j) = Rows286.smallD t i j",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.allEdges",
+        "Rows286.allow",
+        "Rows286.baseValue",
+        "Rows286.excludedValue",
+        "Rows286.grouped",
+        "Rows286.iterValue",
+        "Rows286.kind",
+        "Rows286.kind_lt",
+        "Rows286.rowTags",
+        "Rows286.smallD",
+        "Rows286.table"
+      ]
+    },
+    {
+      "id": "Rows286.baseValue",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 30), Rows286.table 0 ↑c = 1",
+      "deps": [
+        "Rows286.table"
+      ]
+    },
+    {
+      "id": "Rows286.bits",
+      "kind": "def",
+      "statement": "Rows286.Small → Fin 7 → Fin 2",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.codes"
+      ]
+    },
+    {
+      "id": "Rows286.bits_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective Rows286.bits",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.bits"
+      ]
+    },
+    {
+      "id": "Rows286.bits_valid",
+      "kind": "theorem",
+      "statement": "∀ (i : Rows286.Small), Rows286.horiz (Rows286.bits i) = true",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.bits",
+        "Rows286.horiz"
+      ]
+    },
+    {
+      "id": "Rows286.codes",
+      "kind": "def",
+      "statement": "Array ℕ",
+      "deps": []
+    },
+    {
+      "id": "Rows286.count_all_rows",
+      "kind": "theorem",
+      "statement": "∀ (P : {r : ℕ} → (Fin r → Rows286.Row) → Bool),\n  (∀ {t : ℕ} (u : Rows286.Row) (x : Fin (t + 2) → Rows286.Row),\n      P (Fin.cons u x) = true ↔ Rows286.horiz u = true ∧ Rows286.vert u (x 0) (x 1) = true ∧ P x = true) →\n    (∀ (u v : Rows286.Row), P ![u, v] = true ↔ Rows286.horiz u = true ∧ Rows286.horiz v = true) →\n      ∀ (t : ℕ), ↑{x | P x = true}.card = Rows286.total t",
+      "deps": [
+        "Rows286.D",
+        "Rows286.Row",
+        "Rows286.count_continuations",
+        "Rows286.horiz",
+        "Rows286.sum_cons_rows",
+        "Rows286.total",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.count_continuations",
+      "kind": "theorem",
+      "statement": "∀ (P : {r : ℕ} → (Fin r → Rows286.Row) → Bool),\n  (∀ {t : ℕ} (u : Rows286.Row) (x : Fin (t + 2) → Rows286.Row),\n      P (Fin.cons u x) = true ↔ Rows286.horiz u = true ∧ Rows286.vert u (x 0) (x 1) = true ∧ P x = true) →\n    (∀ (u v : Rows286.Row), P ![u, v] = true ↔ Rows286.horiz u = true ∧ Rows286.horiz v = true) →\n      ∀ (t : ℕ) (u v : Rows286.Row), (∑ y, if P (Fin.cons u (Fin.cons v y)) = true then 1 else 0) = Rows286.D t u v",
+      "deps": [
+        "Rows286.D",
+        "Rows286.Row",
+        "Rows286.horiz",
+        "Rows286.sum_cons_rows",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.count_eq_total",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), OMA.S_oeis_a208286.a (t + 2) = Rows286.smallTotal t",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.avoids_cons",
+        "Rows286.avoids_two",
+        "Rows286.count_all_rows",
+        "Rows286.smallTotal",
+        "Rows286.total",
+        "Rows286.total_encoded"
+      ]
+    },
+    {
+      "id": "Rows286.count_initial",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a208286.a 1 = 42 ∧\n  OMA.S_oeis_a208286.a 2 = 1764 ∧\n    OMA.S_oeis_a208286.a 3 = 14946 ∧\n      OMA.S_oeis_a208286.a 4 = 70216 ∧\n        OMA.S_oeis_a208286.a 5 = 239490 ∧\n          OMA.S_oeis_a208286.a 6 = 665892 ∧\n            OMA.S_oeis_a208286.a 7 = 1604862 ∧ OMA.S_oeis_a208286.a 8 = 3478160 ∧ OMA.S_oeis_a208286.a 9 = 6942474",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.avoids_one",
+        "Rows286.count_eq_total",
+        "Rows286.count_one_row",
+        "Rows286.smallTotal",
+        "Rows286.small_total_initial"
+      ]
+    },
+    {
+      "id": "Rows286.count_one_row",
+      "kind": "theorem",
+      "statement": "∀ (P : (Fin 1 → Rows286.Row) → Bool),\n  (∀ (u : Rows286.Row), P ![u] = true ↔ Rows286.horiz u = true) → ↑{x | P x = true}.card = 42",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.horiz",
+        "Rows286.sum_cons_rows"
+      ]
+    },
+    {
+      "id": "Rows286.count_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  9 ≤ n →\n    OMA.S_oeis_a208286.a n =\n      8 * OMA.S_oeis_a208286.a (n - 1) - 28 * OMA.S_oeis_a208286.a (n - 2) + 56 * OMA.S_oeis_a208286.a (n - 3) -\n                70 * OMA.S_oeis_a208286.a (n - 4) +\n              56 * OMA.S_oeis_a208286.a (n - 5) -\n            28 * OMA.S_oeis_a208286.a (n - 6) +\n          8 * OMA.S_oeis_a208286.a (n - 7) -\n        OMA.S_oeis_a208286.a (n - 8)",
+      "deps": [
+        "Rows286.count_eq_total",
+        "Rows286.count_initial",
+        "Rows286.smallTotal",
+        "Rows286.small_total_recurrence"
+      ]
+    },
+    {
+      "id": "Rows286.edges_0",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 0 j) = Rows286.grouped (Rows286.kind 0 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_1",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 1 j) = Rows286.grouped (Rows286.kind 1 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_10",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 10 j) = Rows286.grouped (Rows286.kind 10 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_11",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 11 j) = Rows286.grouped (Rows286.kind 11 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_12",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 12 j) = Rows286.grouped (Rows286.kind 12 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_13",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 13 j) = Rows286.grouped (Rows286.kind 13 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_14",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 14 j) = Rows286.grouped (Rows286.kind 14 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_15",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 15 j) = Rows286.grouped (Rows286.kind 15 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_16",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 16 j) = Rows286.grouped (Rows286.kind 16 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_17",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 17 j) = Rows286.grouped (Rows286.kind 17 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_18",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 18 j) = Rows286.grouped (Rows286.kind 18 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_19",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 19 j) = Rows286.grouped (Rows286.kind 19 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_2",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 2 j) = Rows286.grouped (Rows286.kind 2 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_20",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 20 j) = Rows286.grouped (Rows286.kind 20 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_21",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 21 j) = Rows286.grouped (Rows286.kind 21 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_22",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 22 j) = Rows286.grouped (Rows286.kind 22 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_23",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 23 j) = Rows286.grouped (Rows286.kind 23 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_24",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 24 j) = Rows286.grouped (Rows286.kind 24 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_25",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 25 j) = Rows286.grouped (Rows286.kind 25 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_26",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 26 j) = Rows286.grouped (Rows286.kind 26 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_27",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 27 j) = Rows286.grouped (Rows286.kind 27 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_28",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 28 j) = Rows286.grouped (Rows286.kind 28 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_29",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 29 j) = Rows286.grouped (Rows286.kind 29 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_3",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 3 j) = Rows286.grouped (Rows286.kind 3 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_30",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 30 j) = Rows286.grouped (Rows286.kind 30 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_31",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 31 j) = Rows286.grouped (Rows286.kind 31 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_32",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 32 j) = Rows286.grouped (Rows286.kind 32 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_33",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 33 j) = Rows286.grouped (Rows286.kind 33 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_34",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 34 j) = Rows286.grouped (Rows286.kind 34 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_35",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 35 j) = Rows286.grouped (Rows286.kind 35 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_36",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 36 j) = Rows286.grouped (Rows286.kind 36 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_37",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 37 j) = Rows286.grouped (Rows286.kind 37 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_38",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 38 j) = Rows286.grouped (Rows286.kind 38 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_39",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 39 j) = Rows286.grouped (Rows286.kind 39 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_4",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 4 j) = Rows286.grouped (Rows286.kind 4 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_40",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 40 j) = Rows286.grouped (Rows286.kind 40 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_41",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 41 j) = Rows286.grouped (Rows286.kind 41 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_5",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 5 j) = Rows286.grouped (Rows286.kind 5 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_6",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 6 j) = Rows286.grouped (Rows286.kind 6 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_7",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 7 j) = Rows286.grouped (Rows286.kind 7 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_8",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 8 j) = Rows286.grouped (Rows286.kind 8 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.edges_9",
+      "kind": "theorem",
+      "statement": "∀ (j : Rows286.Small),\n  List.insertionSort (fun x1 x2 => x1 ≤ x2) (Rows286.rowTags 9 j) = Rows286.grouped (Rows286.kind 9 j)",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.grouped",
+        "Rows286.kind",
+        "Rows286.rowTags"
+      ]
+    },
+    {
+      "id": "Rows286.encoded_rows",
+      "kind": "theorem",
+      "statement": "Finset.image Rows286.bits Finset.univ = {r | Rows286.horiz r = true}",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.Small",
+        "Rows286.bits",
+        "Rows286.bits_injective",
+        "Rows286.bits_valid",
+        "Rows286.horiz"
+      ]
+    },
+    {
+      "id": "Rows286.excludedValue",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 8), Rows286.table (↑t) 30 = 0",
+      "deps": [
+        "Rows286.table"
+      ]
+    },
+    {
+      "id": "Rows286.finish",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ),\n  a 1 = 42 →\n    a 2 = 1764 →\n      a 3 = 14946 →\n        a 4 = 70216 →\n          a 5 = 239490 →\n            a 6 = 665892 →\n              a 7 = 1604862 →\n                a 8 = 3478160 →\n                  (∀ (n : ℕ),\n                      9 ≤ n →\n                        a n =\n                          8 * a (n - 1) - 28 * a (n - 2) + 56 * a (n - 3) - 70 * a (n - 4) + 56 * a (n - 5) -\n                                28 * a (n - 6) +\n                              8 * a (n - 7) -\n                            a (n - 8)) →\n                    (PowerSeries.mk fun n => if n < 1 then 0 else ↑(a n)) * (1 - PowerSeries.X) ^ 8 =\n                        2 * PowerSeries.X *\n                          (21 + 714 * PowerSeries.X + 1005 * PowerSeries.X ^ 2 - 1156 * PowerSeries.X ^ 3 +\n                                203 * PowerSeries.X ^ 4 +\n                              86 * PowerSeries.X ^ 5 -\n                            19 * PowerSeries.X ^ 6) ∧\n                      ∀ (n : ℕ),\n                        9 ≤ n →\n                          ↑(a n) =\n                            8 * ↑(a (n - 1)) - 28 * ↑(a (n - 2)) + 56 * ↑(a (n - 3)) - 70 * ↑(a (n - 4)) +\n                                    56 * ↑(a (n - 5)) -\n                                  28 * ↑(a (n - 6)) +\n                                8 * ↑(a (n - 7)) -\n                              ↑(a (n - 8))",
+      "deps": []
+    },
+    {
+      "id": "Rows286.get_rowValue",
+      "kind": "theorem",
+      "statement": "∀ {r i : ℕ} (x : Fin r → Rows286.Row) (hi : i < r) (j : ℕ),\n  OMA.S_oeis_a208286.get x i j = Rows286.rowValue (x ⟨i, hi⟩) j",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.rowValue"
+      ]
+    },
+    {
+      "id": "Rows286.grouped",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "Rows286.outgoing"
+      ]
+    },
+    {
+      "id": "Rows286.horiz",
+      "kind": "def",
+      "statement": "Rows286.Row → Bool",
+      "deps": [
+        "Rows286.Row"
+      ]
+    },
+    {
+      "id": "Rows286.horiz_bits",
+      "kind": "theorem",
+      "statement": "∀ (a b c : Fin 2), (↑a, ↑b, ↑c) ≠ (0, 0, 0) ∧ (↑a, ↑b, ↑c) ≠ (0, 0, 1) ↔ a ≠ 0 ∨ b ≠ 0",
+      "deps": []
+    },
+    {
+      "id": "Rows286.horiz_windows",
+      "kind": "theorem",
+      "statement": "∀ (u : Rows286.Row),\n  Rows286.horiz u = true ↔\n    ∀ j < 5,\n      (Rows286.rowValue u j, Rows286.rowValue u (j + 1), Rows286.rowValue u (j + 2)) ≠ (0, 0, 0) ∧\n        (Rows286.rowValue u j, Rows286.rowValue u (j + 1), Rows286.rowValue u (j + 2)) ≠ (0, 0, 1)",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.horiz",
+        "Rows286.horiz_bits",
+        "Rows286.rowValue"
+      ]
+    },
+    {
+      "id": "Rows286.invalid_state",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (u v : Rows286.Row), Rows286.horiz u ≠ true ∨ Rows286.horiz v ≠ true → Rows286.D t u v = 0",
+      "deps": [
+        "Rows286.D",
+        "Rows286.Row",
+        "Rows286.horiz",
+        "Rows286.vert"
+      ]
+    },
+    {
+      "id": "Rows286.iterValue",
+      "kind": "theorem",
+      "statement": "∀ (t : Fin 8) (c : Fin 30), Rows286.table (↑t + 1) ↑c = (List.map (Rows286.table ↑t) (Rows286.grouped ↑c)).sum",
+      "deps": [
+        "Rows286.grouped",
+        "Rows286.table"
+      ]
+    },
+    {
+      "id": "Rows286.kind",
+      "kind": "def",
+      "statement": "Rows286.Small → Rows286.Small → ℕ",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.kindTable"
+      ]
+    },
+    {
+      "id": "Rows286.kindTable",
+      "kind": "def",
+      "statement": "Array ℕ",
+      "deps": []
+    },
+    {
+      "id": "Rows286.kind_lt",
+      "kind": "theorem",
+      "statement": "∀ (i j : Rows286.Small), Rows286.kind i j < 30",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.kind"
+      ]
+    },
+    {
+      "id": "Rows286.outgoing",
+      "kind": "def",
+      "statement": "Array (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "Rows286.rectValue",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 30),\n  Rows286.table 8 ↑c =\n    8 * Rows286.table 7 ↑c - 28 * Rows286.table 6 ↑c + 56 * Rows286.table 5 ↑c - 70 * Rows286.table 4 ↑c +\n            56 * Rows286.table 3 ↑c -\n          28 * Rows286.table 2 ↑c +\n        8 * Rows286.table 1 ↑c -\n      Rows286.table 0 ↑c",
+      "deps": [
+        "Rows286.table"
+      ]
+    },
+    {
+      "id": "Rows286.rowTags",
+      "kind": "def",
+      "statement": "Rows286.Small → Rows286.Small → List ℕ",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.allow",
+        "Rows286.kind"
+      ]
+    },
+    {
+      "id": "Rows286.rowValue",
+      "kind": "def",
+      "statement": "Rows286.Row → ℕ → ℕ",
+      "deps": [
+        "Rows286.Row"
+      ]
+    },
+    {
+      "id": "Rows286.smallD",
+      "kind": "def",
+      "statement": "ℕ → Rows286.Small → Rows286.Small → ℤ",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.allow"
+      ]
+    },
+    {
+      "id": "Rows286.smallTotal",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.smallD"
+      ]
+    },
+    {
+      "id": "Rows286.small_state_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (i j : Rows286.Small),\n  Rows286.smallD (t + 8) i j =\n    8 * Rows286.smallD (t + 7) i j - 28 * Rows286.smallD (t + 6) i j + 56 * Rows286.smallD (t + 5) i j -\n              70 * Rows286.smallD (t + 4) i j +\n            56 * Rows286.smallD (t + 3) i j -\n          28 * Rows286.smallD (t + 2) i j +\n        8 * Rows286.smallD (t + 1) i j -\n      Rows286.smallD t i j",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.allow",
+        "Rows286.baseD",
+        "Rows286.kind",
+        "Rows286.kind_lt",
+        "Rows286.rectValue",
+        "Rows286.smallD",
+        "Rows286.table",
+        "Rows286.weightedStep"
+      ]
+    },
+    {
+      "id": "Rows286.small_total_initial",
+      "kind": "theorem",
+      "statement": "Rows286.smallTotal 0 = 1764 ∧\n  Rows286.smallTotal 1 = 14946 ∧\n    Rows286.smallTotal 2 = 70216 ∧\n      Rows286.smallTotal 3 = 239490 ∧\n        Rows286.smallTotal 4 = 665892 ∧\n          Rows286.smallTotal 5 = 1604862 ∧ Rows286.smallTotal 6 = 3478160 ∧ Rows286.smallTotal 7 = 6942474",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.baseD",
+        "Rows286.kind",
+        "Rows286.smallD",
+        "Rows286.smallTotal",
+        "Rows286.startValues",
+        "Rows286.table"
+      ]
+    },
+    {
+      "id": "Rows286.small_total_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ),\n  Rows286.smallTotal (t + 8) =\n    8 * Rows286.smallTotal (t + 7) - 28 * Rows286.smallTotal (t + 6) + 56 * Rows286.smallTotal (t + 5) -\n              70 * Rows286.smallTotal (t + 4) +\n            56 * Rows286.smallTotal (t + 3) -\n          28 * Rows286.smallTotal (t + 2) +\n        8 * Rows286.smallTotal (t + 1) -\n      Rows286.smallTotal t",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.smallD",
+        "Rows286.smallTotal",
+        "Rows286.small_state_recurrence"
+      ]
+    },
+    {
+      "id": "Rows286.startValues",
+      "kind": "theorem",
+      "statement": "∑ i, ∑ j, Rows286.table 0 (Rows286.kind i j) = 1764 ∧\n  ∑ i, ∑ j, Rows286.table 1 (Rows286.kind i j) = 14946 ∧\n    ∑ i, ∑ j, Rows286.table 2 (Rows286.kind i j) = 70216 ∧\n      ∑ i, ∑ j, Rows286.table 3 (Rows286.kind i j) = 239490 ∧\n        ∑ i, ∑ j, Rows286.table 4 (Rows286.kind i j) = 665892 ∧\n          ∑ i, ∑ j, Rows286.table 5 (Rows286.kind i j) = 1604862 ∧\n            ∑ i, ∑ j, Rows286.table 6 (Rows286.kind i j) = 3478160 ∧\n              ∑ i, ∑ j, Rows286.table 7 (Rows286.kind i j) = 6942474",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.kind",
+        "Rows286.table"
+      ]
+    },
+    {
+      "id": "Rows286.sum_cons_rows",
+      "kind": "theorem",
+      "statement": "∀ {t : ℕ} (f : (Fin (t + 1) → Rows286.Row) → ℤ), ∑ x, f x = ∑ u, ∑ y, f (Fin.cons u y)",
+      "deps": [
+        "Rows286.Row"
+      ]
+    },
+    {
+      "id": "Rows286.sum_encoded",
+      "kind": "theorem",
+      "statement": "∀ (f : Rows286.Row → ℤ), (∀ (r : Rows286.Row), Rows286.horiz r ≠ true → f r = 0) → ∑ r, f r = ∑ i, f (Rows286.bits i)",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.Small",
+        "Rows286.bits",
+        "Rows286.bits_injective",
+        "Rows286.encoded_rows",
+        "Rows286.horiz"
+      ]
+    },
+    {
+      "id": "Rows286.table",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "Rows286.values"
+      ]
+    },
+    {
+      "id": "Rows286.total",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "Rows286.D",
+        "Rows286.Row"
+      ]
+    },
+    {
+      "id": "Rows286.total_encoded",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), Rows286.total t = Rows286.smallTotal t",
+      "deps": [
+        "Rows286.D",
+        "Rows286.D_encoded",
+        "Rows286.Row",
+        "Rows286.Small",
+        "Rows286.bits",
+        "Rows286.horiz",
+        "Rows286.invalid_state",
+        "Rows286.smallD",
+        "Rows286.smallTotal",
+        "Rows286.sum_encoded",
+        "Rows286.total"
+      ]
+    },
+    {
+      "id": "Rows286.values",
+      "kind": "def",
+      "statement": "Array (Array ℕ)",
+      "deps": []
+    },
+    {
+      "id": "Rows286.vert",
+      "kind": "def",
+      "statement": "Rows286.Row → Rows286.Row → Rows286.Row → Bool",
+      "deps": [
+        "Rows286.Row"
+      ]
+    },
+    {
+      "id": "Rows286.vert_bits",
+      "kind": "theorem",
+      "statement": "∀ (a b c : Fin 2), (↑a, ↑b, ↑c) ≠ (0, 0, 1) ∧ (↑a, ↑b, ↑c) ≠ (1, 1, 0) ↔ a = b → b = c",
+      "deps": []
+    },
+    {
+      "id": "Rows286.vert_windows",
+      "kind": "theorem",
+      "statement": "∀ (u v w : Rows286.Row),\n  Rows286.vert u v w = true ↔\n    ∀ j < 7,\n      (Rows286.rowValue u j, Rows286.rowValue v j, Rows286.rowValue w j) ≠ (0, 0, 1) ∧\n        (Rows286.rowValue u j, Rows286.rowValue v j, Rows286.rowValue w j) ≠ (1, 1, 0)",
+      "deps": [
+        "Rows286.Row",
+        "Rows286.rowValue",
+        "Rows286.vert",
+        "Rows286.vert_bits"
+      ]
+    },
+    {
+      "id": "Rows286.weightedStep",
+      "kind": "def",
+      "statement": "(Rows286.Small → Rows286.Small → ℤ) → Rows286.Small → Rows286.Small → ℤ",
+      "deps": [
+        "Rows286.Small",
+        "Rows286.allow"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Array",
+    "Array.instGetElem?NatLtSize",
+    "Array.size",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.of_not_eq_true",
+    "Bool.true",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.sum_comp",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.forall_fin_succ",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.sum_ofFn",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_filter",
+    "Finset.card_image_of_injective",
+    "Finset.card_singleton",
+    "Finset.card_univ",
+    "Finset.eq_of_subset_of_card_le",
+    "Finset.filter",
+    "Finset.image",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_image",
+    "Finset.sum_ite_irrel",
+    "Finset.sum_sub_distrib",
+    "Finset.sum_subset",
+    "Finset.univ",
+    "Finset.univ_unique",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.complete",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.sum_prod_type",
+    "Function.Injective",
+    "Function.comp",
+    "GT.gt",
+    "GetElem?.getElem!",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul._simp_1",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instDecidableEq",
+    "Int.instLEInt",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Perm",
+    "List.Perm.map",
+    "List.Perm.sum_eq",
+    "List.Perm.symm",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.finRange",
+    "List.insertionSort",
+    "List.map",
+    "List.map_ofFn",
+    "List.nil",
+    "List.ofFn",
+    "List.perm_insertionSort",
+    "List.sum",
+    "List.toArray",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_ite",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a208286.a",
+    "OMA.S_oeis_a208286.avoids",
+    "OMA.S_oeis_a208286.get",
+    "OMA.S_oeis_a208286.get._proof_1",
+    "OMA.S_oeis_a208286.get._proof_2",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.mk",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unique.instInhabited",
+    "Unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "decide_eq_true_eq",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedNat",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "map_add",
+    "map_ofNat",
+    "map_sub",
+    "mul_one",
+    "neg_eq_zero",
+    "noConfusion_of_Nat",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "zero_add",
+    "zero_sub"
+  ]
+}

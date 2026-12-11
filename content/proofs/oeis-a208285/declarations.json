@@ -1,0 +1,1241 @@
+{
+  "proofId": "oeis-a208285",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.Arr.C",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → ℕ → ℤ",
+      "deps": [
+        "OMA.Arr.G"
+      ]
+    },
+    {
+      "id": "OMA.Arr.C.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 → ∀ (m m_1 : ℕ), m = m_1 → OMA.Arr.C V rows m = OMA.Arr.C V_1 rows_1 m_1",
+      "deps": [
+        "OMA.Arr.C"
+      ]
+    },
+    {
+      "id": "OMA.Arr.C_eqB",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α)\n  (tbl : List (List (List Bool))),\n  OMA.Arr.tblOf V rows = tbl →\n    ∀ (m : ℕ),\n      OMA.Arr.C V rows m =\n        (List.map List.sum (OMA.Arr.iterB tbl m (List.map (fun x => List.map (fun x => 1) rows) rows))).sum",
+      "deps": [
+        "OMA.Arr.C",
+        "OMA.Arr.C_eq_tab",
+        "OMA.Arr.iterB",
+        "OMA.Arr.tab",
+        "OMA.Arr.tab_eqB",
+        "OMA.Arr.tblOf"
+      ]
+    },
+    {
+      "id": "OMA.Arr.C_eq_tab",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α) (m : ℕ),\n  OMA.Arr.C V rows m = (List.map List.sum (OMA.Arr.tab V rows m)).sum",
+      "deps": [
+        "OMA.Arr.C",
+        "OMA.Arr.G",
+        "OMA.Arr.tab",
+        "OMA.Arr.tab_eq"
+      ]
+    },
+    {
+      "id": "OMA.Arr.F",
+      "kind": "def",
+      "statement": "{α : Type} →\n  [Fintype α] →\n    (H : α → Prop) → (V : α → α → α → Prop) → [DecidablePred H] → [(u v w : α) → Decidable (V u v w)] → ℕ → α → α → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.F.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] (H H_1 : α → Prop),\n  H = H_1 →\n    ∀ (V V_1 : α → α → α → Prop),\n      V = V_1 →\n        ∀ {inst_1 : DecidablePred H} [inst_2 : DecidablePred H_1] {inst_3 : (u v w : α) → Decidable (V u v w)}\n          [inst_4 : (u v w : α) → Decidable (V_1 u v w)] (a a_1 : ℕ),\n          a = a_1 →\n            ∀ (a_2 a_3 : α),\n              a_2 = a_3 → ∀ (a_4 a_5 : α), a_4 = a_5 → OMA.Arr.F H V a a_2 a_4 = OMA.Arr.F H_1 V_1 a_1 a_3 a_5",
+      "deps": [
+        "OMA.Arr.F"
+      ]
+    },
+    {
+      "id": "OMA.Arr.F_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] (H : α → Prop) (V : α → α → α → Prop) [inst_2 : DecidablePred H]\n  [inst_3 : (u v w : α) → Decidable (V u v w)] [(n : ℕ) → (s : Fin n → α) → Decidable (OMA.Arr.Valid H V n s)]\n  (rows : List α),\n  rows.Nodup →\n    (∀ (u : α), H u ↔ u ∈ rows) →\n      ∀ (m : ℕ) (u v : α), OMA.Arr.F H V m u v = if H u ∧ H v then OMA.Arr.G V rows m u v else 0",
+      "deps": [
+        "OMA.Arr.F",
+        "OMA.Arr.G",
+        "OMA.Arr.Valid",
+        "OMA.Arr.sum_rows"
+      ]
+    },
+    {
+      "id": "OMA.Arr.G",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → ℕ → α → α → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.G.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 →\n        ∀ (a a_1 : ℕ),\n          a = a_1 →\n            ∀ (a_2 a_3 : α),\n              a_2 = a_3 → ∀ (a_4 a_5 : α), a_4 = a_5 → OMA.Arr.G V rows a a_2 a_4 = OMA.Arr.G V_1 rows_1 a_1 a_3 a_5",
+      "deps": [
+        "OMA.Arr.G"
+      ]
+    },
+    {
+      "id": "OMA.Arr.Hrow",
+      "kind": "def",
+      "statement": "ℕ × ℕ × ℕ → ℕ × ℕ × ℕ → {c : ℕ} → (Fin c → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.Valid",
+      "kind": "def",
+      "statement": "{α : Type} → (α → Prop) → (α → α → α → Prop) → (n : ℕ) → (Fin n → α) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.Vt",
+      "kind": "def",
+      "statement": "ℕ × ℕ × ℕ → ℕ × ℕ × ℕ → {c : ℕ} → (Fin c → Fin 2) → (Fin c → Fin 2) → (Fin c → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.avoid_iff",
+      "kind": "theorem",
+      "statement": "∀ (p1 p2 q1 q2 : ℕ × ℕ × ℕ) {r c : ℕ} (x : Fin r → Fin c → Fin 2),\n  ((∀ i < r,\n        ∀ j < c - 2,\n          (OMA.Arr.getG x i j, OMA.Arr.getG x i (j + 1), OMA.Arr.getG x i (j + 2)) ≠ p1 ∧\n            (OMA.Arr.getG x i j, OMA.Arr.getG x i (j + 1), OMA.Arr.getG x i (j + 2)) ≠ p2) ∧\n      ∀ i < r - 2,\n        ∀ j < c,\n          (OMA.Arr.getG x i j, OMA.Arr.getG x (i + 1) j, OMA.Arr.getG x (i + 2) j) ≠ q1 ∧\n            (OMA.Arr.getG x i j, OMA.Arr.getG x (i + 1) j, OMA.Arr.getG x (i + 2) j) ≠ q2) ↔\n    OMA.Arr.Valid (OMA.Arr.Hrow p1 p2) (OMA.Arr.Vt q1 q2) r x",
+      "deps": [
+        "OMA.Arr.Hrow",
+        "OMA.Arr.Valid",
+        "OMA.Arr.Vt",
+        "OMA.Arr.getG",
+        "OMA.Arr.getG_eq"
+      ]
+    },
+    {
+      "id": "OMA.Arr.avoid_iff_swap",
+      "kind": "theorem",
+      "statement": "∀ (p1 p2 q1 q2 : ℕ × ℕ × ℕ) {r c : ℕ} (x : Fin r → Fin c → Fin 2),\n  ((∀ i < r,\n        ∀ j < c - 2,\n          (OMA.Arr.getG x i j, OMA.Arr.getG x i (j + 1), OMA.Arr.getG x i (j + 2)) ≠ p1 ∧\n            (OMA.Arr.getG x i j, OMA.Arr.getG x i (j + 1), OMA.Arr.getG x i (j + 2)) ≠ p2) ∧\n      ∀ i < r - 2,\n        ∀ j < c,\n          (OMA.Arr.getG x i j, OMA.Arr.getG x (i + 1) j, OMA.Arr.getG x (i + 2) j) ≠ q1 ∧\n            (OMA.Arr.getG x i j, OMA.Arr.getG x (i + 1) j, OMA.Arr.getG x (i + 2) j) ≠ q2) ↔\n    OMA.Arr.Valid (OMA.Arr.Hrow q1 q2) (OMA.Arr.Vt p1 p2) c fun j i => x i j",
+      "deps": [
+        "OMA.Arr.Hrow",
+        "OMA.Arr.Valid",
+        "OMA.Arr.Vt",
+        "OMA.Arr.getG",
+        "OMA.Arr.getG_eq"
+      ]
+    },
+    {
+      "id": "OMA.Arr.card_eq_C",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] (H : α → Prop) (V : α → α → α → Prop) [DecidablePred H]\n  [inst_3 : (u v w : α) → Decidable (V u v w)] [inst_4 : (n : ℕ) → (s : Fin n → α) → Decidable (OMA.Arr.Valid H V n s)]\n  (rows : List α),\n  rows.Nodup → (∀ (u : α), H u ↔ u ∈ rows) → ∀ (m : ℕ), ↑{s | OMA.Arr.Valid H V (m + 2) s}.card = OMA.Arr.C V rows m",
+      "deps": [
+        "OMA.Arr.C",
+        "OMA.Arr.F",
+        "OMA.Arr.F_eq",
+        "OMA.Arr.G",
+        "OMA.Arr.Valid",
+        "OMA.Arr.card_valid",
+        "OMA.Arr.sum_rows"
+      ]
+    },
+    {
+      "id": "OMA.Arr.card_one",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] (H : α → Prop) (V : α → α → α → Prop) [DecidablePred H]\n  [(u v w : α) → Decidable (V u v w)] [inst_4 : (n : ℕ) → (s : Fin n → α) → Decidable (OMA.Arr.Valid H V n s)]\n  (rows : List α), rows.Nodup → (∀ (u : α), H u ↔ u ∈ rows) → ↑{s | OMA.Arr.Valid H V 1 s}.card = ↑rows.length",
+      "deps": [
+        "OMA.Arr.Valid",
+        "OMA.Arr.sum_rows"
+      ]
+    },
+    {
+      "id": "OMA.Arr.card_valid",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] (H : α → Prop) (V : α → α → α → Prop) [inst_2 : DecidablePred H]\n  [inst_3 : (u v w : α) → Decidable (V u v w)] [inst_4 : (n : ℕ) → (s : Fin n → α) → Decidable (OMA.Arr.Valid H V n s)]\n  (m : ℕ), ↑{s | OMA.Arr.Valid H V (m + 2) s}.card = ∑ u, ∑ v, OMA.Arr.F H V m u v",
+      "deps": [
+        "OMA.Arr.F",
+        "OMA.Arr.Valid",
+        "OMA.Arr.sum_valid"
+      ]
+    },
+    {
+      "id": "OMA.Arr.comb",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → List ℤ → ℕ → α → α → ℤ",
+      "deps": [
+        "OMA.Arr.G"
+      ]
+    },
+    {
+      "id": "OMA.Arr.comb.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 →\n        ∀ (a a_1 : List ℤ),\n          a = a_1 →\n            ∀ (a_2 a_3 : ℕ),\n              a_2 = a_3 →\n                ∀ (a_4 a_5 : α),\n                  a_4 = a_5 →\n                    ∀ (a_6 a_7 : α),\n                      a_6 = a_7 → OMA.Arr.comb V rows a a_2 a_4 a_6 = OMA.Arr.comb V_1 rows_1 a_1 a_3 a_5 a_7",
+      "deps": [
+        "OMA.Arr.comb"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combC",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → List ℤ → ℕ → ℤ",
+      "deps": [
+        "OMA.Arr.C"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combC.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 →\n        ∀ (a a_1 : List ℤ),\n          a = a_1 → ∀ (a_2 a_3 : ℕ), a_2 = a_3 → OMA.Arr.combC V rows a a_2 = OMA.Arr.combC V_1 rows_1 a_1 a_3",
+      "deps": [
+        "OMA.Arr.combC"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combC_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α) (q : List ℤ) (m : ℕ),\n  OMA.Arr.combC V rows q m = (List.map (fun u => (List.map (fun v => OMA.Arr.comb V rows q m u v) rows).sum) rows).sum",
+      "deps": [
+        "OMA.Arr.G",
+        "OMA.Arr.comb",
+        "OMA.Arr.combC",
+        "OMA.Arr.sum_lin2"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combT",
+      "kind": "def",
+      "statement": "{α : Type} →\n  (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → List ℤ → List (List ℤ) → List (List ℤ)",
+      "deps": [
+        "OMA.Arr.step"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combT.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 →\n        ∀ (a a_1 : List ℤ),\n          a = a_1 →\n            ∀ (a_2 a_3 : List (List ℤ)), a_2 = a_3 → OMA.Arr.combT V rows a a_2 = OMA.Arr.combT V_1 rows_1 a_1 a_3",
+      "deps": [
+        "OMA.Arr.combT"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combTB",
+      "kind": "def",
+      "statement": "List (List (List Bool)) → List (List ℤ) → List ℤ → List (List ℤ) → List (List ℤ)",
+      "deps": [
+        "OMA.Arr.stepB"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combT_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α) (q : List ℤ) (m : ℕ),\n  OMA.Arr.combT V rows q (OMA.Arr.tab V rows m) =\n    List.map (fun u => List.map (fun v => OMA.Arr.comb V rows q m u v) rows) rows",
+      "deps": [
+        "OMA.Arr.G",
+        "OMA.Arr.comb",
+        "OMA.Arr.combT",
+        "OMA.Arr.step",
+        "OMA.Arr.tab",
+        "OMA.Arr.tab_eq",
+        "OMA.Arr.zipWith_map_map"
+      ]
+    },
+    {
+      "id": "OMA.Arr.combT_eqB",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α)\n  (tbl : List (List (List Bool))),\n  OMA.Arr.tblOf V rows = tbl →\n    ∀ (q : List ℤ) (T : List (List ℤ)),\n      OMA.Arr.combT V rows q T = OMA.Arr.combTB tbl (List.map (fun x => List.map (fun x => 0) rows) rows) q T",
+      "deps": [
+        "OMA.Arr.combT",
+        "OMA.Arr.combTB",
+        "OMA.Arr.step",
+        "OMA.Arr.stepB",
+        "OMA.Arr.step_eq",
+        "OMA.Arr.tblOf"
+      ]
+    },
+    {
+      "id": "OMA.Arr.comb_succ",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α) (q : List ℤ) (m : ℕ)\n  (u v : α),\n  OMA.Arr.comb V rows q (m + 1) u v = (List.map (fun w => if V u v w then OMA.Arr.comb V rows q m v w else 0) rows).sum",
+      "deps": [
+        "OMA.Arr.G",
+        "OMA.Arr.comb",
+        "OMA.Arr.sum_lin"
+      ]
+    },
+    {
+      "id": "OMA.Arr.comb_zero",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α) (q : List ℤ),\n  (∀ u ∈ rows, ∀ v ∈ rows, OMA.Arr.comb V rows q 0 u v = 0) →\n    ∀ (m : ℕ), ∀ u ∈ rows, ∀ v ∈ rows, OMA.Arr.comb V rows q m u v = 0",
+      "deps": [
+        "OMA.Arr.comb",
+        "OMA.Arr.comb_succ"
+      ]
+    },
+    {
+      "id": "OMA.Arr.cons_mk_succ",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [Fintype α] [DecidableEq α] {n : ℕ} (a : α) (f : Fin n → α) (i : ℕ) (h : i + 1 < n + 1),\n  Fin.cons a f ⟨i + 1, h⟩ = f ⟨i, ⋯⟩",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.cons_mk_zero",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [Fintype α] [DecidableEq α] {n : ℕ} (a : α) (f : Fin n → α) (h : 0 < n + 1), Fin.cons a f ⟨0, h⟩ = a",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.dec",
+      "kind": "def",
+      "statement": "ℕ → List (List ℕ) → List (List (List Bool))",
+      "deps": [
+        "OMA.Arr.decRow"
+      ]
+    },
+    {
+      "id": "OMA.Arr.decRow",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.getG",
+      "kind": "def",
+      "statement": "{r c : ℕ} → (Fin r → Fin c → Fin 2) → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.getG_eq",
+      "kind": "theorem",
+      "statement": "∀ {r c : ℕ} (x : Fin r → Fin c → Fin 2) (i j : ℕ) (hi : i < r) (hj : j < c), OMA.Arr.getG x i j = ↑(x ⟨i, hi⟩ ⟨j, hj⟩)",
+      "deps": [
+        "OMA.Arr.getG"
+      ]
+    },
+    {
+      "id": "OMA.Arr.instDecidableHrow",
+      "kind": "def",
+      "statement": "(p1 p2 : ℕ × ℕ × ℕ) → {c : ℕ} → (u : Fin c → Fin 2) → Decidable (OMA.Arr.Hrow p1 p2 u)",
+      "deps": [
+        "OMA.Arr.Hrow"
+      ]
+    },
+    {
+      "id": "OMA.Arr.instDecidableVt",
+      "kind": "def",
+      "statement": "(q1 q2 : ℕ × ℕ × ℕ) → {c : ℕ} → (u v w : Fin c → Fin 2) → Decidable (OMA.Arr.Vt q1 q2 u v w)",
+      "deps": [
+        "OMA.Arr.Vt"
+      ]
+    },
+    {
+      "id": "OMA.Arr.iterB",
+      "kind": "def",
+      "statement": "List (List (List Bool)) → ℕ → List (List ℤ) → List (List ℤ)",
+      "deps": [
+        "OMA.Arr.stepB"
+      ]
+    },
+    {
+      "id": "OMA.Arr.rec_C",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α) (q : List ℤ),\n  OMA.Arr.combT V rows q (OMA.Arr.tab V rows 0) = List.map (fun x => List.map (fun x => 0) rows) rows →\n    ∀ (m : ℕ), OMA.Arr.combC V rows q m = 0",
+      "deps": [
+        "OMA.Arr.comb",
+        "OMA.Arr.combC",
+        "OMA.Arr.combC_eq",
+        "OMA.Arr.combT",
+        "OMA.Arr.combT_eq",
+        "OMA.Arr.comb_zero",
+        "OMA.Arr.tab"
+      ]
+    },
+    {
+      "id": "OMA.Arr.rec_CB",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α)\n  (tbl : List (List (List Bool))),\n  OMA.Arr.tblOf V rows = tbl →\n    ∀ (q : List ℤ),\n      OMA.Arr.combTB tbl (List.map (fun x => List.map (fun x => 0) rows) rows) q\n            (List.map (fun x => List.map (fun x => 1) rows) rows) =\n          List.map (fun x => List.map (fun x => 0) rows) rows →\n        ∀ (m : ℕ), OMA.Arr.combC V rows q m = 0",
+      "deps": [
+        "OMA.Arr.combC",
+        "OMA.Arr.combT",
+        "OMA.Arr.combTB",
+        "OMA.Arr.combT_eqB",
+        "OMA.Arr.rec_C",
+        "OMA.Arr.tab",
+        "OMA.Arr.tblOf"
+      ]
+    },
+    {
+      "id": "OMA.Arr.rowTbl",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → α → List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.rowTbl.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 → ∀ (u u_1 : α), u = u_1 → OMA.Arr.rowTbl V rows u = OMA.Arr.rowTbl V_1 rows_1 u_1",
+      "deps": [
+        "OMA.Arr.rowTbl"
+      ]
+    },
+    {
+      "id": "OMA.Arr.step",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → List (List ℤ) → List (List ℤ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.step.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 → ∀ (T T_1 : List (List ℤ)), T = T_1 → OMA.Arr.step V rows T = OMA.Arr.step V_1 rows_1 T_1",
+      "deps": [
+        "OMA.Arr.step"
+      ]
+    },
+    {
+      "id": "OMA.Arr.stepB",
+      "kind": "def",
+      "statement": "List (List (List Bool)) → List (List ℤ) → List (List ℤ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.step_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α)\n  (tbl : List (List (List Bool))),\n  OMA.Arr.tblOf V rows = tbl → ∀ (T : List (List ℤ)), OMA.Arr.step V rows T = OMA.Arr.stepB tbl T",
+      "deps": [
+        "OMA.Arr.rowTbl",
+        "OMA.Arr.step",
+        "OMA.Arr.stepB",
+        "OMA.Arr.tblOf"
+      ]
+    },
+    {
+      "id": "OMA.Arr.sum_lin",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (P : α → Prop) [inst : DecidablePred P] (a : ℤ) (f g : α → ℤ) (l : List α),\n  (List.map (fun w => if P w then a * f w + g w else 0) l).sum =\n    a * (List.map (fun w => if P w then f w else 0) l).sum + (List.map (fun w => if P w then g w else 0) l).sum",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.sum_lin2",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (a : ℤ) (f g : α → ℤ) (l : List α),\n  (List.map (fun w => a * f w + g w) l).sum = a * (List.map f l).sum + (List.map g l).sum",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.sum_rows",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] (H : α → Prop) [inst_2 : DecidablePred H] (rows : List α),\n  rows.Nodup → (∀ (u : α), H u ↔ u ∈ rows) → ∀ (f : α → ℤ), (∑ w, if H w then f w else 0) = (List.map f rows).sum",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.sum_valid",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [inst : Fintype α] [DecidableEq α] (H : α → Prop) (V : α → α → α → Prop) [inst_2 : DecidablePred H]\n  [inst_3 : (u v w : α) → Decidable (V u v w)] [inst_4 : (n : ℕ) → (s : Fin n → α) → Decidable (OMA.Arr.Valid H V n s)]\n  (m : ℕ) (u v : α), (∑ t, if OMA.Arr.Valid H V (m + 2) (Fin.cons u (Fin.cons v t)) then 1 else 0) = OMA.Arr.F H V m u v",
+      "deps": [
+        "OMA.Arr.F",
+        "OMA.Arr.Valid",
+        "OMA.Arr.valid_succ",
+        "OMA.Arr.valid_two"
+      ]
+    },
+    {
+      "id": "OMA.Arr.tab",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → ℕ → List (List ℤ)",
+      "deps": [
+        "OMA.Arr.step"
+      ]
+    },
+    {
+      "id": "OMA.Arr.tab.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V V_1 : α → α → α → Prop),\n  V = V_1 →\n    ∀ {inst : (u v w : α) → Decidable (V u v w)} [inst_1 : (u v w : α) → Decidable (V_1 u v w)] (rows rows_1 : List α),\n      rows = rows_1 → ∀ (a a_1 : ℕ), a = a_1 → OMA.Arr.tab V rows a = OMA.Arr.tab V_1 rows_1 a_1",
+      "deps": [
+        "OMA.Arr.tab"
+      ]
+    },
+    {
+      "id": "OMA.Arr.tab_eq",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α) (m : ℕ),\n  OMA.Arr.tab V rows m = List.map (fun u => List.map (fun v => OMA.Arr.G V rows m u v) rows) rows",
+      "deps": [
+        "OMA.Arr.G",
+        "OMA.Arr.step",
+        "OMA.Arr.tab",
+        "OMA.Arr.zipWith_map_self"
+      ]
+    },
+    {
+      "id": "OMA.Arr.tab_eqB",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (V : α → α → α → Prop) [inst : (u v w : α) → Decidable (V u v w)] (rows : List α)\n  (tbl : List (List (List Bool))),\n  OMA.Arr.tblOf V rows = tbl →\n    ∀ (m : ℕ), OMA.Arr.tab V rows m = OMA.Arr.iterB tbl m (List.map (fun x => List.map (fun x => 1) rows) rows)",
+      "deps": [
+        "OMA.Arr.iterB",
+        "OMA.Arr.step",
+        "OMA.Arr.stepB",
+        "OMA.Arr.step_eq",
+        "OMA.Arr.tab",
+        "OMA.Arr.tblOf"
+      ]
+    },
+    {
+      "id": "OMA.Arr.tblOf",
+      "kind": "def",
+      "statement": "{α : Type} → (V : α → α → α → Prop) → [(u v w : α) → Decidable (V u v w)] → List α → List (List (List Bool))",
+      "deps": [
+        "OMA.Arr.rowTbl"
+      ]
+    },
+    {
+      "id": "OMA.Arr.valid_succ",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [Fintype α] [DecidableEq α] (H : α → Prop) (V : α → α → α → Prop) (m : ℕ) (u v w : α) (t : Fin m → α),\n  OMA.Arr.Valid H V (m + 3) (Fin.cons u (Fin.cons v (Fin.cons w t))) ↔\n    H u ∧ V u v w ∧ OMA.Arr.Valid H V (m + 2) (Fin.cons v (Fin.cons w t))",
+      "deps": [
+        "OMA.Arr.Valid",
+        "OMA.Arr.cons_mk_succ",
+        "OMA.Arr.cons_mk_zero"
+      ]
+    },
+    {
+      "id": "OMA.Arr.valid_two",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} [Fintype α] [DecidableEq α] (H : α → Prop) (V : α → α → α → Prop) (u v : α) (t : Fin 0 → α),\n  OMA.Arr.Valid H V 2 (Fin.cons u (Fin.cons v t)) ↔ H u ∧ H v",
+      "deps": [
+        "OMA.Arr.Valid"
+      ]
+    },
+    {
+      "id": "OMA.Arr.zipWith_map_map",
+      "kind": "theorem",
+      "statement": "∀ {α β γ δ : Type} (f : β → γ → δ) (g : α → β) (h : α → γ) (l : List α),\n  List.zipWith f (List.map g l) (List.map h l) = List.map (fun a => f (g a) (h a)) l",
+      "deps": []
+    },
+    {
+      "id": "OMA.Arr.zipWith_map_self",
+      "kind": "theorem",
+      "statement": "∀ {α β γ : Type} (f : α → β → γ) (g : α → β) (l : List α),\n  List.zipWith f l (List.map g l) = List.map (fun a => f a (g a)) l",
+      "deps": []
+    },
+    {
+      "id": "OMA.P208285.a_1",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a208285.a 1 = 26",
+      "deps": [
+        "OMA.Arr.Hrow",
+        "OMA.Arr.Valid",
+        "OMA.Arr.Vt",
+        "OMA.Arr.avoid_iff",
+        "OMA.Arr.card_one",
+        "OMA.Arr.instDecidableHrow",
+        "OMA.Arr.instDecidableVt",
+        "OMA.P208285.hH",
+        "OMA.P208285.hN",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.a_C",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.S_oeis_a208285.a (m + 2) = OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows m",
+      "deps": [
+        "OMA.Arr.C",
+        "OMA.Arr.Hrow",
+        "OMA.Arr.Valid",
+        "OMA.Arr.Vt",
+        "OMA.Arr.avoid_iff",
+        "OMA.Arr.card_eq_C",
+        "OMA.Arr.instDecidableHrow",
+        "OMA.Arr.instDecidableVt",
+        "OMA.P208285.hH",
+        "OMA.P208285.hN",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.hH",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 6 → Fin 2), OMA.Arr.Hrow (0, 0, 0) (0, 0, 1) u ↔ u ∈ OMA.P208285.rows",
+      "deps": [
+        "OMA.Arr.Hrow",
+        "OMA.Arr.instDecidableHrow",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.hN",
+      "kind": "theorem",
+      "statement": "OMA.P208285.rows.Nodup",
+      "deps": [
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.hchk",
+      "kind": "theorem",
+      "statement": "OMA.Arr.combTB (OMA.Arr.dec 26 OMA.P208285.masks)\n    (List.map (fun x => List.map (fun x => 0) OMA.P208285.rows) OMA.P208285.rows) [-1, 7, -21, 35, -35, 21, -7, 1]\n    (List.map (fun x => List.map (fun x => 1) OMA.P208285.rows) OMA.P208285.rows) =\n  List.map (fun x => List.map (fun x => 0) OMA.P208285.rows) OMA.P208285.rows",
+      "deps": [
+        "OMA.Arr.combTB",
+        "OMA.Arr.dec",
+        "OMA.P208285.masks",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.htbl",
+      "kind": "theorem",
+      "statement": "OMA.Arr.tblOf (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows = OMA.Arr.dec 26 OMA.P208285.masks",
+      "deps": [
+        "OMA.Arr.Vt",
+        "OMA.Arr.dec",
+        "OMA.Arr.decRow",
+        "OMA.Arr.instDecidableVt",
+        "OMA.Arr.rowTbl",
+        "OMA.Arr.tblOf",
+        "OMA.P208285.masks",
+        "OMA.P208285.rowMask_ok",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.masks",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P208285.recZ",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  -OMA.S_oeis_a208285.a (m + 2) + 7 * OMA.S_oeis_a208285.a (m + 3) - 21 * OMA.S_oeis_a208285.a (m + 4) +\n              35 * OMA.S_oeis_a208285.a (m + 5) -\n            35 * OMA.S_oeis_a208285.a (m + 6) +\n          21 * OMA.S_oeis_a208285.a (m + 7) -\n        7 * OMA.S_oeis_a208285.a (m + 8) +\n      OMA.S_oeis_a208285.a (m + 9) =\n    0",
+      "deps": [
+        "OMA.Arr.C",
+        "OMA.Arr.Vt",
+        "OMA.Arr.combC",
+        "OMA.Arr.dec",
+        "OMA.Arr.instDecidableVt",
+        "OMA.Arr.rec_CB",
+        "OMA.P208285.a_C",
+        "OMA.P208285.hchk",
+        "OMA.P208285.htbl",
+        "OMA.P208285.masks",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.rowMask",
+      "kind": "def",
+      "statement": "Fin 26 → Prop",
+      "deps": [
+        "OMA.Arr.Vt",
+        "OMA.Arr.decRow",
+        "OMA.Arr.instDecidableVt",
+        "OMA.Arr.rowTbl",
+        "OMA.P208285.masks",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.rowMask_ok",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 26), OMA.P208285.rowMask i",
+      "deps": [
+        "OMA.Arr.Vt",
+        "OMA.Arr.decRow",
+        "OMA.Arr.instDecidableVt",
+        "OMA.Arr.rowTbl",
+        "OMA.P208285.masks",
+        "OMA.P208285.rowMask",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.P208285.rows",
+      "kind": "def",
+      "statement": "List (Fin 6 → Fin 2)",
+      "deps": []
+    },
+    {
+      "id": "OMA.P208285.vals",
+      "kind": "theorem",
+      "statement": "OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows 0 = 676 ∧\n  OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows 1 = 4374 ∧\n    OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows 2 = 16872 ∧\n      OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows 3 = 49130 ∧\n        OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows 4 = 119580 ∧\n          OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows 5 = 256774 ∧\n            OMA.Arr.C (OMA.Arr.Vt (0, 0, 1) (1, 1, 0)) OMA.P208285.rows 6 = 502416",
+      "deps": [
+        "OMA.Arr.C",
+        "OMA.Arr.C_eqB",
+        "OMA.Arr.Vt",
+        "OMA.Arr.dec",
+        "OMA.Arr.instDecidableVt",
+        "OMA.Arr.iterB",
+        "OMA.P208285.htbl",
+        "OMA.P208285.masks",
+        "OMA.P208285.rows"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n < 1 then 0 else ↑(OMA.S_oeis_a208285.a n)) * (1 - PowerSeries.X) ^ 7 =\n    2 * PowerSeries.X *\n      (13 + 247 * PowerSeries.X + 94 * PowerSeries.X ^ 2 - 230 * PowerSeries.X ^ 3 + 65 * PowerSeries.X ^ 4 +\n        3 * PowerSeries.X ^ 5) ∧\n  ∀ (n : ℕ),\n    8 ≤ n →\n      ↑(OMA.S_oeis_a208285.a n) =\n        7 * ↑(OMA.S_oeis_a208285.a (n - 1)) - 21 * ↑(OMA.S_oeis_a208285.a (n - 2)) +\n                  35 * ↑(OMA.S_oeis_a208285.a (n - 3)) -\n                35 * ↑(OMA.S_oeis_a208285.a (n - 4)) +\n              21 * ↑(OMA.S_oeis_a208285.a (n - 5)) -\n            7 * ↑(OMA.S_oeis_a208285.a (n - 6)) +\n          ↑(OMA.S_oeis_a208285.a (n - 7))",
+      "deps": [
+        "OMA.Arr.C",
+        "OMA.Arr.Vt",
+        "OMA.Arr.instDecidableVt",
+        "OMA.P208285.a_1",
+        "OMA.P208285.a_C",
+        "OMA.P208285.recZ",
+        "OMA.P208285.rows",
+        "OMA.P208285.vals"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivisionRing.toRing",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.funUnique",
+    "Equiv.instEquivLike",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.cases",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.fintype",
+    "Fin.forall_fin_succ_pi",
+    "Fin.forall_fin_zero_pi",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.subsingleton_one",
+    "Fin.succ",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_filter",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.instSetLike",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.complete",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Fintype.sum_prod_type",
+    "Fintype.sum_unique",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "HAdd.hAdd",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul._simp_1",
+    "Int.cast_neg._simp_1",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.cast_zero",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "InvolutiveNeg.toNeg",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Nodup",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.ext_getElem",
+    "List.finRange",
+    "List.getElem_map",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_map",
+    "List.map",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_const'",
+    "List.map_inj_left",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_map",
+    "List.mem_toFinset._simp_1",
+    "List.nil",
+    "List.nodupDecidable",
+    "List.range",
+    "List.rec",
+    "List.replicate",
+    "List.sum",
+    "List.sum_eq_zero",
+    "List.sum_replicate",
+    "List.sum_toFinset",
+    "List.toFinset",
+    "List.zipWith",
+    "List.zipWith_map_left",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_ite",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instLinearOrder",
+    "Nat.instNeZeroSucc",
+    "Nat.instPartialOrder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.testBit",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a208285.a",
+    "OMA.S_oeis_a208285.avoids",
+    "OMA.S_oeis_a208285.get",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.instSubsingleton",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.mk",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Unique.instInhabited",
+    "Unit",
+    "Unit.unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_neg_cancel",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "decide_eq_true_eq",
+    "dif_pos",
+    "dite",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "finZeroElim",
+    "forall_congr",
+    "funext",
+    "id",
+    "if_congr",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBEq",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "map_add",
+    "map_neg",
+    "map_ofNat",
+    "map_one",
+    "map_zero",
+    "mul_one",
+    "neg_add_cancel",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "nsmul_zero",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "true_and",
+    "zero_add"
+  ]
+}
