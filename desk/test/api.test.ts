@@ -73,7 +73,12 @@ describe('public desk API', () => {
     const n = await SELF.fetch(`${BASE}/api/desk/next?user=Alice&type=structure`);
     expect(n.status).toBe(200);
     expect(n.headers.get('access-control-allow-origin')).toBe('*');
-    expect(await n.json()).toEqual({ task: { id: t.id, proof_id: 'p1', type: 'structure', node_key: null, level: null, status: 'open' } });
+    expect(await n.json()).toEqual({
+      task: { id: t.id, proof_id: 'p1', type: 'structure', node_key: null, level: null, status: 'open' },
+      priority: 0.5,
+      points: 40,
+      reason: 'mid-interest proof · no structure yet',
+    });
 
     const b = await post('/api/desk/checkout', { task_id: t.id, github_user: 'bob' }, ip('2.2.2.2'));
     expect(b.status).toBe(201);

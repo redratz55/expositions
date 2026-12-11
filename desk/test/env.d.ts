@@ -9,3 +9,9 @@ declare namespace Cloudflare {
     TEST_MIGRATIONS: import('cloudflare:test').D1Migration[];
   }
 }
+
+/** Vite's raw imports (a source file as text), for the points firewall test. */
+declare module '*?raw' {
+  const text: string;
+  export default text;
+}

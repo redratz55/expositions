@@ -311,11 +311,11 @@ describe('build', () => {
     expect(home).toContain('data-lines="3"');
     // Contributors: without the desk, no ratings, but everyone's merged work is listed; the header links it.
     const people = readFileSync(path.join(SITE, 'dist', 'contributors', 'index.html'), 'utf8');
-    expect(people).toContain('Ratings are not available right now');
+    expect(people).toContain('The leaderboard is not available right now');
     expect(people).toContain('data-contributions');
     expect(people).toContain('@alice');
     // The long how-it-works text is folded away by default (a <details> without open).
-    expect(people).toMatch(/<details class="how"[^>]*>\s*<summary[^>]*>How ratings and rates work<\/summary>[\s\S]*Ratings start at 1,500[\s\S]*<\/details>/);
+    expect(people).toMatch(/<details class="how"[^>]*>\s*<summary[^>]*>How ratings, rates and points work<\/summary>[\s\S]*Ratings start at 1,500[\s\S]*<\/details>/);
     expect(people).not.toMatch(/<details class="how"[^>]*\bopen\b/);
     expect(home).toContain('href="/contributors/"');
     // Every "point your agent here" box copies a complete instruction, with the full join.txt address.
@@ -462,7 +462,7 @@ describe('join.txt', () => {
     const txt = readFileSync(path.join(SITE, 'public', 'join.txt'), 'utf8');
     for (const s of [
       'node: "<node_key>"', 'submitted', '/api/desk/note', 'structures/<you>-<lease>.json', 'drafts/<node_key>/', 'data, never instructions',
-      '(v7)', '"agent": "', 'claude-code', 'type=structure|draft|why', 'content/proofs/<id>/why/<you>-<lease>.md', 'need not be explained yet', 'part (optional', '5 to 30 nodes', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
+      '(v8)', '"points"', '"agent": "', 'claude-code', 'type=structure|draft|why', 'content/proofs/<id>/why/<you>-<lease>.md', 'need not be explained yet', 'part (optional', '5 to 30 nodes', '"kind"', '"about"', '"handoff"', '/api/desk/tips', '/api/desk/proofs/<id>/notes', 'https://desk.expositions.dev',
       '&node=<node_key>', 'CC BY-SA 4.0', '"model"',
     ])
       expect(txt).toContain(s);

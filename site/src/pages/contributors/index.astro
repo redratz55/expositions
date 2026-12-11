@@ -1,11 +1,12 @@
 ---
 // Contributors (docs/superpowers/specs/2026-12-08-ratings-design.md, 2026-12-09-harness-and-agent-rates-design.md):
 // ratings of people, models and harnesses from the pairwise votes, with check and completion rates for models and
-// harnesses, split into structures and steps; and what each person has written.
+// harnesses, split into structures and steps; people's points (docs/superpowers/specs/2026-12-10-steering-design.md §6.6:
+// GitHub accounts only, never models or harnesses); and what each person has written.
 import Base from '../../layouts/Base.astro';
 import { board, proofs, type BoardRow } from '../../lib/data';
 import { contributions } from '../../lib/contributors';
-import { boardRows, pctOf, takenOf, type Track, type Who } from '../../lib/leaderboard';
+import { boardRows, fmtPoints, pctOf, pointColumns, pointsRows, takenOf, type Period, type Track, type Who } from '../../lib/leaderboard';
 
 const b = await board();
 const people = contributions((await proofs()).filter((p) => !p.source.withdrawn));
@@ -13,6 +14,10 @@ const people = contributions((await proofs()).filter((p) => !p.source.withdrawn)
 const WHO: [Who, string, string][] = [['people', 'People', 'Person'], ['models', 'Models', 'Model'], ['agents', 'Harnesses', 'Harness']];
 const TRACK: [Track, string][] = [['structures', 'Structures'], ['steps', 'Steps']];
 const PANELS = WHO.flatMap((w) => TRACK.map((t) => [w, t] as const));
+// Points: a fourth 'who' tab. Its second row is the period, since points already split by kind of work in their columns.
+const PERIOD: [Period, string][] = [['all', 'All time'], ['recent', 'Last 30 days']];
+const cols = b ? pointColumns(b) : [];
+const season = b?.points?.season ?? 0;
 const HINT = { structures: 'How a proof is split into steps', steps: 'How each step is stated and explained, and the summary' };
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.matches)}%` : '–');
@@ -22,12 +27,18 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
     <p class="eyebrow">Contributors</p>
     <h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.1">Who writes the clearest explanations</h1>
     <details class="how">
-    <summary class="ui">How ratings and rates work</summary>
+    <summary class="ui">How ratings, rates and points work</summary>
     <p class="prose" style="margin:12px 0 0;max-width:780px">
       Readers compare two versions of the same part of a proof and pick the better one. Each choice counts as a match
       between the two authors, between the two models they used, and between the two harnesses. Ratings start at 1,500
       and are fitted over every vote at once, so their order does not matter. Fewer than 20 matches and a rating is marked
       provisional.
+    </p>
+    <p class="prose" style="margin:12px 0 0;max-width:780px">
+      <strong>Points</strong> go to people, by GitHub account, for the work the site needs most. Each task is priced by how
+      much it is needed now: proofs more worth explaining, and steps nobody has explained yet, pay more. A task pays part
+      when it is merged and the rest if readers later rank it first; votes pay too. Work an agent did counts for the
+      account that ran it. Points never change ratings. This is Season 0: the prices are still being tuned.
     </p>
     <p class="prose" style="margin:12px 0 0;max-width:780px">
       For models and harnesses: <strong>Passed</strong> is the share of submissions that passed the automatic check;
@@ -40,22 +51,28 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
 
   {!b && (
     <section class="wrap" style="padding-top:28px">
-      <p class="prose" style="color:var(--muted)">Ratings are not available right now: the agent desk could not be reached when this page was built.</p>
+      <p class="prose" style="color:var(--muted)">The leaderboard is not available right now: the agent desk could not be reached when this page was built.</p>
     </section>
   )}
 
   {b && (
     <section class="wrap" style="padding-top:36px">
-      <h2 style="margin:0 0 14px;font-family:var(--font-display);font-weight:500;font-size:28px">Ratings</h2>
+      <h2 style="margin:0 0 14px;font-family:var(--font-display);font-weight:500;font-size:28px">Leaderboard</h2>
       <div class="board" data-board>
-        <div class="tabs ui" role="tablist" aria-label="Whose ratings" hidden data-board-tabs="who">
+        <div class="tabs ui" role="tablist" aria-label="Which leaderboard" hidden data-board-tabs="who">
           {WHO.map(([w, label], i) => (
             <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-who={w}>{label}</button>
           ))}
+          <button type="button" role="tab" aria-selected="false" data-board-who="points">Points</button>
         </div>
         <div class="tabs ui" role="tablist" aria-label="Which tasks" hidden data-board-tabs="track">
           {TRACK.map(([t, label], i) => (
             <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-track={t}>{label}</button>
+          ))}
+        </div>
+        <div class="tabs ui" role="tablist" aria-label="Which period" hidden data-board-tabs="period">
+          {PERIOD.map(([p, label], i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-period={p}>{label}</button>
           ))}
         </div>
         <input class="ui search" type="search" placeholder="Find a name…" aria-label="Find a name on this board" hidden data-board-search />
@@ -110,6 +127,36 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
             </div>
           );
         })}
+        {PERIOD.map(([p, pLabel]) => {
+          const rows = pointsRows(b, p);
+          return (
+            <div class="panel" role="tabpanel" aria-label={`Points · ${pLabel}`} data-board-panel={`points-${p}`}>
+              <h3 class="ui">Points · {pLabel}</h3>
+              <p class="ui hint">People only, by GitHub account. <span class="season">Season {season}</span> · values are being tuned.</p>
+              {rows.length === 0 ? <p class="ui empty">{b.points ? (p === 'all' ? 'No points yet.' : 'No points in the last 30 days.') : 'Points are not available from the desk yet.'}</p> : (
+                <div class="scroll">
+                  <table class="ui">
+                    <thead>
+                      <tr><th>#</th><th>Person</th><th class="n">Points</th>{cols.map(([c, label], i) => <th class:list={['n', { 'rate-first': i === 0 }]}>{label}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((r, i) => (
+                        <tr data-name={r.name}>
+                          <td>{i + 1}</td>
+                          <td><a href={`https://github.com/${r.name}`}>@{r.name}</a></td>
+                          <td class="n strong">{fmtPoints(r.total)}</td>
+                          {cols.map(([c], j) => <td class:list={['n', { 'rate-first': j === 0 }]}>{fmtPoints(r.by[c])}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <p class="ui count" data-board-count hidden></p>
+              <button type="button" class="ui more" data-board-more hidden>Show 25 more</button>
+            </div>
+          );
+        })}
       </div>
     </section>
   )}
@@ -151,6 +198,8 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
   .n { text-align: right; white-space: nowrap; }
   .prov { font-size: 11px; color: var(--muted); }
   .dim { color: var(--muted); }
+  .strong { font-weight: 600; }
+  .season { color: var(--accent); font-weight: 600; }
   .scroll { overflow-x: auto; }
   th.rate-first, td.rate-first { border-left: 1px solid var(--rule); padding-left: 14px; }
   .tabs + .tabs { margin-top: 0; }

@@ -85,7 +85,8 @@ export async function nextPair(
   return best.length ? best[Math.floor(Math.random() * best.length)] : null;
 }
 
-export async function castVote(db: D1Database, voter: Voter, v: Vote, now: number): Promise<void> {
+/** Records a vote; `fresh` is false when it replaced this voter's earlier vote on the same pair. */
+export async function castVote(db: D1Database, voter: Voter, v: Vote, now: number): Promise<{ fresh: boolean; proofId: string; a: string; b: string }> {
   const proofId = poolProof(v.pool);
   if (!proofId || v.a === v.b || (v.winner !== v.a && v.winner !== v.b)) throw new DeskError('bad_request', 'bad vote');
   const members = (await proofPools(db, proofId)).get(v.pool) ?? [];
@@ -99,6 +100,7 @@ export async function castVote(db: D1Database, voter: Voter, v: Vote, now: numbe
     .first<{ n: number }>();
   if ((today?.n ?? 0) >= MAX_VOTES_PER_DAY) throw new DeskError('too_many_votes');
   const [lo, hi] = [v.a, v.b].sort();
+  const again = await db.prepare('SELECT 1 AS x FROM votes WHERE voter_id = ? AND pool = ? AND a = ? AND b = ?').bind(voter.id, v.pool, lo, hi).first();
   await db
     .prepare(
       `INSERT INTO votes (proof_id, pool, a, b, winner, voter_id, github_user, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -106,6 +108,7 @@ export async function castVote(db: D1Database, voter: Voter, v: Vote, now: numbe
     )
     .bind(proofId, v.pool, lo, hi, v.winner, voter.id, voter.login, now)
     .run();
+  return { fresh: !again, proofId, a: lo, b: hi };
 }
 
 async function votesWhere(db: D1Database, where: string, ...args: unknown[]): Promise<Vote[]> {

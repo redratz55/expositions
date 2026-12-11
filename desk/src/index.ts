@@ -3,7 +3,10 @@ import { cors } from 'hono/cors';
 import { z } from 'zod';
 import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, AGENT_NOTE_KINDS, NOTE_KINDS, TaskType, normalizeModel } from '@expositions/schema';
 import { freezeProof, ingestProof, ingestProofs, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
-import { checkout, expireLeases, getLease, heartbeat, nextTask, release, releaseSubmitted, submit } from './leases';
+import { checkout, expireLeases, getLease, heartbeat, release, releaseSubmitted, submit } from './leases';
+import { awardVote, pointsBoard } from './points';
+import { policyFor, quoteFor, refreshInterest, serveNext, snapshot } from './steering';
+import { POLICY_VERSION } from '@expositions/schema';
 import { gateResult, hideNote, listNotes, notesSince, postNote, team, tips } from './team';
 import { auth, requireSiteOrigin, sessionUser, type AuthEnv, type Voter } from './auth';
 import { myWants, setWant, wantCounts } from './interest';
@@ -16,6 +19,10 @@ export interface Env extends AuthEnv {
   CONTENT_BASE_URL: string;
   /** Salt for hashing client IPs (rate limit). Set with `wrangler secret put IP_SALT`. */
   IP_SALT?: string;
+  /** Steering rollout (docs/superpowers/plans/2026-12-10-steering.md): v0, v1 or alternate; unset means v1. */
+  SERVE_POLICY?: string;
+  /** Where the cron reads interest scores; default ${SITE_ORIGIN}/interest.json, empty to switch the fetch off (tests). */
+  INTEREST_URL?: string;
 }
 
 const STATUS: Record<DeskErrorCode, number> = {
@@ -120,7 +127,10 @@ app.post('/api/votes', async (c) => {
   requireSiteOrigin(c);
   const who = await voter(c);
   const b = await body(c, z.object({ pool: z.string().min(3).max(260), a: ItemId, b: ItemId, winner: ItemId }));
-  await castVote(c.env.DB, who, b, Date.now());
+  const now = Date.now();
+  const cast = await castVote(c.env.DB, who, b, now);
+  // Points for a new vote (steering spec §6.2); changing a vote on the same pair pays nothing more.
+  if (cast.fresh) await awardVote(c.env.DB, who.login, cast.proofId, b.pool, cast.a, cast.b, now);
   return c.body(null, 201);
 });
 
@@ -131,7 +141,11 @@ app.get('/api/votes/ratings', async (c) => {
 });
 
 app.get('/api/votes/leaders', async (c) => c.json({ leaders: await allLeaders(c.env.DB, Date.now()) }));
-app.get('/api/votes/board', async (c) => c.json(await deskBoard(c.env.DB, Date.now())));
+// Ratings, rates and people's points in one response, so a site build reads the board with one request.
+app.get('/api/votes/board', async (c) => {
+  const now = Date.now();
+  return c.json({ ...(await deskBoard(c.env.DB, now)), points: await pointsBoard(c.env.DB, now) });
+});
 
 // "Want this explained": one per reader per proof. Counts are public; the site reads them once per build.
 app.post('/api/interest', async (c) => {
@@ -157,8 +171,10 @@ app.get('/api/desk/next', async (c) => {
     .safeParse(c.req.query());
   if (!q.success) throw new DeskError('bad_request');
   const { user, type, proof, node, level } = q.data;
-  const t = await nextTask(c.env.DB, { githubUser: user, type, proofId: proof, nodeKey: node, level, now: Date.now() });
-  return t ? c.json({ task: taskJson(t) }) : c.body(null, 204);
+  const now = Date.now();
+  const s = await serveNext(c.env.DB, { githubUser: user, type, proofId: proof, nodeKey: node, level, now, policy: policyFor(c.env.SERVE_POLICY, now) });
+  // priority (π), the points this task pays (locked at checkout) and why it was chosen (steering spec §5.6).
+  return s ? c.json({ task: taskJson(s.task), priority: s.priority, points: s.points, reason: s.reason }) : c.body(null, 204);
 });
 
 app.post('/api/desk/checkout', async (c) => {
@@ -173,12 +189,17 @@ app.post('/api/desk/checkout', async (c) => {
   if (model) await c.env.DB.prepare('UPDATE leases SET model = ? WHERE id = ?').bind(model, lease.id).run();
   if (agent) await c.env.DB.prepare('UPDATE leases SET agent = ? WHERE id = ?').bind(agent, lease.id).run();
   const full = (await getLease(c.env.DB, lease.id))!;
+  // The quote is locked for the lease's life (steering spec §6.1): a revived lease keeps the one it had.
+  const q = quoteFor(await snapshot(c.env.DB, Date.now()), full.task);
+  await c.env.DB.prepare('UPDATE leases SET quote = ?, priority = ?, policy_version = ? WHERE id = ? AND quote IS NULL').bind(q.points, q.pi, POLICY_VERSION, lease.id).run();
+  const locked = await c.env.DB.prepare('SELECT quote FROM leases WHERE id = ?').bind(lease.id).first<{ quote: number }>();
   const notes = await notesSince(c.env.DB, full.task.proofId, 0);
   return c.json(
     {
       lease_id: lease.id,
       expires_at: lease.expiresAt,
       task: taskJson(full.task),
+      points: locked?.quote ?? q.points,
       context_url: `${c.env.CONTENT_BASE_URL}/${full.task.proofId}`,
       team: await team(c.env.DB, full.task.proofId, lease.id),
       ...notes,
@@ -408,5 +429,8 @@ export default {
   fetch: app.fetch,
   async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(expireLeases(env.DB, Date.now()));
+    // The site's interest scores, for steering's priority (at most one fetch every 6 hours).
+    const url = env.INTEREST_URL ?? `${env.SITE_ORIGIN.replace(/\/$/, '')}/interest.json`;
+    if (url) ctx.waitUntil(refreshInterest(env.DB, url, Date.now()));
   },
 } satisfies ExportedHandler<Env>;

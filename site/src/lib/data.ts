@@ -55,7 +55,13 @@ export type Board = {
   versions: Record<string, { rating: number; votes: number }>;
   /** The model each version's lease declared (lease id → model); absent from an older desk. */
   leaseModels?: Record<string, string>;
+  /** People's points (GitHub accounts only), all time and the last 30 days; absent from an older desk. */
+  points?: PointsBoard;
 };
+
+export type PointsCategory = 'structuring' | 'explaining' | 'verifying' | 'reviewing' | 'voting';
+export type PointsRow = { name: string; total: number; by: Partial<Record<PointsCategory, number>> };
+export type PointsBoard = { season: number; policyVersion: number; categories: PointsCategory[]; all: PointsRow[]; recent: PointsRow[] };
 
 let boardCache: Promise<Board | null> | null = null;
 /** Ratings of people, models and versions from the desk's /api/votes/board at build time; null without the desk. */

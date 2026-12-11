@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardRows, pctOf, takenOf, visibleRows } from '../src/lib/leaderboard';
+import { boardRows, fmtPoints, pctOf, pointColumns, pointsRows, takenOf, visibleRows } from '../src/lib/leaderboard';
 import type { Board } from '../src/lib/data';
 
 const names = Array.from({ length: 60 }, (_, i) => `user${i + 1}`);
@@ -57,5 +57,35 @@ describe('boardRows', () => {
   it('shows – without a denominator', () => {
     expect(pctOf(0, 0)).toBe('–');
     expect(pctOf(2, 3)).toBe('67%');
+  });
+});
+
+describe('points', () => {
+  const pts = {
+    season: 0,
+    policyVersion: 1,
+    categories: ['structuring', 'explaining', 'voting'] as const,
+    all: [
+      { name: 'alice', total: 41.6, by: { explaining: 40, voting: 1.6 } },
+      { name: 'bob', total: 9, by: { structuring: 9 } },
+    ],
+    recent: [{ name: 'bob', total: 9, by: { structuring: 9 } }],
+  };
+  const b = { people: { structures: [], steps: [] }, models: { structures: [], steps: [] }, versions: {}, points: { ...pts, categories: [...pts.categories] } } as Board;
+  it('rows for a period, in board order', () => {
+    expect(pointsRows(b, 'all').map((r) => r.name)).toEqual(['alice', 'bob']);
+    expect(pointsRows(b, 'recent').map((r) => r.name)).toEqual(['bob']);
+  });
+  it('no rows from an older desk without points', () => {
+    expect(pointsRows({ ...b, points: undefined }, 'all')).toEqual([]);
+  });
+  it('columns follow the enabled categories, with labels', () => {
+    expect(pointColumns(b)).toEqual([['structuring', 'Structuring'], ['explaining', 'Explaining'], ['voting', 'Voting']]);
+  });
+  it('whole points, a dash for nothing', () => {
+    expect(fmtPoints(41.6)).toBe('42');
+    expect(fmtPoints(1234)).toBe('1,234');
+    expect(fmtPoints(undefined)).toBe('–');
+    expect(fmtPoints(0)).toBe('–');
   });
 });

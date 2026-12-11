@@ -7,6 +7,8 @@
 import type { KeyedStructure, MergedEvent } from '@expositions/schema';
 import { getLease, insertTaskStmt, settleProofLeases } from './leases';
 import { DeskError } from './types';
+import { awardMerge } from './points';
+import { dropSnapshot } from './steering';
 
 type ProofRow = { id: string; status: string; declarations_sha: string | null };
 
@@ -146,7 +148,7 @@ export async function onMerged(db: D1Database, ev: MergedEvent, now: number): Pr
 
   // `merged_events` goes first: its primary key makes a concurrent duplicate fail the whole batch.
   const stmts: D1PreparedStatement[] = [
-    db.prepare('INSERT INTO merged_events (lease_id) VALUES (?)').bind(ev.leaseId),
+    db.prepare('INSERT INTO merged_events (lease_id, at) VALUES (?, ?)').bind(ev.leaseId, now),
     db.prepare(`UPDATE leases SET status = 'completed' WHERE id = ? AND status = 'submitted'`).bind(ev.leaseId),
   ];
   if (task.type === 'structure') {
@@ -156,6 +158,9 @@ export async function onMerged(db: D1Database, ev: MergedEvent, now: number): Pr
     // The first merged draft completes the task; later ones are alternative versions.
     stmts.push(db.prepare(`UPDATE tasks SET status = 'done', done_by = ? WHERE id = ? AND status = 'open'`).bind(ev.leaseId, task.id));
   }
+  stmts.push(dropSnapshot(db));
   await db.batch(stmts);
+  // Points for the merge (steering spec §6.2), after the merge itself is recorded.
+  await awardMerge(db, ev.leaseId, now);
   return {};
 }
