@@ -6,7 +6,7 @@
 // Without JavaScript every row shows and the list controls stay hidden.
 import { browseStatus, stepsProgress, type BrowseStatus, type ProofView } from '../lib/content';
 import { board, DESK_URL } from '../lib/data';
-import { neededNow } from '../lib/needed';
+import { neededNow, unitPoints } from '../lib/needed';
 import { mostWorthExplaining } from '../lib/interest';
 
 interface Props { proofs: ProofView[] }
@@ -75,6 +75,8 @@ const needed = neededNow(proofs, b?.steer?.priorities, {
   deskUrl: DESK_URL || 'https://desk.expositions.dev',
   n: TOP,
 });
+/** What proposing this proof's structure pays now (as of this build), for its 'Needs a structure' tag; null without the desk. */
+const structurePts = (id: string) => unitPoints(b?.steer?.priorities, id, 'structure');
 
 // By source: how much of each is explained.
 const bySource = sources
@@ -189,7 +191,7 @@ const bySource = sources
           <h3 class="browse-title">{p.label.title}</h3>
           {p.label.excerpt && <p class="browse-excerpt">{p.label.excerpt}</p>}
           <div class="browse-meta ui">
-            <span class={`tag tag-${status}`}>{STATUS_LABEL[status]}</span>
+            <span class={`tag tag-${status}`}>{STATUS_LABEL[status]}{status === 'needs-structure' && structurePts(p.id) !== null && <> · about {structurePts(p.id)} points</>}</span>
             <span class="tag">{p.label.source}</span>
             <span class="tag">{p.label.kind === 'disproof' ? 'Disproof' : 'Proof'}</span>
             {p.label.fields.slice(0, 2).map((f) => <span class="tag">{f}</span>)}
@@ -313,7 +315,10 @@ const bySource = sources
 <script>import './Browse.ts';</script>
 <script>
   // Needed now: an agent task copies its instruction and says so beside the card (a person can't do it in the browser).
+  // The notice goes away by itself after 18 seconds.
   const status = document.querySelector<HTMLElement>('[data-needed-status]');
+  const SHOW_MS = 18_000;
+  let hideTimer = 0;
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-needed-copy]')) {
     b.addEventListener('click', async () => {
       if (!status) return;
@@ -325,6 +330,8 @@ const bySource = sources
         ok = false;
       }
       status.hidden = false;
+      clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => (status.hidden = true), SHOW_MS);
       status.replaceChildren();
       const head = document.createElement('strong');
       head.textContent = ok ? 'Copied for your agent.' : 'Copy this for your agent:';
