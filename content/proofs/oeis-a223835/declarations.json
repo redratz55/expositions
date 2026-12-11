@@ -1,0 +1,2089 @@
+{
+  "proofId": "oeis-a223835",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => ↑(OMA.S_oeis_a223835.a (n + 1))) * (1 - PowerSeries.X) ^ 6 =\n    16 - 10 * PowerSeries.X - 21 * PowerSeries.X ^ 2 + 36 * PowerSeries.X ^ 3 + 9 * PowerSeries.X ^ 4 -\n          18 * PowerSeries.X ^ 5 +\n        2 * PowerSeries.X ^ 6 +\n      2 * PowerSeries.X ^ 7 ∧\n  ∀ n > 8,\n    ↑(OMA.S_oeis_a223835.a n) =\n      6 * ↑(OMA.S_oeis_a223835.a (n - 1)) - 15 * ↑(OMA.S_oeis_a223835.a (n - 2)) +\n              20 * ↑(OMA.S_oeis_a223835.a (n - 3)) -\n            15 * ↑(OMA.S_oeis_a223835.a (n - 4)) +\n          6 * ↑(OMA.S_oeis_a223835.a (n - 5)) -\n        1 * ↑(OMA.S_oeis_a223835.a (n - 6))",
+      "deps": [
+        "OMABridgeA223835.a_eq",
+        "OMAOurA223835.a",
+        "OMAOurA223835.main_proof"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.AntiNV",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin 5 → Fin 2) → Prop",
+      "deps": [
+        "OMABridgeA223835.C"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.C",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin 5 → Fin 2) → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMABridgeA223835.cell"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.C_eq",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2) (i j : ℕ) (hi : i < n) (hj : j < 5),\n  OMABridgeA223835.C x i j = ↑(x ⟨i, hi⟩ ⟨j, hj⟩)",
+      "deps": [
+        "OMABridgeA223835.C",
+        "OMABridgeA223835.cell_ofFn"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.DiagNV",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin 5 → Fin 2) → Prop",
+      "deps": [
+        "OMABridgeA223835.C"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.NoValley",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMABridgeA223835.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a223835.a n = OMAOurA223835.a n",
+      "deps": [
+        "OMABridgeA223835.e",
+        "OMABridgeA223835.sol_iff",
+        "OMAOurA223835.AntidiagonalsUnimodal",
+        "OMAOurA223835.ColumnsNondecreasing",
+        "OMAOurA223835.DiagonalsUnimodal",
+        "OMAOurA223835.RowsUnimodal",
+        "OMAOurA223835.a",
+        "OMAOurA223835.instDecidableAntidiagonalsUnimodal",
+        "OMAOurA223835.instDecidableColumnsNondecreasing",
+        "OMAOurA223835.instDecidableDiagonalsUnimodal",
+        "OMAOurA223835.instDecidableRowsUnimodal"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.adiagFrom_nv",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2) (i0 j0 : ℕ),\n  j0 < 5 →\n    (OMA.S_oeis_a223835.Unimodal (OMA.S_oeis_a223835.adiagFrom (List.drop i0 (List.ofFn x)) j0) ↔\n      ∀ (t1 t2 t3 : ℕ),\n        t1 < t2 →\n          t2 < t3 →\n            i0 + t3 < n →\n              t3 ≤ j0 →\n                ¬(OMABridgeA223835.C x (i0 + t2) (j0 - t2) < OMABridgeA223835.C x (i0 + t1) (j0 - t1) ∧\n                    OMABridgeA223835.C x (i0 + t2) (j0 - t2) < OMABridgeA223835.C x (i0 + t3) (j0 - t3)))",
+      "deps": [
+        "OMABridgeA223835.C",
+        "OMABridgeA223835.NoValley",
+        "OMABridgeA223835.adiag_get",
+        "OMABridgeA223835.adiag_len",
+        "OMABridgeA223835.cell",
+        "OMABridgeA223835.cell_drop",
+        "OMABridgeA223835.novalley_iff",
+        "OMABridgeA223835.unimodal_iff"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.adiag_get",
+      "kind": "theorem",
+      "statement": "∀ (L : List (Fin 5 → Fin 2)) (j t : ℕ) (ht : t < (OMA.S_oeis_a223835.adiagFrom L j).length),\n  (OMA.S_oeis_a223835.adiagFrom L j)[t] = OMABridgeA223835.cell L t (j - t)",
+      "deps": [
+        "OMABridgeA223835.cell",
+        "OMABridgeA223835.cell_cons_succ",
+        "OMABridgeA223835.cell_cons_zero"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.adiag_len",
+      "kind": "theorem",
+      "statement": "∀ (L : List (Fin 5 → Fin 2)) (j : ℕ),\n  (OMA.S_oeis_a223835.adiagFrom L j).length = if j < 5 then min L.length (j + 1) else 0",
+      "deps": []
+    },
+    {
+      "id": "OMABridgeA223835.anti_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2),\n  ((∀ j < 5, OMA.S_oeis_a223835.Unimodal (OMA.S_oeis_a223835.adiagFrom (List.ofFn x) j)) ∧\n      ∀ (i : ℕ), OMA.S_oeis_a223835.Unimodal (OMA.S_oeis_a223835.adiagFrom (List.drop i (List.ofFn x)) 4)) ↔\n    OMAOurA223835.AntidiagonalsUnimodal x",
+      "deps": [
+        "OMABridgeA223835.AntiNV",
+        "OMABridgeA223835.C",
+        "OMABridgeA223835.adiagFrom_nv",
+        "OMABridgeA223835.anti_ours",
+        "OMAOurA223835.AntidiagonalsUnimodal"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.anti_ours",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2), OMAOurA223835.AntidiagonalsUnimodal x ↔ OMABridgeA223835.AntiNV x",
+      "deps": [
+        "OMABridgeA223835.AntiNV",
+        "OMABridgeA223835.C",
+        "OMABridgeA223835.C_eq",
+        "OMAOurA223835.AntidiagonalsUnimodal"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.cell",
+      "kind": "def",
+      "statement": "List (Fin 5 → Fin 2) → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMABridgeA223835.cell_cons_succ",
+      "kind": "theorem",
+      "statement": "∀ (r : Fin 5 → Fin 2) (l : List (Fin 5 → Fin 2)) (t j : ℕ),\n  OMABridgeA223835.cell (r :: l) (t + 1) j = OMABridgeA223835.cell l t j",
+      "deps": [
+        "OMABridgeA223835.cell"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.cell_cons_zero",
+      "kind": "theorem",
+      "statement": "∀ (r : Fin 5 → Fin 2) (l : List (Fin 5 → Fin 2)) (j : ℕ) (h : j < 5), OMABridgeA223835.cell (r :: l) 0 j = ↑(r ⟨j, h⟩)",
+      "deps": [
+        "OMABridgeA223835.cell"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.cell_drop",
+      "kind": "theorem",
+      "statement": "∀ (L : List (Fin 5 → Fin 2)) (i t j : ℕ), OMABridgeA223835.cell (List.drop i L) t j = OMABridgeA223835.cell L (i + t) j",
+      "deps": [
+        "OMABridgeA223835.cell"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.cell_ofFn",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2) (i j : ℕ) (hi : i < n) (hj : j < 5),\n  OMABridgeA223835.cell (List.ofFn x) i j = ↑(x ⟨i, hi⟩ ⟨j, hj⟩)",
+      "deps": [
+        "OMABridgeA223835.cell"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.cols_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2),\n  List.IsChain (fun r s => ∀ (j : Fin 5), r j ≤ s j) (List.ofFn x) ↔ OMAOurA223835.ColumnsNondecreasing x",
+      "deps": [
+        "OMAOurA223835.ColumnsNondecreasing"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.diagFrom_nv",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2) (i0 j0 : ℕ),\n  OMA.S_oeis_a223835.Unimodal (OMA.S_oeis_a223835.diagFrom (List.drop i0 (List.ofFn x)) j0) ↔\n    ∀ (t1 t2 t3 : ℕ),\n      t1 < t2 →\n        t2 < t3 →\n          i0 + t3 < n →\n            j0 + t3 < 5 →\n              ¬(OMABridgeA223835.C x (i0 + t2) (j0 + t2) < OMABridgeA223835.C x (i0 + t1) (j0 + t1) ∧\n                  OMABridgeA223835.C x (i0 + t2) (j0 + t2) < OMABridgeA223835.C x (i0 + t3) (j0 + t3))",
+      "deps": [
+        "OMABridgeA223835.C",
+        "OMABridgeA223835.NoValley",
+        "OMABridgeA223835.cell",
+        "OMABridgeA223835.cell_drop",
+        "OMABridgeA223835.diag_get",
+        "OMABridgeA223835.diag_len",
+        "OMABridgeA223835.novalley_iff",
+        "OMABridgeA223835.unimodal_iff"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.diag_get",
+      "kind": "theorem",
+      "statement": "∀ (L : List (Fin 5 → Fin 2)) (j t : ℕ) (ht : t < (OMA.S_oeis_a223835.diagFrom L j).length),\n  (OMA.S_oeis_a223835.diagFrom L j)[t] = OMABridgeA223835.cell L t (j + t)",
+      "deps": [
+        "OMABridgeA223835.cell",
+        "OMABridgeA223835.cell_cons_succ",
+        "OMABridgeA223835.cell_cons_zero"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.diag_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2),\n  ((∀ j < 5, OMA.S_oeis_a223835.Unimodal (OMA.S_oeis_a223835.diagFrom (List.ofFn x) j)) ∧\n      ∀ (i : ℕ), OMA.S_oeis_a223835.Unimodal (OMA.S_oeis_a223835.diagFrom (List.drop i (List.ofFn x)) 0)) ↔\n    OMAOurA223835.DiagonalsUnimodal x",
+      "deps": [
+        "OMABridgeA223835.C",
+        "OMABridgeA223835.DiagNV",
+        "OMABridgeA223835.diagFrom_nv",
+        "OMABridgeA223835.diag_ours",
+        "OMAOurA223835.DiagonalsUnimodal"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.diag_len",
+      "kind": "theorem",
+      "statement": "∀ (L : List (Fin 5 → Fin 2)) (j : ℕ), (OMA.S_oeis_a223835.diagFrom L j).length = min L.length (5 - j)",
+      "deps": []
+    },
+    {
+      "id": "OMABridgeA223835.diag_ours",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2), OMAOurA223835.DiagonalsUnimodal x ↔ OMABridgeA223835.DiagNV x",
+      "deps": [
+        "OMABridgeA223835.C",
+        "OMABridgeA223835.C_eq",
+        "OMABridgeA223835.DiagNV",
+        "OMAOurA223835.DiagonalsUnimodal"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.e",
+      "kind": "def",
+      "statement": "(n : ℕ) → { l // l.length = n ∧ OMA.S_oeis_a223835.IsSolution l } ≃ { x // OMA.S_oeis_a223835.IsSolution (List.ofFn x) }",
+      "deps": []
+    },
+    {
+      "id": "OMABridgeA223835.novalley_iff",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (f : ℕ → ℕ),\n  (∀ (t : ℕ) (ht : t < s.length), s[t] = f t) →\n    (OMABridgeA223835.NoValley s ↔ ∀ (t1 t2 t3 : ℕ), t1 < t2 → t2 < t3 → t3 < s.length → ¬(f t2 < f t1 ∧ f t2 < f t3))",
+      "deps": [
+        "OMABridgeA223835.NoValley"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.rows_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2),\n  (∀ r ∈ List.ofFn x, OMA.S_oeis_a223835.Unimodal (List.ofFn fun j => ↑(r j))) ↔ OMAOurA223835.RowsUnimodal x",
+      "deps": [
+        "OMABridgeA223835.NoValley",
+        "OMABridgeA223835.novalley_iff",
+        "OMABridgeA223835.unimodal_iff",
+        "OMAOurA223835.RowsUnimodal"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.sol_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin n → Fin 5 → Fin 2),\n  OMA.S_oeis_a223835.IsSolution (List.ofFn x) ↔\n    OMAOurA223835.RowsUnimodal x ∧\n      OMAOurA223835.ColumnsNondecreasing x ∧ OMAOurA223835.DiagonalsUnimodal x ∧ OMAOurA223835.AntidiagonalsUnimodal x",
+      "deps": [
+        "OMABridgeA223835.anti_iff",
+        "OMABridgeA223835.cols_iff",
+        "OMABridgeA223835.diag_iff",
+        "OMABridgeA223835.rows_iff",
+        "OMAOurA223835.AntidiagonalsUnimodal",
+        "OMAOurA223835.ColumnsNondecreasing",
+        "OMAOurA223835.DiagonalsUnimodal",
+        "OMAOurA223835.RowsUnimodal"
+      ]
+    },
+    {
+      "id": "OMABridgeA223835.unimodal_iff",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ), OMA.S_oeis_a223835.Unimodal s ↔ OMABridgeA223835.NoValley s",
+      "deps": [
+        "OMABridgeA223835.NoValley"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.AntidiagonalsUnimodal",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin 5 → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.ColumnsNondecreasing",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin 5 → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.DiagonalsUnimodal",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin 5 → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.Pz",
+      "kind": "def",
+      "statement": "ℤ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.RowsUnimodal",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin n → Fin 5 → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.a",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMAOurA223835.AntidiagonalsUnimodal",
+        "OMAOurA223835.ColumnsNondecreasing",
+        "OMAOurA223835.DiagonalsUnimodal",
+        "OMAOurA223835.RowsUnimodal",
+        "OMAOurA223835.instDecidableAntidiagonalsUnimodal",
+        "OMAOurA223835.instDecidableColumnsNondecreasing",
+        "OMAOurA223835.instDecidableDiagonalsUnimodal",
+        "OMAOurA223835.instDecidableRowsUnimodal"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.a_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 1 ≤ n → OMAOurA223835.a n = TMLib.cnt (UniLib.δA 5 2 56 OMAOurA223835.dl) (fun q => decide (q ≠ 56)) n 0",
+      "deps": [
+        "OMAOurA223835.AntidiagonalsUnimodal",
+        "OMAOurA223835.ColumnsNondecreasing",
+        "OMAOurA223835.DiagonalsUnimodal",
+        "OMAOurA223835.RowsUnimodal",
+        "OMAOurA223835.a",
+        "OMAOurA223835.dl",
+        "OMAOurA223835.faL",
+        "OMAOurA223835.fcL",
+        "OMAOurA223835.fdL",
+        "OMAOurA223835.instDecidableAntidiagonalsUnimodal",
+        "OMAOurA223835.instDecidableColumnsNondecreasing",
+        "OMAOurA223835.instDecidableDiagonalsUnimodal",
+        "OMAOurA223835.instDecidableRowsUnimodal",
+        "OMAOurA223835.pred_iff",
+        "OMAOurA223835.rowL",
+        "OMAOurA223835.table_ok",
+        "TMLib.cnt",
+        "UniLib.P",
+        "UniLib.Xw",
+        "UniLib.count_arrays",
+        "UniLib.count_words",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.cast_count",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  3 ≤ n →\n    ↑(OMAOurA223835.a n) = 2 / 15 * ↑n ^ 5 + 1 / 6 * ↑n ^ 4 + 19 / 6 * ↑n ^ 3 + 28 / 3 * ↑n ^ 2 + 126 / 5 * ↑n - 36",
+      "deps": [
+        "OMAOurA223835.Pz",
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cc",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "OMAOurA223835.hP",
+        "OMAOurA223835.hv",
+        "OMAOurA223835.xrec",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "TMLib.rec_poly",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.cc",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.cl",
+      "kind": "theorem",
+      "statement": "∀ q < 57, ∀ (a : Fin (2 ^ 5)), UniLib.δA 5 2 56 OMAOurA223835.dl q a < 57",
+      "deps": [
+        "OMAOurA223835.dl",
+        "UniLib.δA",
+        "UniLib.δt"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.dl",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.faL",
+      "kind": "def",
+      "statement": "List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.fcL",
+      "kind": "def",
+      "statement": "List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.fd",
+      "kind": "theorem",
+      "statement": "∀ (t : ℚ),\n  OMAOurA223835.pQ t - 6 * OMAOurA223835.pQ (t - 1) + 15 * OMAOurA223835.pQ (t - 2) - 20 * OMAOurA223835.pQ (t - 3) +\n          15 * OMAOurA223835.pQ (t - 4) -\n        6 * OMAOurA223835.pQ (t - 5) +\n      OMAOurA223835.pQ (t - 6) =\n    0",
+      "deps": [
+        "OMAOurA223835.pQ"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.fdL",
+      "kind": "def",
+      "statement": "List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.gf",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMAOurA223835.a n)) * (1 - PowerSeries.X) ^ 6 =\n  PowerSeries.X *\n    (16 - 10 * PowerSeries.X - 21 * PowerSeries.X ^ 2 + 36 * PowerSeries.X ^ 3 + 9 * PowerSeries.X ^ 4 -\n          18 * PowerSeries.X ^ 5 +\n        2 * PowerSeries.X ^ 6 +\n      2 * PowerSeries.X ^ 7)",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.cast_count",
+        "OMAOurA223835.fd",
+        "OMAOurA223835.pQ",
+        "OMAOurA223835.v1",
+        "OMAOurA223835.v2",
+        "OMAOurA223835.v3",
+        "OMAOurA223835.v4",
+        "OMAOurA223835.v5",
+        "OMAOurA223835.v6",
+        "OMAOurA223835.v7",
+        "OMAOurA223835.v8"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.hP",
+      "kind": "theorem",
+      "statement": "∀ (t : ℤ), OMAOurA223835.Pz (t + 6) = ∑ i ∈ Finset.range 6, OMAOurA223835.cc i * OMAOurA223835.Pz (t + ↑i)",
+      "deps": [
+        "OMAOurA223835.Pz",
+        "OMAOurA223835.cc"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.hv",
+      "kind": "theorem",
+      "statement": "∀ m < 3 + 3 + 6,\n  3 ≤ m →\n    30 * ↑((TMLib.cntV (UniLib.δA 5 2 56 OMAOurA223835.dl) (fun q => decide (q ≠ 56)) 57 m).getD 0 0) =\n      OMAOurA223835.Pz ↑m",
+      "deps": [
+        "OMAOurA223835.Pz",
+        "OMAOurA223835.dl",
+        "TMLib.cntV",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.instDecidableAntidiagonalsUnimodal",
+      "kind": "def",
+      "statement": "{n : ℕ} → (x : Fin n → Fin 5 → Fin 2) → Decidable (OMAOurA223835.AntidiagonalsUnimodal x)",
+      "deps": [
+        "OMAOurA223835.AntidiagonalsUnimodal"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.instDecidableColumnsNondecreasing",
+      "kind": "def",
+      "statement": "{n : ℕ} → (x : Fin n → Fin 5 → Fin 2) → Decidable (OMAOurA223835.ColumnsNondecreasing x)",
+      "deps": [
+        "OMAOurA223835.ColumnsNondecreasing"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.instDecidableDiagonalsUnimodal",
+      "kind": "def",
+      "statement": "{n : ℕ} → (x : Fin n → Fin 5 → Fin 2) → Decidable (OMAOurA223835.DiagonalsUnimodal x)",
+      "deps": [
+        "OMAOurA223835.DiagonalsUnimodal"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.instDecidableRowsUnimodal",
+      "kind": "def",
+      "statement": "{n : ℕ} → (x : Fin n → Fin 5 → Fin 2) → Decidable (OMAOurA223835.RowsUnimodal x)",
+      "deps": [
+        "OMAOurA223835.RowsUnimodal"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.main_proof",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ),\n    2 < n →\n      ↑(OMAOurA223835.a n) = 2 / 15 * ↑n ^ 5 + 1 / 6 * ↑n ^ 4 + 19 / 6 * ↑n ^ 3 + 28 / 3 * ↑n ^ 2 + 126 / 5 * ↑n - 36) ∧\n  (PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMAOurA223835.a n)) * (1 - PowerSeries.X) ^ 6 =\n      PowerSeries.X *\n        (16 - 10 * PowerSeries.X - 21 * PowerSeries.X ^ 2 + 36 * PowerSeries.X ^ 3 + 9 * PowerSeries.X ^ 4 -\n              18 * PowerSeries.X ^ 5 +\n            2 * PowerSeries.X ^ 6 +\n          2 * PowerSeries.X ^ 7) ∧\n    ∀ (n : ℕ),\n      8 < n →\n        ↑(OMAOurA223835.a n) =\n          6 * ↑(OMAOurA223835.a (n - 1)) - 15 * ↑(OMAOurA223835.a (n - 2)) + 20 * ↑(OMAOurA223835.a (n - 3)) -\n                15 * ↑(OMAOurA223835.a (n - 4)) +\n              6 * ↑(OMAOurA223835.a (n - 5)) -\n            ↑(OMAOurA223835.a (n - 6))",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.cast_count",
+        "OMAOurA223835.gf",
+        "OMAOurA223835.recurrence"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.pQ",
+      "kind": "def",
+      "statement": "ℚ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.pred_iff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : Fin n → Fin 5 → Fin 2),\n  OMAOurA223835.RowsUnimodal x ∧\n      OMAOurA223835.ColumnsNondecreasing x ∧ OMAOurA223835.DiagonalsUnimodal x ∧ OMAOurA223835.AntidiagonalsUnimodal x ↔\n    UniLib.P false true true n 5 (UniLib.Xw 5 2 fun i => finFunctionFinEquiv (x i))",
+      "deps": [
+        "OMAOurA223835.AntidiagonalsUnimodal",
+        "OMAOurA223835.ColumnsNondecreasing",
+        "OMAOurA223835.DiagonalsUnimodal",
+        "OMAOurA223835.RowsUnimodal",
+        "UniLib.ColND",
+        "UniLib.P",
+        "UniLib.RowsOK",
+        "UniLib.Uni",
+        "UniLib.Xw",
+        "UniLib.anti_fin",
+        "UniLib.arr_val",
+        "UniLib.colnd_fin",
+        "UniLib.diag_fin",
+        "UniLib.rows_fin"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  8 < n →\n    ↑(OMAOurA223835.a n) =\n      6 * ↑(OMAOurA223835.a (n - 1)) - 15 * ↑(OMAOurA223835.a (n - 2)) + 20 * ↑(OMAOurA223835.a (n - 3)) -\n            15 * ↑(OMAOurA223835.a (n - 4)) +\n          6 * ↑(OMAOurA223835.a (n - 5)) -\n        ↑(OMAOurA223835.a (n - 6))",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.cast_count"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.rowL",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMAOurA223835.table_ok",
+      "kind": "theorem",
+      "statement": "UniLib.TableOK false true true 5 2 56 OMAOurA223835.dl OMAOurA223835.rowL OMAOurA223835.fcL OMAOurA223835.fdL\n  OMAOurA223835.faL",
+      "deps": [
+        "OMAOurA223835.dl",
+        "OMAOurA223835.faL",
+        "OMAOurA223835.fcL",
+        "OMAOurA223835.fdL",
+        "OMAOurA223835.rowL",
+        "UniLib.TableOK",
+        "UniLib.instDecidableTableOK"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v1",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 1 = 16",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v2",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 2 = 86",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v3",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 3 = 255",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v4",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 4 = 596",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v5",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 5 = 1240",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v6",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 6 = 2388",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v7",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 7 = 4325",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.v8",
+      "kind": "theorem",
+      "statement": "OMAOurA223835.a 8 = 7436",
+      "deps": [
+        "OMAOurA223835.a",
+        "OMAOurA223835.a_eq",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.vrel",
+      "kind": "theorem",
+      "statement": "∀ q < 57,\n  ↑((TMLib.cntV (UniLib.δA 5 2 56 OMAOurA223835.dl) (fun q => decide (q ≠ 56)) 57 (3 + 6)).getD q 0) =\n    ∑ i ∈ Finset.range 6,\n      OMAOurA223835.cc i *\n        ↑((TMLib.cntV (UniLib.δA 5 2 56 OMAOurA223835.dl) (fun q => decide (q ≠ 56)) 57 (3 + i)).getD q 0)",
+      "deps": [
+        "OMAOurA223835.cc",
+        "OMAOurA223835.dl",
+        "TMLib.cntV",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "OMAOurA223835.xrec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  ↑(TMLib.cnt (UniLib.δA 5 2 56 OMAOurA223835.dl) (fun q => decide (q ≠ 56)) (n + 3 + 6) 0) =\n    ∑ i ∈ Finset.range 6,\n      OMAOurA223835.cc i * ↑(TMLib.cnt (UniLib.δA 5 2 56 OMAOurA223835.dl) (fun q => decide (q ≠ 56)) (n + 3 + i) 0)",
+      "deps": [
+        "OMAOurA223835.cc",
+        "OMAOurA223835.cl",
+        "OMAOurA223835.dl",
+        "OMAOurA223835.vrel",
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cntV_eq",
+        "TMLib.cnt_rec",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "TMLib.card_run",
+      "kind": "theorem",
+      "statement": "∀ {A : Type} [inst : Fintype A] [DecidableEq A] (δ : ℕ → A → ℕ) (acc : ℕ → Bool) (n q : ℕ),\n  {w | acc (TMLib.run δ q (List.ofFn w)) = true}.card = TMLib.cnt δ acc n q",
+      "deps": [
+        "TMLib.cnt",
+        "TMLib.cnt_succ",
+        "TMLib.run"
+      ]
+    },
+    {
+      "id": "TMLib.cnt",
+      "kind": "def",
+      "statement": "{A : Type} → [Fintype A] → (ℕ → A → ℕ) → (ℕ → Bool) → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "TMLib.cntV",
+      "kind": "def",
+      "statement": "{A : Type} → [Fintype A] → (ℕ → A → ℕ) → (ℕ → Bool) → ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "TMLib.cntV_eq",
+      "kind": "theorem",
+      "statement": "∀ {A : Type} [inst : Fintype A] [DecidableEq A] (δ : ℕ → A → ℕ) (acc : ℕ → Bool) (N : ℕ),\n  (∀ q < N, ∀ (a : A), δ q a < N) → ∀ (n q : ℕ), q < N → (TMLib.cntV δ acc N n).getD q 0 = TMLib.cnt δ acc n q",
+      "deps": [
+        "TMLib.cnt",
+        "TMLib.cntV",
+        "TMLib.cnt_succ"
+      ]
+    },
+    {
+      "id": "TMLib.cnt_rec",
+      "kind": "theorem",
+      "statement": "∀ {A : Type} [inst : Fintype A] [DecidableEq A] (δ : ℕ → A → ℕ) (acc : ℕ → Bool) (S : Finset ℕ),\n  (∀ q ∈ S, ∀ (a : A), δ q a ∈ S) →\n    ∀ (d : ℕ) (c : ℕ → ℤ) (J : ℕ),\n      (∀ q ∈ S, ↑(TMLib.cnt δ acc (J + d) q) = ∑ i ∈ Finset.range d, c i * ↑(TMLib.cnt δ acc (J + i) q)) →\n        ∀ (n q : ℕ),\n          q ∈ S → ↑(TMLib.cnt δ acc (n + J + d) q) = ∑ i ∈ Finset.range d, c i * ↑(TMLib.cnt δ acc (n + J + i) q)",
+      "deps": [
+        "TMLib.cnt",
+        "TMLib.cnt_succ"
+      ]
+    },
+    {
+      "id": "TMLib.cnt_succ",
+      "kind": "theorem",
+      "statement": "∀ {A : Type} [inst : Fintype A] [DecidableEq A] (δ : ℕ → A → ℕ) (acc : ℕ → Bool) (n q : ℕ),\n  TMLib.cnt δ acc (n + 1) q = ∑ a, TMLib.cnt δ acc n (δ q a)",
+      "deps": [
+        "TMLib.cnt"
+      ]
+    },
+    {
+      "id": "TMLib.rec_poly",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ → ℤ) (D J n0 : ℕ) (cc : ℕ → ℤ) (Pz : ℤ → ℤ) (den : ℤ),\n  (∀ (n : ℕ), x (n + J + D) = ∑ i ∈ Finset.range D, cc i * x (n + J + i)) →\n    (∀ (t : ℤ), Pz (t + ↑D) = ∑ i ∈ Finset.range D, cc i * Pz (t + ↑i)) →\n      (∀ (m : ℕ), n0 ≤ m → m < n0 + J + D → den * x m = Pz ↑m) → ∀ (m : ℕ), n0 ≤ m → den * x m = Pz ↑m",
+      "deps": [
+        "TMLib.window"
+      ]
+    },
+    {
+      "id": "TMLib.run",
+      "kind": "def",
+      "statement": "{A : Type} → (ℕ → A → ℕ) → ℕ → List A → ℕ",
+      "deps": []
+    },
+    {
+      "id": "TMLib.window",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ → ℤ) (D : ℕ) (q : ℕ → ℤ),\n  (∀ (n : ℕ), x (n + D) = ∑ i ∈ Finset.range D, q i * x (n + i)) →\n    ∀ (e : ℕ) (p : ℕ → ℤ),\n      (∀ n < D, x (n + e) = ∑ j ∈ Finset.range e, p j * x (n + j)) →\n        ∀ (n : ℕ), x (n + e) = ∑ j ∈ Finset.range e, p j * x (n + j)",
+      "deps": []
+    },
+    {
+      "id": "UniLib.ColND",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → ℕ → ℕ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "UniLib.Fl",
+      "kind": "def",
+      "statement": "ℤ → ℕ → ℕ → (ℕ → ℕ → ℕ) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "UniLib.Fl_one",
+      "kind": "theorem",
+      "statement": "∀ {s : ℤ} {k : ℕ} {Y : ℕ → ℕ → ℕ} (j : ℕ), ¬UniLib.Fl s 1 k Y j",
+      "deps": [
+        "UniLib.Fl"
+      ]
+    },
+    {
+      "id": "UniLib.FlagOK",
+      "kind": "def",
+      "statement": "Bool →\n  Bool → Bool → ℕ → ℕ → List (List ℕ) → List (List Bool) → List (List Bool) → List (List Bool) → ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": [
+        "UniLib.Fq",
+        "UniLib.Lq",
+        "UniLib.NF",
+        "UniLib.rc"
+      ]
+    },
+    {
+      "id": "UniLib.Fq",
+      "kind": "def",
+      "statement": "List (List Bool) → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "UniLib.LC",
+      "kind": "def",
+      "statement": "ℕ → ℤ → (ℕ → ℕ) → (ℕ → Prop) → (ℕ → ℕ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "UniLib.LC_congr",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {s : ℤ} {L L' : ℕ → ℕ} {f f' : ℕ → Prop} {r : ℕ → ℕ},\n  (∀ j < k, L j = L' j) → (∀ j < k, f j ↔ f' j) → (UniLib.LC k s L f r ↔ UniLib.LC k s L' f' r)",
+      "deps": [
+        "UniLib.LC"
+      ]
+    },
+    {
+      "id": "UniLib.LocOK",
+      "kind": "def",
+      "statement": "Bool → Bool → Bool → ℕ → (ℕ → ℕ) → (ℕ → Prop) → (ℕ → Prop) → (ℕ → Prop) → (ℕ → ℕ) → Prop",
+      "deps": [
+        "UniLib.LC",
+        "UniLib.RowOK"
+      ]
+    },
+    {
+      "id": "UniLib.LocOK_congr",
+      "kind": "theorem",
+      "statement": "∀ {cu dg an : Bool} {k : ℕ} {L L' : ℕ → ℕ} {fc fd fa fc' fd' fa' : ℕ → Prop} {r : ℕ → ℕ},\n  (∀ j < k, L j = L' j) →\n    (cu = true → ∀ j < k, fc j ↔ fc' j) →\n      (dg = true → ∀ j < k, fd j ↔ fd' j) →\n        (an = true → ∀ j < k, fa j ↔ fa' j) →\n          (UniLib.LocOK cu dg an k L fc fd fa r ↔ UniLib.LocOK cu dg an k L' fc' fd' fa' r)",
+      "deps": [
+        "UniLib.LC",
+        "UniLib.LC_congr",
+        "UniLib.LocOK",
+        "UniLib.RowOK"
+      ]
+    },
+    {
+      "id": "UniLib.Lq",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UniLib.Matches",
+      "kind": "def",
+      "statement": "Bool →\n  Bool → Bool → ℕ → List (List ℕ) → List (List Bool) → List (List Bool) → List (List Bool) → ℕ → ℕ → (ℕ → ℕ → ℕ) → Prop",
+      "deps": [
+        "UniLib.Fl",
+        "UniLib.Fq",
+        "UniLib.Lq"
+      ]
+    },
+    {
+      "id": "UniLib.NF",
+      "kind": "def",
+      "statement": "ℕ → ℤ → (ℕ → ℕ) → (ℕ → Prop) → (ℕ → ℕ) → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "UniLib.NF_congr",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {s : ℤ} {L L' : ℕ → ℕ} {f f' : ℕ → Prop} {r : ℕ → ℕ} (j : ℕ),\n  (∀ j < k, L j = L' j) → (∀ j < k, f j ↔ f' j) → (UniLib.NF k s L f r j ↔ UniLib.NF k s L' f' r j)",
+      "deps": [
+        "UniLib.NF"
+      ]
+    },
+    {
+      "id": "UniLib.NV",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "UniLib.P",
+      "kind": "def",
+      "statement": "Bool → Bool → Bool → ℕ → ℕ → (ℕ → ℕ → ℕ) → Prop",
+      "deps": [
+        "UniLib.ColND",
+        "UniLib.RowsOK",
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "UniLib.P_one",
+      "kind": "theorem",
+      "statement": "∀ {cu dg an : Bool} {k : ℕ} {Y : ℕ → ℕ → ℕ} {r : ℕ → ℕ},\n  (∀ j < k, Y 0 j = r j) → (UniLib.P cu dg an 1 k Y ↔ UniLib.RowOK k r)",
+      "deps": [
+        "UniLib.ColND",
+        "UniLib.NV",
+        "UniLib.P",
+        "UniLib.RowOK",
+        "UniLib.RowsOK",
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "UniLib.P_step",
+      "kind": "theorem",
+      "statement": "∀ {cu dg an : Bool} {m k : ℕ} {X Y : ℕ → ℕ → ℕ} {r : ℕ → ℕ},\n  1 ≤ m →\n    (∀ i < m, ∀ j < k, Y i j = X i j) →\n      (∀ j < k, Y m j = r j) →\n        (UniLib.P cu dg an (m + 1) k Y ↔\n          UniLib.P cu dg an m k X ∧\n            UniLib.LocOK cu dg an k (X (m - 1)) (UniLib.Fl 0 m k X) (UniLib.Fl (-1) m k X) (UniLib.Fl 1 m k X) r)",
+      "deps": [
+        "UniLib.ColND",
+        "UniLib.Fl",
+        "UniLib.LC",
+        "UniLib.LocOK",
+        "UniLib.P",
+        "UniLib.RowOK",
+        "UniLib.RowsOK",
+        "UniLib.Uni",
+        "UniLib.colnd_step",
+        "UniLib.rows_step",
+        "UniLib.uni_step"
+      ]
+    },
+    {
+      "id": "UniLib.RowOK",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → Prop",
+      "deps": [
+        "UniLib.NV"
+      ]
+    },
+    {
+      "id": "UniLib.RowsOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → (ℕ → ℕ → ℕ) → Prop",
+      "deps": [
+        "UniLib.RowOK"
+      ]
+    },
+    {
+      "id": "UniLib.StartOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List (List ℕ) → List (List ℕ) → List (List Bool) → List (List Bool) → List (List Bool) → ℕ → Prop",
+      "deps": [
+        "UniLib.Fq",
+        "UniLib.Lq",
+        "UniLib.RowOK",
+        "UniLib.rc",
+        "UniLib.δt"
+      ]
+    },
+    {
+      "id": "UniLib.StepOK",
+      "kind": "def",
+      "statement": "Bool →\n  Bool →\n    Bool →\n      ℕ → ℕ → ℕ → List (List ℕ) → List (List ℕ) → List (List Bool) → List (List Bool) → List (List Bool) → ℕ → ℕ → Prop",
+      "deps": [
+        "UniLib.FlagOK",
+        "UniLib.Fq",
+        "UniLib.LocOK",
+        "UniLib.Lq",
+        "UniLib.rc",
+        "UniLib.δt"
+      ]
+    },
+    {
+      "id": "UniLib.TableOK",
+      "kind": "def",
+      "statement": "Bool →\n  Bool →\n    Bool → ℕ → ℕ → ℕ → List (List ℕ) → List (List ℕ) → List (List Bool) → List (List Bool) → List (List Bool) → Prop",
+      "deps": [
+        "UniLib.StartOK",
+        "UniLib.StepOK"
+      ]
+    },
+    {
+      "id": "UniLib.Uni",
+      "kind": "def",
+      "statement": "ℤ → ℕ → ℕ → (ℕ → ℕ → ℕ) → Prop",
+      "deps": [
+        "UniLib.NV"
+      ]
+    },
+    {
+      "id": "UniLib.Xw",
+      "kind": "def",
+      "statement": "(k b : ℕ) → {n : ℕ} → (Fin n → Fin (b ^ k)) → ℕ → ℕ → ℕ",
+      "deps": [
+        "UniLib.rc"
+      ]
+    },
+    {
+      "id": "UniLib.anti_fin",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (X : ℕ → ℕ → ℕ),\n  (∀ (i : Fin n) (j : Fin k), ↑(x i j) = X ↑i ↑j) →\n    ((∀ (i1 i2 i3 : Fin n) (j1 j2 j3 : Fin k),\n        i1 < i2 → i2 < i3 → ↑i1 + ↑j1 = ↑i2 + ↑j2 → ↑i2 + ↑j2 = ↑i3 + ↑j3 → ¬(x i2 j2 < x i1 j1 ∧ x i2 j2 < x i3 j3)) ↔\n      UniLib.Uni 1 n k X)",
+      "deps": [
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "UniLib.arr_val",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (i : Fin n) (j : Fin k),\n  ↑(x i j) = UniLib.Xw k b (fun i => finFunctionFinEquiv (x i)) ↑i ↑j",
+      "deps": [
+        "UniLib.Xw",
+        "UniLib.rc"
+      ]
+    },
+    {
+      "id": "UniLib.bridge",
+      "kind": "theorem",
+      "statement": "∀ (cu dg an : Bool) (k b R : ℕ) (dl rowL : List (List ℕ)) (fcL fdL faL : List (List Bool)),\n  UniLib.TableOK cu dg an k b R dl rowL fcL fdL faL →\n    ∀ (n : ℕ) (w : Fin n → Fin (b ^ k)),\n      (n = 0 → TMLib.run (UniLib.δA k b R dl) 0 (List.ofFn w) = 0) ∧\n        (1 ≤ n →\n          (TMLib.run (UniLib.δA k b R dl) 0 (List.ofFn w) ≠ R ↔ UniLib.P cu dg an n k (UniLib.Xw k b w)) ∧\n            (TMLib.run (UniLib.δA k b R dl) 0 (List.ofFn w) ≠ R →\n              1 ≤ TMLib.run (UniLib.δA k b R dl) 0 (List.ofFn w) ∧\n                TMLib.run (UniLib.δA k b R dl) 0 (List.ofFn w) < R ∧\n                  UniLib.Matches cu dg an k rowL fcL fdL faL (TMLib.run (UniLib.δA k b R dl) 0 (List.ofFn w)) n\n                    (UniLib.Xw k b w)))",
+      "deps": [
+        "TMLib.run",
+        "UniLib.Fl",
+        "UniLib.Fl_one",
+        "UniLib.FlagOK",
+        "UniLib.Fq",
+        "UniLib.LocOK",
+        "UniLib.LocOK_congr",
+        "UniLib.Lq",
+        "UniLib.Matches",
+        "UniLib.NF",
+        "UniLib.NF_congr",
+        "UniLib.P",
+        "UniLib.P_one",
+        "UniLib.P_step",
+        "UniLib.RowOK",
+        "UniLib.StartOK",
+        "UniLib.StepOK",
+        "UniLib.TableOK",
+        "UniLib.Xw",
+        "UniLib.fl_step",
+        "UniLib.rc",
+        "UniLib.run_append",
+        "UniLib.δA",
+        "UniLib.δt"
+      ]
+    },
+    {
+      "id": "UniLib.colnd_fin",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (X : ℕ → ℕ → ℕ),\n  (∀ (i : Fin n) (j : Fin k), ↑(x i j) = X ↑i ↑j) →\n    ((∀ (i1 i2 : Fin n) (j : Fin k), i1 ≤ i2 → x i1 j ≤ x i2 j) ↔ UniLib.ColND n k X)",
+      "deps": [
+        "UniLib.ColND"
+      ]
+    },
+    {
+      "id": "UniLib.colnd_step",
+      "kind": "theorem",
+      "statement": "∀ {m k : ℕ} {X Y : ℕ → ℕ → ℕ} {r : ℕ → ℕ},\n  1 ≤ m →\n    (∀ i < m, ∀ j < k, Y i j = X i j) →\n      (∀ j < k, Y m j = r j) → (UniLib.ColND (m + 1) k Y ↔ UniLib.ColND m k X ∧ ∀ j < k, X (m - 1) j ≤ r j)",
+      "deps": [
+        "UniLib.ColND"
+      ]
+    },
+    {
+      "id": "UniLib.colu_fin",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (X : ℕ → ℕ → ℕ),\n  (∀ (i : Fin n) (j : Fin k), ↑(x i j) = X ↑i ↑j) →\n    ((∀ (i1 i2 i3 : Fin n) (j : Fin k), i1 < i2 → i2 < i3 → ¬(x i2 j < x i1 j ∧ x i2 j < x i3 j)) ↔ UniLib.Uni 0 n k X)",
+      "deps": [
+        "UniLib.NV",
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "UniLib.count_arrays",
+      "kind": "theorem",
+      "statement": "∀ {cu dg an : Bool} {n k b : ℕ} (pred : (Fin n → Fin k → Fin b) → Prop) {inst : DecidablePred pred},\n  (∀ (x : Fin n → Fin k → Fin b), pred x ↔ UniLib.P cu dg an n k (UniLib.Xw k b fun i => finFunctionFinEquiv (x i))) →\n    (Finset.filter pred Finset.univ).card = {w | UniLib.P cu dg an n k (UniLib.Xw k b w)}.card",
+      "deps": [
+        "UniLib.P",
+        "UniLib.Xw"
+      ]
+    },
+    {
+      "id": "UniLib.count_words",
+      "kind": "theorem",
+      "statement": "∀ (cu dg an : Bool) (k b R : ℕ) (dl rowL : List (List ℕ)) (fcL fdL faL : List (List Bool)),\n  UniLib.TableOK cu dg an k b R dl rowL fcL fdL faL →\n    ∀ (n : ℕ),\n      1 ≤ n →\n        {w | UniLib.P cu dg an n k (UniLib.Xw k b w)}.card =\n          TMLib.cnt (UniLib.δA k b R dl) (fun q => decide (q ≠ R)) n 0",
+      "deps": [
+        "TMLib.card_run",
+        "TMLib.cnt",
+        "TMLib.run",
+        "UniLib.Matches",
+        "UniLib.P",
+        "UniLib.TableOK",
+        "UniLib.Xw",
+        "UniLib.bridge",
+        "UniLib.δA"
+      ]
+    },
+    {
+      "id": "UniLib.diag_fin",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (X : ℕ → ℕ → ℕ),\n  (∀ (i : Fin n) (j : Fin k), ↑(x i j) = X ↑i ↑j) →\n    ((∀ (i1 i2 i3 : Fin n) (j1 j2 j3 : Fin k),\n        i1 < i2 → i2 < i3 → ↑j1 + ↑i2 = ↑j2 + ↑i1 → ↑j2 + ↑i3 = ↑j3 + ↑i2 → ¬(x i2 j2 < x i1 j1 ∧ x i2 j2 < x i3 j3)) ↔\n      UniLib.Uni (-1) n k X)",
+      "deps": [
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "UniLib.fl_step",
+      "kind": "theorem",
+      "statement": "∀ {s : ℤ} {m k : ℕ} {X Y : ℕ → ℕ → ℕ} {r : ℕ → ℕ},\n  s = -1 ∨ s = 0 ∨ s = 1 →\n    1 ≤ m →\n      (∀ i < m, ∀ j < k, Y i j = X i j) →\n        (∀ j < k, Y m j = r j) →\n          ∀ j < k, UniLib.Fl s (m + 1) k Y j ↔ ∃ j' < k, ↑j' = ↑j + s ∧ (UniLib.Fl s m k X j' ∨ r j < X (m - 1) j')",
+      "deps": [
+        "UniLib.Fl"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableFlagOK",
+      "kind": "def",
+      "statement": "(cu dg an : Bool) →\n  (k b : ℕ) →\n    (rowL : List (List ℕ)) →\n      (fcL fdL faL : List (List Bool)) →\n        (q c q' j : ℕ) → Decidable (UniLib.FlagOK cu dg an k b rowL fcL fdL faL q c q' j)",
+      "deps": [
+        "UniLib.FlagOK",
+        "UniLib.Fq",
+        "UniLib.Lq",
+        "UniLib.NF",
+        "UniLib.instDecidableFq",
+        "UniLib.instDecidableNFOfDecidablePredNat",
+        "UniLib.rc"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableFq",
+      "kind": "def",
+      "statement": "(fl : List (List Bool)) → (q j : ℕ) → Decidable (UniLib.Fq fl q j)",
+      "deps": [
+        "UniLib.Fq"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableLCOfDecidablePredNat",
+      "kind": "def",
+      "statement": "(k : ℕ) → (s : ℤ) → (L : ℕ → ℕ) → (f : ℕ → Prop) → [DecidablePred f] → (r : ℕ → ℕ) → Decidable (UniLib.LC k s L f r)",
+      "deps": [
+        "UniLib.LC"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableLocOKOfDecidablePredNat",
+      "kind": "def",
+      "statement": "(cu dg an : Bool) →\n  (k : ℕ) →\n    (L : ℕ → ℕ) →\n      (fc fd fa : ℕ → Prop) →\n        [DecidablePred fc] →\n          [DecidablePred fd] → [DecidablePred fa] → (r : ℕ → ℕ) → Decidable (UniLib.LocOK cu dg an k L fc fd fa r)",
+      "deps": [
+        "UniLib.LC",
+        "UniLib.LocOK",
+        "UniLib.RowOK",
+        "UniLib.instDecidableLCOfDecidablePredNat",
+        "UniLib.instDecidableRowOK"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableNFOfDecidablePredNat",
+      "kind": "def",
+      "statement": "(k : ℕ) →\n  (s : ℤ) → (L : ℕ → ℕ) → (f : ℕ → Prop) → [DecidablePred f] → (r : ℕ → ℕ) → (j : ℕ) → Decidable (UniLib.NF k s L f r j)",
+      "deps": [
+        "UniLib.NF"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableRowOK",
+      "kind": "def",
+      "statement": "(k : ℕ) → (r : ℕ → ℕ) → Decidable (UniLib.RowOK k r)",
+      "deps": [
+        "UniLib.NV",
+        "UniLib.RowOK"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableStartOK",
+      "kind": "def",
+      "statement": "(k b R : ℕ) →\n  (dl rowL : List (List ℕ)) →\n    (fcL fdL faL : List (List Bool)) → (c : ℕ) → Decidable (UniLib.StartOK k b R dl rowL fcL fdL faL c)",
+      "deps": [
+        "UniLib.Fq",
+        "UniLib.Lq",
+        "UniLib.RowOK",
+        "UniLib.StartOK",
+        "UniLib.instDecidableFq",
+        "UniLib.instDecidableRowOK",
+        "UniLib.rc",
+        "UniLib.δt"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableStepOK",
+      "kind": "def",
+      "statement": "(cu dg an : Bool) →\n  (k b R : ℕ) →\n    (dl rowL : List (List ℕ)) →\n      (fcL fdL faL : List (List Bool)) → (q c : ℕ) → Decidable (UniLib.StepOK cu dg an k b R dl rowL fcL fdL faL q c)",
+      "deps": [
+        "UniLib.FlagOK",
+        "UniLib.Fq",
+        "UniLib.LocOK",
+        "UniLib.Lq",
+        "UniLib.StepOK",
+        "UniLib.instDecidableFlagOK",
+        "UniLib.instDecidableFq",
+        "UniLib.instDecidableLocOKOfDecidablePredNat",
+        "UniLib.rc",
+        "UniLib.δt"
+      ]
+    },
+    {
+      "id": "UniLib.instDecidableTableOK",
+      "kind": "def",
+      "statement": "(cu dg an : Bool) →\n  (k b R : ℕ) →\n    (dl rowL : List (List ℕ)) →\n      (fcL fdL faL : List (List Bool)) → Decidable (UniLib.TableOK cu dg an k b R dl rowL fcL fdL faL)",
+      "deps": [
+        "UniLib.StartOK",
+        "UniLib.StepOK",
+        "UniLib.TableOK",
+        "UniLib.instDecidableStartOK",
+        "UniLib.instDecidableStepOK"
+      ]
+    },
+    {
+      "id": "UniLib.rc",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "UniLib.rows_fin",
+      "kind": "theorem",
+      "statement": "∀ {n k b : ℕ} (x : Fin n → Fin k → Fin b) (X : ℕ → ℕ → ℕ),\n  (∀ (i : Fin n) (j : Fin k), ↑(x i j) = X ↑i ↑j) →\n    ((∀ (i : Fin n) (j1 j2 j3 : Fin k), j1 < j2 → j2 < j3 → ¬(x i j2 < x i j1 ∧ x i j2 < x i j3)) ↔ UniLib.RowsOK n k X)",
+      "deps": [
+        "UniLib.NV",
+        "UniLib.RowsOK"
+      ]
+    },
+    {
+      "id": "UniLib.rows_step",
+      "kind": "theorem",
+      "statement": "∀ {m k : ℕ} {X Y : ℕ → ℕ → ℕ} {r : ℕ → ℕ},\n  (∀ i < m, ∀ j < k, Y i j = X i j) →\n    (∀ j < k, Y m j = r j) → (UniLib.RowsOK (m + 1) k Y ↔ UniLib.RowsOK m k X ∧ UniLib.RowOK k r)",
+      "deps": [
+        "UniLib.NV",
+        "UniLib.RowOK",
+        "UniLib.RowsOK"
+      ]
+    },
+    {
+      "id": "UniLib.run_append",
+      "kind": "theorem",
+      "statement": "∀ {A : Type} (δ : ℕ → A → ℕ) (q : ℕ) (l1 l2 : List A), TMLib.run δ q (l1 ++ l2) = TMLib.run δ (TMLib.run δ q l1) l2",
+      "deps": [
+        "TMLib.run"
+      ]
+    },
+    {
+      "id": "UniLib.uni_step",
+      "kind": "theorem",
+      "statement": "∀ {s : ℤ} {m k : ℕ} {X Y : ℕ → ℕ → ℕ} {r : ℕ → ℕ},\n  s = -1 ∨ s = 0 ∨ s = 1 →\n    1 ≤ m →\n      (∀ i < m, ∀ j < k, Y i j = X i j) →\n        (∀ j < k, Y m j = r j) →\n          (UniLib.Uni s (m + 1) k Y ↔\n            UniLib.Uni s m k X ∧ ∀ j < k, ∀ j' < k, ↑j' = ↑j + s → ¬(UniLib.Fl s m k X j' ∧ X (m - 1) j' < r j))",
+      "deps": [
+        "UniLib.Fl",
+        "UniLib.NV",
+        "UniLib.Uni"
+      ]
+    },
+    {
+      "id": "UniLib.δA",
+      "kind": "def",
+      "statement": "(k b : ℕ) → ℕ → List (List ℕ) → ℕ → Fin (b ^ k) → ℕ",
+      "deps": [
+        "UniLib.δt"
+      ]
+    },
+    {
+      "id": "UniLib.δt",
+      "kind": "def",
+      "statement": "ℕ → List (List ℕ) → ℕ → ℕ → ℕ",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.of_not_eq_true",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.not_not",
+    "Classical.propDecidable",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvMonoid.toDiv",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.mpr_prop",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.substr",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.piCongrRight",
+    "Equiv.subtypeEquivRight",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.trans",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.cons",
+    "Fin.cons_self_tail",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.fintype",
+    "Fin.instGetElemFinVal",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.le_iff_val_le_val",
+    "Fin.lt_def",
+    "Fin.lt_iff_val_lt_val",
+    "Fin.mk",
+    "Fin.mk_le_mk",
+    "Fin.mk_lt_mk",
+    "Fin.succ",
+    "Fin.tail",
+    "Fin.tail_cons",
+    "Fin.val",
+    "Finset",
+    "Finset.card",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_equiv",
+    "Finset.card_nbij'",
+    "Finset.card_singleton",
+    "Finset.coe_filter",
+    "Finset.exists_max_image",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_false",
+    "Finset.filter_filter",
+    "Finset.filter_true",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_filter",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_eq_zero",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_zero",
+    "Finset.sum_sub_distrib",
+    "Finset.univ",
+    "Finset.univ_nonempty",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_subtype",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem.getElem.congr_simp",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "GroupWithZero.toDivInvMonoid",
+    "GroupWithZero.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_pow",
+    "Int.cast_sub",
+    "Int.cast_sub._simp_1",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "IsCancelMulZero.toIsLeftCancelMulZero",
+    "IsDomain.toIsCancelMulZero",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "IsTrans.mk",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toLattice",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.IsChain",
+    "List.Pairwise",
+    "List.Pairwise.nil._simp_1",
+    "List.below",
+    "List.brecOn",
+    "List.brecOn.eq",
+    "List.brecOn.go",
+    "List.casesOn",
+    "List.concat",
+    "List.concat_eq_append",
+    "List.cons",
+    "List.decidableBAll",
+    "List.drop",
+    "List.drop_nil",
+    "List.drop_zero",
+    "List.ext_getElem",
+    "List.forall_mem_ofFn_iff",
+    "List.getD",
+    "List.getD_cons_succ",
+    "List.getD_cons_zero",
+    "List.getD_eq_default",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem?_map",
+    "List.getElem?_range",
+    "List.getElem_drop",
+    "List.getElem_drop._proof_1",
+    "List.getElem_map",
+    "List.getElem_ofFn",
+    "List.getElem_ofFn._proof_1",
+    "List.getElem_range",
+    "List.getElem_take",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.isChain_iff_pairwise",
+    "List.length",
+    "List.length_drop",
+    "List.length_eq_zero_iff",
+    "List.length_map",
+    "List.length_ofFn",
+    "List.length_range",
+    "List.length_take",
+    "List.length_take_le'",
+    "List.map",
+    "List.nil",
+    "List.ofFn",
+    "List.ofFn_succ",
+    "List.ofFn_succ'",
+    "List.ofFn_zero",
+    "List.pairwise_iff_getElem",
+    "List.pairwise_ofFn",
+    "List.range",
+    "List.rec",
+    "List.take",
+    "List.take_nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_eq_false",
+    "Mathlib.Meta.NormNum.isInt_eq_true",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.pow_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "Mul",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidableExistsLT",
+    "Nat.decidableForallFin",
+    "Nat.eq_zero_or_pos",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_lt_of_le",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.one_le_ofNat._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toAddCommGroup",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Nonempty.intro",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a223835.IsSolution",
+    "OMA.S_oeis_a223835.Unimodal",
+    "OMA.S_oeis_a223835.a",
+    "OMA.S_oeis_a223835.adiagFrom",
+    "OMA.S_oeis_a223835.adiagFrom._f",
+    "OMA.S_oeis_a223835.adiagFrom.match_1",
+    "OMA.S_oeis_a223835.diagFrom",
+    "OMA.S_oeis_a223835.diagFrom._f",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.add_one_le_iff._simp_1",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PProd",
+    "PUnit",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.X_ne_zero",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_C",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.ext",
+    "PowerSeries.instIsDomain",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addCommSemigroup",
+    "Rat.addGroup",
+    "Rat.addLeftCancelSemigroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instAddLeftMono",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.isDomain",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.nontrivial",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "True",
+    "True.intro",
+    "Unique.instInhabited",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_zero",
+    "and_congr",
+    "and_false",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_iff",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_true",
+    "dite_congr",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "false_iff",
+    "finFunctionFinEquiv",
+    "finFunctionFinEquiv_symm_apply_val",
+    "forall_congr",
+    "forall_congr'",
+    "forall_prop_decidable",
+    "forall_prop_domain_congr",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_neg",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_of_false",
+    "implies_congr",
+    "implies_true",
+    "inf_of_le_left",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableForall",
+    "instDecidableIff",
+    "instDecidableIte",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instReflLe",
+    "instSubNat",
+    "instTransOfIsTrans",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_refl",
+    "le_trans",
+    "lt_add_iff_pos_left._simp_1",
+    "lt_inf_iff._simp_1",
+    "lt_or_eq_of_le",
+    "map_add",
+    "map_mul",
+    "map_ofNat",
+    "map_sub",
+    "mul_assoc",
+    "mul_left_cancel₀",
+    "mul_sub",
+    "ne_eq",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and",
+    "not_false",
+    "not_false_eq_true",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "tsub_le_iff_right._simp_1",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_sub"
+  ]
+}
