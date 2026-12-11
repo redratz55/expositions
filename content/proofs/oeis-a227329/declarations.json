@@ -1,0 +1,1741 @@
+{
+  "proofId": "oeis-a227329",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a227329.FS",
+      "kind": "def",
+      "statement": "(w : ℕ) → ℕ → Finset (OMA.S_oeis_a227329.Q w)",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.FS_initM",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ), OMA.S_oeis_a227329.FS w (OMA.S_oeis_a227329.initM w) = Finset.filter (OMA.S_oeis_a227329.Init w) Finset.univ",
+      "deps": [
+        "OMA.S_oeis_a227329.FS",
+        "OMA.S_oeis_a227329.Init",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.flagN",
+        "OMA.S_oeis_a227329.flagN_iff",
+        "OMA.S_oeis_a227329.flagOK",
+        "OMA.S_oeis_a227329.initM",
+        "OMA.S_oeis_a227329.nfF",
+        "OMA.S_oeis_a227329.nfN",
+        "OMA.S_oeis_a227329.nfN_eq",
+        "OMA.S_oeis_a227329.orL",
+        "OMA.S_oeis_a227329.testBit_orL_pow"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.FS_nonempty",
+      "kind": "theorem",
+      "statement": "∀ (w m : ℕ), (OMA.S_oeis_a227329.FS w m).Nonempty ↔ ∃ c < 2 ^ (w + 1) * 2 ^ w, m.testBit c = true",
+      "deps": [
+        "OMA.S_oeis_a227329.FS",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd",
+        "OMA.S_oeis_a227329.cd_lt",
+        "OMA.S_oeis_a227329.decode"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.Init",
+      "kind": "def",
+      "statement": "(w : ℕ) → OMA.S_oeis_a227329.Q w → Prop",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.flagOK",
+        "OMA.S_oeis_a227329.nfF"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.IsSorted",
+      "kind": "def",
+      "statement": "{r c : ℕ} → (Fin r → Fin c → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.NX",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.Q",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.Rm",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.SM",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ → ℕ → ℕ → Bool) → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.flagN",
+        "OMA.S_oeis_a227329.lexN",
+        "OMA.S_oeis_a227329.nfN",
+        "OMA.S_oeis_a227329.orL",
+        "OMA.S_oeis_a227329.outN"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.SMT",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.T",
+      "kind": "def",
+      "statement": "(w : ℕ) → (ℕ → ℕ → ℕ → ℕ → Bool) → OMA.S_oeis_a227329.Q w → (Fin w → Fin 2) → OMA.S_oeis_a227329.Q w → Prop",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.dF",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.flagOK",
+        "OMA.S_oeis_a227329.lexOK",
+        "OMA.S_oeis_a227329.nfF",
+        "OMA.S_oeis_a227329.outL"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.T_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) (q : OMA.S_oeis_a227329.Q w) (b : Fin w → Fin 2) (q' : OMA.S_oeis_a227329.Q w),\n  OMA.S_oeis_a227329.T w pN q b q' ↔\n    OMA.S_oeis_a227329.lexN w (OMA.S_oeis_a227329.cd w q % 2 ^ (w + 1)) ↑q'.1 = true ∧\n      OMA.S_oeis_a227329.flagN w (OMA.S_oeis_a227329.bit (OMA.S_oeis_a227329.cd w q / 2 ^ (w + 1))) ↑q'.1 = true ∧\n        OMA.S_oeis_a227329.outN w pN (OMA.S_oeis_a227329.cd w q % 2 ^ (w + 1)) ↑q'.1 = ↑(finFunctionFinEquiv b) ∧\n          ↑q'.2 = OMA.S_oeis_a227329.nfN w (OMA.S_oeis_a227329.bit (OMA.S_oeis_a227329.cd w q / 2 ^ (w + 1))) ↑q'.1",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.T",
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.bit_dF",
+        "OMA.S_oeis_a227329.cd",
+        "OMA.S_oeis_a227329.cd_div",
+        "OMA.S_oeis_a227329.cd_mod",
+        "OMA.S_oeis_a227329.dF",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.flagN",
+        "OMA.S_oeis_a227329.flagN_iff",
+        "OMA.S_oeis_a227329.flagOK",
+        "OMA.S_oeis_a227329.lexN",
+        "OMA.S_oeis_a227329.lexN_iff",
+        "OMA.S_oeis_a227329.lexOK",
+        "OMA.S_oeis_a227329.nfF",
+        "OMA.S_oeis_a227329.nfN",
+        "OMA.S_oeis_a227329.nfN_eq",
+        "OMA.S_oeis_a227329.outL",
+        "OMA.S_oeis_a227329.outN",
+        "OMA.S_oeis_a227329.outN_eq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.V",
+      "kind": "def",
+      "statement": "(w : ℕ) → (ℕ → ℕ → ℕ → ℕ → Bool) → ℕ → Finset (OMA.S_oeis_a227329.Q w) → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.δs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.VT",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.V_succ",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) (k : ℕ) (S : Finset (OMA.S_oeis_a227329.Q w)),\n  OMA.S_oeis_a227329.V w pN (k + 1) S = ∑ b, OMA.S_oeis_a227329.V w pN k (OMA.S_oeis_a227329.δ w pN S b)",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.V",
+        "OMA.S_oeis_a227329.δ",
+        "OMA.S_oeis_a227329.δs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.aT",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.VT"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.a_VT",
+      "kind": "theorem",
+      "statement": "∀ n < 12, OMA.S_oeis_a227329.myA n = OMA.S_oeis_a227329.aT n",
+      "deps": [
+        "OMA.S_oeis_a227329.NX",
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.SMT",
+        "OMA.S_oeis_a227329.VT",
+        "OMA.S_oeis_a227329.aT",
+        "OMA.S_oeis_a227329.a_eq_u",
+        "OMA.S_oeis_a227329.hNX",
+        "OMA.S_oeis_a227329.hRmlen",
+        "OMA.S_oeis_a227329.hS",
+        "OMA.S_oeis_a227329.hV",
+        "OMA.S_oeis_a227329.hV0",
+        "OMA.S_oeis_a227329.hVTlen",
+        "OMA.S_oeis_a227329.hlen",
+        "OMA.S_oeis_a227329.myA",
+        "OMA.S_oeis_a227329.pB",
+        "OMA.S_oeis_a227329.u",
+        "OMA.S_oeis_a227329.u_VT"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.a_eq_u",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a227329.myA n = OMA.S_oeis_a227329.u 2 OMA.S_oeis_a227329.pB OMA.S_oeis_a227329.Rm n 0",
+      "deps": [
+        "OMA.S_oeis_a227329.FS",
+        "OMA.S_oeis_a227329.FS_initM",
+        "OMA.S_oeis_a227329.Init",
+        "OMA.S_oeis_a227329.IsSorted",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.V",
+        "OMA.S_oeis_a227329.card_image_eq",
+        "OMA.S_oeis_a227329.hR0",
+        "OMA.S_oeis_a227329.indG",
+        "OMA.S_oeis_a227329.initM",
+        "OMA.S_oeis_a227329.instDecidableIsSorted",
+        "OMA.S_oeis_a227329.myA",
+        "OMA.S_oeis_a227329.pB",
+        "OMA.S_oeis_a227329.u"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.annih",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  3 ≤ k → ∑ j ∈ Finset.range (8 + 1), OMA.S_oeis_a227329.ce.getD j 0 * ↑(OMA.S_oeis_a227329.myA (k + 8 - j)) = 0",
+      "deps": [
+        "OMA.S_oeis_a227329.NX",
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.SMT",
+        "OMA.S_oeis_a227329.VT",
+        "OMA.S_oeis_a227329.a_eq_u",
+        "OMA.S_oeis_a227329.ce",
+        "OMA.S_oeis_a227329.hNX",
+        "OMA.S_oeis_a227329.hRmlen",
+        "OMA.S_oeis_a227329.hS",
+        "OMA.S_oeis_a227329.hV",
+        "OMA.S_oeis_a227329.hV0",
+        "OMA.S_oeis_a227329.hVTlen",
+        "OMA.S_oeis_a227329.hZ",
+        "OMA.S_oeis_a227329.hlen",
+        "OMA.S_oeis_a227329.myA",
+        "OMA.S_oeis_a227329.pB",
+        "OMA.S_oeis_a227329.u",
+        "OMA.S_oeis_a227329.u_VT",
+        "OMA.S_oeis_a227329.u_annih"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.bit",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.bit_dF",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (φ : Fin (2 ^ w)) (j : Fin w), ↑(OMA.S_oeis_a227329.dF w φ j) = OMA.S_oeis_a227329.bit ↑φ ↑j",
+      "deps": [
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.dF"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.bit_dR",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (ρ : Fin (2 ^ (w + 1))) (j : Fin (w + 1)), ↑(OMA.S_oeis_a227329.dR w ρ j) = OMA.S_oeis_a227329.bit ↑ρ ↑j",
+      "deps": [
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.dR"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.card_image_eq",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) (n : ℕ),\n  (Finset.image (OMA.S_oeis_a227329.indG w pN) {A | OMA.S_oeis_a227329.IsSorted A}).card =\n    OMA.S_oeis_a227329.V w pN n (Finset.filter (OMA.S_oeis_a227329.Init w) Finset.univ)",
+      "deps": [
+        "OMA.S_oeis_a227329.Init",
+        "OMA.S_oeis_a227329.IsSorted",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.T",
+        "OMA.S_oeis_a227329.V",
+        "OMA.S_oeis_a227329.image_iff",
+        "OMA.S_oeis_a227329.indG",
+        "OMA.S_oeis_a227329.instDecidableIsSorted",
+        "OMA.S_oeis_a227329.run_iff",
+        "OMA.S_oeis_a227329.δs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.cd",
+      "kind": "def",
+      "statement": "(w : ℕ) → OMA.S_oeis_a227329.Q w → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.Q"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.cd_div",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (q : OMA.S_oeis_a227329.Q w), OMA.S_oeis_a227329.cd w q / 2 ^ (w + 1) = ↑q.2",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.cd_eq_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (q : OMA.S_oeis_a227329.Q w) (x y : ℕ),\n  x < 2 ^ (w + 1) → (x + 2 ^ (w + 1) * y = OMA.S_oeis_a227329.cd w q ↔ ↑q.1 = x ∧ ↑q.2 = y)",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd",
+        "OMA.S_oeis_a227329.cd_div",
+        "OMA.S_oeis_a227329.cd_mod"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.cd_lt",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (q : OMA.S_oeis_a227329.Q w), OMA.S_oeis_a227329.cd w q < 2 ^ (w + 1) * 2 ^ w",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.cd_mod",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (q : OMA.S_oeis_a227329.Q w), OMA.S_oeis_a227329.cd w q % 2 ^ (w + 1) = ↑q.1",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.ce",
+      "kind": "def",
+      "statement": "List ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.conjecture",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => ↑(OMA.S_oeis_a227329.a n)) * (1 - PowerSeries.X) ^ 8 =\n    PowerSeries.X *\n      (4 - 21 * PowerSeries.X + 58 * PowerSeries.X ^ 2 - 84 * PowerSeries.X ^ 3 + 69 * PowerSeries.X ^ 4 -\n                43 * PowerSeries.X ^ 5 +\n              37 * PowerSeries.X ^ 6 -\n            30 * PowerSeries.X ^ 7 +\n          13 * PowerSeries.X ^ 8 -\n        2 * PowerSeries.X ^ 9) ∧\n  ∀ (n : ℕ),\n    10 < n →\n      ↑(OMA.S_oeis_a227329.a n) =\n        8 * ↑(OMA.S_oeis_a227329.a (n - 1)) - 28 * ↑(OMA.S_oeis_a227329.a (n - 2)) +\n                    56 * ↑(OMA.S_oeis_a227329.a (n - 3)) -\n                  70 * ↑(OMA.S_oeis_a227329.a (n - 4)) +\n                56 * ↑(OMA.S_oeis_a227329.a (n - 5)) -\n              28 * ↑(OMA.S_oeis_a227329.a (n - 6)) +\n            8 * ↑(OMA.S_oeis_a227329.a (n - 7)) -\n          ↑(OMA.S_oeis_a227329.a (n - 8))",
+      "deps": [
+        "OMA.S_oeis_a227329.gf",
+        "OMA.S_oeis_a227329.ha",
+        "OMA.S_oeis_a227329.ha0",
+        "OMA.S_oeis_a227329.myA",
+        "OMA.S_oeis_a227329.recurrence"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.cons_le_cons_iff'",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] (x y : α) (l l' : List α), x :: l ≤ y :: l' ↔ x < y ∨ x = y ∧ l ≤ l'",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.dF",
+      "kind": "def",
+      "statement": "(w : ℕ) → Fin (2 ^ w) → Fin w → Fin 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.dR",
+      "kind": "def",
+      "statement": "(w : ℕ) → Fin (2 ^ (w + 1)) → Fin (w + 1) → Fin 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.decode",
+      "kind": "theorem",
+      "statement": "∀ (w c : ℕ), c < 2 ^ (w + 1) * 2 ^ w → ∃ q, OMA.S_oeis_a227329.cd w q = c",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.dm",
+      "kind": "def",
+      "statement": "List (List ℕ) → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.dmGo"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.dmGo",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → List (List ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.fin2_eq",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 2), x = y ↔ ↑x = ↑y",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.fin2_le",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 2), x ≤ y ↔ ↑x ≤ ↑y",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.flagN",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227329.bit"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.flagN_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (e : Fin w → Fin 2) (eb : ℕ → ℕ),\n  (∀ (j : Fin w), ↑(e j) = eb ↑j) →\n    ∀ (ρ' : Fin (2 ^ (w + 1))),\n      OMA.S_oeis_a227329.flagN w eb ↑ρ' = true ↔ OMA.S_oeis_a227329.flagOK w e (OMA.S_oeis_a227329.dR w ρ')",
+      "deps": [
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.bit_dR",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.fin2_eq",
+        "OMA.S_oeis_a227329.fin2_le",
+        "OMA.S_oeis_a227329.flagN",
+        "OMA.S_oeis_a227329.flagOK"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.flagOK",
+      "kind": "def",
+      "statement": "(w : ℕ) → (Fin w → Fin 2) → (Fin (w + 1) → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.gf",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a227329.myA n)) * (1 - PowerSeries.X) ^ 8 =\n  PowerSeries.X *\n    (4 - 21 * PowerSeries.X + 58 * PowerSeries.X ^ 2 - 84 * PowerSeries.X ^ 3 + 69 * PowerSeries.X ^ 4 -\n              43 * PowerSeries.X ^ 5 +\n            37 * PowerSeries.X ^ 6 -\n          30 * PowerSeries.X ^ 7 +\n        13 * PowerSeries.X ^ 8 -\n      2 * PowerSeries.X ^ 9)",
+      "deps": [
+        "OMA.S_oeis_a227329.aT",
+        "OMA.S_oeis_a227329.a_VT",
+        "OMA.S_oeis_a227329.ce",
+        "OMA.S_oeis_a227329.gf_of_rec",
+        "OMA.S_oeis_a227329.hsm",
+        "OMA.S_oeis_a227329.myA",
+        "OMA.S_oeis_a227329.nm",
+        "OMA.S_oeis_a227329.rec_all"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.gf_of_rec",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℚ) (e nm : List ℤ) (D n0 : ℕ),\n  nm.length ≤ n0 + 1 →\n    (∀ (n : ℕ), n0 < n → (∑ j ∈ Finset.range (D + 1), ↑(e.getD j 0) * if j ≤ n then f (n - j) else 0) = 0) →\n      (∀ n ≤ n0, (∑ j ∈ Finset.range (D + 1), ↑(e.getD j 0) * if j ≤ n then f (n - j) else 0) = ↑(nm.getD n 0)) →\n        ∀ (P N : PowerSeries ℚ),\n          P = ∑ j ∈ Finset.range (D + 1), PowerSeries.C ↑(e.getD j 0) * PowerSeries.X ^ j →\n            N = ∑ j ∈ Finset.range nm.length, PowerSeries.C ↑(nm.getD j 0) * PowerSeries.X ^ j →\n              PowerSeries.mk f * P = N",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hNX",
+      "kind": "theorem",
+      "statement": "∀ d < OMA.S_oeis_a227329.Rm.length,\n  ∀ β < 2 ^ 2,\n    (OMA.S_oeis_a227329.NX.getD d []).getD β 0 < OMA.S_oeis_a227329.Rm.length ∧\n      OMA.S_oeis_a227329.dm OMA.S_oeis_a227329.SMT (OMA.S_oeis_a227329.Rm.getD d 0) β =\n        OMA.S_oeis_a227329.Rm.getD ((OMA.S_oeis_a227329.NX.getD d []).getD β 0) 0",
+      "deps": [
+        "OMA.S_oeis_a227329.NX",
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.SMT",
+        "OMA.S_oeis_a227329.dm"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hR0",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a227329.Rm.getD 0 0 = OMA.S_oeis_a227329.initM 2",
+      "deps": [
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.initM"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hRmlen",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a227329.Rm.length = 77",
+      "deps": [
+        "OMA.S_oeis_a227329.Rm"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hS",
+      "kind": "theorem",
+      "statement": "∀ c < 2 ^ (2 + 1) * 2 ^ 2,\n  ∀ β < 2 ^ 2, (OMA.S_oeis_a227329.SMT.getD c []).getD β 0 = OMA.S_oeis_a227329.SM 2 OMA.S_oeis_a227329.pB c β",
+      "deps": [
+        "OMA.S_oeis_a227329.SM",
+        "OMA.S_oeis_a227329.SMT",
+        "OMA.S_oeis_a227329.pB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hV",
+      "kind": "theorem",
+      "statement": "∀ k < OMA.S_oeis_a227329.VT.length - 1,\n  ∀ d < OMA.S_oeis_a227329.Rm.length,\n    (OMA.S_oeis_a227329.VT.getD (k + 1) []).getD d 0 =\n      ∑ β ∈ Finset.range (2 ^ 2), (OMA.S_oeis_a227329.VT.getD k []).getD ((OMA.S_oeis_a227329.NX.getD d []).getD β 0) 0",
+      "deps": [
+        "OMA.S_oeis_a227329.NX",
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.VT"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hV0",
+      "kind": "theorem",
+      "statement": "∀ d < OMA.S_oeis_a227329.Rm.length,\n  (OMA.S_oeis_a227329.VT.getD 0 []).getD d 0 =\n    if ∃ c < 2 ^ (2 + 1) * 2 ^ 2, (OMA.S_oeis_a227329.Rm.getD d 0).testBit c = true then 1 else 0",
+      "deps": [
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.VT"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hVTlen",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a227329.VT.length = 12",
+      "deps": [
+        "OMA.S_oeis_a227329.VT"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hZ",
+      "kind": "theorem",
+      "statement": "∀ d < OMA.S_oeis_a227329.Rm.length,\n  ∑ j ∈ Finset.range (8 + 1), OMA.S_oeis_a227329.ce.getD j 0 * ↑((OMA.S_oeis_a227329.VT.getD (3 + 8 - j) []).getD d 0) =\n    0",
+      "deps": [
+        "OMA.S_oeis_a227329.Rm",
+        "OMA.S_oeis_a227329.VT",
+        "OMA.S_oeis_a227329.ce"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.ha",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n ≠ 0 → OMA.S_oeis_a227329.a n = OMA.S_oeis_a227329.myA n",
+      "deps": [
+        "OMA.S_oeis_a227329.IsSorted",
+        "OMA.S_oeis_a227329.indG",
+        "OMA.S_oeis_a227329.instDecidableIsSorted",
+        "OMA.S_oeis_a227329.myA",
+        "OMA.S_oeis_a227329.pB",
+        "OMA.S_oeis_a227329.valid_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.ha0",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a227329.a 0 = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hlen",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a227329.SMT.length = 2 ^ (2 + 1) * 2 ^ 2",
+      "deps": [
+        "OMA.S_oeis_a227329.SMT"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hsm",
+      "kind": "theorem",
+      "statement": "∀ n ≤ 10,\n  (∑ j ∈ Finset.range (8 + 1),\n      OMA.S_oeis_a227329.ce.getD j 0 * if j ≤ n then if n - j = 0 then 0 else ↑(OMA.S_oeis_a227329.aT (n - j)) else 0) =\n    OMA.S_oeis_a227329.nm.getD n 0",
+      "deps": [
+        "OMA.S_oeis_a227329.aT",
+        "OMA.S_oeis_a227329.ce",
+        "OMA.S_oeis_a227329.nm"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hsmallrec",
+      "kind": "theorem",
+      "statement": "∀ n < 3 + 8, 10 < n → ∑ j ∈ Finset.range (8 + 1), OMA.S_oeis_a227329.ce.getD j 0 * ↑(OMA.S_oeis_a227329.aT (n - j)) = 0",
+      "deps": [
+        "OMA.S_oeis_a227329.aT",
+        "OMA.S_oeis_a227329.ce"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.hsub",
+      "kind": "theorem",
+      "statement": "∀ (x y z t : Fin 2), OMA.S_oeis_a227329.subVal x y z t = if OMA.S_oeis_a227329.pB ↑x ↑y ↑z ↑t = true then 1 else 0",
+      "deps": [
+        "OMA.S_oeis_a227329.pB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.image_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) {n : ℕ} (B : Fin n → Fin w → Fin 2),\n  B ∈ Finset.image (OMA.S_oeis_a227329.indG w pN) {A | OMA.S_oeis_a227329.IsSorted A} ↔\n    ∃ q, OMA.S_oeis_a227329.Init w (q 0) ∧ ∀ (i : Fin n), OMA.S_oeis_a227329.T w pN (q i.castSucc) (B i) (q i.succ)",
+      "deps": [
+        "OMA.S_oeis_a227329.Init",
+        "OMA.S_oeis_a227329.IsSorted",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.T",
+        "OMA.S_oeis_a227329.dF",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.flagOK",
+        "OMA.S_oeis_a227329.indG",
+        "OMA.S_oeis_a227329.instDecidableIsSorted",
+        "OMA.S_oeis_a227329.lexOK",
+        "OMA.S_oeis_a227329.lexOK_iff",
+        "OMA.S_oeis_a227329.nfF",
+        "OMA.S_oeis_a227329.ofFn_le_iff",
+        "OMA.S_oeis_a227329.outL"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.indG",
+      "kind": "def",
+      "statement": "(w : ℕ) → (ℕ → ℕ → ℕ → ℕ → Bool) → {n : ℕ} → (Fin (n + 1) → Fin (w + 1) → Fin 2) → Fin n → Fin w → Fin 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.initM",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.flagN",
+        "OMA.S_oeis_a227329.nfN",
+        "OMA.S_oeis_a227329.orL"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.instDecidableIsSorted",
+      "kind": "def",
+      "statement": "{r c : ℕ} → (A : Fin r → Fin c → Fin 2) → Decidable (OMA.S_oeis_a227329.IsSorted A)",
+      "deps": [
+        "OMA.S_oeis_a227329.IsSorted"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.lexCol_iff",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (f g : Fin m → Fin 2), OMA.S_oeis_a227329.lexCol m f g ↔ List.ofFn f ≤ List.ofFn g",
+      "deps": [
+        "OMA.S_oeis_a227329.lexOK",
+        "OMA.S_oeis_a227329.lexOK_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.lexN",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227329.bit"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.lexN_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (ρ ρ' : Fin (2 ^ (w + 1))),\n  OMA.S_oeis_a227329.lexN w ↑ρ ↑ρ' = true ↔\n    OMA.S_oeis_a227329.lexOK (OMA.S_oeis_a227329.dR w ρ) (OMA.S_oeis_a227329.dR w ρ')",
+      "deps": [
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.bit_dR",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.fin2_eq",
+        "OMA.S_oeis_a227329.fin2_le",
+        "OMA.S_oeis_a227329.lexN",
+        "OMA.S_oeis_a227329.lexOK"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.lexOK",
+      "kind": "def",
+      "statement": "{k : ℕ} → (Fin k → Fin 2) → (Fin k → Fin 2) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.lexOK_iff",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} (r r' : Fin k → Fin 2), List.ofFn r ≤ List.ofFn r' ↔ OMA.S_oeis_a227329.lexOK r r'",
+      "deps": [
+        "OMA.S_oeis_a227329.lexOK",
+        "OMA.S_oeis_a227329.ofFn_le_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.lexValid_iff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (M : Fin (n + 1) → Fin 3 → Fin 2), OMA.S_oeis_a227329.isLexValid (n + 1) M ↔ OMA.S_oeis_a227329.IsSorted M",
+      "deps": [
+        "OMA.S_oeis_a227329.IsSorted",
+        "OMA.S_oeis_a227329.lexCol_iff",
+        "OMA.S_oeis_a227329.row_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.mem_δ",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) (S : Finset (OMA.S_oeis_a227329.Q w)) (b : Fin w → Fin 2)\n  (q' : OMA.S_oeis_a227329.Q w), q' ∈ OMA.S_oeis_a227329.δ w pN S b ↔ ∃ q ∈ S, OMA.S_oeis_a227329.T w pN q b q'",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.T",
+        "OMA.S_oeis_a227329.δ"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.myA",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.IsSorted",
+        "OMA.S_oeis_a227329.indG",
+        "OMA.S_oeis_a227329.instDecidableIsSorted",
+        "OMA.S_oeis_a227329.pB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.nfF",
+      "kind": "def",
+      "statement": "(w : ℕ) → (Fin w → Fin 2) → (Fin (w + 1) → Fin 2) → Fin w → Fin 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.nfN",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.bit"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.nfN_eq",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (e : Fin w → Fin 2) (eb : ℕ → ℕ),\n  (∀ (j : Fin w), ↑(e j) = eb ↑j) →\n    ∀ (ρ' : Fin (2 ^ (w + 1))),\n      OMA.S_oeis_a227329.nfN w eb ↑ρ' = ↑(finFunctionFinEquiv (OMA.S_oeis_a227329.nfF w e (OMA.S_oeis_a227329.dR w ρ')))",
+      "deps": [
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.bit_dR",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.fin2_eq",
+        "OMA.S_oeis_a227329.nfF",
+        "OMA.S_oeis_a227329.nfN",
+        "OMA.S_oeis_a227329.sum_code"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.nm",
+      "kind": "def",
+      "statement": "List ℤ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.ofFn_le_iff",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [inst : LinearOrder α] {m : ℕ} (f g : Fin m → α),\n  List.ofFn f ≤ List.ofFn g ↔ ∀ (k : Fin m), (∀ k' < k, f k' = g k') → f k ≤ g k",
+      "deps": [
+        "OMA.S_oeis_a227329.cons_le_cons_iff'"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.orL",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.outL",
+      "kind": "def",
+      "statement": "(w : ℕ) → (ℕ → ℕ → ℕ → ℕ → Bool) → (Fin (w + 1) → Fin 2) → (Fin (w + 1) → Fin 2) → Fin w → Fin 2",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.outN",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ → ℕ → ℕ → Bool) → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.bit"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.outN_eq",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) (ρ ρ' : Fin (2 ^ (w + 1))),\n  OMA.S_oeis_a227329.outN w pN ↑ρ ↑ρ' =\n    ↑(finFunctionFinEquiv (OMA.S_oeis_a227329.outL w pN (OMA.S_oeis_a227329.dR w ρ) (OMA.S_oeis_a227329.dR w ρ')))",
+      "deps": [
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.bit_dR",
+        "OMA.S_oeis_a227329.dR",
+        "OMA.S_oeis_a227329.outL",
+        "OMA.S_oeis_a227329.outN",
+        "OMA.S_oeis_a227329.sum_code"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.pB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.rec_all",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 10 < n → ∑ j ∈ Finset.range (8 + 1), OMA.S_oeis_a227329.ce.getD j 0 * ↑(OMA.S_oeis_a227329.myA (n - j)) = 0",
+      "deps": [
+        "OMA.S_oeis_a227329.aT",
+        "OMA.S_oeis_a227329.a_VT",
+        "OMA.S_oeis_a227329.annih",
+        "OMA.S_oeis_a227329.ce",
+        "OMA.S_oeis_a227329.hsmallrec",
+        "OMA.S_oeis_a227329.myA"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  10 < n →\n    ↑(OMA.S_oeis_a227329.myA n) =\n      8 * ↑(OMA.S_oeis_a227329.myA (n - 1)) - 28 * ↑(OMA.S_oeis_a227329.myA (n - 2)) +\n                  56 * ↑(OMA.S_oeis_a227329.myA (n - 3)) -\n                70 * ↑(OMA.S_oeis_a227329.myA (n - 4)) +\n              56 * ↑(OMA.S_oeis_a227329.myA (n - 5)) -\n            28 * ↑(OMA.S_oeis_a227329.myA (n - 6)) +\n          8 * ↑(OMA.S_oeis_a227329.myA (n - 7)) -\n        ↑(OMA.S_oeis_a227329.myA (n - 8))",
+      "deps": [
+        "OMA.S_oeis_a227329.ce",
+        "OMA.S_oeis_a227329.myA",
+        "OMA.S_oeis_a227329.rec_all"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.row_iff",
+      "kind": "theorem",
+      "statement": "∀ (r r' : Fin 3 → Fin 2), OMA.S_oeis_a227329.lexRow3 (r 0) (r 1) (r 2) (r' 0) (r' 1) (r' 2) ↔ List.ofFn r ≤ List.ofFn r'",
+      "deps": [
+        "OMA.S_oeis_a227329.lexOK",
+        "OMA.S_oeis_a227329.lexOK_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.run_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) {k : ℕ} (S : Finset (OMA.S_oeis_a227329.Q w)) (B : Fin k → Fin w → Fin 2),\n  (∃ q, q 0 ∈ S ∧ ∀ (i : Fin k), OMA.S_oeis_a227329.T w pN (q i.castSucc) (B i) (q i.succ)) ↔\n    (OMA.S_oeis_a227329.δs w pN S B).Nonempty",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.T",
+        "OMA.S_oeis_a227329.δ",
+        "OMA.S_oeis_a227329.δs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.sum_code",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (f : Fin w → Fin 2) (g : ℕ → ℕ),\n  (∀ (j : Fin w), ↑(f j) = g ↑j) → ∑ j ∈ Finset.range w, g j * 2 ^ j = ↑(finFunctionFinEquiv f)",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227329.testBit_SM",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) (c β : ℕ) (c' : OMA.S_oeis_a227329.Q w),\n  (OMA.S_oeis_a227329.SM w pN c β).testBit (OMA.S_oeis_a227329.cd w c') = true ↔\n    OMA.S_oeis_a227329.lexN w (c % 2 ^ (w + 1)) ↑c'.1 = true ∧\n      OMA.S_oeis_a227329.flagN w (OMA.S_oeis_a227329.bit (c / 2 ^ (w + 1))) ↑c'.1 = true ∧\n        OMA.S_oeis_a227329.outN w pN (c % 2 ^ (w + 1)) ↑c'.1 = β ∧\n          ↑c'.2 = OMA.S_oeis_a227329.nfN w (OMA.S_oeis_a227329.bit (c / 2 ^ (w + 1))) ↑c'.1",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.SM",
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.cd",
+        "OMA.S_oeis_a227329.flagN",
+        "OMA.S_oeis_a227329.lexN",
+        "OMA.S_oeis_a227329.nfN",
+        "OMA.S_oeis_a227329.orL",
+        "OMA.S_oeis_a227329.outN",
+        "OMA.S_oeis_a227329.testBit_orL_pow"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.testBit_dmGo",
+      "kind": "theorem",
+      "statement": "∀ (m β t i : ℕ) (L : List (List ℕ)),\n  (OMA.S_oeis_a227329.dmGo m β i L).testBit t = true ↔\n    ∃ c, i ≤ c ∧ c < i + L.length ∧ m.testBit c = true ∧ ((L.getD (c - i) []).getD β 0).testBit t = true",
+      "deps": [
+        "OMA.S_oeis_a227329.dmGo"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.testBit_orL",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (i : ℕ), (OMA.S_oeis_a227329.orL l).testBit i = true ↔ ∃ x ∈ l, x.testBit i = true",
+      "deps": [
+        "OMA.S_oeis_a227329.orL"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.testBit_orL_pow",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (g : ℕ → Bool) (y : ℕ → ℕ) (q : OMA.S_oeis_a227329.Q w),\n  (OMA.S_oeis_a227329.orL\n            (List.map (fun ρ => if g ρ = true then 2 ^ (ρ + 2 ^ (w + 1) * y ρ) else 0)\n              (List.range (2 ^ (w + 1))))).testBit\n        (OMA.S_oeis_a227329.cd w q) =\n      true ↔\n    g ↑q.1 = true ∧ ↑q.2 = y ↑q.1",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.cd",
+        "OMA.S_oeis_a227329.cd_eq_iff",
+        "OMA.S_oeis_a227329.orL",
+        "OMA.S_oeis_a227329.testBit_orL"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.u",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ → ℕ → ℕ → Bool) → List ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227329.FS",
+        "OMA.S_oeis_a227329.V"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.u_VT",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} {pN : ℕ → ℕ → ℕ → ℕ → Bool} {SMT : List (List ℕ)} {Rm : List ℕ} {NX VT : List (List ℕ)},\n  SMT.length = 2 ^ (w + 1) * 2 ^ w →\n    (∀ c < 2 ^ (w + 1) * 2 ^ w, ∀ β < 2 ^ w, (SMT.getD c []).getD β 0 = OMA.S_oeis_a227329.SM w pN c β) →\n      (∀ d < Rm.length,\n          ∀ β < 2 ^ w,\n            (NX.getD d []).getD β 0 < Rm.length ∧\n              OMA.S_oeis_a227329.dm SMT (Rm.getD d 0) β = Rm.getD ((NX.getD d []).getD β 0) 0) →\n        (∀ d < Rm.length,\n            (VT.getD 0 []).getD d 0 = if ∃ c < 2 ^ (w + 1) * 2 ^ w, (Rm.getD d 0).testBit c = true then 1 else 0) →\n          (∀ k < VT.length - 1,\n              ∀ d < Rm.length,\n                (VT.getD (k + 1) []).getD d 0 =\n                  ∑ β ∈ Finset.range (2 ^ w), (VT.getD k []).getD ((NX.getD d []).getD β 0) 0) →\n            ∀ k < VT.length, ∀ d < Rm.length, OMA.S_oeis_a227329.u w pN Rm k d = (VT.getD k []).getD d 0",
+      "deps": [
+        "OMA.S_oeis_a227329.SM",
+        "OMA.S_oeis_a227329.dm",
+        "OMA.S_oeis_a227329.u",
+        "OMA.S_oeis_a227329.u_succ",
+        "OMA.S_oeis_a227329.u_zero"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.u_annih",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} {pN : ℕ → ℕ → ℕ → ℕ → Bool} {SMT : List (List ℕ)} {Rm : List ℕ} {NX : List (List ℕ)},\n  SMT.length = 2 ^ (w + 1) * 2 ^ w →\n    (∀ c < 2 ^ (w + 1) * 2 ^ w, ∀ β < 2 ^ w, (SMT.getD c []).getD β 0 = OMA.S_oeis_a227329.SM w pN c β) →\n      (∀ d < Rm.length,\n          ∀ β < 2 ^ w,\n            (NX.getD d []).getD β 0 < Rm.length ∧\n              OMA.S_oeis_a227329.dm SMT (Rm.getD d 0) β = Rm.getD ((NX.getD d []).getD β 0) 0) →\n        ∀ (e : List ℤ) (D k0 : ℕ),\n          (∀ d < Rm.length,\n              ∑ j ∈ Finset.range (D + 1), e.getD j 0 * ↑(OMA.S_oeis_a227329.u w pN Rm (k0 + D - j) d) = 0) →\n            ∀ (k : ℕ),\n              k0 ≤ k →\n                ∀ d < Rm.length,\n                  ∑ j ∈ Finset.range (D + 1), e.getD j 0 * ↑(OMA.S_oeis_a227329.u w pN Rm (k + D - j) d) = 0",
+      "deps": [
+        "OMA.S_oeis_a227329.SM",
+        "OMA.S_oeis_a227329.dm",
+        "OMA.S_oeis_a227329.u",
+        "OMA.S_oeis_a227329.u_succ"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.u_succ",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} {pN : ℕ → ℕ → ℕ → ℕ → Bool} {SMT : List (List ℕ)} {Rm : List ℕ} {NX : List (List ℕ)},\n  SMT.length = 2 ^ (w + 1) * 2 ^ w →\n    (∀ c < 2 ^ (w + 1) * 2 ^ w, ∀ β < 2 ^ w, (SMT.getD c []).getD β 0 = OMA.S_oeis_a227329.SM w pN c β) →\n      (∀ d < Rm.length,\n          ∀ β < 2 ^ w,\n            (NX.getD d []).getD β 0 < Rm.length ∧\n              OMA.S_oeis_a227329.dm SMT (Rm.getD d 0) β = Rm.getD ((NX.getD d []).getD β 0) 0) →\n        ∀ (k d : ℕ),\n          d < Rm.length →\n            OMA.S_oeis_a227329.u w pN Rm (k + 1) d =\n              ∑ β ∈ Finset.range (2 ^ w), OMA.S_oeis_a227329.u w pN Rm k ((NX.getD d []).getD β 0)",
+      "deps": [
+        "OMA.S_oeis_a227329.FS",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.SM",
+        "OMA.S_oeis_a227329.V",
+        "OMA.S_oeis_a227329.V_succ",
+        "OMA.S_oeis_a227329.dm",
+        "OMA.S_oeis_a227329.u",
+        "OMA.S_oeis_a227329.δ",
+        "OMA.S_oeis_a227329.δ_FS"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.u_zero",
+      "kind": "theorem",
+      "statement": "∀ {w : ℕ} {pN : ℕ → ℕ → ℕ → ℕ → Bool} {Rm : List ℕ} (d : ℕ),\n  OMA.S_oeis_a227329.u w pN Rm 0 d = if ∃ c < 2 ^ (w + 1) * 2 ^ w, (Rm.getD d 0).testBit c = true then 1 else 0",
+      "deps": [
+        "OMA.S_oeis_a227329.FS",
+        "OMA.S_oeis_a227329.FS_nonempty",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.u",
+        "OMA.S_oeis_a227329.δs"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.valid_iff",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (A : Fin n → Fin 2 → Fin 2),\n  OMA.S_oeis_a227329.isValid n A ↔\n    A ∈ Finset.image (OMA.S_oeis_a227329.indG 2 OMA.S_oeis_a227329.pB) {M | OMA.S_oeis_a227329.IsSorted M}",
+      "deps": [
+        "OMA.S_oeis_a227329.IsSorted",
+        "OMA.S_oeis_a227329.hsub",
+        "OMA.S_oeis_a227329.indG",
+        "OMA.S_oeis_a227329.instDecidableIsSorted",
+        "OMA.S_oeis_a227329.lexValid_iff",
+        "OMA.S_oeis_a227329.pB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.δ",
+      "kind": "def",
+      "statement": "(w : ℕ) → (ℕ → ℕ → ℕ → ℕ → Bool) → Finset (OMA.S_oeis_a227329.Q w) → (Fin w → Fin 2) → Finset (OMA.S_oeis_a227329.Q w)",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.T"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.δ_FS",
+      "kind": "theorem",
+      "statement": "∀ (w : ℕ) (pN : ℕ → ℕ → ℕ → ℕ → Bool) (SMT : List (List ℕ)),\n  SMT.length = 2 ^ (w + 1) * 2 ^ w →\n    (∀ c < 2 ^ (w + 1) * 2 ^ w, ∀ β < 2 ^ w, (SMT.getD c []).getD β 0 = OMA.S_oeis_a227329.SM w pN c β) →\n      ∀ (m : ℕ) (b : Fin w → Fin 2),\n        OMA.S_oeis_a227329.δ w pN (OMA.S_oeis_a227329.FS w m) b =\n          OMA.S_oeis_a227329.FS w (OMA.S_oeis_a227329.dm SMT m ↑(finFunctionFinEquiv b))",
+      "deps": [
+        "OMA.S_oeis_a227329.FS",
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.SM",
+        "OMA.S_oeis_a227329.T",
+        "OMA.S_oeis_a227329.T_iff",
+        "OMA.S_oeis_a227329.bit",
+        "OMA.S_oeis_a227329.cd",
+        "OMA.S_oeis_a227329.cd_lt",
+        "OMA.S_oeis_a227329.decode",
+        "OMA.S_oeis_a227329.dm",
+        "OMA.S_oeis_a227329.dmGo",
+        "OMA.S_oeis_a227329.flagN",
+        "OMA.S_oeis_a227329.lexN",
+        "OMA.S_oeis_a227329.mem_δ",
+        "OMA.S_oeis_a227329.nfN",
+        "OMA.S_oeis_a227329.outN",
+        "OMA.S_oeis_a227329.testBit_SM",
+        "OMA.S_oeis_a227329.testBit_dmGo",
+        "OMA.S_oeis_a227329.δ"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227329.δs",
+      "kind": "def",
+      "statement": "(w : ℕ) →\n  (ℕ → ℕ → ℕ → ℕ → Bool) →\n    {k : ℕ} → Finset (OMA.S_oeis_a227329.Q w) → (Fin k → Fin w → Fin 2) → Finset (OMA.S_oeis_a227329.Q w)",
+      "deps": [
+        "OMA.S_oeis_a227329.Q",
+        "OMA.S_oeis_a227329.δ"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => ↑(OMA.S_oeis_a227329.a n)) * (1 - PowerSeries.X) ^ 8 =\n    PowerSeries.X *\n      (4 - 21 * PowerSeries.X + 58 * PowerSeries.X ^ 2 - 84 * PowerSeries.X ^ 3 + 69 * PowerSeries.X ^ 4 -\n                43 * PowerSeries.X ^ 5 +\n              37 * PowerSeries.X ^ 6 -\n            30 * PowerSeries.X ^ 7 +\n          13 * PowerSeries.X ^ 8 -\n        2 * PowerSeries.X ^ 9) ∧\n  ∀ (n : ℕ),\n    10 < n →\n      ↑(OMA.S_oeis_a227329.a n) =\n        8 * ↑(OMA.S_oeis_a227329.a (n - 1)) - 28 * ↑(OMA.S_oeis_a227329.a (n - 2)) +\n                    56 * ↑(OMA.S_oeis_a227329.a (n - 3)) -\n                  70 * ↑(OMA.S_oeis_a227329.a (n - 4)) +\n                56 * ↑(OMA.S_oeis_a227329.a (n - 5)) -\n              28 * ↑(OMA.S_oeis_a227329.a (n - 6)) +\n            8 * ↑(OMA.S_oeis_a227329.a (n - 7)) -\n          ↑(OMA.S_oeis_a227329.a (n - 8))",
+      "deps": [
+        "OMA.S_oeis_a227329.conjecture"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddCommMonoidWithOne",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.not_forall._simp_1",
+    "Classical.not_imp._simp_1",
+    "Classical.not_not",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.not_not._simp_1",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "Eq",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.cases",
+    "Fin.castSucc",
+    "Fin.castSucc_lt_succ",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.cons_one",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.elim0",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.forall_fin_two",
+    "Fin.induction",
+    "Fin.instCommMonoid",
+    "Fin.instIsBotZeroClass",
+    "Fin.instLinearOrder",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.le_castSucc_iff",
+    "Fin.le_def",
+    "Fin.mk",
+    "Fin.monotone_iff_le_succ",
+    "Fin.not_lt_zero",
+    "Fin.subsingleton_zero",
+    "Fin.succ",
+    "Fin.succ_castSucc",
+    "Fin.succ_lt_succ_iff",
+    "Fin.succ_pos",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.tail",
+    "Fin.val",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.card",
+    "Finset.card_filter",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter.congr_simp",
+    "Finset.filter_congr",
+    "Finset.image",
+    "Finset.instSetLike",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_image",
+    "Finset.mem_image._simp_1",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.min'",
+    "Finset.min'_le",
+    "Finset.min'_mem",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_eq_zero",
+    "Finset.sum_ite_eq",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_zero",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_subtype",
+    "Fintype.decidableForallFintype",
+    "Fintype.decidablePiFintype",
+    "Fintype.sum_prod_type",
+    "Fintype.sum_unique",
+    "Function.Injective.eq_iff",
+    "GT.gt",
+    "GetElem?.getElem?",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.cast_sum",
+    "Int.cast_zero",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsBotZeroClass",
+    "IsEmpty",
+    "IsEmpty.forall_iff._simp_1",
+    "IsOrderedRing.toMulPosMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsStrictOrderedRing.toPosMulStrictMono",
+    "IsStrictOrderedRing.toZeroLEOneClass",
+    "LE",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.ne",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder",
+    "LinearOrder.toDecidableLE",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.LE'",
+    "List.Lex",
+    "List.Lex.casesOn",
+    "List.Lex.cons",
+    "List.Lex.nil",
+    "List.Lex.rel",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.cons_eq_cons",
+    "List.ctorIdx",
+    "List.foldr",
+    "List.getD",
+    "List.getD_cons_succ",
+    "List.getD_cons_zero",
+    "List.getD_eq_default",
+    "List.getD_eq_getElem?_getD",
+    "List.instGetElem?NatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instLinearOrder",
+    "List.instMembership",
+    "List.length",
+    "List.map",
+    "List.mem_cons",
+    "List.mem_map",
+    "List.mem_range",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.ofFn",
+    "List.ofFn_succ",
+    "List.ofFn_zero",
+    "List.range",
+    "List.rec",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "Monotone",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_mul_div_left",
+    "Nat.add_mul_mod_self_left",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLE",
+    "Nat.decidableBallLT",
+    "Nat.decidableExistsFin",
+    "Nat.decidableExistsLT",
+    "Nat.decidableForallFin",
+    "Nat.div_eq_of_lt",
+    "Nat.div_lt_of_lt_mul",
+    "Nat.eq_or_lt_of_le",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrOp",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.testBit_lor",
+    "Nat.testBit_two_pow",
+    "Nat.zero",
+    "Nat.zero_testBit",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a227329.a",
+    "OMA.S_oeis_a227329.instDecidableIsValid",
+    "OMA.S_oeis_a227329.isLexValid",
+    "OMA.S_oeis_a227329.isLexValid._proof_3",
+    "OMA.S_oeis_a227329.isLexValid._proof_4",
+    "OMA.S_oeis_a227329.isLexValid._proof_5",
+    "OMA.S_oeis_a227329.isValid",
+    "OMA.S_oeis_a227329.isValid._proof_5",
+    "OMA.S_oeis_a227329.isValid._proof_6",
+    "OMA.S_oeis_a227329.isValid._proof_7",
+    "OMA.S_oeis_a227329.isValid._proof_8",
+    "OMA.S_oeis_a227329.lexCol",
+    "OMA.S_oeis_a227329.lexRow3",
+    "OMA.S_oeis_a227329.subVal",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_add_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.exists._simp_1",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton.elim",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.fintype",
+    "True",
+    "Unique.instInhabited",
+    "Unit",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_zero",
+    "and_assoc",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_iff_eq",
+    "bne",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "dite",
+    "eq_false",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_eq_or_imp",
+    "false_and",
+    "finFunctionFinEquiv",
+    "finFunctionFinEquiv_apply",
+    "finFunctionFinEquiv_symm_apply_val",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "getElem?_neg",
+    "getElem?_pos",
+    "heq_of_eq",
+    "id",
+    "if_congr",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableIff",
+    "instDecidableMonotoneOfForallForallForallLe",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSub",
+    "instInhabitedNat",
+    "instInhabitedTrue",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "instSubsingletonDecidable",
+    "isEmpty_Prop._simp_1",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_left_iff._simp_1",
+    "le_iff_lt_or_eq",
+    "le_of_le_of_eq",
+    "le_of_subsingleton._simp_1",
+    "le_or_gt",
+    "le_rfl",
+    "lt_of_le_of_lt",
+    "lt_of_le_of_ne",
+    "lt_of_not_ge",
+    "lt_or_eq_of_le",
+    "lt_or_ge",
+    "lt_trichotomy",
+    "map_neg",
+    "map_ofNat",
+    "map_one",
+    "map_sum",
+    "map_zero",
+    "mul_ite",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "ne_of_lt",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero",
+    "not_and._simp_1",
+    "not_exists",
+    "not_exists._simp_1",
+    "not_false_eq_true",
+    "not_le",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "pow_pos",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "true_and",
+    "tsub_self",
+    "zero_add",
+    "zero_le",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}
