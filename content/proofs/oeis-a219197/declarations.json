@@ -1,0 +1,1464 @@
+{
+  "proofId": "oeis-a219197",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A219197Binomial.coeff_X_mul",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ⟦X⟧) (n : ℕ), (coeff (n + 1)) (X * p) = (coeff n) p",
+      "deps": []
+    },
+    {
+      "id": "A219197Binomial.coeff_diagonal",
+      "kind": "theorem",
+      "statement": "∀ (q n : ℕ),\n  (coeff n) (A219197Binomial.fib (q + n) ^ 2) = (coeff n) (A219197Binomial.evenGeo * A219197Binomial.geo ^ (2 * q))",
+      "deps": [
+        "A219197Binomial.coeff_X_mul",
+        "A219197Binomial.coeff_geo_pow",
+        "A219197Binomial.coeff_mul_X",
+        "A219197Binomial.constant_evenGeo",
+        "A219197Binomial.evenGeo",
+        "A219197Binomial.evenGeo_add",
+        "A219197Binomial.fib",
+        "A219197Binomial.fib_add",
+        "A219197Binomial.fib_coeff",
+        "A219197Binomial.geo"
+      ]
+    },
+    {
+      "id": "A219197Binomial.coeff_geo_pow",
+      "kind": "theorem",
+      "statement": "∀ (q n : ℕ), (coeff n) (A219197Binomial.geo ^ (q + 1)) = ↑((q + n).choose n)",
+      "deps": [
+        "A219197Binomial.geo"
+      ]
+    },
+    {
+      "id": "A219197Binomial.coeff_mul_X",
+      "kind": "theorem",
+      "statement": "∀ (p : ℤ⟦X⟧) (n : ℕ), (coeff (n + 1)) (p * X) = (coeff n) p",
+      "deps": []
+    },
+    {
+      "id": "A219197Binomial.constant_evenGeo",
+      "kind": "theorem",
+      "statement": "constantCoeff A219197Binomial.evenGeo = 1",
+      "deps": [
+        "A219197Binomial.evenGeo",
+        "A219197Binomial.evenGeo_mul"
+      ]
+    },
+    {
+      "id": "A219197Binomial.evenGeo",
+      "kind": "def",
+      "statement": "ℤ⟦X⟧",
+      "deps": [
+        "A219197Binomial.geo"
+      ]
+    },
+    {
+      "id": "A219197Binomial.evenGeo_add",
+      "kind": "theorem",
+      "statement": "A219197Binomial.evenGeo * (1 + X) = A219197Binomial.geo",
+      "deps": [
+        "A219197Binomial.evenGeo",
+        "A219197Binomial.evenGeo_mul",
+        "A219197Binomial.geo",
+        "A219197Binomial.geo_mul"
+      ]
+    },
+    {
+      "id": "A219197Binomial.evenGeo_mul",
+      "kind": "theorem",
+      "statement": "A219197Binomial.evenGeo * (1 - X ^ 2) = 1",
+      "deps": [
+        "A219197Binomial.evenGeo",
+        "A219197Binomial.geo",
+        "A219197Binomial.geo_mul"
+      ]
+    },
+    {
+      "id": "A219197Binomial.fib",
+      "kind": "def",
+      "statement": "ℕ → ℤ⟦X⟧",
+      "deps": []
+    },
+    {
+      "id": "A219197Binomial.fib_add",
+      "kind": "theorem",
+      "statement": "∀ (m n : ℕ),\n  A219197Binomial.fib (m + n + 2) =\n    A219197Binomial.fib (m + 1) * A219197Binomial.fib (n + 1) + X * A219197Binomial.fib m * A219197Binomial.fib n",
+      "deps": [
+        "A219197Binomial.fib",
+        "A219197Binomial.fib_add_two"
+      ]
+    },
+    {
+      "id": "A219197Binomial.fib_add_two",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A219197Binomial.fib (n + 2) = A219197Binomial.fib (n + 1) + X * A219197Binomial.fib n",
+      "deps": [
+        "A219197Binomial.fib"
+      ]
+    },
+    {
+      "id": "A219197Binomial.fib_coeff",
+      "kind": "theorem",
+      "statement": "∀ (m k : ℕ), (coeff k) (A219197Binomial.fib m) = ↑((m - k).choose k)",
+      "deps": [
+        "A219197Binomial.coeff_X_mul",
+        "A219197Binomial.fib",
+        "A219197Binomial.fib_add_two"
+      ]
+    },
+    {
+      "id": "A219197Binomial.fib_one",
+      "kind": "theorem",
+      "statement": "A219197Binomial.fib 1 = 1",
+      "deps": [
+        "A219197Binomial.fib"
+      ]
+    },
+    {
+      "id": "A219197Binomial.fib_zero",
+      "kind": "theorem",
+      "statement": "A219197Binomial.fib 0 = 1",
+      "deps": [
+        "A219197Binomial.fib"
+      ]
+    },
+    {
+      "id": "A219197Binomial.finite_bridge",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  (coeff n) (A219197Binomial.evenGeo * A219197Binomial.geo ^ (2 * n + 2)) =\n    ↑(∑ k ∈ range (n + 1), (n + k + 1).choose (n - k) * (2 * n - k + 1).choose k)",
+      "deps": [
+        "A219197Binomial.coeff_diagonal",
+        "A219197Binomial.evenGeo",
+        "A219197Binomial.fib",
+        "A219197Binomial.fib_coeff",
+        "A219197Binomial.geo"
+      ]
+    },
+    {
+      "id": "A219197Binomial.geo",
+      "kind": "def",
+      "statement": "ℤ⟦X⟧",
+      "deps": []
+    },
+    {
+      "id": "A219197Binomial.geo_mul",
+      "kind": "theorem",
+      "statement": "A219197Binomial.geo * (1 - X) = 1",
+      "deps": [
+        "A219197Binomial.geo"
+      ]
+    },
+    {
+      "id": "A219197Final.integral_root_ne_three",
+      "kind": "theorem",
+      "statement": "∀ (B G H : ℤ⟦X⟧),\n  constantCoeff B = 1 →\n    G = 1 + X * G ^ 3 → G * H = 1 → B ^ 2 * (1 - 4 * (G - 1) ^ 2) = G ^ 4 → ∀ (n : ℕ), ↑((coeff n) B) ≠ 3",
+      "deps": [
+        "A219197Frobenius.double_square",
+        "A219197Frobenius.fourth_power",
+        "A219197Mod4.E",
+        "A219197Mod4.S",
+        "A219197Mod4.root_coefficients_ne_three",
+        "A219197SquareShift.PS",
+        "A219197SquareShift.S",
+        "A219197SquareShift.double_root",
+        "A219197SquareShift.map4",
+        "A219197SquareShift.square_root_shift"
+      ]
+    },
+    {
+      "id": "A219197Final.square_eq_of_convolution",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ) (B : ℤ⟦X⟧), (∀ (n : ℕ), ∑ k ∈ range (n + 1), a (n - k) * a k = (coeff n) B) → PowerSeries.mk a ^ 2 = B",
+      "deps": []
+    },
+    {
+      "id": "A219197Frobenius.double_square",
+      "kind": "theorem",
+      "statement": "∀ (f : (ZMod 4)⟦X⟧), 2 * f ^ 2 = 2 * (expand 2 ⋯) f",
+      "deps": [
+        "A219197Frobenius.four_eq_zero",
+        "A219197Frobenius.square_expand_difference"
+      ]
+    },
+    {
+      "id": "A219197Frobenius.exists_half",
+      "kind": "theorem",
+      "statement": "∀ (a : ZMod 4), A219197Frobenius.red a = 0 → ∃ b, a = 2 * b",
+      "deps": [
+        "A219197Frobenius.red"
+      ]
+    },
+    {
+      "id": "A219197Frobenius.exists_series_half",
+      "kind": "theorem",
+      "statement": "∀ (f : (ZMod 4)⟦X⟧), (PowerSeries.map A219197Frobenius.red) f = 0 → ∃ g, f = 2 * g",
+      "deps": [
+        "A219197Frobenius.exists_half",
+        "A219197Frobenius.red"
+      ]
+    },
+    {
+      "id": "A219197Frobenius.four_eq_zero",
+      "kind": "theorem",
+      "statement": "4 = 0",
+      "deps": []
+    },
+    {
+      "id": "A219197Frobenius.fourth_power",
+      "kind": "theorem",
+      "statement": "∀ (f : (ZMod 4)⟦X⟧), f ^ 4 = (expand 2 ⋯) f ^ 2",
+      "deps": [
+        "A219197Frobenius.four_eq_zero",
+        "A219197Frobenius.square_expand_difference"
+      ]
+    },
+    {
+      "id": "A219197Frobenius.frobenius_two",
+      "kind": "theorem",
+      "statement": "∀ (f : (ZMod 2)⟦X⟧), f ^ 2 = (expand 2 ⋯) f",
+      "deps": []
+    },
+    {
+      "id": "A219197Frobenius.red",
+      "kind": "def",
+      "statement": "ZMod 4 →+* ZMod 2",
+      "deps": []
+    },
+    {
+      "id": "A219197Frobenius.square_expand_difference",
+      "kind": "theorem",
+      "statement": "∀ (f : (ZMod 4)⟦X⟧), ∃ g, f ^ 2 - (expand 2 ⋯) f = 2 * g",
+      "deps": [
+        "A219197Frobenius.exists_series_half",
+        "A219197Frobenius.frobenius_two",
+        "A219197Frobenius.red"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.PS",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A219197Lagrange.coeff_mul_congr_bounded",
+      "kind": "theorem",
+      "statement": "∀ (f g K : A219197Lagrange.PS) (n : ℕ), (∀ i ≤ n, (coeff i) f = (coeff i) g) → (coeff n) (f * K) = (coeff n) (g * K)",
+      "deps": [
+        "A219197Lagrange.PS"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.coeff_subst_bounded",
+      "kind": "theorem",
+      "statement": "∀ (g H : A219197Lagrange.PS) (n i : ℕ),\n  i ≤ n → (coeff i) (PowerSeries.subst (X * H) g) = (coeff i) (∑ k ∈ range (n + 1), C ((coeff k) g) * (X * H) ^ k)",
+      "deps": [
+        "A219197Lagrange.PS"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.diagonal_formula",
+      "kind": "theorem",
+      "statement": "∀ (U : A219197Lagrange.PS),\n  constantCoeff U = 0 →\n    PowerSeries.subst (X * (1 - X) ^ 2) U = X →\n      ∀ (n : ℕ),\n        (coeff n) (PowerSeries.subst U A219197Lagrange.evenGeo * (d⁄dX ℤ) U) =\n          (coeff n) (A219197Lagrange.evenGeo * PowerSeries.mk 1 ^ (2 * n + 2))",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.evenGeo",
+        "A219197Lagrange.lagrange_diagonal",
+        "A219197Lagrange.oneMinusXUnit"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.diagonal_series_identity",
+      "kind": "theorem",
+      "statement": "∀ (U G D : A219197Lagrange.PS),\n  constantCoeff U = 0 →\n    PowerSeries.subst (X * (1 - X) ^ 2) U = X →\n      PowerSeries.subst U (X * (1 - X) ^ 2) = X →\n        G * (1 - U) = 1 →\n          (∀ (n : ℕ), (coeff n) D = (coeff n) (A219197Lagrange.evenGeo * PowerSeries.mk 1 ^ (2 * n + 2))) →\n            D * (1 - 4 * (G - 1) ^ 2) = G ^ 4",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.diagonal_formula",
+        "A219197Lagrange.evenGeo",
+        "A219197Lagrange.evenGeo_mul"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.evenGeo",
+      "kind": "def",
+      "statement": "A219197Lagrange.PS",
+      "deps": [
+        "A219197Lagrange.PS"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.evenGeo_mul",
+      "kind": "theorem",
+      "statement": "∀ (U : A219197Lagrange.PS), constantCoeff U = 0 → PowerSeries.subst U A219197Lagrange.evenGeo * (1 - U ^ 2) = 1",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.evenGeo"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.inverse_power_derivative",
+      "kind": "theorem",
+      "statement": "∀ (h : A219197Lagrange.PSˣ) (m : ℕ), (d⁄dX ℤ) (↑h⁻¹ ^ (m + 1)) = -↑(m + 1) * ↑h⁻¹ ^ (m + 2) * (d⁄dX ℤ) ↑h",
+      "deps": [
+        "A219197Lagrange.PS"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.kernel_monomial",
+      "kind": "theorem",
+      "statement": "∀ (h : A219197Lagrange.PSˣ) (n k : ℕ),\n  (coeff n) ((X * ↑h) ^ k * (d⁄dX ℤ) (X * ↑h) * ↑h⁻¹ ^ (n + 1)) = if n = k then 1 else 0",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.unit_kernel"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.lagrange_coefficient",
+      "kind": "theorem",
+      "statement": "∀ (g : A219197Lagrange.PS) (h : A219197Lagrange.PSˣ) (n : ℕ),\n  (coeff n) (PowerSeries.subst (X * ↑h) g * (d⁄dX ℤ) (X * ↑h) * ↑h⁻¹ ^ (n + 1)) = (coeff n) g",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.coeff_mul_congr_bounded",
+        "A219197Lagrange.coeff_subst_bounded",
+        "A219197Lagrange.kernel_monomial"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.lagrange_diagonal",
+      "kind": "theorem",
+      "statement": "∀ (P U : A219197Lagrange.PS) (h : A219197Lagrange.PSˣ),\n  constantCoeff U = 0 →\n    PowerSeries.subst (X * ↑h) U = X →\n      ∀ (n : ℕ), (coeff n) (PowerSeries.subst U P * (d⁄dX ℤ) U) = (coeff n) (P * ↑h⁻¹ ^ (n + 1))",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.lagrange_coefficient"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.oneMinusXUnit",
+      "kind": "def",
+      "statement": "A219197Lagrange.PSˣ",
+      "deps": [
+        "A219197Lagrange.PS"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.oneMinusXUnit_inv_val",
+      "kind": "theorem",
+      "statement": "↑A219197Lagrange.oneMinusXUnit⁻¹ = PowerSeries.mk 1",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.oneMinusXUnit"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.oneMinusXUnit_val",
+      "kind": "theorem",
+      "statement": "↑A219197Lagrange.oneMinusXUnit = 1 - X",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.oneMinusXUnit"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.unit_kernel",
+      "kind": "theorem",
+      "statement": "∀ (h : A219197Lagrange.PSˣ) (m : ℕ), (coeff m) ((↑h + X * (d⁄dX ℤ) ↑h) * ↑h⁻¹ ^ (m + 1)) = if m = 0 then 1 else 0",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.unit_residue_zero"
+      ]
+    },
+    {
+      "id": "A219197Lagrange.unit_residue_zero",
+      "kind": "theorem",
+      "statement": "∀ (h : A219197Lagrange.PSˣ) (m : ℕ), (coeff (m + 1)) (↑h⁻¹ ^ (m + 1)) + (coeff m) (↑h⁻¹ ^ (m + 2) * (d⁄dX ℤ) ↑h) = 0",
+      "deps": [
+        "A219197Lagrange.PS",
+        "A219197Lagrange.inverse_power_derivative"
+      ]
+    },
+    {
+      "id": "A219197Mod4.E",
+      "kind": "def",
+      "statement": "A219197Mod4.S →ₐ[ZMod 4] A219197Mod4.S",
+      "deps": [
+        "A219197Mod4.S"
+      ]
+    },
+    {
+      "id": "A219197Mod4.S",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A219197Mod4.coeff_E_even",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : A219197Mod4.S), (coeff (2 * n)) (A219197Mod4.E f) = (coeff n) f",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S"
+      ]
+    },
+    {
+      "id": "A219197Mod4.coeff_E_odd",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : A219197Mod4.S), (coeff (2 * n + 1)) (A219197Mod4.E f) = 0",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S"
+      ]
+    },
+    {
+      "id": "A219197Mod4.coeff_X_E_even",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : A219197Mod4.S), (coeff (2 * n)) (X * A219197Mod4.E f) = 0",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S",
+        "A219197Mod4.coeff_E_odd"
+      ]
+    },
+    {
+      "id": "A219197Mod4.coeff_X_E_odd",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : A219197Mod4.S), (coeff (2 * n + 1)) (X * A219197Mod4.E f) = (coeff n) f",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S",
+        "A219197Mod4.coeff_E_even"
+      ]
+    },
+    {
+      "id": "A219197Mod4.coeff_two_mul",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : A219197Mod4.S), (coeff n) (2 * f) = 2 * (coeff n) f",
+      "deps": [
+        "A219197Mod4.S"
+      ]
+    },
+    {
+      "id": "A219197Mod4.coefficients_ne_three",
+      "kind": "theorem",
+      "statement": "∀ (b d : A219197Mod4.S),\n  (coeff 0) b = 1 →\n    b =\n        A219197Mod4.E b + A219197Mod4.E (X * A219197Mod4.E b) + 2 * (X * A219197Mod4.E d) +\n          2 * A219197Mod4.E (X * A219197Mod4.E d) →\n      ∀ (n : ℕ), (coeff n) b ≠ 3",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S",
+        "A219197Mod4.coefficients_self_similar"
+      ]
+    },
+    {
+      "id": "A219197Mod4.coefficients_self_similar",
+      "kind": "theorem",
+      "statement": "∀ (b d : A219197Mod4.S),\n  b =\n      A219197Mod4.E b + A219197Mod4.E (X * A219197Mod4.E b) + 2 * (X * A219197Mod4.E d) +\n        2 * A219197Mod4.E (X * A219197Mod4.E d) →\n    (∀ (n : ℕ), (coeff (2 * n + 1)) b = 2 * (coeff n) d) ∧\n      (∀ (n : ℕ), (coeff (4 * n)) b = (coeff (2 * n)) b) ∧ ∀ (n : ℕ), (coeff (4 * n + 2)) b = (coeff n) b",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S",
+        "A219197Mod4.coeff_E_even",
+        "A219197Mod4.coeff_E_odd",
+        "A219197Mod4.coeff_X_E_even",
+        "A219197Mod4.coeff_X_E_odd",
+        "A219197Mod4.coeff_two_mul"
+      ]
+    },
+    {
+      "id": "A219197Mod4.four_mul",
+      "kind": "theorem",
+      "statement": "∀ (a : A219197Mod4.S), 4 * a = 0",
+      "deps": [
+        "A219197Mod4.S",
+        "A219197Mod4.four_zero"
+      ]
+    },
+    {
+      "id": "A219197Mod4.four_zero",
+      "kind": "theorem",
+      "statement": "4 = 0",
+      "deps": [
+        "A219197Mod4.S"
+      ]
+    },
+    {
+      "id": "A219197Mod4.root_coefficients_ne_three",
+      "kind": "theorem",
+      "statement": "∀ (g c : A219197Mod4.S),\n  g = 1 + X * g ^ 3 →\n    2 * c = 2 →\n      A219197Mod4.E c = c + 2 * (g - 1) ^ 2 →\n        (coeff 0) (g ^ 2 * c) = 1 →\n          (∀ (f : A219197Mod4.S), 2 * f ^ 2 = 2 * A219197Mod4.E f) →\n            (∀ (f : A219197Mod4.S), f ^ 4 = A219197Mod4.E f ^ 2) → ∀ (n : ℕ), (coeff n) (g ^ 2 * c) ≠ 3",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S",
+        "A219197Mod4.coefficients_ne_three",
+        "A219197Mod4.root_self_similar"
+      ]
+    },
+    {
+      "id": "A219197Mod4.root_self_similar",
+      "kind": "theorem",
+      "statement": "∀ (g c : A219197Mod4.S),\n  g = 1 + X * g ^ 3 →\n    2 * c = 2 →\n      A219197Mod4.E c = c + 2 * (g - 1) ^ 2 →\n        (∀ (f : A219197Mod4.S), 2 * f ^ 2 = 2 * A219197Mod4.E f) →\n          (∀ (f : A219197Mod4.S), f ^ 4 = A219197Mod4.E f ^ 2) →\n            g ^ 2 * c =\n              A219197Mod4.E (g ^ 2 * c) + X ^ 2 * A219197Mod4.E (A219197Mod4.E (g ^ 2 * c)) +\n                  2 * X * A219197Mod4.E g ^ 3 +\n                2 * X ^ 2 * A219197Mod4.E (A219197Mod4.E g) ^ 3",
+      "deps": [
+        "A219197Mod4.E",
+        "A219197Mod4.S",
+        "A219197Mod4.four_mul"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.PS",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A219197SquareShift.S",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A219197SquareShift.double_root",
+      "kind": "theorem",
+      "statement": "∀ (c y : A219197SquareShift.PS), c ^ 2 * (1 - 4 * y ^ 2) = 1 → 2 * A219197SquareShift.map4 c = 2",
+      "deps": [
+        "A219197SquareShift.PS",
+        "A219197SquareShift.S",
+        "A219197SquareShift.map4",
+        "A219197SquareShift.square_shift"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.exists_integral_half",
+      "kind": "theorem",
+      "statement": "∀ (f : A219197SquareShift.PS), A219197SquareShift.map2 f = 0 → ∃ d, f = 2 * d",
+      "deps": [
+        "A219197SquareShift.PS",
+        "A219197SquareShift.map2"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.four_zero_two",
+      "kind": "theorem",
+      "statement": "4 = 0",
+      "deps": []
+    },
+    {
+      "id": "A219197SquareShift.map2",
+      "kind": "def",
+      "statement": "A219197SquareShift.PS →+* (ZMod 2)⟦X⟧",
+      "deps": [
+        "A219197SquareShift.PS"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.map4",
+      "kind": "def",
+      "statement": "A219197SquareShift.PS →+* A219197SquareShift.S",
+      "deps": [
+        "A219197SquareShift.PS",
+        "A219197SquareShift.S"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.neg_one_two",
+      "kind": "theorem",
+      "statement": "-1 = 1",
+      "deps": []
+    },
+    {
+      "id": "A219197SquareShift.root_mod_two",
+      "kind": "theorem",
+      "statement": "∀ (c y : A219197SquareShift.PS), c ^ 2 * (1 - 4 * y ^ 2) = 1 → A219197SquareShift.map2 c = 1",
+      "deps": [
+        "A219197SquareShift.PS",
+        "A219197SquareShift.four_zero_two",
+        "A219197SquareShift.map2",
+        "A219197SquareShift.neg_one_two"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.square_root_shift",
+      "kind": "theorem",
+      "statement": "∀ (c y : A219197SquareShift.PS),\n  c ^ 2 * (1 - 4 * y ^ 2) = 1 →\n    (expand 2 ⋯) (A219197SquareShift.map4 c) = A219197SquareShift.map4 c + 2 * A219197SquareShift.map4 y ^ 2",
+      "deps": [
+        "A219197SquareShift.PS",
+        "A219197SquareShift.S",
+        "A219197SquareShift.map4",
+        "A219197SquareShift.square_shift"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.square_root_split",
+      "kind": "theorem",
+      "statement": "∀ (c y : A219197SquareShift.PS),\n  c ^ 2 * (1 - 4 * y ^ 2) = 1 → ∃ d, c = 1 + 2 * d ∧ d + d ^ 2 - y ^ 2 = 4 * (d + d ^ 2) * y ^ 2",
+      "deps": [
+        "A219197SquareShift.PS",
+        "A219197SquareShift.exists_integral_half",
+        "A219197SquareShift.map2",
+        "A219197SquareShift.root_mod_two"
+      ]
+    },
+    {
+      "id": "A219197SquareShift.square_shift",
+      "kind": "theorem",
+      "statement": "∀ (c y : A219197SquareShift.PS),\n  c ^ 2 * (1 - 4 * y ^ 2) = 1 →\n    2 * A219197SquareShift.map4 c = 2 ∧\n      A219197SquareShift.map4 ((expand 2 ⋯) c) = A219197SquareShift.map4 c + 2 * A219197SquareShift.map4 y ^ 2",
+      "deps": [
+        "A219197Frobenius.double_square",
+        "A219197Frobenius.four_eq_zero",
+        "A219197SquareShift.PS",
+        "A219197SquareShift.S",
+        "A219197SquareShift.map4",
+        "A219197SquareShift.square_root_split"
+      ]
+    },
+    {
+      "id": "A219197Ternary.F",
+      "kind": "def",
+      "statement": "ℤ⟦X⟧",
+      "deps": []
+    },
+    {
+      "id": "A219197Ternary.F_one",
+      "kind": "theorem",
+      "statement": "(coeff 1) A219197Ternary.F = 1",
+      "deps": [
+        "A219197Ternary.F"
+      ]
+    },
+    {
+      "id": "A219197Ternary.F_subst_U",
+      "kind": "theorem",
+      "statement": "PowerSeries.subst A219197Ternary.U A219197Ternary.F = X",
+      "deps": [
+        "A219197Ternary.F",
+        "A219197Ternary.F_one",
+        "A219197Ternary.F_zero",
+        "A219197Ternary.U"
+      ]
+    },
+    {
+      "id": "A219197Ternary.F_zero",
+      "kind": "theorem",
+      "statement": "constantCoeff A219197Ternary.F = 0",
+      "deps": [
+        "A219197Ternary.F"
+      ]
+    },
+    {
+      "id": "A219197Ternary.G",
+      "kind": "def",
+      "statement": "ℤ⟦X⟧",
+      "deps": [
+        "A219197Ternary.U"
+      ]
+    },
+    {
+      "id": "A219197Ternary.G_eq",
+      "kind": "theorem",
+      "statement": "A219197Ternary.G = 1 + X * A219197Ternary.G ^ 3",
+      "deps": [
+        "A219197Ternary.G",
+        "A219197Ternary.G_inverse",
+        "A219197Ternary.U",
+        "A219197Ternary.U_eq"
+      ]
+    },
+    {
+      "id": "A219197Ternary.G_inverse",
+      "kind": "theorem",
+      "statement": "(1 - A219197Ternary.U) * A219197Ternary.G = 1",
+      "deps": [
+        "A219197Ternary.G",
+        "A219197Ternary.U",
+        "A219197Ternary.U_zero"
+      ]
+    },
+    {
+      "id": "A219197Ternary.G_zero",
+      "kind": "theorem",
+      "statement": "constantCoeff A219197Ternary.G = 1",
+      "deps": [
+        "A219197Ternary.G",
+        "A219197Ternary.U"
+      ]
+    },
+    {
+      "id": "A219197Ternary.U",
+      "kind": "def",
+      "statement": "ℤ⟦X⟧",
+      "deps": [
+        "A219197Ternary.F",
+        "A219197Ternary.F_one"
+      ]
+    },
+    {
+      "id": "A219197Ternary.U_eq",
+      "kind": "theorem",
+      "statement": "A219197Ternary.U * (1 - A219197Ternary.U) ^ 2 = X",
+      "deps": [
+        "A219197Ternary.F",
+        "A219197Ternary.F_one",
+        "A219197Ternary.F_zero",
+        "A219197Ternary.U",
+        "A219197Ternary.U_hasSubst"
+      ]
+    },
+    {
+      "id": "A219197Ternary.U_hasSubst",
+      "kind": "theorem",
+      "statement": "HasSubst A219197Ternary.U",
+      "deps": [
+        "A219197Ternary.F",
+        "A219197Ternary.F_one",
+        "A219197Ternary.U"
+      ]
+    },
+    {
+      "id": "A219197Ternary.U_subst_F",
+      "kind": "theorem",
+      "statement": "PowerSeries.subst A219197Ternary.F A219197Ternary.U = X",
+      "deps": [
+        "A219197Ternary.F",
+        "A219197Ternary.F_one",
+        "A219197Ternary.F_zero",
+        "A219197Ternary.U"
+      ]
+    },
+    {
+      "id": "A219197Ternary.U_zero",
+      "kind": "theorem",
+      "statement": "constantCoeff A219197Ternary.U = 0",
+      "deps": [
+        "A219197Ternary.F",
+        "A219197Ternary.F_one",
+        "A219197Ternary.U"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℤ),\n  a 0 = 1 → (∀ (n : ℕ), ∑ k ∈ range (n + 1), a (n - k) * a k = ↑(OMA.S_oeis_a219197.A199033 n)) → ∀ (n : ℕ), a n % 4 ≠ 3",
+      "deps": [
+        "A219197Binomial.evenGeo",
+        "A219197Binomial.finite_bridge",
+        "A219197Binomial.geo",
+        "A219197Final.integral_root_ne_three",
+        "A219197Final.square_eq_of_convolution",
+        "A219197Lagrange.PS",
+        "A219197Lagrange.diagonal_series_identity",
+        "A219197Lagrange.evenGeo",
+        "A219197Ternary.F_subst_U",
+        "A219197Ternary.G",
+        "A219197Ternary.G_eq",
+        "A219197Ternary.G_inverse",
+        "A219197Ternary.U",
+        "A219197Ternary.U_subst_F",
+        "A219197Ternary.U_zero"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddCancelCommMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidHomClass.toAddHomClass",
+    "AddMonoidHomClass.toZeroHomClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "AlgHom",
+    "AlgHom.algHomClass",
+    "AlgHom.funLike",
+    "AlgHom.instNonUnitalAlgHomClassOfAlgHomClass",
+    "AlgHomClass.toRingHomClass",
+    "Algebra.id",
+    "Algebra.toModule",
+    "Algebra.toSMul",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "CharP",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "CommGroup.toDivisionCommMonoid",
+    "CommMagma.toMul",
+    "CommMonoid.toMonoid",
+    "CommRing.toCommMonoid",
+    "CommRing.toCommSemiring",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Derivation",
+    "Derivation.instAddMonoidHomClass",
+    "Derivation.instFunLike",
+    "Derivation.leibniz",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionCommMonoid.toDivisionMonoid",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toSemiring",
+    "Dvd.dvd",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Finset",
+    "Finset.HasAntidiagonal.antidiagonal",
+    "Finset.HasAntidiagonal.mem_antidiagonal",
+    "Finset.Nat.instHasAntidiagonal",
+    "Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk",
+    "Finset.decidableMem",
+    "Finset.instSetLike",
+    "Finset.mem_coe",
+    "Finset.mem_range",
+    "Finset.mem_range._simp_1",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_ite_eq",
+    "Finset.sum_mul",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Function.support",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.castRingHom",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instNormMulClass",
+    "Int.instNormedCommRing",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toOne",
+    "InvolutiveNeg.toNeg",
+    "IsDedekindFiniteMonoid",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsScalarTower.right",
+    "IsUnit",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_fst_mk",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_snd_mk",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_dvd_true",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.add_eq_eq",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.LinearCombination.mul_const_eq",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHom",
+    "MonoidHom.id",
+    "MonoidHom.instFunLike",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MonoidWithZeroHomClass.toZeroHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries",
+    "MvPowerSeries.expand",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instAlgebra",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "MvPowerSeries.instZero",
+    "MvPowerSeries.map",
+    "MvPowerSeries.map_frobenius_expand",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_eq_right",
+    "Nat.add_eq_zero_iff",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.choose",
+    "Nat.choose_eq_zero_of_lt",
+    "Nat.choose_self",
+    "Nat.choose_succ_self",
+    "Nat.choose_succ_self_right",
+    "Nat.choose_succ_succ",
+    "Nat.choose_symm_add",
+    "Nat.choose_zero_right",
+    "Nat.choose_zero_succ",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.exists_eq_add_of_le",
+    "Nat.fact_prime_two",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSuccAddOrder",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_iff",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mul_add",
+    "Nat.mul_one",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.sub_eq_zero_of_le",
+    "Nat.succ",
+    "Nat.twoStepInduction",
+    "NatCast",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NoZeroDivisors",
+    "NoZeroDivisors.mk",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalAlgHomClass.instLinearMapClass",
+    "NonUnitalAlgSemiHomClass.toDistribMulActionSemiHomClass",
+    "NonUnitalAlgSemiHomClass.toMulHomClass",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalRingHomClass.toMulHomClass",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "NormMulClass.toNoZeroDivisors",
+    "NormedCommRing.toNormedRing",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a219197.A199033",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.resolve_left",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instOne",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.HasSubst",
+    "PowerSeries.HasSubst.X_pow",
+    "PowerSeries.HasSubst.of_constantCoeff_zero",
+    "PowerSeries.HasSubst.substInvOfIsUnit",
+    "PowerSeries.X",
+    "PowerSeries.X_subst",
+    "PowerSeries.coe_substAlgHom",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow_mul",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_derivative",
+    "PowerSeries.coeff_expand_mul",
+    "PowerSeries.coeff_expand_of_not_dvd",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul",
+    "PowerSeries.coeff_mul_X_pow",
+    "PowerSeries.coeff_one",
+    "PowerSeries.coeff_subst'",
+    "PowerSeries.coeff_succ_X_mul",
+    "PowerSeries.coeff_succ_mul_X",
+    "PowerSeries.coeff_zero_X_mul",
+    "PowerSeries.coeff_zero_eq_constantCoeff",
+    "PowerSeries.coeff_zero_eq_constantCoeff_apply",
+    "PowerSeries.constantCoeff",
+    "PowerSeries.constantCoeff_X",
+    "PowerSeries.constantCoeff_expand",
+    "PowerSeries.constantCoeff_invOfUnit",
+    "PowerSeries.constantCoeff_substInvOfIsUnit",
+    "PowerSeries.derivative",
+    "PowerSeries.derivative_X",
+    "PowerSeries.derivative_inv",
+    "PowerSeries.derivative_one",
+    "PowerSeries.derivative_pow",
+    "PowerSeries.derivative_subst",
+    "PowerSeries.expand",
+    "PowerSeries.expand_X",
+    "PowerSeries.ext",
+    "PowerSeries.instNoZeroDivisors",
+    "PowerSeries.invOfUnit",
+    "PowerSeries.map",
+    "PowerSeries.map_X",
+    "PowerSeries.map_expand",
+    "PowerSeries.mk",
+    "PowerSeries.mk_one_mul_one_sub_eq_one",
+    "PowerSeries.mk_one_pow_eq_mk_choose_add",
+    "PowerSeries.mul_invOfUnit",
+    "PowerSeries.subst",
+    "PowerSeries.substAlgHom",
+    "PowerSeries.substAlgHom_X",
+    "PowerSeries.substInvOfIsUnit",
+    "PowerSeries.subst_comp_subst_apply",
+    "PowerSeries.subst_mul",
+    "PowerSeries.subst_substInvOfIsUnit_left",
+    "PowerSeries.subst_substInvOfIsUnit_right",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.ext",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toAddMonoidHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "RingHomClass.toNonUnitalRingHomClass",
+    "SMulZeroClass.toSMul",
+    "Semifield.toCommSemiring",
+    "Semifield.toDivisionSemiring",
+    "Semigroup.toMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toMonoidWithZero",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "Units",
+    "Units.instCommGroupUnits",
+    "Units.instInv",
+    "Units.instMonoid",
+    "Units.instOne",
+    "Units.mkOfMulEqOne",
+    "Units.val",
+    "Units.val_inv",
+    "ZMod",
+    "ZMod.castHom",
+    "ZMod.charP",
+    "ZMod.commRing",
+    "ZMod.decidableEq",
+    "ZMod.fintype",
+    "ZMod.instField",
+    "ZMod.intCast_eq_intCast_iff'",
+    "ZMod.intCast_zmod_eq_zero_iff_dvd",
+    "Zero",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_comm",
+    "add_mul",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "expChar_prime",
+    "finsum",
+    "finsum_eq_sum_of_support_subset",
+    "forall_prop_decidable",
+    "frobenius",
+    "id",
+    "if_false",
+    "if_neg",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsDedekindFiniteMonoid",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "instTransEq",
+    "inv_one",
+    "isUnit_one",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_of_le_of_eq",
+    "lt_add_iff_pos_right._simp_1",
+    "map_add",
+    "map_mul",
+    "map_natCast",
+    "map_neg",
+    "map_ofNat",
+    "map_one",
+    "map_pow",
+    "map_sub",
+    "map_sum",
+    "map_zero",
+    "mul_add",
+    "mul_assoc",
+    "mul_comm",
+    "mul_eq_zero",
+    "mul_ite",
+    "mul_neg",
+    "mul_one",
+    "mul_pow",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "outParam",
+    "pow_add",
+    "pow_mul",
+    "pow_one",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sq",
+    "sq_eq_one_iff",
+    "sub_eq_iff_eq_add",
+    "sub_eq_zero",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "tsub_self",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_pow",
+    "zero_tsub"
+  ]
+}
