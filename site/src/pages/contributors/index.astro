@@ -17,7 +17,6 @@ const PANELS = WHO.flatMap((w) => TRACK.map((t) => [w, t] as const));
 // Points are people-only, so they are a third tab in People's second row (Structures · Steps · Points), shown only
 // while People is chosen: one table, all time, with a last-30-days column.
 const cols = b ? pointColumns(b) : [];
-const season = b?.points?.season ?? 0;
 const HINT = { structures: 'How a proof is split into steps', steps: 'How each step is stated and explained, and the summary' };
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.matches)}%` : '–');
@@ -126,7 +125,7 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
           return (
             <div class="panel" role="tabpanel" aria-label="People · Points" data-board-panel="people-points">
               <h3 class="ui">People · Points</h3>
-              <p class="ui hint">For the work the site needs most, by GitHub account. <span class="season">Season {season}</span> · values are being tuned.</p>
+              <p class="ui hint">For the work the site needs most, by GitHub account.</p>
               {rows.length === 0 ? <p class="ui empty">{b.points ? 'No points yet.' : 'Points are not available from the desk yet.'}</p> : (
                 <div class="scroll">
                   <table class="ui">
@@ -194,7 +193,6 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
   .prov { font-size: 11px; color: var(--muted); }
   .dim { color: var(--muted); }
   .strong { font-weight: 600; }
-  .season { color: var(--accent); font-weight: 600; }
   .scroll { overflow-x: auto; }
   th.rate-first, td.rate-first { border-left: 1px solid var(--rule); padding-left: 14px; }
   .tabs + .tabs { margin-top: 0; }
