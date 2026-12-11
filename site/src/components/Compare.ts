@@ -38,7 +38,14 @@ async function run(root: HTMLElement) {
   if (!desk) return say('Voting is not available on this copy of the site.');
   const signin = new URLSearchParams(location.search).get('signin');
   if (signin === 'too_new') return say('Sorry: GitHub accounts younger than 30 days cannot vote yet.');
-  const signInLink = () => ({ href: `${desk}/api/auth/login?return=${encodeURIComponent(location.pathname)}`, label: 'Sign in with GitHub' });
+  // Signing in comes back to this same part (?focus=…), e.g. from a vote on the home page's "Needed now" list.
+  const back = () => {
+    const q = new URLSearchParams(location.search);
+    q.delete('signin');
+    const s = q.toString();
+    return location.pathname + (s ? `?${s}` : '');
+  };
+  const signInLink = () => ({ href: `${desk}/api/auth/login?return=${encodeURIComponent(back())}`, label: 'Sign in with GitHub' });
 
   const me = await fetch(`${desk}/api/auth/me`, { credentials: 'include' }).catch(() => null);
   if (!me || me.status === 401)

@@ -321,3 +321,13 @@ export function proofUnits(s: ProofState, interest: number, f: Features = FEATUR
 function clamp01(x: number): number {
   return Math.min(1, Math.max(0, Number.isFinite(x) ? x : 0));
 }
+
+/**
+ * What one unit pays its doer now, as the site shows it ("about N points"): an agent task's quote; for a vote, the quote
+ * × its stage share × the calibration weight (0.5 until gold pairs exist), rounded to a tenth.
+ */
+export function pointsFor(type: UnitType, level: Level | null, pi: number, f: Features = FEATURES): number {
+  const q = quote(baseOf(type, level), pi);
+  if (type !== 'vote') return q;
+  return Math.round(q * stageShare('vote', 'complete', f) * calibrationWeight(0, 0) * 10) / 10;
+}

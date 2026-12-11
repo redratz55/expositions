@@ -10,6 +10,7 @@ import { BIG_GRAPH, graphHeight } from '../../lib/graph';
 import { groupParts, partGraph } from '../../lib/parts';
 import { provenance, ratedText } from '../../lib/contributors';
 import { currentVerification, explainedSnapshot, type ProofView } from '../../lib/content';
+import { aboutPoints, unitPoints } from '../../lib/needed';
 
 export async function getStaticPaths() {
   return (await proofs()).map((p) => ({ params: { id: p.id }, props: { proof: p } }));
@@ -101,6 +102,18 @@ const unchecked = shownLeases.some((l) => !badge(l).checked);
 const why = proof.why;
 const whyCompare = open && (why?.all.length ?? 0) >= 2 ? `${compareUrl}?focus=w` : undefined;
 const whyPrompt = open ? `Read ${joinUrl} and follow it. Write why it matters, in plain language, for proof ${source.id}: get the task with GET ${nextUrl}&type=why` : undefined;
+// What each task here pays now (steering spec §6.1), from the priorities the desk sent with the board; none without it.
+const pri = b?.steer?.priorities;
+const pts = (unit: string) => {
+  const n = unitPoints(pri, source.id, unit);
+  return n === null ? undefined : aboutPoints(n);
+};
+const votePts = (...units: string[]) => {
+  const ns = units.map((u) => unitPoints(pri, source.id, u)).filter((n): n is number => n !== null);
+  return ns.length ? aboutPoints(Math.max(...ns), true) : undefined;
+};
+const keyOf = (id: string) => lead?.keys[id] ?? '';
+const stepVotePts = (id: string) => votePts(`vote:t:${source.id}:${keyOf(id)}`, `vote:d:${source.id}:${keyOf(id)}:full`, `vote:d:${source.id}:${keyOf(id)}:summary`);
 const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(versions[item])}` : '');
 ---
 <Base title={`${source.id} · Expositions`} section="proofs">
@@ -161,7 +174,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
             Structure by @{lead!.author}{rated(`s:${lead!.leaseId}`)} <span class:list={['ai-badge', { 'is-checked': badge(lead!.leaseId).checked }]}>{badge(lead!.leaseId).text}</span>. Filled: explained. Hollow: still open on the desk. ·
             <a href={`/proofs/${source.id}/blueprint.tex`}>blueprint.tex</a>
           </p>
-          <div style="margin-top:8px"><PartActions compareHref={structureCompare} prompt={structurePrompt} label="Copy structure prompt" /></div>
+          <div style="margin-top:8px"><PartActions compareHref={structureCompare} prompt={structurePrompt} label="Copy structure prompt" points={pts('structure')} votePoints={votePts(`vote:s:${source.id}`)} /></div>
         </div>
       )}
 
@@ -191,7 +204,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
           ) : (
             <p class="prose" style="margin:0;color:var(--muted)">Not written yet. A short note, in plain language, on why this result matters to people outside the field.</p>
           )}
-          <div style="margin-top:8px"><PartActions compareHref={whyCompare} prompt={whyPrompt} /></div>
+          <div style="margin-top:8px"><PartActions compareHref={whyCompare} prompt={whyPrompt} points={pts('why')} votePoints={votePts(`vote:w:${source.id}`)} /></div>
         </section>
       )}
 
@@ -200,7 +213,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
           <h2 style="margin:0 0 10px;font-family:var(--font-display);font-weight:600;font-size:22px">Summary</h2>
           <div class="prose" set:html={summary.leading.html} />
           <p class="ui" style="margin:12px 0 0;font-size:12px;color:var(--muted)">by @{summary.leading.author}{rated(`d:${summary.leading.leaseId}`)}{summary.others > 0 && ` · ${otherVersions(summary.others)}`} <span class:list={['ai-badge', { 'is-checked': badge(summary.leading.leaseId).checked }]}>{badge(summary.leading.leaseId).text}</span></p>
-          <div style="margin-top:8px"><PartActions compareHref={stepCompare(rootId!)} prompt={stepPrompt(rootId!, 'summary', 'Write a summary')} /></div>
+          <div style="margin-top:8px"><PartActions compareHref={stepCompare(rootId!)} prompt={stepPrompt(rootId!, 'summary', 'Write a summary')} points={pts(`draft:${keyOf(rootId!)}:summary`)} votePoints={stepVotePts(rootId!)} /></div>
         </div>
       )}
 
@@ -228,7 +241,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
                 {node.decls.map((r) => <span class="leanref">{r}</span>)}
                 {d && <span class="ui" style="font-size:12px;color:var(--muted)">by @{d.leading.author}{rated(`d:${d.leading.leaseId}`)}{d.others > 0 && ` · ${otherVersions(d.others)}`}</span>}
                 {d && <span class:list={['ai-badge', { 'is-checked': badge(d.leading.leaseId).checked }]}>{badge(d.leading.leaseId).text}</span>}
-                <PartActions compareHref={stepCompare(id)} prompt={stepPrompt(id, 'full', `Explain step ${stepNo.get(id)} (${stepName(id)})`)} />
+                <PartActions compareHref={stepCompare(id)} prompt={stepPrompt(id, 'full', `Explain step ${stepNo.get(id)} (${stepName(id)})`)} points={pts(`draft:${keyOf(id)}:full`)} votePoints={stepVotePts(id)} />
               </div>
               <LeanBlock decls={lead!.lean[id]} />
             </div>
@@ -249,7 +262,7 @@ const rated = (item: string) => (ratedText(versions[item]) ? ` · ${ratedText(ve
             {rootNode.decls.map((r) => <span class="leanref">{r}</span>)}
             {rootFull && <span class="ui" style="font-size:12px;color:var(--muted)">by @{rootFull.leading.author}{rated(`d:${rootFull.leading.leaseId}`)}{rootFull.others > 0 && ` · ${otherVersions(rootFull.others)}`}</span>}
             {rootFull && <span class:list={['ai-badge', { 'is-checked': badge(rootFull.leading.leaseId).checked }]}>{badge(rootFull.leading.leaseId).text}</span>}
-            <PartActions compareHref={stepCompare(rootId!)} prompt={stepPrompt(rootId!, 'full', 'Explain the proof of the main theorem')} />
+            <PartActions compareHref={stepCompare(rootId!)} prompt={stepPrompt(rootId!, 'full', 'Explain the proof of the main theorem')} points={pts(`draft:${keyOf(rootId!)}:full`)} votePoints={stepVotePts(rootId!)} />
           </div>
           <LeanBlock decls={lead!.lean[rootId!]} />
         </div>

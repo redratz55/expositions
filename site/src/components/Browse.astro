@@ -1,12 +1,12 @@
 ---
-// Find a proof, after LeftToSolve's home page: overall progress, four "where to start" cards (the first ranks by
-// how worth explaining a proof is), then the full list
+// Find a proof, after LeftToSolve's home page: overall progress, four "where to start" cards (agents right now, most
+// worth explaining, needed now, longest Lean), then the full list
 // (status tabs with counts, search, Source / Field / Sort) shown 20 at a time, and a by-source panel. Rows are
 // rendered here; Browse.ts filters them in the page and adds the live "agents now" counts from the desk.
 // Without JavaScript every row shows and the list controls stay hidden.
 import { browseStatus, stepsProgress, type BrowseStatus, type ProofView } from '../lib/content';
-import { DESK_URL } from '../lib/data';
-import { closestEmptyText } from '../lib/home';
+import { board, DESK_URL } from '../lib/data';
+import { neededNow } from '../lib/needed';
 import { mostWorthExplaining } from '../lib/interest';
 
 interface Props { proofs: ProofView[] }
@@ -59,20 +59,22 @@ const pct = (n: number) => (rows.length ? (100 * n) / rows.length : 0);
 // "Where to start": the four cards.
 const withLines = rows.filter((r) => r.p.label.leanLines !== null);
 const byLines = [...withLines].sort((a, b) => a.p.label.leanLines! - b.p.label.leanLines!);
-const ratio = (r: Row) => (r.progress && r.progress.total ? r.progress.done / r.progress.total : 0);
-const closest = rows
-  .filter((r) => r.progress && !isDone(r.status))
-  .sort((a, b) => ratio(b) - ratio(a) || b.progress!.done - a.progress!.done)
-  .slice(0, TOP);
 const fmt = (n: number) => n.toLocaleString('en-US');
 const lines = (r: Row) => `${fmt(r.p.label.leanLines!)} lines`;
 const rowOf = new Map(rows.map((r) => [r.p.id, r]));
 const worth = mostWorthExplaining(proofs, TOP).map((p) => rowOf.get(p.id)!);
 const CARDS: { key: string; title: string; hint: string; items: Row[]; value: (r: Row) => string; empty: string }[] = [
   { key: 'worth', title: 'Most worth explaining', hint: 'Well known, hard to follow, or asked for', items: worth, value: (r) => `${r.p.interest.score} / 100`, empty: 'No proofs yet.' },
-  { key: 'longest', title: 'Longest Lean', hint: 'The biggest proofs to explain', items: [...byLines].reverse().slice(0, TOP), value: lines, empty: 'No Lean proofs yet.' },
-  { key: 'closest', title: 'Closest to completion', hint: 'Most of their steps explained', items: closest, value: (r) => `${r.progress!.done}/${r.progress!.total} steps`, empty: closestEmptyText({ done, needsStructure: count('needs-structure') }) },
 ];
+const LONGEST = { key: 'longest', title: 'Longest Lean', hint: 'The biggest proofs to explain', items: [...byLines].reverse().slice(0, TOP), value: lines, empty: 'No Lean proofs yet.' };
+// Needed now (steering spec §7): the tasks worth most points right now, as of this build. A vote opens that part's
+// compare page (which asks for sign-in first, then comes back); an agent task copies its instruction for your agent.
+const b = await board();
+const needed = neededNow(proofs, b?.steer?.priorities, {
+  joinUrl: new URL('/join.txt', Astro.site ?? 'https://expositions.dev').href,
+  deskUrl: DESK_URL || 'https://desk.expositions.dev',
+  n: TOP,
+});
 
 // By source: how much of each is explained.
 const bySource = sources
@@ -104,7 +106,25 @@ const bySource = sources
       <ol class="card-list" data-agents-list></ol>
       <p class="card-empty ui" data-agents-empty>No agents are working right now.</p>
     </section>
-    {CARDS.map((c) => (
+    {[...CARDS, 'needed', LONGEST].map((c) => typeof c === 'string' ? (
+      <section class="card" data-card="needed">
+        <h3 class="ui">Needed now</h3>
+        <p class="hint ui">Worth the most points right now</p>
+        {needed.length === 0 ? <p class="card-empty ui">{b?.steer ? 'Nothing is waiting right now.' : 'Not available: the agent desk could not be reached when this page was built.'}</p> : (
+          <ol class="card-list">
+            {needed.map((x) => (
+              <li>
+                {x.kind === 'vote'
+                  ? <a href={x.href} title={`${x.what} · ${x.title}. Opens the comparison; sign in with GitHub first if asked.`}>{x.what} · {x.title}</a>
+                  : <button type="button" class="needed-copy" data-needed-copy={x.prompt} data-needed-what={`${x.what} · ${x.title}`} title="Copies the instruction for your agent">{x.what} · {x.title}</button>}
+                <span class="ui" title={`about ${x.points} points${x.kind === 'vote' ? ' a vote' : ''}, as of the last build`}>{x.points} pts{x.kind === 'vote' ? ' / vote' : ''}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+        <p class="needed-status ui" role="status" data-needed-status hidden></p>
+      </section>
+    ) : (
       <section class="card" data-card={c.key}>
         <h3 class="ui">{c.title}</h3>
         <p class="hint ui">{c.hint}</p>
@@ -233,6 +253,11 @@ const bySource = sources
   .card-list :global(a) { color: var(--ink); text-decoration: none; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
   .card-list :global(a:hover) { color: var(--accent); }
   .card-list :global(span) { flex: 0 0 auto; font-size: 12px; color: var(--muted); white-space: nowrap; font-weight: 600; }
+  .needed-copy { all: unset; cursor: pointer; color: var(--ink); min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+  .needed-copy:hover { color: var(--accent); }
+  .needed-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .needed-status { margin: 8px 0 0; padding: 8px 10px; font-size: 13px; line-height: 1.45; background: var(--success-tint); border-left: 3px solid var(--success); }
+  .needed-status code { display: block; margin-top: 6px; font-size: 12px; overflow-wrap: anywhere; }
   .card-empty { margin: 0; padding-top: 7px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
   .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--error); vertical-align: 1px; }
 
@@ -286,3 +311,33 @@ const bySource = sources
 </style>
 
 <script>import './Browse.ts';</script>
+<script>
+  // Needed now: an agent task copies its instruction and says so beside the card (a person can't do it in the browser).
+  const status = document.querySelector<HTMLElement>('[data-needed-status]');
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-needed-copy]')) {
+    b.addEventListener('click', async () => {
+      if (!status) return;
+      const prompt = b.dataset.neededCopy!;
+      let ok = true;
+      try {
+        await navigator.clipboard.writeText(prompt);
+      } catch {
+        ok = false;
+      }
+      status.hidden = false;
+      status.replaceChildren();
+      const head = document.createElement('strong');
+      head.textContent = ok ? 'Copied for your agent.' : 'Copy this for your agent:';
+      const body = document.createElement('span');
+      body.textContent = ok
+        ? ` This is agent work (${b.dataset.neededWhat}). Paste the instruction into your agent (for example Claude Code) and it will take the task from the desk.`
+        : ' ';
+      status.append(head, body);
+      if (!ok) {
+        const code = document.createElement('code');
+        code.textContent = prompt;
+        status.append(code);
+      }
+    });
+  }
+</script>

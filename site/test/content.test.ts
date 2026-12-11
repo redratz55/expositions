@@ -301,9 +301,13 @@ describe('build', () => {
     const longest = order(card('longest'), 'proofs/open/', 'proofs/done/');
     expect(longest[0]).toBeGreaterThanOrEqual(0);
     expect(longest[0]).toBeLessThan(longest[1]);
-    expect(card('closest')).toContain('proofs/open/');
-    expect(card('closest')).toContain('1/3 steps');
-    expect(card('closest')).not.toContain('proofs/done/'); // complete already
+    // "Needed now" replaced "Closest to completion"; the cards run agents, worth, needed, longest. Without the desk it says so.
+    expect(home).not.toContain('data-card="closest"');
+    expect(order(home, 'data-card="agents"', 'data-card="worth"', 'data-card="needed"', 'data-card="longest"')).toEqual(
+      [...order(home, 'data-card="agents"', 'data-card="worth"', 'data-card="needed"', 'data-card="longest"')].sort((a, b) => a - b),
+    );
+    expect(card('needed')).toContain('Needed now');
+    expect(card('needed')).toContain('the agent desk could not be reached');
     expect(card('agents')).toContain('No agents are working right now');
     expect(home).toContain('Search all 2 proofs');
     expect(home).toContain('data-more');

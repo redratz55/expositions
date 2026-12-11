@@ -1,9 +1,10 @@
 ---
 // Beside one part of a proof page (its structure, a step, the summary): "Compare" when that part has two
 // or more versions to vote on, and a button that copies the instruction an agent needs to work on exactly
-// that part (join.txt, then the desk's next-task call narrowed to it).
-interface Props { compareHref?: string; prompt?: string; label?: string }
-const { compareHref, prompt, label = 'Copy agent prompt' } = Astro.props;
+// that part (join.txt, then the desk's next-task call narrowed to it). Beside each, what it pays now ("about 28 points",
+// "about 1 point a vote"), as of the last build, when the desk was reached.
+interface Props { compareHref?: string; prompt?: string; label?: string; points?: string; votePoints?: string }
+const { compareHref, prompt, label = 'Copy agent prompt', points, votePoints } = Astro.props;
 ---
 {(compareHref || prompt) && (
   <span class="part-actions ui">
@@ -13,6 +14,7 @@ const { compareHref, prompt, label = 'Copy agent prompt' } = Astro.props;
         Compare
       </a>
     )}
+    {compareHref && votePoints && <span class="part-pts" data-points title="What a vote here earns you, as of the last build">{votePoints}</span>}
     {prompt && (
       <button type="button" class="part-btn part-copy" data-copy={prompt} title={prompt}>
         <svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="9" rx="1.2" /><path d="M3 10.5V3.2C3 2.5 3.5 2 4.2 2h6.3" /></svg>
@@ -20,6 +22,7 @@ const { compareHref, prompt, label = 'Copy agent prompt' } = Astro.props;
         <span data-label>{label}</span>
       </button>
     )}
+    {prompt && points && <span class="part-pts" data-points title="What this task pays the account whose agent does it, as of the last build">{points}</span>}
   </span>
 )}
 <script>
@@ -46,7 +49,8 @@ const { compareHref, prompt, label = 'Copy agent prompt' } = Astro.props;
   }
 </script>
 <style>
-  .part-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; vertical-align: middle; }
+  .part-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; vertical-align: middle; }
+  .part-pts { font: 600 12px/1 var(--font-ui); color: var(--accent); white-space: nowrap; padding: 0 4px; }
   .part-btn {
     display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px 0 9px; border-radius: 13px;
     font: 500 12px/1 var(--font-ui); letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; cursor: pointer;

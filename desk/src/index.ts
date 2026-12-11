@@ -5,7 +5,7 @@ import { GITHUB_USER_RE, LEASE_ID_RE, NODE_KEY_RE, AGENT_NOTE_KINDS, NOTE_KINDS,
 import { freezeProof, ingestProof, ingestProofs, liveGroupings, onMerged, setDeclarations, unfreezeProof, withdrawProof } from './advance';
 import { checkout, expireLeases, getLease, heartbeat, release, releaseSubmitted, submit } from './leases';
 import { awardVote, pointsBoard } from './points';
-import { policyFor, quoteFor, refreshInterest, serveNext, snapshot } from './steering';
+import { policyFor, priorities, quoteFor, refreshInterest, serveNext, snapshot } from './steering';
 import { POLICY_VERSION } from '@expositions/schema';
 import { gateResult, hideNote, listNotes, notesSince, postNote, team, tips } from './team';
 import { auth, requireSiteOrigin, sessionUser, type AuthEnv, type Voter } from './auth';
@@ -141,10 +141,11 @@ app.get('/api/votes/ratings', async (c) => {
 });
 
 app.get('/api/votes/leaders', async (c) => c.json({ leaders: await allLeaders(c.env.DB, Date.now()) }));
-// Ratings, rates and people's points in one response, so a site build reads the board with one request.
+// Ratings, rates, people's points and every open task's priority in one response, so a site build reads the board with one request.
 app.get('/api/votes/board', async (c) => {
   const now = Date.now();
-  return c.json({ ...(await deskBoard(c.env.DB, now)), points: await pointsBoard(c.env.DB, now) });
+  const snap = await snapshot(c.env.DB, now);
+  return c.json({ ...(await deskBoard(c.env.DB, now)), points: await pointsBoard(c.env.DB, now), steer: { at: snap.at, priorities: priorities(snap) } });
 });
 
 // "Want this explained": one per reader per proof. Counts are public; the site reads them once per build.

@@ -57,6 +57,8 @@ export type Board = {
   leaseModels?: Record<string, string>;
   /** People's points (GitHub accounts only), all time and the last 30 days; absent from an older desk. */
   points?: PointsBoard;
+  /** Every open task's priority π (proof → unit → π), for 'about N points' and 'Needed now'; absent from an older desk. */
+  steer?: { at: number; priorities: Record<string, Record<string, number>> };
 };
 
 export type PointsCategory = 'structuring' | 'explaining' | 'verifying' | 'reviewing' | 'voting';

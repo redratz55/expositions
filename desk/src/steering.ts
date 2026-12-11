@@ -357,3 +357,10 @@ export async function serveNext(db: D1Database, o: ServeOpts): Promise<Served | 
 
 const d1Task = (r: TaskRow | null): Task | null => (r ? toTask(r) : null);
 
+
+/** proof → unit → π, for the site to show what each task is worth ("about N points"); units worth nothing are left out. */
+export function priorities(snap: Snapshot): Record<string, Record<string, number>> {
+  const out: Record<string, Record<string, number>> = {};
+  for (const u of snap.units) (out[u.proof] ??= {})[u.unit] = u.pi;
+  return out;
+}

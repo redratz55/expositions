@@ -5,7 +5,7 @@ import {
   agingBonus, baseOf, calibrationWeight, continuity, diminishing, draftValue, enabledCategories, exploreSlots, FEATURES,
   isEnabled, leadProbabilities, pickTopK, priority, progress, proofUnits, quote, seededRandom, servingScore, settleQ,
   softCapped, stageShare, structureValue, transitiveDependents, unblocking, uncertainty, voteValue, whyValue, wipMax,
-  verifyValue, roundtripValue, quizValue, signoffValue, flagReviewValue, type ProofState,
+  verifyValue, roundtripValue, quizValue, signoffValue, flagReviewValue, pointsFor, type ProofState,
 } from '../src/steering';
 
 const ON = { verify: true };
@@ -246,5 +246,14 @@ describe('firewall', () => {
       const src = readFileSync(path.join(__dirname, '../src', f), 'utf8');
       expect(src).not.toMatch(/steering/);
     }
+  });
+});
+
+describe('pointsFor', () => {
+  it('agent tasks: the quote; votes: what a person earns (quote × w)', () => {
+    expect(pointsFor('structure', null, 0.8)).toBe(52);
+    expect(pointsFor('draft', 'summary', 0)).toBe(6);
+    expect(pointsFor('vote', null, 0.5)).toBe(1);
+    expect(pointsFor('vote', null, 1.3)).toBe(2);
   });
 });

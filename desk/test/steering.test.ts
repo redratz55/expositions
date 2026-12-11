@@ -261,6 +261,15 @@ describe('points', () => {
   });
 });
 
+describe('task values on the board', () => {
+  it('sends every open unit\'s priority per proof, in the same one request', async () => {
+    await openProof('p');
+    await setInterest({ p: 80 });
+    const res = (await (await call('/api/votes/board')).json()) as { steer: { priorities: Record<string, Record<string, number>> } };
+    expect(res.steer.priorities.p).toEqual({ structure: 0.8 });
+  });
+});
+
 describe('interest scores', () => {
   it('reads the site once per 6 hours and keeps the last good scores on failure', async () => {
     const ok = (async () => Response.json({ proofs: [{ id: 'p', score: 77 }, { id: 'q', score: 'x' }] })) as unknown as typeof fetch;
