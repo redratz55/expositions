@@ -1,0 +1,941 @@
+{
+  "proofId": "oeis-a225660",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A225660Proof.D",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Prop",
+      "deps": [
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.D_pred",
+      "kind": "theorem",
+      "statement": "∀ (W : List ℕ) (k : ℕ),\n  W ∉ OMA.A225660Proof.Z → OMA.A225660Proof.D W k → ∃ k', k = k' + 1 ∧ OMA.A225660Proof.D (OMA.S_oeis_a225660.F W) k'",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.D_succ",
+      "kind": "theorem",
+      "statement": "∀ (V : List ℕ) (k : ℕ),\n  V ∉ OMA.A225660Proof.Z → OMA.A225660Proof.D (OMA.S_oeis_a225660.F V) k → OMA.A225660Proof.D V (k + 1)",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.D_zero",
+      "kind": "theorem",
+      "statement": "∀ V ∈ OMA.A225660Proof.Z, OMA.A225660Proof.D V 0",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Ev",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": [
+        "OMA.A225660Proof.D"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Ev_m2",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.A225660Proof.Ev [m + 3, 2]",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.Ev_two",
+        "OMA.A225660Proof.F_ind2",
+        "OMA.A225660Proof.F_pq",
+        "OMA.A225660Proof.F_swap",
+        "OMA.A225660Proof.ev",
+        "OMA.A225660Proof.ev_spec",
+        "OMA.A225660Proof.notZ_ent",
+        "OMA.A225660Proof.notZ_len"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Ev_m2'",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 3 ≤ m → OMA.A225660Proof.Ev [m, 2]",
+      "deps": [
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.Ev_m2"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Ev_pp",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), OMA.A225660Proof.Ev [s + 2 + 2, s + 2 + 2]",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.Ev_qp",
+        "OMA.A225660Proof.Ev_two",
+        "OMA.A225660Proof.F_11",
+        "OMA.A225660Proof.F_p01",
+        "OMA.A225660Proof.F_pp",
+        "OMA.A225660Proof.F_rep2",
+        "OMA.A225660Proof.ev_spec",
+        "OMA.A225660Proof.notZ_ent",
+        "OMA.A225660Proof.notZ_len",
+        "OMA.A225660Proof.small2"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Ev_pq",
+      "kind": "theorem",
+      "statement": "∀ (p r : ℕ), 4 ≤ p + 1 + r → OMA.A225660Proof.Ev [p, p + 1 + r]",
+      "deps": [
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.Ev_m2'",
+        "OMA.A225660Proof.Ev_two",
+        "OMA.A225660Proof.F_ind2",
+        "OMA.A225660Proof.F_pq",
+        "OMA.A225660Proof.notZ_ent",
+        "OMA.A225660Proof.notZ_len"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Ev_qp",
+      "kind": "theorem",
+      "statement": "∀ (p r : ℕ), 4 ≤ p + 1 + r → OMA.A225660Proof.Ev [p + 1 + r, p]",
+      "deps": [
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.Ev_m2'",
+        "OMA.A225660Proof.Ev_two",
+        "OMA.A225660Proof.F_ind2",
+        "OMA.A225660Proof.F_pq",
+        "OMA.A225660Proof.F_swap",
+        "OMA.A225660Proof.notZ_ent",
+        "OMA.A225660Proof.notZ_len"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Ev_two",
+      "kind": "theorem",
+      "statement": "∀ (V W X : List ℕ),\n  V ∉ OMA.A225660Proof.Z →\n    OMA.S_oeis_a225660.F V = W →\n      W ∉ OMA.A225660Proof.Z → OMA.S_oeis_a225660.F W = X → OMA.A225660Proof.Ev X → OMA.A225660Proof.Ev V",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.D_succ",
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_11",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), OMA.S_oeis_a225660.F (1 :: 1 :: (List.replicate p 0 ++ [1])) = [p, 3]",
+      "deps": [
+        "OMA.A225660Proof.F_of_max",
+        "OMA.A225660Proof.cnt_cons",
+        "OMA.A225660Proof.cnt_rep",
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_two"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_ind2",
+      "kind": "theorem",
+      "statement": "∀ (p r : ℕ), OMA.S_oeis_a225660.F (List.replicate p 0 ++ 1 :: (List.replicate r 0 ++ [1])) = [p + r, 2]",
+      "deps": [
+        "OMA.A225660Proof.F_of_max",
+        "OMA.A225660Proof.cnt_cons",
+        "OMA.A225660Proof.cnt_rep",
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_two"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_of_max",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (M : ℕ),\n  (∀ x ∈ s, x ≤ M) → M ∈ s → OMA.S_oeis_a225660.F s = OMA.A225660Proof.seg (fun i => List.count i s) 0 (M + 1)",
+      "deps": [
+        "OMA.A225660Proof.foldr_max_eq",
+        "OMA.A225660Proof.map_range_seg",
+        "OMA.A225660Proof.seg"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_p01",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), OMA.S_oeis_a225660.F [p + 2, 0, 1] = 1 :: 1 :: (List.replicate p 0 ++ [1])",
+      "deps": [
+        "OMA.A225660Proof.F_of_max",
+        "OMA.A225660Proof.cnt_cons",
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_head2"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_perm",
+      "kind": "theorem",
+      "statement": "∀ (s t : List ℕ), s.Perm t → OMA.S_oeis_a225660.F s = OMA.S_oeis_a225660.F t",
+      "deps": [
+        "OMA.A225660Proof.foldr_max_le",
+        "OMA.A225660Proof.le_foldr_max"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_pp",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), OMA.S_oeis_a225660.F [p, p] = List.replicate p 0 ++ [2]",
+      "deps": [
+        "OMA.A225660Proof.F_of_max",
+        "OMA.A225660Proof.cnt_cons",
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_last"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_pq",
+      "kind": "theorem",
+      "statement": "∀ (p r : ℕ), OMA.S_oeis_a225660.F [p, p + 1 + r] = List.replicate p 0 ++ 1 :: (List.replicate r 0 ++ [1])",
+      "deps": [
+        "OMA.A225660Proof.F_of_max",
+        "OMA.A225660Proof.cnt_cons",
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_const",
+        "OMA.A225660Proof.seg_last",
+        "OMA.A225660Proof.seg_split3"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_rep2",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), OMA.S_oeis_a225660.F (List.replicate p 0 ++ [2]) = [p, 0, 1]",
+      "deps": [
+        "OMA.A225660Proof.F_of_max",
+        "OMA.A225660Proof.cnt_cons",
+        "OMA.A225660Proof.cnt_rep",
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_three"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.F_swap",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℕ), OMA.S_oeis_a225660.F [p, q] = OMA.S_oeis_a225660.F [q, p]",
+      "deps": [
+        "OMA.A225660Proof.F_perm"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.T2E",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℕ), 4 ≤ p + q → OMA.A225660Proof.Ev [p, q]",
+      "deps": [
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.Ev_pp",
+        "OMA.A225660Proof.Ev_pq",
+        "OMA.A225660Proof.Ev_qp",
+        "OMA.A225660Proof.ev_spec",
+        "OMA.A225660Proof.small2"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Z",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225660Proof.Z_closed",
+      "kind": "theorem",
+      "statement": "∀ v ∈ OMA.A225660Proof.Z, OMA.S_oeis_a225660.F v ∈ OMA.A225660Proof.Z",
+      "deps": [
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Z_ent",
+      "kind": "theorem",
+      "statement": "∀ v ∈ OMA.A225660Proof.Z, ∀ x ∈ v, x ≤ 3",
+      "deps": [
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Z_iter",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), ∀ W ∈ OMA.A225660Proof.Z, OMA.S_oeis_a225660.F^[d] W ∈ OMA.A225660Proof.Z",
+      "deps": [
+        "OMA.A225660Proof.Z",
+        "OMA.A225660Proof.Z_closed"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Z_len",
+      "kind": "theorem",
+      "statement": "∀ v ∈ OMA.A225660Proof.Z, v.length ≤ 4",
+      "deps": [
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Z_ofDigits",
+      "kind": "theorem",
+      "statement": "∀ v ∈ OMA.A225660Proof.Z, Nat.ofDigits 2 v.reverse ≤ 9",
+      "deps": [
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.Z_per",
+      "kind": "theorem",
+      "statement": "∀ v ∈ OMA.A225660Proof.Z, OMA.S_oeis_a225660.F^[6] v = v",
+      "deps": [
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.a_of_D",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ), OMA.A225660Proof.D (OMA.S_oeis_a225660.digs n) k → OMA.S_oeis_a225660.a n = k",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.sInf_of_D"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.cnt_cons",
+      "kind": "theorem",
+      "statement": "∀ (x i : ℕ) (l : List ℕ), List.count i (x :: l) = List.count i l + if x = i then 1 else 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225660Proof.cnt_rep",
+      "kind": "theorem",
+      "statement": "∀ (n c i : ℕ), List.count i (List.replicate n c) = if c = i then n else 0",
+      "deps": [
+        "OMA.A225660Proof.cnt_cons"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.count01",
+      "kind": "theorem",
+      "statement": "∀ (S : List ℕ), (∀ x ∈ S, x ≤ 1) → List.count 0 S + List.count 1 S = S.length",
+      "deps": [
+        "OMA.A225660Proof.cnt_cons"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.dst",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → Option ℕ",
+      "deps": [
+        "OMA.A225660Proof.Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.dst_D",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (V : List ℕ) (k : ℕ), OMA.A225660Proof.dst n V = some k → OMA.A225660Proof.D V k",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.D_succ",
+        "OMA.A225660Proof.D_zero",
+        "OMA.A225660Proof.Z",
+        "OMA.A225660Proof.dst"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.ev",
+      "kind": "def",
+      "statement": "List ℕ → Bool",
+      "deps": [
+        "OMA.A225660Proof.dst"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.ev_spec",
+      "kind": "theorem",
+      "statement": "∀ (V : List ℕ), OMA.A225660Proof.ev V = true → OMA.A225660Proof.Ev V",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.dst",
+        "OMA.A225660Proof.dst_D",
+        "OMA.A225660Proof.ev"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.foldr_max_eq",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (M : ℕ), (∀ x ∈ s, x ≤ M) → M ∈ s → List.foldr max 0 s = M",
+      "deps": [
+        "OMA.A225660Proof.foldr_max_le",
+        "OMA.A225660Proof.le_foldr_max"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.foldr_max_le",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (b : ℕ), (∀ x ∈ s, x ≤ b) → List.foldr max 0 s ≤ b",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225660Proof.iter_Z",
+      "kind": "theorem",
+      "statement": "∀ (V : List ℕ) (t : ℕ),\n  OMA.S_oeis_a225660.F^[t] V ∈ OMA.A225660Proof.Z → ∀ (j : ℕ), t ≤ j → OMA.S_oeis_a225660.F^[j] V ∈ OMA.A225660Proof.Z",
+      "deps": [
+        "OMA.A225660Proof.Z",
+        "OMA.A225660Proof.Z_iter"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.le_foldr_max",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ), ∀ x ∈ s, x ≤ List.foldr max 0 s",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225660Proof.main_odd",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 9 < n → Odd (OMA.S_oeis_a225660.a n)",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.D_succ",
+        "OMA.A225660Proof.Ev",
+        "OMA.A225660Proof.F_of_max",
+        "OMA.A225660Proof.T2E",
+        "OMA.A225660Proof.Z",
+        "OMA.A225660Proof.Z_ofDigits",
+        "OMA.A225660Proof.a_of_D",
+        "OMA.A225660Proof.count01",
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_two"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.map_range_seg",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (n : ℕ), List.map g (List.range n) = OMA.A225660Proof.seg g 0 n",
+      "deps": [
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_succ_right"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.notZ_ent",
+      "kind": "theorem",
+      "statement": "∀ (v : List ℕ), ∀ x ∈ v, 4 ≤ x → v ∉ OMA.A225660Proof.Z",
+      "deps": [
+        "OMA.A225660Proof.Z",
+        "OMA.A225660Proof.Z_ent"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.notZ_len",
+      "kind": "theorem",
+      "statement": "∀ (v : List ℕ), 5 ≤ v.length → v ∉ OMA.A225660Proof.Z",
+      "deps": [
+        "OMA.A225660Proof.Z",
+        "OMA.A225660Proof.Z_len"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.sInf_of_D",
+      "kind": "theorem",
+      "statement": "∀ (V : List ℕ) (k : ℕ),\n  OMA.A225660Proof.D V k → sInf {i | ∃ j, i < j ∧ OMA.S_oeis_a225660.F^[i] V = OMA.S_oeis_a225660.F^[j] V} = k",
+      "deps": [
+        "OMA.A225660Proof.D",
+        "OMA.A225660Proof.Z",
+        "OMA.A225660Proof.Z_per",
+        "OMA.A225660Proof.iter_Z"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg",
+      "kind": "def",
+      "statement": "(ℕ → ℕ) → ℕ → ℕ → List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225660Proof.seg_add",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (s a b : ℕ),\n  OMA.A225660Proof.seg g s (a + b) = OMA.A225660Proof.seg g s a ++ OMA.A225660Proof.seg g (s + a) b",
+      "deps": [
+        "OMA.A225660Proof.seg"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg_const",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (c s L : ℕ), (∀ (i : ℕ), s ≤ i → i < s + L → g i = c) → OMA.A225660Proof.seg g s L = List.replicate L c",
+      "deps": [
+        "OMA.A225660Proof.seg"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg_head2",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (p : ℕ),\n  (∀ (i : ℕ), 2 ≤ i → i < 2 + p → g i = 0) →\n    OMA.A225660Proof.seg g 0 (p + 2 + 1) = g 0 :: g 1 :: (List.replicate p 0 ++ [g (2 + p)])",
+      "deps": [
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_last"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg_last",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (s r : ℕ),\n  (∀ (i : ℕ), s ≤ i → i < s + r → g i = 0) → OMA.A225660Proof.seg g s (r + 1) = List.replicate r 0 ++ [g (s + r)]",
+      "deps": [
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_const",
+        "OMA.A225660Proof.seg_succ_right"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg_split3",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (s a b : ℕ),\n  OMA.A225660Proof.seg g s (a + 1 + b) = OMA.A225660Proof.seg g s a ++ g (s + a) :: OMA.A225660Proof.seg g (s + a + 1) b",
+      "deps": [
+        "OMA.A225660Proof.seg",
+        "OMA.A225660Proof.seg_add"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg_succ_right",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ) (s L : ℕ), OMA.A225660Proof.seg g s (L + 1) = OMA.A225660Proof.seg g s L ++ [g (s + L)]",
+      "deps": [
+        "OMA.A225660Proof.seg"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg_three",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ), OMA.A225660Proof.seg g 0 (2 + 1) = [g 0, g 1, g 2]",
+      "deps": [
+        "OMA.A225660Proof.seg"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.seg_two",
+      "kind": "theorem",
+      "statement": "∀ (g : ℕ → ℕ), OMA.A225660Proof.seg g 0 (1 + 1) = [g 0, g 1]",
+      "deps": [
+        "OMA.A225660Proof.seg"
+      ]
+    },
+    {
+      "id": "OMA.A225660Proof.small2",
+      "kind": "theorem",
+      "statement": "∀ p < 4, ∀ q < 4, 4 ≤ p + q → OMA.A225660Proof.ev [p, q] = true",
+      "deps": [
+        "OMA.A225660Proof.ev"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 9 < n → Odd (OMA.S_oeis_a225660.a n)",
+      "deps": [
+        "OMA.A225660Proof.main_odd"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq.beq",
+    "Bool",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Classical.propDecidable",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Function.iterate_add_apply",
+    "Function.iterate_succ_apply'",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeSup",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Nodup",
+    "List.Perm",
+    "List.Perm.count_eq",
+    "List.Perm.subset",
+    "List.Perm.swap",
+    "List.Perm.symm",
+    "List.cons",
+    "List.count",
+    "List.count_append",
+    "List.count_cons_of_ne",
+    "List.count_cons_self",
+    "List.count_eq_one_of_mem",
+    "List.decidableBAll",
+    "List.foldr",
+    "List.foldr_cons",
+    "List.getLast",
+    "List.getLast_mem",
+    "List.instAppend",
+    "List.instBEq",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instLawfulBEq",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_cons",
+    "List.length_replicate",
+    "List.length_reverse",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_append._simp_1",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_replicate._simp_1",
+    "List.mem_reverse",
+    "List.nil",
+    "List.nodup_cons._simp_1",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range_succ",
+    "List.rec",
+    "List.replicate",
+    "List.reverse",
+    "List.reverse_reverse",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.digits",
+    "Nat.digits_lt_base",
+    "Nat.digits_ne_nil_iff_ne_zero",
+    "Nat.getLast_digit_ne_zero",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instDiv",
+    "Nat.instInfSet",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransLtLe",
+    "Nat.iterate",
+    "Nat.le_add_left",
+    "Nat.le_of_not_lt",
+    "Nat.lt_base_pow_length_digits",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_le_mul",
+    "Nat.not_lt_zero",
+    "Nat.ofDigits",
+    "Nat.ofDigits_digits",
+    "Nat.one_mul",
+    "Nat.pow_le_pow_right",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.sInf_le",
+    "Nat.succ",
+    "Nat.zero_add",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a225660.F",
+    "OMA.S_oeis_a225660.a",
+    "OMA.S_oeis_a225660.digs",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Option.some.noConfusion",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "SemilatticeSup.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "StarOrderedRing.toIsOrderedRing",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "beq_iff_eq._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq_1",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_antisymm",
+    "le_csInf",
+    "le_max_left",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_trans",
+    "lt_trichotomy",
+    "max_le",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_self_left._simp_1",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}

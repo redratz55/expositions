@@ -1,0 +1,943 @@
+{
+  "proofId": "oeis-a225661",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A225661Proof.Cyc",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.EvenH",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": [
+        "OMA.A225661Proof.Hit"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF",
+      "kind": "theorem",
+      "statement": "∀ (s D : List ℕ) (M E j : ℕ),\n  List.foldr max 0 s = M →\n    D.Nodup →\n      (∀ (x : ℕ), x ∈ D ↔ x ∈ s) →\n        (∀ (i : ℕ), List.count i s ≤ E) →\n          List.count j s = E →\n            0 < E →\n              OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F s) =\n                List.map\n                  (fun c => if c = 0 then M + 1 - D.length else List.countP (fun i => decide (List.count i s = c)) D)\n                  (List.range (E + 1))",
+      "deps": [
+        "OMA.A225661Proof.count_F_pos",
+        "OMA.A225661Proof.count_F_zero",
+        "OMA.A225661Proof.fmax_eq",
+        "OMA.A225661Proof.le_fmax"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF2",
+      "kind": "theorem",
+      "statement": "∀ {p q M : ℕ}, p ≠ q → p ≤ M → q ≤ M → p = M ∨ q = M → OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F [p, q]) = [M - 1, 2]",
+      "deps": [
+        "OMA.A225661Proof.FF",
+        "OMA.A225661Proof.fmax_eq",
+        "OMA.A225661Proof.range2"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF2e",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F [p, p]) = [p, 0, 1]",
+      "deps": [
+        "OMA.A225661Proof.FF",
+        "OMA.A225661Proof.fmax_eq",
+        "OMA.A225661Proof.range3"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF3",
+      "kind": "theorem",
+      "statement": "∀ {x y z M : ℕ},\n  x ≠ y →\n    x ≠ z →\n      y ≠ z →\n        x ≤ M →\n          y ≤ M → z ≤ M → x = M ∨ y = M ∨ z = M → OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F [x, y, z]) = [M - 2, 3]",
+      "deps": [
+        "OMA.A225661Proof.FF",
+        "OMA.A225661Proof.fmax_eq",
+        "OMA.A225661Proof.range2"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF4",
+      "kind": "theorem",
+      "statement": "∀ {p q M : ℕ},\n  p ≠ q → p ≤ M → q ≤ M → p = M ∨ q = M → OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F [p, p, q]) = [M - 1, 1, 1]",
+      "deps": [
+        "OMA.A225661Proof.FF",
+        "OMA.A225661Proof.fmax_eq",
+        "OMA.A225661Proof.range3"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF4'",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ} {p q M : ℕ},\n  V.Perm [p, p, q] →\n    p ≠ q → p ≤ M → q ≤ M → p = M ∨ q = M → OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F V) = [M - 1, 1, 1]",
+      "deps": [
+        "OMA.A225661Proof.FF4",
+        "OMA.A225661Proof.F_perm"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF5",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F [p, p, p]) = [p, 0, 0, 1]",
+      "deps": [
+        "OMA.A225661Proof.FF",
+        "OMA.A225661Proof.fmax_eq",
+        "OMA.A225661Proof.range4"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.FF6",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ}, 2 ≤ p → OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F [p, 0, 0, 1]) = [p - 2, 2, 1]",
+      "deps": [
+        "OMA.A225661Proof.FF",
+        "OMA.A225661Proof.fmax_eq",
+        "OMA.A225661Proof.range3"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.F_perm",
+      "kind": "theorem",
+      "statement": "∀ {l l' : List ℕ}, l.Perm l' → OMA.S_oeis_a225661.F l = OMA.S_oeis_a225661.F l'",
+      "deps": [
+        "OMA.A225661Proof.fmax_perm"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.GoodP",
+      "kind": "def",
+      "statement": "List ℕ → Prop",
+      "deps": [
+        "OMA.A225661Proof.Hit"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.Hit",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → Prop",
+      "deps": [
+        "OMA.A225661Proof.Cyc"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.a_eq",
+      "kind": "theorem",
+      "statement": "∀ {n k : ℕ}, OMA.A225661Proof.Hit (OMA.S_oeis_a225661.digs n) k → OMA.S_oeis_a225661.a n = k",
+      "deps": [
+        "OMA.A225661Proof.Hit",
+        "OMA.A225661Proof.sInf_eq_of_hit"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.base_2",
+      "kind": "theorem",
+      "statement": "∀ p < 4,\n  ∀ q < 4,\n    OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 [p, q]] [p, q] ∈ OMA.A225661Proof.Cyc ∧\n      (OMA.A225661Proof.ht 40 [p, q] ≤ 5 ∨ OMA.A225661Proof.ht 40 [p, q] % 2 = 0)",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.base_3",
+      "kind": "theorem",
+      "statement": "∀ x < 4,\n  ∀ y < 4,\n    ∀ z < 4,\n      OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 [x, y, z]] [x, y, z] ∈ OMA.A225661Proof.Cyc ∧\n        (OMA.A225661Proof.ht 40 [x, y, z] ≤ 5 ∨ OMA.A225661Proof.ht 40 [x, y, z] % 2 = 0)",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.base_m2",
+      "kind": "theorem",
+      "statement": "∀ m < 4,\n  OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 [m, 2]] [m, 2] ∈ OMA.A225661Proof.Cyc ∧\n    OMA.A225661Proof.ht 40 [m, 2] % 2 = 0",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.base_r11",
+      "kind": "theorem",
+      "statement": "∀ r < 4,\n  OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 [r, 1, 1]] [r, 1, 1] ∈ OMA.A225661Proof.Cyc ∧\n    OMA.A225661Proof.ht 40 [r, 1, 1] % 2 = 0",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.base_x21",
+      "kind": "theorem",
+      "statement": "∀ x < 4,\n  1 ≤ x →\n    OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 [x, 2, 1]] [x, 2, 1] ∈ OMA.A225661Proof.Cyc ∧\n      OMA.A225661Proof.ht 40 [x, 2, 1] % 2 = 0",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.base_x3",
+      "kind": "theorem",
+      "statement": "∀ x < 4,\n  OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 [x, 3]] [x, 3] ∈ OMA.A225661Proof.Cyc ∧\n    OMA.A225661Proof.ht 40 [x, 3] % 2 = 0",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.countP_split",
+      "kind": "theorem",
+      "statement": "∀ (l s : List ℕ),\n  List.countP (fun i => decide (List.count i s = 0)) l + List.countP (fun i => decide (0 < List.count i s)) l = l.length",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.count_F",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ) (c : ℕ),\n  List.count c (OMA.S_oeis_a225661.F s) =\n    List.countP (fun i => decide (List.count i s = c)) (List.range (List.foldr max 0 s + 1))",
+      "deps": [
+        "OMA.A225661Proof.count_map_eq"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.count_F_pos",
+      "kind": "theorem",
+      "statement": "∀ (s D : List ℕ),\n  D.Nodup →\n    (∀ (x : ℕ), x ∈ D ↔ x ∈ s) →\n      ∀ (c : ℕ), c ≠ 0 → List.count c (OMA.S_oeis_a225661.F s) = List.countP (fun i => decide (List.count i s = c)) D",
+      "deps": [
+        "OMA.A225661Proof.count_F",
+        "OMA.A225661Proof.le_fmax"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.count_F_zero",
+      "kind": "theorem",
+      "statement": "∀ (s D : List ℕ),\n  D.Nodup → (∀ (x : ℕ), x ∈ D ↔ x ∈ s) → List.count 0 (OMA.S_oeis_a225661.F s) = List.foldr max 0 s + 1 - D.length",
+      "deps": [
+        "OMA.A225661Proof.countP_split",
+        "OMA.A225661Proof.count_F",
+        "OMA.A225661Proof.le_fmax"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.count_map_eq",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (c : ℕ) (l : List ℕ), List.count c (List.map f l) = List.countP (fun i => decide (f i = c)) l",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.cyc_closed",
+      "kind": "theorem",
+      "statement": "∀ W ∈ OMA.A225661Proof.Cyc, OMA.S_oeis_a225661.F W ∈ OMA.A225661Proof.Cyc",
+      "deps": [
+        "OMA.A225661Proof.Cyc"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.cyc_iter",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), ∀ W ∈ OMA.A225661Proof.Cyc, OMA.S_oeis_a225661.F^[t] W ∈ OMA.A225661Proof.Cyc",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.cyc_closed"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.cyc_period",
+      "kind": "theorem",
+      "statement": "∀ W ∈ OMA.A225661Proof.Cyc, OMA.S_oeis_a225661.F^[6] W = W",
+      "deps": [
+        "OMA.A225661Proof.Cyc"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_3_big",
+      "kind": "theorem",
+      "statement": "∀ (x y z M : ℕ), x ≤ M → y ≤ M → z ≤ M → x = M ∨ y = M ∨ z = M → 4 ≤ M → OMA.A225661Proof.EvenH [x, y, z]",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.FF3",
+        "OMA.A225661Proof.FF4",
+        "OMA.A225661Proof.FF4'",
+        "OMA.A225661Proof.FF5",
+        "OMA.A225661Proof.FF6",
+        "OMA.A225661Proof.even_r11",
+        "OMA.A225661Proof.even_two_big",
+        "OMA.A225661Proof.even_x21",
+        "OMA.A225661Proof.even_x3",
+        "OMA.A225661Proof.perm_pqp",
+        "OMA.A225661Proof.perm_qpp"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_m2",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.A225661Proof.EvenH [m, 2]",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.FF2",
+        "OMA.A225661Proof.base_m2",
+        "OMA.A225661Proof.even_of_check",
+        "OMA.A225661Proof.even_two_big"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_of_check",
+      "kind": "theorem",
+      "statement": "∀ (V : List ℕ),\n  OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 V] V ∈ OMA.A225661Proof.Cyc ∧ OMA.A225661Proof.ht 40 V % 2 = 0 →\n    OMA.A225661Proof.EvenH V",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.Hit",
+        "OMA.A225661Proof.hit_ht",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_r11",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.A225661Proof.EvenH [r, 1, 1]",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.FF4'",
+        "OMA.A225661Proof.base_r11",
+        "OMA.A225661Proof.even_of_check",
+        "OMA.A225661Proof.even_two_big",
+        "OMA.A225661Proof.perm_qpp"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_two_big",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ} {x : ℕ},\n  x ∈ V → 4 ≤ x → OMA.A225661Proof.EvenH (OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F V)) → OMA.A225661Proof.EvenH V",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.even_two_step",
+        "OMA.A225661Proof.len_F_ge",
+        "OMA.A225661Proof.not_cyc_big",
+        "OMA.A225661Proof.not_cyc_len"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_two_step",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ},\n  V ∉ OMA.A225661Proof.Cyc →\n    OMA.S_oeis_a225661.F V ∉ OMA.A225661Proof.Cyc →\n      OMA.A225661Proof.EvenH (OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.F V)) → OMA.A225661Proof.EvenH V",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.Hit",
+        "OMA.A225661Proof.hit_succ"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_x21",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), 1 ≤ x → OMA.A225661Proof.EvenH [x, 2, 1]",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.FF3",
+        "OMA.A225661Proof.base_x21",
+        "OMA.A225661Proof.even_of_check",
+        "OMA.A225661Proof.even_two_big",
+        "OMA.A225661Proof.even_x3"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.even_x3",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), OMA.A225661Proof.EvenH [x, 3]",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.FF2",
+        "OMA.A225661Proof.base_x3",
+        "OMA.A225661Proof.even_m2",
+        "OMA.A225661Proof.even_of_check",
+        "OMA.A225661Proof.even_two_big"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.fmax_eq",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {M : ℕ}, (∀ x ∈ l, x ≤ M) → M ∈ l → List.foldr max 0 l = M",
+      "deps": [
+        "OMA.A225661Proof.fmax_le",
+        "OMA.A225661Proof.le_fmax"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.fmax_le",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {M : ℕ}, (∀ x ∈ l, x ≤ M) → List.foldr max 0 l ≤ M",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.fmax_perm",
+      "kind": "theorem",
+      "statement": "∀ {l l' : List ℕ}, l.Perm l' → List.foldr max 0 l = List.foldr max 0 l'",
+      "deps": [
+        "OMA.A225661Proof.fmax_le",
+        "OMA.A225661Proof.le_fmax"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.good_2",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℕ), OMA.A225661Proof.GoodP [p, q]",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.FF2",
+        "OMA.A225661Proof.FF2e",
+        "OMA.A225661Proof.FF3",
+        "OMA.A225661Proof.GoodP",
+        "OMA.A225661Proof.base_2",
+        "OMA.A225661Proof.even_m2",
+        "OMA.A225661Proof.even_two_big",
+        "OMA.A225661Proof.even_x3",
+        "OMA.A225661Proof.good_of_check",
+        "OMA.A225661Proof.good_of_even"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.good_3",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), OMA.A225661Proof.GoodP [x, y, z]",
+      "deps": [
+        "OMA.A225661Proof.GoodP",
+        "OMA.A225661Proof.base_3",
+        "OMA.A225661Proof.even_3_big",
+        "OMA.A225661Proof.good_of_check",
+        "OMA.A225661Proof.good_of_even"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.good_F_digs",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n ≠ 0 → OMA.A225661Proof.GoodP (OMA.S_oeis_a225661.F (OMA.S_oeis_a225661.digs n))",
+      "deps": [
+        "OMA.A225661Proof.GoodP",
+        "OMA.A225661Proof.fmax_le",
+        "OMA.A225661Proof.good_2",
+        "OMA.A225661Proof.good_3",
+        "OMA.A225661Proof.le_fmax",
+        "OMA.A225661Proof.length_F"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.good_of_check",
+      "kind": "theorem",
+      "statement": "∀ (V : List ℕ),\n  OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht 40 V] V ∈ OMA.A225661Proof.Cyc ∧\n      (OMA.A225661Proof.ht 40 V ≤ 5 ∨ OMA.A225661Proof.ht 40 V % 2 = 0) →\n    OMA.A225661Proof.GoodP V",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.GoodP",
+        "OMA.A225661Proof.Hit",
+        "OMA.A225661Proof.hit_ht",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.good_of_even",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ}, OMA.A225661Proof.EvenH V → OMA.A225661Proof.GoodP V",
+      "deps": [
+        "OMA.A225661Proof.EvenH",
+        "OMA.A225661Proof.GoodP",
+        "OMA.A225661Proof.Hit"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.hit_ht",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ) (V : List ℕ),\n  OMA.S_oeis_a225661.F^[OMA.A225661Proof.ht f V] V ∈ OMA.A225661Proof.Cyc →\n    OMA.A225661Proof.Hit V (OMA.A225661Proof.ht f V)",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.Hit",
+        "OMA.A225661Proof.hit_succ",
+        "OMA.A225661Proof.hit_zero",
+        "OMA.A225661Proof.ht"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.hit_succ",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ} {k : ℕ},\n  V ∉ OMA.A225661Proof.Cyc → OMA.A225661Proof.Hit (OMA.S_oeis_a225661.F V) k → OMA.A225661Proof.Hit V (k + 1)",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.Hit"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.hit_zero",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ}, V ∈ OMA.A225661Proof.Cyc → OMA.A225661Proof.Hit V 0",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.Hit"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.ht",
+      "kind": "def",
+      "statement": "ℕ → List ℕ → ℕ",
+      "deps": [
+        "OMA.A225661Proof.Cyc"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.le_fmax",
+      "kind": "theorem",
+      "statement": "∀ {l : List ℕ} {x : ℕ}, x ∈ l → x ≤ List.foldr max 0 l",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.len_F_ge",
+      "kind": "theorem",
+      "statement": "∀ {s : List ℕ} {x : ℕ}, x ∈ s → x + 1 ≤ (OMA.S_oeis_a225661.F s).length",
+      "deps": [
+        "OMA.A225661Proof.le_fmax",
+        "OMA.A225661Proof.length_F"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.length_F",
+      "kind": "theorem",
+      "statement": "∀ (s : List ℕ), (OMA.S_oeis_a225661.F s).length = List.foldr max 0 s + 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.main_proof",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 6 < OMA.S_oeis_a225661.a n → Odd (OMA.S_oeis_a225661.a n)",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.GoodP",
+        "OMA.A225661Proof.Hit",
+        "OMA.A225661Proof.a_eq",
+        "OMA.A225661Proof.good_F_digs",
+        "OMA.A225661Proof.hit_succ",
+        "OMA.A225661Proof.hit_zero"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.not_cyc_big",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ} {x : ℕ}, x ∈ V → 4 ≤ x → V ∉ OMA.A225661Proof.Cyc",
+      "deps": [
+        "OMA.A225661Proof.Cyc"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.not_cyc_len",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ}, 5 ≤ V.length → V ∉ OMA.A225661Proof.Cyc",
+      "deps": [
+        "OMA.A225661Proof.Cyc"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.perm_pqp",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℕ), [p, q, p].Perm [p, p, q]",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.perm_qpp",
+      "kind": "theorem",
+      "statement": "∀ (p q : ℕ), [q, p, p].Perm [p, p, q]",
+      "deps": [
+        "OMA.A225661Proof.perm_pqp"
+      ]
+    },
+    {
+      "id": "OMA.A225661Proof.range2",
+      "kind": "theorem",
+      "statement": "List.range (1 + 1) = [0, 1]",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.range3",
+      "kind": "theorem",
+      "statement": "List.range (2 + 1) = [0, 1, 2]",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.range4",
+      "kind": "theorem",
+      "statement": "List.range (3 + 1) = [0, 1, 2, 3]",
+      "deps": []
+    },
+    {
+      "id": "OMA.A225661Proof.sInf_eq_of_hit",
+      "kind": "theorem",
+      "statement": "∀ {V : List ℕ} {k : ℕ},\n  OMA.A225661Proof.Hit V k → sInf {i | ∃ j, i < j ∧ OMA.S_oeis_a225661.F^[i] V = OMA.S_oeis_a225661.F^[j] V} = k",
+      "deps": [
+        "OMA.A225661Proof.Cyc",
+        "OMA.A225661Proof.Hit",
+        "OMA.A225661Proof.cyc_iter",
+        "OMA.A225661Proof.cyc_period"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 6 < OMA.S_oeis_a225661.a n → Odd (OMA.S_oeis_a225661.a n)",
+      "deps": [
+        "OMA.A225661Proof.main_proof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddZeroClass",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "ConditionallyCompleteLattice.toLattice",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompleteLinearOrderBot.toConditionallyCompleteLinearOrder",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EquivBEq.toReflBEq",
+    "Even",
+    "Even.add_one",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Function.iterate_add_apply",
+    "Function.iterate_fixed",
+    "Function.iterate_mul",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instMax",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.max_def",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.le",
+    "Lattice.toSemilatticeSup",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Nodup",
+    "List.Nodup.filter",
+    "List.Perm",
+    "List.Perm.cons",
+    "List.Perm.count_eq",
+    "List.Perm.length_eq",
+    "List.Perm.mem_iff",
+    "List.Perm.swap",
+    "List.Perm.trans",
+    "List.cons",
+    "List.count",
+    "List.countP",
+    "List.countP_cons",
+    "List.countP_eq_length_filter",
+    "List.count_cons",
+    "List.count_cons_of_ne",
+    "List.count_cons_self",
+    "List.count_eq_one_of_mem",
+    "List.count_le_length",
+    "List.count_pos_iff",
+    "List.decidableBAll",
+    "List.filter",
+    "List.foldr",
+    "List.foldr_cons",
+    "List.getLast",
+    "List.getLast_mem",
+    "List.instBEq",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instLawfulBEq",
+    "List.instMembership",
+    "List.length",
+    "List.length_cons",
+    "List.length_eq_three",
+    "List.length_eq_two",
+    "List.length_map",
+    "List.length_range",
+    "List.map",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_nil",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_filter",
+    "List.mem_map",
+    "List.mem_range",
+    "List.mem_reverse",
+    "List.nil",
+    "List.nodup_cons._simp_1",
+    "List.nodup_iff_count_le_one",
+    "List.nodup_nil._simp_1",
+    "List.nodup_range",
+    "List.not_mem_nil._simp_1",
+    "List.perm_ext_iff_of_nodup",
+    "List.range",
+    "List.rec",
+    "List.reverse",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Max.max",
+    "Membership.mem",
+    "MulZeroClass.toZero",
+    "Nat",
+    "Nat.Simproc.add_eq_le",
+    "Nat.Simproc.add_sub_le",
+    "Nat.add_comm",
+    "Nat.add_eq_right._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.digits",
+    "Nat.digits_lt_base",
+    "Nat.digits_ne_nil_iff_ne_zero",
+    "Nat.eq_zero_or_pos",
+    "Nat.even_iff",
+    "Nat.getLast_digit_ne_zero",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instConditionallyCompleteLinearOrderBot",
+    "Nat.instDecidablePredOdd",
+    "Nat.instInfSet",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.iterate",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_succ_of_le",
+    "Nat.mul_le_mul",
+    "Nat.not_lt_zero",
+    "Nat.one_le_iff_ne_zero",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sub_add_cancel",
+    "Nat.succ",
+    "Nat.succ_le_succ",
+    "Nat.succ_ne_self._simp_1",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "Not",
+    "OMA.S_oeis_a225661.F",
+    "OMA.S_oeis_a225661.a",
+    "OMA.S_oeis_a225661.digs",
+    "Odd",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.imp",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "SemilatticeSup.toPartialOrder",
+    "Set",
+    "Set.instMembership",
+    "Set.ofPred",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.le_refl._simp_1",
+    "True",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_self",
+    "beq_iff_eq",
+    "beq_iff_eq._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_true",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "forall_congr",
+    "forall_eq._simp_1",
+    "forall_eq_or_imp._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instHAdd",
+    "instHMod",
+    "instHMul",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instMulNat",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instOrdNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_csInf",
+    "le_max_left",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "le_total",
+    "le_trans",
+    "max_le",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "one_pos",
+    "or_false",
+    "or_self",
+    "or_self_left._simp_1",
+    "or_true",
+    "propext",
+    "rfl",
+    "true_and",
+    "true_or",
+    "two_pos",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_ne_one._simp_1"
+  ]
+}
