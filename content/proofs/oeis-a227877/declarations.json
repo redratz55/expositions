@@ -1,0 +1,1845 @@
+{
+  "proofId": "oeis-a227877",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.disproof",
+  "nodes": [
+    {
+      "id": "OMA.S_oeis_a227877.D0",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.D1",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.D2",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.IsSol",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.P577",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.P67",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.QRM",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": [
+        "OMA.S_oeis_a227877.repeatResidues"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.QRM_spec",
+      "kind": "theorem",
+      "statement": "∀ k < 45045, OMA.S_oeis_a227877.QRM.testBit (k * k % 45045) = true",
+      "deps": [
+        "OMA.S_oeis_a227877.QRM",
+        "OMA.S_oeis_a227877.qrCheck",
+        "OMA.S_oeis_a227877.qrCheck_spec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.SPM",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.a_335979",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a227877.a 335979 = 0",
+      "deps": [
+        "OMA.S_oeis_a227877.a_eq_zero_of",
+        "OMA.S_oeis_a227877.no_sol"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.a_eq_zero_of",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, (∀ (x y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z) → OMA.S_oeis_a227877.a n = 0",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.allowed",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.D0",
+        "OMA.S_oeis_a227877.D1",
+        "OMA.S_oeis_a227877.D2",
+        "OMA.S_oeis_a227877.possible"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.allowed_of_circle",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, (∃ a b, m = a ^ 2 + b ^ 2) → 0 < m → OMA.S_oeis_a227877.allowed m = true",
+      "deps": [
+        "OMA.S_oeis_a227877.D0",
+        "OMA.S_oeis_a227877.D1",
+        "OMA.S_oeis_a227877.D2",
+        "OMA.S_oeis_a227877.allowed",
+        "OMA.S_oeis_a227877.bank_primes",
+        "OMA.S_oeis_a227877.bank_sound",
+        "OMA.S_oeis_a227877.possible",
+        "OMA.S_oeis_a227877.primePowerProduct",
+        "OMA.S_oeis_a227877.primeQ",
+        "OMA.S_oeis_a227877.primes0",
+        "OMA.S_oeis_a227877.primes1",
+        "OMA.S_oeis_a227877.primes2"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.bank_primes",
+      "kind": "theorem",
+      "statement": "∀ (ps : List ℕ),\n  (ps.all fun q => OMA.S_oeis_a227877.primeQ q && (q % 4).beq 3) = true → ∀ q ∈ ps, Nat.Prime q ∧ q % 4 = 3",
+      "deps": [
+        "OMA.S_oeis_a227877.primeQ",
+        "OMA.S_oeis_a227877.primeQ_spec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.bank_sound",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ) (ps : List ℕ),\n  (∀ q ∈ ps, Nat.Prime q ∧ q % 4 = 3) →\n    OMA.S_oeis_a227877.primePowerProduct ps ≠ 0 →\n      d = OMA.S_oeis_a227877.primePowerProduct ps ^ 2 →\n        ∀ {m : ℕ}, 0 < m → (∃ a b, m = a ^ 2 + b ^ 2) → OMA.S_oeis_a227877.possible (m.gcd d) = true",
+      "deps": [
+        "OMA.S_oeis_a227877.possible",
+        "OMA.S_oeis_a227877.possible_of_square",
+        "OMA.S_oeis_a227877.primePowerProduct",
+        "OMA.S_oeis_a227877.product_supported",
+        "OMA.S_oeis_a227877.squareGCD"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch0",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 0 256 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch1",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 256 512 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch10",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 12800 2304 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch11",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 15104 2560 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch12",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 17664 2816 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch13",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 20480 3072 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch14",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 23552 3328 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch15",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 26880 3328 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch16",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 30208 3584 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch17",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 33792 3584 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch18",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 37376 4352 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch19",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 41728 4096 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch2",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 768 768 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch20",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 45824 4608 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch21",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 50432 4352 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch22",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 54784 4864 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch23",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 59648 4864 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch24",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 64512 5376 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch25",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 69888 5888 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch26",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 75776 5888 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch27",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 81664 6400 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch28",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 88064 6656 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch29",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 94720 6912 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch3",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 1536 1024 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch30",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 101632 6912 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch31",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 108544 7168 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch32",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 115712 7680 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch33",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 123392 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch34",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 131584 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch35",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 139776 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch36",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 147968 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch37",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 156160 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch38",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 164352 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch39",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 172544 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch4",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 2560 1280 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch40",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 180736 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch41",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 188928 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch42",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 197120 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch43",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 205312 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch44",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 213504 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch45",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 221696 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch46",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 229888 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch47",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 238080 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch48",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 246272 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch49",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 254464 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch5",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 3840 1280 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch50",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 262656 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch51",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 270848 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch52",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 279040 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch53",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 287232 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch54",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 295424 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch55",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 303616 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch56",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 311808 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch57",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 320000 8192 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch58",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 328192 7936 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch6",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 5120 1536 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch7",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 6656 1792 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch8",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 8448 2048 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.batch9",
+      "kind": "def",
+      "statement": "PLift (OMA.S_oeis_a227877.scan 10496 2304 = true)",
+      "deps": [
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.beq_false_of_ne",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, a ≠ b → a.beq b = false",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.block",
+      "kind": "theorem",
+      "statement": "∀ (start len : ℕ),\n  OMA.S_oeis_a227877.scan start len = true → ∀ j < len, ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol 335979 (start + j) y z",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol",
+        "OMA.S_oeis_a227877.QRM",
+        "OMA.S_oeis_a227877.QRM_spec",
+        "OMA.S_oeis_a227877.allowed",
+        "OMA.S_oeis_a227877.allowed_of_circle",
+        "OMA.S_oeis_a227877.circle",
+        "OMA.S_oeis_a227877.enumOK",
+        "OMA.S_oeis_a227877.enumOK_spec",
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.blt_false_of_not",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, ¬a < b → a.blt b = false",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.circle",
+      "kind": "theorem",
+      "statement": "∀ {n x y z : ℕ}, OMA.S_oeis_a227877.IsSol n x y z → ∃ s r, 8 * x * (n - x) + 2 = s ^ 2 + r ^ 2",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol",
+        "OMA.S_oeis_a227877.isTriangular_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.crt1",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.crt1_spec",
+      "kind": "theorem",
+      "statement": "∀ {c M a m inv : ℕ},\n  0 < M →\n    0 < m →\n      a < m →\n        M * inv % m = 1 % m →\n          M.Coprime m → ∀ {k : ℕ}, k % M = c % M → k % m = a → k % (M * m) = OMA.S_oeis_a227877.crt1 c M a m inv",
+      "deps": [
+        "OMA.S_oeis_a227877.crt1"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.crtTree",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → List (ℕ × ℕ) → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.crt1",
+        "OMA.S_oeis_a227877.invOf",
+        "OMA.S_oeis_a227877.stepOK"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.crtTree_spec",
+      "kind": "theorem",
+      "statement": "∀ {QRM n x N : ℕ} (fl : List (ℕ × ℕ)) (c M : ℕ),\n  0 < M →\n    OMA.S_oeis_a227877.crtTree QRM n x N fl c M = true →\n      ∀ (k : ℕ),\n        k % M = c →\n          (∀ e ∈ fl, e.1 ^ e.2 ∣ k ∨ e.1 ^ e.2 ∣ k + 1) →\n            k * (k + 1) ≤ N → OMA.S_oeis_a227877.leaf QRM n x (OMA.S_oeis_a227877.tri k / x) = true",
+      "deps": [
+        "OMA.S_oeis_a227877.crt1",
+        "OMA.S_oeis_a227877.crt1_spec",
+        "OMA.S_oeis_a227877.crtTree",
+        "OMA.S_oeis_a227877.invOf",
+        "OMA.S_oeis_a227877.leaf",
+        "OMA.S_oeis_a227877.mod_pred_of_dvd_succ",
+        "OMA.S_oeis_a227877.stepOK",
+        "OMA.S_oeis_a227877.stepOK_spec",
+        "OMA.S_oeis_a227877.tri"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (n : ℕ), 4 < n → 0 < OMA.S_oeis_a227877.a n",
+      "deps": [
+        "OMA.S_oeis_a227877.a_335979"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.divOut",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ × ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.enumOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.crtTree",
+        "OMA.S_oeis_a227877.factorH",
+        "OMA.S_oeis_a227877.ppOK"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.enumOK_leaf",
+      "kind": "theorem",
+      "statement": "∀ {QRM n x w o : ℕ},\n  OMA.S_oeis_a227877.enumOK QRM n x = true →\n    1 ≤ w →\n      1 ≤ x → w ≤ o → x + w + o = n → OMA.S_oeis_a227877.IsTriangular (x * w) → OMA.S_oeis_a227877.leaf QRM n x w = true",
+      "deps": [
+        "OMA.S_oeis_a227877.crtTree",
+        "OMA.S_oeis_a227877.crtTree_spec",
+        "OMA.S_oeis_a227877.enumOK",
+        "OMA.S_oeis_a227877.factorH",
+        "OMA.S_oeis_a227877.leaf",
+        "OMA.S_oeis_a227877.ppOK",
+        "OMA.S_oeis_a227877.ppOK_spec",
+        "OMA.S_oeis_a227877.tri",
+        "OMA.S_oeis_a227877.tri_two"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.enumOK_spec",
+      "kind": "theorem",
+      "statement": "∀ {QRM n x : ℕ},\n  (∀ k < 45045, QRM.testBit (k * k % 45045) = true) →\n    OMA.S_oeis_a227877.enumOK QRM n x = true → ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol",
+        "OMA.S_oeis_a227877.enumOK",
+        "OMA.S_oeis_a227877.enumOK_leaf",
+        "OMA.S_oeis_a227877.leaf",
+        "OMA.S_oeis_a227877.leaf_spec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.exponent",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.factorH",
+      "kind": "def",
+      "statement": "ℕ → List (ℕ × ℕ)",
+      "deps": [
+        "OMA.S_oeis_a227877.P577",
+        "OMA.S_oeis_a227877.P67",
+        "OMA.S_oeis_a227877.midP",
+        "OMA.S_oeis_a227877.primeQ",
+        "OMA.S_oeis_a227877.smallP",
+        "OMA.S_oeis_a227877.tdivG"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.invOf",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227877.powMod"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.isTriangular_iff",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ), OMA.S_oeis_a227877.IsTriangular t ↔ ∃ r, r * r = 8 * t + 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.isq",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227877.isqF"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.isqF",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.leaf",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.primeB",
+        "OMA.S_oeis_a227877.sqB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.leaf_spec",
+      "kind": "theorem",
+      "statement": "∀ {QRM : ℕ},\n  (∀ k < 45045, QRM.testBit (k * k % 45045) = true) →\n    ∀ {n x w : ℕ},\n      OMA.S_oeis_a227877.leaf QRM n x w = true →\n        OMA.S_oeis_a227877.IsTriangular (x * (n - x - w)) →\n          ¬(Nat.Prime (6 * w - 1) ∧ Nat.Prime (6 * (n - x - w) + 1)) ∧\n            ¬(Nat.Prime (6 * (n - x - w) - 1) ∧ Nat.Prime (6 * w + 1))",
+      "deps": [
+        "OMA.S_oeis_a227877.isTriangular_iff",
+        "OMA.S_oeis_a227877.leaf",
+        "OMA.S_oeis_a227877.primeB",
+        "OMA.S_oeis_a227877.primeB_iff",
+        "OMA.S_oeis_a227877.sqB",
+        "OMA.S_oeis_a227877.sqB_iff"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.midP",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.mod_pred_of_dvd_succ",
+      "kind": "theorem",
+      "statement": "∀ {k m : ℕ}, 0 < m → m ∣ k + 1 → k % m = m - 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.nadd",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a.add b = a + b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.ndiv",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a.div b = a / b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.nmod",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a.mod b = a % b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.nmul",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a.mul b = a * b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.no_sol",
+      "kind": "theorem",
+      "statement": "∀ (x y z : ℕ), ¬OMA.S_oeis_a227877.IsSol 335979 x y z",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol",
+        "OMA.S_oeis_a227877.batch0",
+        "OMA.S_oeis_a227877.batch1",
+        "OMA.S_oeis_a227877.batch10",
+        "OMA.S_oeis_a227877.batch11",
+        "OMA.S_oeis_a227877.batch12",
+        "OMA.S_oeis_a227877.batch13",
+        "OMA.S_oeis_a227877.batch14",
+        "OMA.S_oeis_a227877.batch15",
+        "OMA.S_oeis_a227877.batch16",
+        "OMA.S_oeis_a227877.batch17",
+        "OMA.S_oeis_a227877.batch18",
+        "OMA.S_oeis_a227877.batch19",
+        "OMA.S_oeis_a227877.batch2",
+        "OMA.S_oeis_a227877.batch20",
+        "OMA.S_oeis_a227877.batch21",
+        "OMA.S_oeis_a227877.batch22",
+        "OMA.S_oeis_a227877.batch23",
+        "OMA.S_oeis_a227877.batch24",
+        "OMA.S_oeis_a227877.batch25",
+        "OMA.S_oeis_a227877.batch26",
+        "OMA.S_oeis_a227877.batch27",
+        "OMA.S_oeis_a227877.batch28",
+        "OMA.S_oeis_a227877.batch29",
+        "OMA.S_oeis_a227877.batch3",
+        "OMA.S_oeis_a227877.batch30",
+        "OMA.S_oeis_a227877.batch31",
+        "OMA.S_oeis_a227877.batch32",
+        "OMA.S_oeis_a227877.batch33",
+        "OMA.S_oeis_a227877.batch34",
+        "OMA.S_oeis_a227877.batch35",
+        "OMA.S_oeis_a227877.batch36",
+        "OMA.S_oeis_a227877.batch37",
+        "OMA.S_oeis_a227877.batch38",
+        "OMA.S_oeis_a227877.batch39",
+        "OMA.S_oeis_a227877.batch4",
+        "OMA.S_oeis_a227877.batch40",
+        "OMA.S_oeis_a227877.batch41",
+        "OMA.S_oeis_a227877.batch42",
+        "OMA.S_oeis_a227877.batch43",
+        "OMA.S_oeis_a227877.batch44",
+        "OMA.S_oeis_a227877.batch45",
+        "OMA.S_oeis_a227877.batch46",
+        "OMA.S_oeis_a227877.batch47",
+        "OMA.S_oeis_a227877.batch48",
+        "OMA.S_oeis_a227877.batch49",
+        "OMA.S_oeis_a227877.batch5",
+        "OMA.S_oeis_a227877.batch50",
+        "OMA.S_oeis_a227877.batch51",
+        "OMA.S_oeis_a227877.batch52",
+        "OMA.S_oeis_a227877.batch53",
+        "OMA.S_oeis_a227877.batch54",
+        "OMA.S_oeis_a227877.batch55",
+        "OMA.S_oeis_a227877.batch56",
+        "OMA.S_oeis_a227877.batch57",
+        "OMA.S_oeis_a227877.batch58",
+        "OMA.S_oeis_a227877.batch6",
+        "OMA.S_oeis_a227877.batch7",
+        "OMA.S_oeis_a227877.batch8",
+        "OMA.S_oeis_a227877.batch9",
+        "OMA.S_oeis_a227877.block",
+        "OMA.S_oeis_a227877.no_sol_of_range",
+        "OMA.S_oeis_a227877.range_join",
+        "OMA.S_oeis_a227877.range_of_block",
+        "OMA.S_oeis_a227877.scan"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.no_sol_of_range",
+      "kind": "theorem",
+      "statement": "∀ {n c : ℕ},\n  n ≤ c + 1 →\n    (∀ (x : ℕ), 0 ≤ x → x < c → ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z) →\n      ∀ (x y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.npow",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a.pow b = a ^ b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.nsub",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a.sub b = a - b",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.possible",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.possible_of_square",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ}, IsSquare k → OMA.S_oeis_a227877.possible k = true",
+      "deps": [
+        "OMA.S_oeis_a227877.possible"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.powMod",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.ppOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ × ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.primeQ"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.ppOK_spec",
+      "kind": "theorem",
+      "statement": "∀ {x : ℕ} {e : ℕ × ℕ},\n  OMA.S_oeis_a227877.ppOK x e = true → ∀ {k : ℕ}, x ∣ OMA.S_oeis_a227877.tri k → e.1 ^ e.2 ∣ k ∨ e.1 ^ e.2 ∣ k + 1",
+      "deps": [
+        "OMA.S_oeis_a227877.beq_false_of_ne",
+        "OMA.S_oeis_a227877.ppOK",
+        "OMA.S_oeis_a227877.primeQ",
+        "OMA.S_oeis_a227877.primeQ_spec",
+        "OMA.S_oeis_a227877.prime_pow_dvd_consec",
+        "OMA.S_oeis_a227877.tri",
+        "OMA.S_oeis_a227877.tri_two"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeB",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.primeLoop"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeB_iff",
+      "kind": "theorem",
+      "statement": "∀ (p : ℕ), OMA.S_oeis_a227877.primeB p = true ↔ Nat.Prime p",
+      "deps": [
+        "OMA.S_oeis_a227877.primeB",
+        "OMA.S_oeis_a227877.primeLoop",
+        "OMA.S_oeis_a227877.primeLoop_spec"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeBig",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.P577",
+        "OMA.S_oeis_a227877.P67"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeBig_spec",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, OMA.S_oeis_a227877.primeBig m = true → Nat.Prime m",
+      "deps": [
+        "OMA.S_oeis_a227877.P577",
+        "OMA.S_oeis_a227877.P67",
+        "OMA.S_oeis_a227877.primeB",
+        "OMA.S_oeis_a227877.primeB_iff",
+        "OMA.S_oeis_a227877.primeBig",
+        "OMA.S_oeis_a227877.prime_dvd_P577",
+        "OMA.S_oeis_a227877.small_dvd_P67"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeLoop",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeLoop_spec",
+      "kind": "theorem",
+      "statement": "∀ (p fuel d : ℕ),\n  p < (d + fuel) * (d + fuel) →\n    (OMA.S_oeis_a227877.primeLoop p fuel d = true ↔ ∀ (e : ℕ), d ≤ e → e * e ≤ p → p % e ≠ 0)",
+      "deps": [
+        "OMA.S_oeis_a227877.beq_false_of_ne",
+        "OMA.S_oeis_a227877.blt_false_of_not",
+        "OMA.S_oeis_a227877.primeLoop"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primePowerProduct",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": [
+        "OMA.S_oeis_a227877.exponent"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeQ",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.SPM",
+        "OMA.S_oeis_a227877.primeBig"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primeQ_spec",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, OMA.S_oeis_a227877.primeQ m = true → Nat.Prime m",
+      "deps": [
+        "OMA.S_oeis_a227877.SPM",
+        "OMA.S_oeis_a227877.blt_false_of_not",
+        "OMA.S_oeis_a227877.primeB",
+        "OMA.S_oeis_a227877.primeB_iff",
+        "OMA.S_oeis_a227877.primeBig",
+        "OMA.S_oeis_a227877.primeBig_spec",
+        "OMA.S_oeis_a227877.primeQ",
+        "OMA.S_oeis_a227877.spm_prime"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.prime_dvd_P577",
+      "kind": "theorem",
+      "statement": "∀ q < 584, OMA.S_oeis_a227877.primeB q = true → q ∣ OMA.S_oeis_a227877.P577",
+      "deps": [
+        "OMA.S_oeis_a227877.P577",
+        "OMA.S_oeis_a227877.primeB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.prime_pow_dvd_consec",
+      "kind": "theorem",
+      "statement": "∀ {p j k : ℕ}, Nat.Prime p → p ^ j ∣ k * (k + 1) → p ^ j ∣ k ∨ p ^ j ∣ k + 1",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primes0",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primes1",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.primes2",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.product_supported",
+      "kind": "theorem",
+      "statement": "∀ (ps : List ℕ),\n  (∀ q ∈ ps, Nat.Prime q ∧ q % 4 = 3) → ∀ p ∈ (OMA.S_oeis_a227877.primePowerProduct ps).primeFactors, p % 4 = 3",
+      "deps": [
+        "OMA.S_oeis_a227877.exponent",
+        "OMA.S_oeis_a227877.primePowerProduct"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.qrCheck",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.qrCheck_spec",
+      "kind": "theorem",
+      "statement": "∀ (QRM n k : ℕ),\n  OMA.S_oeis_a227877.qrCheck QRM n k = true → ∀ (j : ℕ), k ≤ j → j < k + n → QRM.testBit (j * j % 45045) = true",
+      "deps": [
+        "OMA.S_oeis_a227877.qrCheck"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.range_join",
+      "kind": "theorem",
+      "statement": "∀ {n a b c : ℕ},\n  (∀ (x : ℕ), a ≤ x → x < b → ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z) →\n    (∀ (x : ℕ), b ≤ x → x < c → ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z) →\n      ∀ (x : ℕ), a ≤ x → x < c → ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.range_of_block",
+      "kind": "theorem",
+      "statement": "∀ {n x0 len : ℕ},\n  (∀ j < len, ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n (x0 + j) y z) →\n    ∀ (x : ℕ), x0 ≤ x → x < x0 + len → ∀ (y z : ℕ), ¬OMA.S_oeis_a227877.IsSol n x y z",
+      "deps": [
+        "OMA.S_oeis_a227877.IsSol"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.repeatResidues",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.scan",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.QRM",
+        "OMA.S_oeis_a227877.allowed",
+        "OMA.S_oeis_a227877.enumOK"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.slowSq",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.smallP",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.small_dvd_P67",
+      "kind": "theorem",
+      "statement": "∀ q < 71, Nat.Prime q → q ∣ OMA.S_oeis_a227877.P67",
+      "deps": [
+        "OMA.S_oeis_a227877.P67"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.spm_prime",
+      "kind": "theorem",
+      "statement": "∀ q < 71, OMA.S_oeis_a227877.SPM.testBit q = true → OMA.S_oeis_a227877.primeB q = true",
+      "deps": [
+        "OMA.S_oeis_a227877.SPM",
+        "OMA.S_oeis_a227877.primeB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.sqB",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.isq",
+        "OMA.S_oeis_a227877.slowSq"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.sqB_iff",
+      "kind": "theorem",
+      "statement": "∀ {QRM : ℕ},\n  (∀ k < 45045, QRM.testBit (k * k % 45045) = true) → ∀ (v : ℕ), OMA.S_oeis_a227877.sqB QRM v = true ↔ ∃ r, r * r = v",
+      "deps": [
+        "OMA.S_oeis_a227877.beq_false_of_ne",
+        "OMA.S_oeis_a227877.isq",
+        "OMA.S_oeis_a227877.nmod",
+        "OMA.S_oeis_a227877.slowSq",
+        "OMA.S_oeis_a227877.sqB"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.squareGCD",
+      "kind": "theorem",
+      "statement": "∀ {m d : ℕ}, m ≠ 0 → d ≠ 0 → (∀ p ∈ d.primeFactors, p % 4 = 3) → (∃ a b, m = a ^ 2 + b ^ 2) → IsSquare (m.gcd (d ^ 2))",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.stepOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.S_oeis_a227877.leaf",
+        "OMA.S_oeis_a227877.tri"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.stepOK_spec",
+      "kind": "theorem",
+      "statement": "∀ {QRM n x M N : ℕ} (f c : ℕ),\n  OMA.S_oeis_a227877.stepOK QRM n x M N f c = true →\n    ∀ (t : ℕ),\n      (c + M * t) * (c + M * t + 1) ≤ N →\n        OMA.S_oeis_a227877.leaf QRM n x (OMA.S_oeis_a227877.tri (c + M * t) / x) = true",
+      "deps": [
+        "OMA.S_oeis_a227877.blt_false_of_not",
+        "OMA.S_oeis_a227877.leaf",
+        "OMA.S_oeis_a227877.stepOK",
+        "OMA.S_oeis_a227877.tri"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.tdivG",
+      "kind": "def",
+      "statement": "List ℕ → ℕ → ℕ → List (ℕ × ℕ) × ℕ",
+      "deps": [
+        "OMA.S_oeis_a227877.divOut"
+      ]
+    },
+    {
+      "id": "OMA.S_oeis_a227877.tri",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.S_oeis_a227877.tri_two",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 2 * OMA.S_oeis_a227877.tri k = k * (k + 1)",
+      "deps": [
+        "OMA.S_oeis_a227877.tri"
+      ]
+    },
+    {
+      "id": "OMA.disproof",
+      "kind": "theorem",
+      "statement": "¬∀ (n : ℕ), 4 < n → 0 < OMA.S_oeis_a227877.a n",
+      "deps": [
+        "OMA.S_oeis_a227877.disproof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_eq_true_iff",
+    "Bool.and_self",
+    "Bool.casesOn",
+    "Bool.eq_false_iff",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.noConfusion",
+    "Bool.not",
+    "Bool.not_eq_false",
+    "Bool.not_eq_true'",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "CommMagma.toMul",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemigroup.toCommMagma",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribSMul.toSMulZeroClass",
+    "Dvd.dvd",
+    "Dvd.intro_left",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Even.isSquare_pow",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.instSetLike",
+    "Finset.isSquare_prod",
+    "Finset.prod",
+    "Finsupp",
+    "Finsupp.inf_apply",
+    "Finsupp.instFunLike",
+    "Finsupp.instNatSMul",
+    "Finsupp.instZero",
+    "Finsupp.semilatticeInf",
+    "Finsupp.smulZeroClass",
+    "Finsupp.smul_apply",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftLeft.hShiftLeft",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_le._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedRing.toMulPosMono",
+    "IsOrderedRing.toPosMulMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsSquare",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LT.lt",
+    "LT.lt.ne'",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.emod_ofNat_nonneg",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.all",
+    "List.all_eq_true",
+    "List.any",
+    "List.any_eq_true",
+    "List.cons",
+    "List.decidableBAll",
+    "List.instAppend",
+    "List.instMembership",
+    "List.map",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.mem_cons_of_mem",
+    "List.mem_cons_self",
+    "List.mem_range",
+    "List.nil",
+    "List.prod",
+    "List.range",
+    "List.rec",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.Positivity.pos_of_isNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMonoid",
+    "MulOne.toMul",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Coprime",
+    "Nat.Coprime.dvd_of_dvd_mul_left",
+    "Nat.Coprime.dvd_of_dvd_mul_right",
+    "Nat.Coprime.pow_left",
+    "Nat.ModEq",
+    "Nat.ModEq.add",
+    "Nat.ModEq.eq_1",
+    "Nat.ModEq.mul_left",
+    "Nat.ModEq.symm",
+    "Nat.ModEq.trans",
+    "Nat.Prime",
+    "Nat.Prime.coprime_iff_not_dvd",
+    "Nat.Prime.dvd_mul",
+    "Nat.Prime.dvd_of_dvd_pow",
+    "Nat.Prime.ne_one",
+    "Nat.Prime.one_lt",
+    "Nat.add",
+    "Nat.add_mul_mod_self_left",
+    "Nat.add_zero",
+    "Nat.below",
+    "Nat.beq",
+    "Nat.beq_eq",
+    "Nat.ble",
+    "Nat.ble_eq",
+    "Nat.blt",
+    "Nat.blt_eq",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidablePrime",
+    "Nat.decidable_dvd",
+    "Nat.div",
+    "Nat.dvd_gcd",
+    "Nat.dvd_of_mem_primeFactors",
+    "Nat.dvd_of_mod_eq_zero",
+    "Nat.dvd_one._simp_1",
+    "Nat.dvd_sub",
+    "Nat.eq_one_of_dvd_one",
+    "Nat.eq_or_lt_of_le",
+    "Nat.eq_sq_add_sq_iff",
+    "Nat.even_mul_succ_self",
+    "Nat.factorization",
+    "Nat.factorization_def",
+    "Nat.factorization_gcd",
+    "Nat.factorization_pow",
+    "Nat.gcd",
+    "Nat.gcd_dvd_left",
+    "Nat.gcd_dvd_right",
+    "Nat.gcd_pos_of_pos_left",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAndOp",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemigroup",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instShiftLeft",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_of_lt_succ",
+    "Nat.le_of_not_lt",
+    "Nat.le_sqrt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_eq_of_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mem_primeFactors",
+    "Nat.minFac",
+    "Nat.minFac_dvd",
+    "Nat.minFac_prime",
+    "Nat.minFac_sq_le_self",
+    "Nat.mod",
+    "Nat.modEq_and_modEq_iff_modEq_mul",
+    "Nat.mod_add_div",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mod_lt",
+    "Nat.mod_mod",
+    "Nat.mod_modEq",
+    "Nat.mod_one",
+    "Nat.mod_two_eq_zero_or_one",
+    "Nat.mul",
+    "Nat.mul_comm",
+    "Nat.mul_div_cancel'",
+    "Nat.mul_div_cancel_left",
+    "Nat.mul_dvd_mul_left",
+    "Nat.mul_le_mul",
+    "Nat.mul_mod",
+    "Nat.mul_one",
+    "Nat.mul_pos",
+    "Nat.mul_self_le_mul_self_iff",
+    "Nat.mul_self_lt_mul_self_iff",
+    "Nat.pos_of_ne_zero",
+    "Nat.pow",
+    "Nat.primeFactors",
+    "Nat.prime_def_le_sqrt",
+    "Nat.prime_dvd_prime_iff_eq",
+    "Nat.prime_of_mem_primeFactors",
+    "Nat.prod_primeFactors_pow_factorization",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.sqrt",
+    "Nat.sqrt_eq",
+    "Nat.sub",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalSemiring.toSemigroupWithZero",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a227877.IsTriangular",
+    "OMA.S_oeis_a227877.a",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PLift",
+    "PLift.down",
+    "PLift.up",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Right.add_pos_of_nonneg_of_pos",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SMulZeroClass.toSMul",
+    "SemigroupWithZero.toSemigroup",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Semiring.toNonUnitalSemiring",
+    "Set",
+    "Set.ext",
+    "Set.instEmptyCollection",
+    "Set.instMembership",
+    "Set.mem_empty_iff_false",
+    "Set.ncard",
+    "Set.ncard_empty",
+    "Set.ofPred",
+    "SetLike.instMembership",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_tsub_cancel_left",
+    "add_zero",
+    "cond",
+    "cond_false",
+    "cond_true",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "dite",
+    "dvd_trans",
+    "eq_self",
+    "eq_true",
+    "even_iff_two_dvd",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "iff_false",
+    "inf_eq_left",
+    "inf_eq_right",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribLatticeNat",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHShiftLeftOfShiftLeft",
+    "instHSub",
+    "instIsBotZeroClass",
+    "instLENat",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSMulOfMul",
+    "instSubNat",
+    "isReduced_of_noZeroDivisors",
+    "ite",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_lt",
+    "le_of_not_gt",
+    "le_rfl",
+    "le_total",
+    "lt_irrefl",
+    "lt_of_not_ge",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_pos",
+    "mul_self_nonneg",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_pos",
+    "or_true",
+    "padicValNat",
+    "pow_ne_zero",
+    "pow_succ",
+    "propext",
+    "rfl",
+    "semigroupDvd",
+    "smul_eq_mul",
+    "sq",
+    "sub_eq_zero_of_eq",
+    "trivial",
+    "true_or",
+    "two_mul",
+    "zero_le"
+  ]
+}
