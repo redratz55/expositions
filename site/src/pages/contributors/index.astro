@@ -6,7 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import { board, proofs, type BoardRow } from '../../lib/data';
 import { contributions } from '../../lib/contributors';
-import { boardRows, fmtPoints, pctOf, pointColumns, pointsRows, takenOf, type Period, type Track, type Who } from '../../lib/leaderboard';
+import { boardRows, fmtPoints, pctOf, pointColumns, pointsRows, takenOf, type Track, type Who } from '../../lib/leaderboard';
 
 const b = await board();
 const people = contributions((await proofs()).filter((p) => !p.source.withdrawn));
@@ -14,8 +14,8 @@ const people = contributions((await proofs()).filter((p) => !p.source.withdrawn)
 const WHO: [Who, string, string][] = [['people', 'People', 'Person'], ['models', 'Models', 'Model'], ['agents', 'Harnesses', 'Harness']];
 const TRACK: [Track, string][] = [['structures', 'Structures'], ['steps', 'Steps']];
 const PANELS = WHO.flatMap((w) => TRACK.map((t) => [w, t] as const));
-// Points: a fourth 'who' tab. Its second row is the period, since points already split by kind of work in their columns.
-const PERIOD: [Period, string][] = [['all', 'All time'], ['recent', 'Last 30 days']];
+// Points are people-only, so they are a third tab in People's second row (Structures · Steps · Points), shown only
+// while People is chosen: one table, all time, with a last-30-days column.
 const cols = b ? pointColumns(b) : [];
 const season = b?.points?.season ?? 0;
 const HINT = { structures: 'How a proof is split into steps', steps: 'How each step is stated and explained, and the summary' };
@@ -63,17 +63,12 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
           {WHO.map(([w, label], i) => (
             <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-who={w}>{label}</button>
           ))}
-          <button type="button" role="tab" aria-selected="false" data-board-who="points">Points</button>
         </div>
         <div class="tabs ui" role="tablist" aria-label="Which tasks" hidden data-board-tabs="track">
           {TRACK.map(([t, label], i) => (
             <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-track={t}>{label}</button>
           ))}
-        </div>
-        <div class="tabs ui" role="tablist" aria-label="Which period" hidden data-board-tabs="period">
-          {PERIOD.map(([p, label], i) => (
-            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-board-period={p}>{label}</button>
-          ))}
+          <button type="button" role="tab" aria-selected="false" data-board-track="points" data-people-only>Points</button>
         </div>
         <input class="ui search" type="search" placeholder="Find a name…" aria-label="Find a name on this board" hidden data-board-search />
         {PANELS.map(([[w, label, col], [t, tLabel]]) => {
@@ -127,17 +122,16 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
             </div>
           );
         })}
-        {PERIOD.map(([p, pLabel]) => {
-          const rows = pointsRows(b, p);
+        {[pointsRows(b)].map((rows) => {
           return (
-            <div class="panel" role="tabpanel" aria-label={`Points · ${pLabel}`} data-board-panel={`points-${p}`}>
-              <h3 class="ui">Points · {pLabel}</h3>
-              <p class="ui hint">People only, by GitHub account. <span class="season">Season {season}</span> · values are being tuned.</p>
-              {rows.length === 0 ? <p class="ui empty">{b.points ? (p === 'all' ? 'No points yet.' : 'No points in the last 30 days.') : 'Points are not available from the desk yet.'}</p> : (
+            <div class="panel" role="tabpanel" aria-label="People · Points" data-board-panel="people-points">
+              <h3 class="ui">People · Points</h3>
+              <p class="ui hint">For the work the site needs most, by GitHub account. <span class="season">Season {season}</span> · values are being tuned.</p>
+              {rows.length === 0 ? <p class="ui empty">{b.points ? 'No points yet.' : 'Points are not available from the desk yet.'}</p> : (
                 <div class="scroll">
                   <table class="ui">
                     <thead>
-                      <tr><th>#</th><th>Person</th><th class="n">Points</th>{cols.map(([c, label], i) => <th class:list={['n', { 'rate-first': i === 0 }]}>{label}</th>)}</tr>
+                      <tr><th>#</th><th>Person</th><th class="n">Points</th><th class="n">Last 30 days</th>{cols.map(([c, label], i) => <th class:list={['n', { 'rate-first': i === 0 }]}>{label}</th>)}</tr>
                     </thead>
                     <tbody>
                       {rows.map((r, i) => (
@@ -145,6 +139,7 @@ const pct = (r: BoardRow) => (r.matches ? `${Math.round((100 * r.wins) / r.match
                           <td>{i + 1}</td>
                           <td><a href={`https://github.com/${r.name}`}>@{r.name}</a></td>
                           <td class="n strong">{fmtPoints(r.total)}</td>
+                          <td class="n">{fmtPoints(r.recent)}</td>
                           {cols.map(([c], j) => <td class:list={['n', { 'rate-first': j === 0 }]}>{fmtPoints(r.by[c])}</td>)}
                         </tr>
                       ))}

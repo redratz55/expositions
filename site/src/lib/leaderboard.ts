@@ -12,8 +12,6 @@ export function visibleRows(names: string[], query: string, limit: number): { sh
 }
 
 export type Who = 'people' | 'models' | 'agents';
-/** The Points tab's periods: all time (this season) and the last 30 days. */
-export type Period = 'all' | 'recent';
 export type Track = 'structures' | 'steps';
 /** One row of the contributors table: a name's rating (null with no votes yet) and rates (null for people). */
 export type BoardLine = { name: string; rating: BoardRow | null; rate: RateRow | null };
@@ -35,8 +33,11 @@ export const takenOf = (l: BoardLine, b: Board): string => (l.rate ? String(l.ra
 /** A rate as a whole percentage, or "–" when nothing counts towards it yet. */
 export const pctOf = (n: number, d: number): string => (d === 0 ? '–' : `${Math.round((100 * n) / d)}%`);
 
-/** People's points rows for a period, in the desk's order (most first); none from an older desk. */
-export const pointsRows = (b: Board, period: Period): PointsRow[] => b.points?.[period] ?? [];
+/** People's points, all time (this season) in the desk's order, each with its last-30-days total; none from an older desk. */
+export function pointsRows(b: Board): (PointsRow & { recent: number })[] {
+  const recent = new Map((b.points?.recent ?? []).map((r) => [r.name, r.total]));
+  return (b.points?.all ?? []).map((r) => ({ ...r, recent: recent.get(r.name) ?? 0 }));
+}
 
 const CATEGORY_LABEL: Record<PointsCategory, string> = {
   structuring: 'Structuring', explaining: 'Explaining', verifying: 'Verifying', reviewing: 'Reviewing', voting: 'Voting',

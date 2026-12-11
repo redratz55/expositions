@@ -1,7 +1,6 @@
-// Client island for /contributors/: two rows of tabs pick one table. The first row is who: people, models, harnesses
-// or points. The second is the task (structures, steps) for ratings, or the period (all time, last 30 days) for points,
-// which are people-only and already split by kind of work in their columns. Then the top 25 rows, "Show 25 more",
-// and a name search.
+// Client island for /contributors/: two rows of tabs pick one table. The first row is who: people, models, harnesses.
+// The second is the task: structures or steps, plus points for people only (hidden for models and harnesses). Then the
+// top 25 rows, "Show 25 more", and a name search.
 import { visibleRows } from '../lib/leaderboard';
 
 const PAGE = 25;
@@ -9,22 +8,20 @@ const board = document.querySelector<HTMLElement>('[data-board]');
 if (board) {
   const who = [...board.querySelectorAll<HTMLButtonElement>('[data-board-who]')];
   const track = [...board.querySelectorAll<HTMLButtonElement>('[data-board-track]')];
-  const period = [...board.querySelectorAll<HTMLButtonElement>('[data-board-period]')];
-  const trackRow = board.querySelector<HTMLElement>('[data-board-tabs="track"]');
-  const periodRow = board.querySelector<HTMLElement>('[data-board-tabs="period"]');
   const panels = [...board.querySelectorAll<HTMLElement>('[data-board-panel]')];
   const search = board.querySelector<HTMLInputElement>('[data-board-search]')!;
-  const sel = { who: who[0]?.dataset.boardWho ?? '', track: track[0]?.dataset.boardTrack ?? '', period: period[0]?.dataset.boardPeriod ?? '' };
+  const sel = { who: who[0]?.dataset.boardWho ?? '', track: track[0]?.dataset.boardTrack ?? '' };
   let limit = PAGE;
 
   const render = () => {
     for (const t of who) mark(t, t.dataset.boardWho === sel.who);
     for (const t of track) mark(t, t.dataset.boardTrack === sel.track);
-    for (const t of period) mark(t, t.dataset.boardPeriod === sel.period);
-    const points = sel.who === 'points';
-    if (trackRow) trackRow.hidden = points;
-    if (periodRow) periodRow.hidden = !points;
-    const active = points ? `points-${sel.period}` : `${sel.who}-${sel.track}`;
+    // Points belong to people only: the tab hides for models and harnesses, falling back to the first task.
+    const people = sel.who === 'people';
+    for (const t of track) if (t.dataset.peopleOnly !== undefined) t.hidden = !people;
+    if (!people && sel.track === 'points') sel.track = track[0]?.dataset.boardTrack ?? '';
+    for (const t of track) mark(t, t.dataset.boardTrack === sel.track);
+    const active = `${sel.who}-${sel.track}`;
     for (const p of panels) {
       p.hidden = p.dataset.boardPanel !== active;
       if (p.hidden) continue;
@@ -47,7 +44,7 @@ if (board) {
   }
 
   // Each tab row: click or arrow keys choose within that row.
-  const row = (tabs: HTMLButtonElement[], key: 'who' | 'track' | 'period', read: (t: HTMLButtonElement) => string) => {
+  const row = (tabs: HTMLButtonElement[], key: 'who' | 'track', read: (t: HTMLButtonElement) => string) => {
     for (const t of tabs)
       t.addEventListener('click', () => {
         sel[key] = read(t);
@@ -57,8 +54,9 @@ if (board) {
     tabs[0]?.parentElement?.addEventListener('keydown', (e) => {
       const k = (e as KeyboardEvent).key;
       if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
-      const i = tabs.findIndex((t) => read(t) === sel[key]);
-      const next = tabs[(i + (k === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      const shown = tabs.filter((t) => !t.hidden);
+      const i = shown.findIndex((t) => read(t) === sel[key]);
+      const next = shown[(i + (k === 'ArrowRight' ? 1 : shown.length - 1)) % shown.length];
       sel[key] = read(next);
       limit = PAGE;
       render();
@@ -67,12 +65,11 @@ if (board) {
   };
   row(who, 'who', (t) => t.dataset.boardWho!);
   row(track, 'track', (t) => t.dataset.boardTrack!);
-  row(period, 'period', (t) => t.dataset.boardPeriod!);
 
   board.classList.add('js');
   for (const tl of board.querySelectorAll<HTMLElement>('[data-board-tabs]')) tl.hidden = false;
   // A link to /contributors/#points opens the Points tab.
-  if (location.hash === '#points' && who.some((t) => t.dataset.boardWho === 'points')) sel.who = 'points';
+  if (location.hash === '#points' && track.some((t) => t.dataset.boardTrack === 'points')) [sel.who, sel.track] = ['people', 'points'];
   search.hidden = false;
   search.addEventListener('input', () => {
     limit = PAGE;

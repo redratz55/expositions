@@ -72,12 +72,11 @@ describe('points', () => {
     recent: [{ name: 'bob', total: 9, by: { structuring: 9 } }],
   };
   const b = { people: { structures: [], steps: [] }, models: { structures: [], steps: [] }, versions: {}, points: { ...pts, categories: [...pts.categories] } } as Board;
-  it('rows for a period, in board order', () => {
-    expect(pointsRows(b, 'all').map((r) => r.name)).toEqual(['alice', 'bob']);
-    expect(pointsRows(b, 'recent').map((r) => r.name)).toEqual(['bob']);
+  it('all-time rows in board order, each with its last-30-days total', () => {
+    expect(pointsRows(b).map((r) => [r.name, r.total, r.recent])).toEqual([['alice', 41.6, 0], ['bob', 9, 9]]);
   });
   it('no rows from an older desk without points', () => {
-    expect(pointsRows({ ...b, points: undefined }, 'all')).toEqual([]);
+    expect(pointsRows({ ...b, points: undefined })).toEqual([]);
   });
   it('columns follow the enabled categories, with labels', () => {
     expect(pointColumns(b)).toEqual([['structuring', 'Structuring'], ['explaining', 'Explaining'], ['voting', 'Voting']]);
