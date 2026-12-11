@@ -1,0 +1,2116 @@
+{
+  "proofId": "oeis-a249967",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.WindowCount.Comp",
+      "kind": "def",
+      "statement": "(Fin 12 → Bool) → (Fin 12 → Bool) → Prop",
+      "deps": [
+        "OMA.WindowCount.cntW"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.Cy",
+      "kind": "def",
+      "statement": "(Fin 6 → ℕ) → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.G",
+      "kind": "def",
+      "statement": "ℕ → Fin 4096 → ℕ",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.subs"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.G_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u : Fin 4096),\n  OMA.WindowCount.G (n + 1) u =\n    ∑ w ∈ OMA.WindowCount.subs u, if OMA.WindowCount.compc ↑w ↑u = true then OMA.WindowCount.G n w else 0",
+      "deps": [
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.subs"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.Lt",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin 12 → Fin (n + 1)) → ℕ → Fin 12 → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.Lt_lower",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin 12 → Fin (n + 2)), ∀ v ≤ n, OMA.WindowCount.Lt (OMA.WindowCount.lower x) v = OMA.WindowCount.Lt x v",
+      "deps": [
+        "OMA.WindowCount.Lt",
+        "OMA.WindowCount.lower"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.Lt_zero",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin 12 → Fin (n + 1)), OMA.WindowCount.Lt x 0 = fun x => false",
+      "deps": [
+        "OMA.WindowCount.Lt"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.M",
+      "kind": "def",
+      "statement": "ℕ → (Fin 12 → Bool) → ℕ",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.Lt",
+        "OMA.WindowCount.decComp"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.M_eq_G",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u : Fin 4096), OMA.WindowCount.M n (OMA.WindowCount.row u) = OMA.WindowCount.G n u",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.M",
+        "OMA.WindowCount.M_succ",
+        "OMA.WindowCount.M_zero",
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.compc_iff",
+        "OMA.WindowCount.decComp",
+        "OMA.WindowCount.row",
+        "OMA.WindowCount.row_bijective",
+        "OMA.WindowCount.row_zero",
+        "OMA.WindowCount.sub_iff"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.M_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (T : Fin 12 → Bool),\n  OMA.WindowCount.M (n + 1) T =\n    ∑ S, if OMA.WindowCount.Comp S T ∧ ∀ (p : Fin 12), S p = true → T p = true then OMA.WindowCount.M n S else 0",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.Lt",
+        "OMA.WindowCount.Lt_lower",
+        "OMA.WindowCount.M",
+        "OMA.WindowCount.decComp",
+        "OMA.WindowCount.lower",
+        "OMA.WindowCount.raise",
+        "OMA.WindowCount.raise_val"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.M_zero",
+      "kind": "theorem",
+      "statement": "∀ (T : Fin 12 → Bool), OMA.WindowCount.M 0 T = if OMA.WindowCount.Comp (fun x => false) T then 1 else 0",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.Lt",
+        "OMA.WindowCount.Lt_zero",
+        "OMA.WindowCount.M",
+        "OMA.WindowCount.decComp"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.a_eq_G",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a249967.a n = OMA.WindowCount.G n 4095",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.Lt",
+        "OMA.WindowCount.M",
+        "OMA.WindowCount.M_eq_G",
+        "OMA.WindowCount.decComp",
+        "OMA.WindowCount.good_iff",
+        "OMA.WindowCount.row",
+        "OMA.WindowCount.row_full"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.baseCert",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 4096),\n  OMA.WindowCount.tab 13 ↑u + 78 * OMA.WindowCount.tab 11 ↑u + 715 * OMA.WindowCount.tab 9 ↑u +\n            1716 * OMA.WindowCount.tab 7 ↑u +\n          1287 * OMA.WindowCount.tab 5 ↑u +\n        286 * OMA.WindowCount.tab 3 ↑u +\n      13 * OMA.WindowCount.tab 1 ↑u =\n    13 * OMA.WindowCount.tab 12 ↑u + 286 * OMA.WindowCount.tab 10 ↑u + 1287 * OMA.WindowCount.tab 8 ↑u +\n            1716 * OMA.WindowCount.tab 6 ↑u +\n          715 * OMA.WindowCount.tab 4 ↑u +\n        78 * OMA.WindowCount.tab 2 ↑u +\n      OMA.WindowCount.tab 0 ↑u",
+      "deps": [
+        "OMA.WindowCount.blocks",
+        "OMA.WindowCount.tab"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.blocks",
+      "kind": "theorem",
+      "statement": "∀ (P : Fin 4096 → Prop), (∀ (j i : Fin 64), P ⟨↑j * 64 + ↑i, ⋯⟩) → ∀ (u : Fin 4096), P u",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.cntW",
+      "kind": "def",
+      "statement": "(Fin 12 → Bool) → ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.fget"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.cnt_univ",
+      "kind": "theorem",
+      "statement": "∀ i < 7, OMA.WindowCount.cntW (fun x => true) i = 6",
+      "deps": [
+        "OMA.WindowCount.cntW"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.compc",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMA.WindowCount.high",
+        "OMA.WindowCount.low"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.compc_iff",
+      "kind": "theorem",
+      "statement": "∀ (s t : Fin 4096),\n  OMA.WindowCount.Comp (OMA.WindowCount.row s) (OMA.WindowCount.row t) ↔ OMA.WindowCount.compc ↑s ↑t = true",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.blocks",
+        "OMA.WindowCount.cntW",
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.high",
+        "OMA.WindowCount.highPack",
+        "OMA.WindowCount.low",
+        "OMA.WindowCount.lowPack",
+        "OMA.WindowCount.row"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.cy_of",
+      "kind": "theorem",
+      "statement": "∀ (y : Fin 6 → ℕ), (∀ (w : ℕ), {t | y t ≤ w}.card ≠ 2) → OMA.WindowCount.Cy y",
+      "deps": [
+        "OMA.WindowCount.Cy"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.cy_to",
+      "kind": "theorem",
+      "statement": "∀ (y : Fin 6 → ℕ), OMA.WindowCount.Cy y → ∀ (w : ℕ), {t | y t ≤ w}.card ≠ 2",
+      "deps": [
+        "OMA.WindowCount.Cy"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.decComp",
+      "kind": "def",
+      "statement": "(S T : Fin 12 → Bool) → Decidable (OMA.WindowCount.Comp S T)",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.cntW"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.fget",
+      "kind": "def",
+      "statement": "(Fin 12 → Bool) → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.generating",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a249967.a n)) * (1 - PowerSeries.X) ^ 13 =\n  PowerSeries.X *\n    (15 + 8628 * PowerSeries.X + 596285 * PowerSeries.X ^ 2 + 10163642 * PowerSeries.X ^ 3 +\n                  60659998 * PowerSeries.X ^ 4 +\n                149218290 * PowerSeries.X ^ 5 +\n              162389570 * PowerSeries.X ^ 6 +\n            78777198 * PowerSeries.X ^ 7 +\n          16029715 * PowerSeries.X ^ 8 +\n        1141682 * PowerSeries.X ^ 9 +\n      16577 * PowerSeries.X ^ 10)",
+      "deps": [
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.a_eq_G",
+        "OMA.WindowCount.recurrence",
+        "OMA.WindowCount.tab",
+        "OMA.WindowCount.table_ok"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.get",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin 12 → Fin (n + 1)) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.good_iff",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : Fin 12 → Fin (n + 1)),\n  (∀ (s : Fin 7), ¬OMA.S_oeis_a249967.MaxPairEqMinRest (OMA.S_oeis_a249967.window x s)) ↔\n    ∀ v ≤ n, OMA.WindowCount.Comp (OMA.WindowCount.Lt x v) (OMA.WindowCount.Lt x (v + 1))",
+      "deps": [
+        "OMA.WindowCount.Comp",
+        "OMA.WindowCount.Cy",
+        "OMA.WindowCount.Lt",
+        "OMA.WindowCount.cntW",
+        "OMA.WindowCount.cnt_univ",
+        "OMA.WindowCount.fget",
+        "OMA.WindowCount.get",
+        "OMA.WindowCount.not_cy_iff",
+        "OMA.WindowCount.pair_iff"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.high",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.highPack"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.highPack",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.inputRow",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.packedRow"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.low",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.lowPack"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.lowPack",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.lower",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin 12 → Fin (n + 2)) → Fin 12 → Fin (n + 1)",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.not_cy_iff",
+      "kind": "theorem",
+      "statement": "∀ (y : Fin 6 → ℕ), ¬OMA.WindowCount.Cy y ↔ ∀ (v : ℕ), ¬({t | y t < v}.card ≤ 1 ∧ 3 ≤ {t | y t < v + 1}.card)",
+      "deps": [
+        "OMA.WindowCount.Cy",
+        "OMA.WindowCount.window_iff"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.outputRow",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.packedRow"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.packInput",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 4096), (OMA.WindowCount.radixSum 13 fun i => OMA.WindowCount.tab i ↑u) = OMA.WindowCount.inputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.blocks",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.radixSum",
+        "OMA.WindowCount.tab"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.packOutput",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 4096), (OMA.WindowCount.radixSum 13 fun i => OMA.WindowCount.tab (i + 1) ↑u) = OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.blocks",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.radixSum",
+        "OMA.WindowCount.tab"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.packedClass",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.packedClassPack"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.packedClassPack",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.packedRow",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.packedClass",
+        "OMA.WindowCount.stateIndex"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.packedStep",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 4096),\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.step0",
+        "OMA.WindowCount.step1",
+        "OMA.WindowCount.step10",
+        "OMA.WindowCount.step11",
+        "OMA.WindowCount.step12",
+        "OMA.WindowCount.step13",
+        "OMA.WindowCount.step14",
+        "OMA.WindowCount.step15",
+        "OMA.WindowCount.step16",
+        "OMA.WindowCount.step17",
+        "OMA.WindowCount.step18",
+        "OMA.WindowCount.step19",
+        "OMA.WindowCount.step2",
+        "OMA.WindowCount.step20",
+        "OMA.WindowCount.step21",
+        "OMA.WindowCount.step22",
+        "OMA.WindowCount.step23",
+        "OMA.WindowCount.step24",
+        "OMA.WindowCount.step25",
+        "OMA.WindowCount.step26",
+        "OMA.WindowCount.step27",
+        "OMA.WindowCount.step28",
+        "OMA.WindowCount.step29",
+        "OMA.WindowCount.step3",
+        "OMA.WindowCount.step30",
+        "OMA.WindowCount.step31",
+        "OMA.WindowCount.step32",
+        "OMA.WindowCount.step33",
+        "OMA.WindowCount.step34",
+        "OMA.WindowCount.step35",
+        "OMA.WindowCount.step36",
+        "OMA.WindowCount.step37",
+        "OMA.WindowCount.step38",
+        "OMA.WindowCount.step39",
+        "OMA.WindowCount.step4",
+        "OMA.WindowCount.step40",
+        "OMA.WindowCount.step41",
+        "OMA.WindowCount.step42",
+        "OMA.WindowCount.step43",
+        "OMA.WindowCount.step44",
+        "OMA.WindowCount.step45",
+        "OMA.WindowCount.step46",
+        "OMA.WindowCount.step47",
+        "OMA.WindowCount.step48",
+        "OMA.WindowCount.step49",
+        "OMA.WindowCount.step5",
+        "OMA.WindowCount.step50",
+        "OMA.WindowCount.step51",
+        "OMA.WindowCount.step52",
+        "OMA.WindowCount.step53",
+        "OMA.WindowCount.step54",
+        "OMA.WindowCount.step55",
+        "OMA.WindowCount.step56",
+        "OMA.WindowCount.step57",
+        "OMA.WindowCount.step58",
+        "OMA.WindowCount.step59",
+        "OMA.WindowCount.step6",
+        "OMA.WindowCount.step60",
+        "OMA.WindowCount.step61",
+        "OMA.WindowCount.step62",
+        "OMA.WindowCount.step63",
+        "OMA.WindowCount.step7",
+        "OMA.WindowCount.step8",
+        "OMA.WindowCount.step9",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.pair_iff",
+      "kind": "theorem",
+      "statement": "∀ (y : Fin 6 → ℕ), OMA.S_oeis_a249967.MaxPairEqMinRest y ↔ OMA.WindowCount.Cy y",
+      "deps": [
+        "OMA.WindowCount.Cy"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.parents",
+      "kind": "def",
+      "statement": "Fin 4096 → Finset (Fin 4096)",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.subs"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.radixSum",
+      "kind": "def",
+      "statement": "ℕ → (ℕ → ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.radix_inj",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ) (f g : ℕ → ℕ),\n  (∀ i < d, f i < 18446744073709551616) →\n    (∀ i < d, g i < 18446744073709551616) →\n      OMA.WindowCount.radixSum d f = OMA.WindowCount.radixSum d g → ∀ i < d, f i = g i",
+      "deps": [
+        "OMA.WindowCount.radixSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.radix_sum",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (s : Finset α) (d : ℕ) (f : α → ℕ → ℕ),\n  (OMA.WindowCount.radixSum d fun i => ∑ w ∈ s, f w i) = ∑ w ∈ s, OMA.WindowCount.radixSum d (f w)",
+      "deps": [
+        "OMA.WindowCount.radixSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.raise",
+      "kind": "def",
+      "statement": "{n : ℕ} → (Fin 12 → Bool) → (Fin 12 → Fin (n + 1)) → Fin 12 → Fin (n + 2)",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.raise_val",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (S : Fin 12 → Bool) (x : Fin 12 → Fin (n + 1)) (p : Fin 12),\n  ↑(OMA.WindowCount.raise S x p) = if S p = true then ↑(x p) else n + 1",
+      "deps": [
+        "OMA.WindowCount.raise"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  13 < n →\n    ↑(OMA.S_oeis_a249967.a n) =\n      13 * ↑(OMA.S_oeis_a249967.a (n - 1)) - 78 * ↑(OMA.S_oeis_a249967.a (n - 2)) +\n                            286 * ↑(OMA.S_oeis_a249967.a (n - 3)) -\n                          715 * ↑(OMA.S_oeis_a249967.a (n - 4)) +\n                        1287 * ↑(OMA.S_oeis_a249967.a (n - 5)) -\n                      1716 * ↑(OMA.S_oeis_a249967.a (n - 6)) +\n                    1716 * ↑(OMA.S_oeis_a249967.a (n - 7)) -\n                  1287 * ↑(OMA.S_oeis_a249967.a (n - 8)) +\n                715 * ↑(OMA.S_oeis_a249967.a (n - 9)) -\n              286 * ↑(OMA.S_oeis_a249967.a (n - 10)) +\n            78 * ↑(OMA.S_oeis_a249967.a (n - 11)) -\n          13 * ↑(OMA.S_oeis_a249967.a (n - 12)) +\n        ↑(OMA.S_oeis_a249967.a (n - 13))",
+      "deps": [
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.a_eq_G",
+        "OMA.WindowCount.recurrenceVec"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.recurrenceVec",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (u : Fin 4096),\n  OMA.WindowCount.G (m + 13) u + 78 * OMA.WindowCount.G (m + 11) u + 715 * OMA.WindowCount.G (m + 9) u +\n            1716 * OMA.WindowCount.G (m + 7) u +\n          1287 * OMA.WindowCount.G (m + 5) u +\n        286 * OMA.WindowCount.G (m + 3) u +\n      13 * OMA.WindowCount.G (m + 1) u =\n    13 * OMA.WindowCount.G (m + 12) u + 286 * OMA.WindowCount.G (m + 10) u + 1287 * OMA.WindowCount.G (m + 8) u +\n            1716 * OMA.WindowCount.G (m + 6) u +\n          715 * OMA.WindowCount.G (m + 4) u +\n        78 * OMA.WindowCount.G (m + 2) u +\n      OMA.WindowCount.G m u",
+      "deps": [
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.G_succ",
+        "OMA.WindowCount.baseCert",
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.subs",
+        "OMA.WindowCount.tab",
+        "OMA.WindowCount.table_ok"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.row",
+      "kind": "def",
+      "statement": "Fin 4096 → Fin 12 → Bool",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.row_bijective",
+      "kind": "theorem",
+      "statement": "Function.Bijective OMA.WindowCount.row",
+      "deps": [
+        "OMA.WindowCount.row",
+        "OMA.WindowCount.row_injective"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.row_full",
+      "kind": "theorem",
+      "statement": "∀ (p : Fin 12), OMA.WindowCount.row 4095 p = true",
+      "deps": [
+        "OMA.WindowCount.row"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.row_injective",
+      "kind": "theorem",
+      "statement": "Function.Injective OMA.WindowCount.row",
+      "deps": [
+        "OMA.WindowCount.row"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.row_zero",
+      "kind": "theorem",
+      "statement": "OMA.WindowCount.row 0 = fun x => false",
+      "deps": [
+        "OMA.WindowCount.row"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.start",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 4096), OMA.WindowCount.G 0 u = OMA.WindowCount.tab 0 ↑u",
+      "deps": [
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.blocks",
+        "OMA.WindowCount.tab"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.stateIndex",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.stateIndexPack"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.stateIndexPack",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.step0",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 0 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step1",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 1 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step10",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 10 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step11",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 11 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step12",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 12 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step13",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 13 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step14",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 14 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step15",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 15 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step16",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 16 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step17",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 17 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step18",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 18 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step19",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 19 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step2",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 2 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step20",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 20 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step21",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 21 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step22",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 22 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step23",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 23 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step24",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 24 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step25",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 25 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step26",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 26 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step27",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 27 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step28",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 28 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step29",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 29 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step3",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 3 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step30",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 30 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step31",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 31 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step32",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 32 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step33",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 33 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step34",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 34 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step35",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 35 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step36",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 36 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step37",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 37 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step38",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 38 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step39",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 39 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step4",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 4 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step40",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 40 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step41",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 41 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step42",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 42 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step43",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 43 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step44",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 44 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step45",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 45 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step46",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 46 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step47",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 47 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step48",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 48 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step49",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 49 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step5",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 5 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step50",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 50 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step51",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 51 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step52",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 52 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step53",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 53 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step54",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 54 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step55",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 55 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step56",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 56 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step57",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 57 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step58",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 58 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step59",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 59 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step6",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 6 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step60",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 60 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step61",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 61 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step62",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 62 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step63",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 63 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step7",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 7 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step8",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 8 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.step9",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 64),\n  have u := ⟨64 * 9 + ↑i, ⋯⟩;\n  (OMA.WindowCount.subsetSum 12 (↑u) 0 fun w =>\n      if OMA.WindowCount.compc w ↑u = true then OMA.WindowCount.inputRow w else 0) =\n    OMA.WindowCount.outputRow ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.subHigh",
+      "kind": "theorem",
+      "statement": "∀ {k i : ℕ}, i < 2 ^ k → ∀ (u : ℕ), 2 ^ k + i &&& u = 2 ^ k + i ↔ u.testBit k = true ∧ i &&& u = i",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.sub_iff",
+      "kind": "theorem",
+      "statement": "∀ (w u : Fin 4096),\n  (∀ (p : Fin 12), OMA.WindowCount.row w p = true → OMA.WindowCount.row u p = true) ↔ (↑w &&& ↑u == ↑w) = true",
+      "deps": [
+        "OMA.WindowCount.row"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.subs",
+      "kind": "def",
+      "statement": "Fin 4096 → Finset (Fin 4096)",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.subsetSum",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → (ℕ → ℕ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.WindowCount.subsetSum_eq",
+      "kind": "theorem",
+      "statement": "∀ (k u b : ℕ) (f : ℕ → ℕ),\n  (∑ i ∈ Finset.range (2 ^ k), if i &&& u = i then f (b + i) else 0) = OMA.WindowCount.subsetSum k u b f",
+      "deps": [
+        "OMA.WindowCount.subHigh",
+        "OMA.WindowCount.subsetSum"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.subsetSum_step",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 4096) (f : ℕ → ℕ),\n  (∑ w ∈ OMA.WindowCount.subs u, if OMA.WindowCount.compc ↑w ↑u = true then f ↑w else 0) =\n    OMA.WindowCount.subsetSum 12 (↑u) 0 fun w => if OMA.WindowCount.compc w ↑u = true then f w else 0",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.subs",
+        "OMA.WindowCount.subsetSum",
+        "OMA.WindowCount.subsetSum_eq"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.tab",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.WindowCount.packedRow"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.table_ok",
+      "kind": "theorem",
+      "statement": "∀ n ≤ 13, ∀ (u : Fin 4096), OMA.WindowCount.G n u = OMA.WindowCount.tab n ↑u",
+      "deps": [
+        "OMA.WindowCount.G",
+        "OMA.WindowCount.G_succ",
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.start",
+        "OMA.WindowCount.subs",
+        "OMA.WindowCount.tab",
+        "OMA.WindowCount.transfer"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.transfer",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 4096),\n  ∀ n < 13,\n    (∑ w ∈ OMA.WindowCount.subs u, if OMA.WindowCount.compc ↑w ↑u = true then OMA.WindowCount.tab n ↑w else 0) =\n      OMA.WindowCount.tab (n + 1) ↑u",
+      "deps": [
+        "OMA.WindowCount.compc",
+        "OMA.WindowCount.inputRow",
+        "OMA.WindowCount.outputRow",
+        "OMA.WindowCount.packInput",
+        "OMA.WindowCount.packOutput",
+        "OMA.WindowCount.packedRow",
+        "OMA.WindowCount.packedStep",
+        "OMA.WindowCount.parents",
+        "OMA.WindowCount.radixSum",
+        "OMA.WindowCount.radix_inj",
+        "OMA.WindowCount.radix_sum",
+        "OMA.WindowCount.subs",
+        "OMA.WindowCount.subsetSum",
+        "OMA.WindowCount.subsetSum_step",
+        "OMA.WindowCount.tab"
+      ]
+    },
+    {
+      "id": "OMA.WindowCount.window_iff",
+      "kind": "theorem",
+      "statement": "∀ (y : Fin 6 → ℕ), OMA.WindowCount.Cy y ↔ ∀ (v : ℕ), {t | y t ≤ v}.card ≠ 2",
+      "deps": [
+        "OMA.WindowCount.Cy",
+        "OMA.WindowCount.cy_of",
+        "OMA.WindowCount.cy_to"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a249967.a n)) * (1 - PowerSeries.X) ^ 13 =\n    PowerSeries.X *\n      (15 + 8628 * PowerSeries.X + 596285 * PowerSeries.X ^ 2 + 10163642 * PowerSeries.X ^ 3 +\n                    60659998 * PowerSeries.X ^ 4 +\n                  149218290 * PowerSeries.X ^ 5 +\n                162389570 * PowerSeries.X ^ 6 +\n              78777198 * PowerSeries.X ^ 7 +\n            16029715 * PowerSeries.X ^ 8 +\n          1141682 * PowerSeries.X ^ 9 +\n        16577 * PowerSeries.X ^ 10) ∧\n  ∀ (n : ℕ),\n    13 < n →\n      ↑(OMA.S_oeis_a249967.a n) =\n        13 * ↑(OMA.S_oeis_a249967.a (n - 1)) - 78 * ↑(OMA.S_oeis_a249967.a (n - 2)) +\n                              286 * ↑(OMA.S_oeis_a249967.a (n - 3)) -\n                            715 * ↑(OMA.S_oeis_a249967.a (n - 4)) +\n                          1287 * ↑(OMA.S_oeis_a249967.a (n - 5)) -\n                        1716 * ↑(OMA.S_oeis_a249967.a (n - 6)) +\n                      1716 * ↑(OMA.S_oeis_a249967.a (n - 7)) -\n                    1287 * ↑(OMA.S_oeis_a249967.a (n - 8)) +\n                  715 * ↑(OMA.S_oeis_a249967.a (n - 9)) -\n                286 * ↑(OMA.S_oeis_a249967.a (n - 10)) +\n              78 * ↑(OMA.S_oeis_a249967.a (n - 11)) -\n            13 * ↑(OMA.S_oeis_a249967.a (n - 12)) +\n          ↑(OMA.S_oeis_a249967.a (n - 13))",
+      "deps": [
+        "OMA.WindowCount.generating",
+        "OMA.WindowCount.recurrence"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_self",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.fintype",
+    "Bool.not_eq_true",
+    "Bool.toNat",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "BooleanAlgebra.toCompl",
+    "Classical.byContradiction",
+    "Classical.not_forall",
+    "Classical.not_not",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "Compl.compl",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.casesOn",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.ndrec_symm",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Eq.trans_le",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instInhabited",
+    "Fin.instOfNat",
+    "Fin.instUnique",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Finset",
+    "Finset.Nonempty",
+    "Finset.booleanAlgebra",
+    "Finset.card",
+    "Finset.card_bij'",
+    "Finset.card_compl",
+    "Finset.card_eq_one",
+    "Finset.card_eq_sum_card_fiberwise",
+    "Finset.card_eq_two",
+    "Finset.card_eq_zero",
+    "Finset.card_erase_of_mem",
+    "Finset.card_insert_of_notMem",
+    "Finset.card_le_card",
+    "Finset.card_le_univ",
+    "Finset.card_pair",
+    "Finset.card_pos",
+    "Finset.card_singleton",
+    "Finset.card_union_le",
+    "Finset.decidableMem",
+    "Finset.decidableNonempty",
+    "Finset.erase",
+    "Finset.exists_max_image",
+    "Finset.exists_mem_eq_inf",
+    "Finset.exists_min_image",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_eq_empty_iff",
+    "Finset.filter_false",
+    "Finset.filter_filter",
+    "Finset.filter_true_of_mem",
+    "Finset.inf",
+    "Finset.inf_le",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.le_inf",
+    "Finset.le_sup",
+    "Finset.mem_compl",
+    "Finset.mem_erase",
+    "Finset.mem_filter",
+    "Finset.mem_insert",
+    "Finset.mem_insert._simp_1",
+    "Finset.mem_insert_self",
+    "Finset.mem_powersetCard",
+    "Finset.mem_range",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton._simp_1",
+    "Finset.mem_singleton_self",
+    "Finset.mem_union",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.notMem_empty",
+    "Finset.not_nonempty_iff_eq_empty",
+    "Finset.one_lt_card",
+    "Finset.powersetCard",
+    "Finset.prod",
+    "Finset.prod_const",
+    "Finset.range",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_const",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_zero",
+    "Finset.sum_filter",
+    "Finset.sum_le_sum",
+    "Finset.sum_range_add",
+    "Finset.sum_singleton",
+    "Finset.sup",
+    "Finset.univ",
+    "Finset.univ_nonempty",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.bijective_iff_injective_and_card",
+    "Fintype.card",
+    "Fintype.card_fin",
+    "Fintype.card_pi",
+    "Fintype.complete",
+    "Fintype.decidablePiFintype",
+    "Fintype.elems",
+    "Function.Bijective",
+    "Function.Bijective.sum_comp",
+    "Function.Injective",
+    "GE.ge",
+    "GT.gt",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAnd.hAnd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.casesOn",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HOr.hOr",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.trans",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_natCast",
+    "Int.cast_ofNat",
+    "Int.cast_sub._simp_1",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toMax",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.and_le_left",
+    "Nat.and_or_distrib_right",
+    "Nat.and_two_pow",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidableForallFin",
+    "Nat.eq_of_testBit_eq",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAndOp",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonAssocSemiring",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instOrOp",
+    "Nat.instOrderBot",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instZeroLEOneClass",
+    "Nat.land_comm",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_lt",
+    "Nat.mul_two",
+    "Nat.not_lt_zero",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.or_two_pow_eq_add_of_lt",
+    "Nat.or_zero",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.testBit_and",
+    "Nat.testBit_eq_false_of_lt",
+    "Nat.testBit_land",
+    "Nat.zero_add",
+    "Nat.zero_and",
+    "Nat.zero_le",
+    "Nat.zero_testBit",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a249967.MaxPairEqMinRest",
+    "OMA.S_oeis_a249967.a",
+    "OMA.S_oeis_a249967.instDecidableMaxPairEqMinRest",
+    "OMA.S_oeis_a249967.window",
+    "OMA.S_oeis_a249967.window._proof_2",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.unique",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_C_mul_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.instMembership",
+    "SetLike.coe",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "Union.union",
+    "Unit",
+    "Unit.unit",
+    "WithTop",
+    "WithTop.coe_injective",
+    "WithTop.coe_le_coe",
+    "WithTop.instLE",
+    "WithTop.instOrderTop",
+    "WithTop.instPartialOrder",
+    "WithTop.instPreorder",
+    "WithTop.linearOrder",
+    "WithTop.natCast",
+    "WithTop.semilatticeInf",
+    "WithTop.some",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_zero",
+    "and_iff_left",
+    "beq_iff_eq",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "decide_eq_decide",
+    "decide_eq_false",
+    "decide_eq_true",
+    "decide_eq_true_iff",
+    "decide_false",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "false_and",
+    "forall_const._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_congr",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_false",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAndOfAndOp",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHOrOfOrOp",
+    "instHPow",
+    "instHSMul",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instInhabitedTrue",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatCastNat",
+    "instNatPowNat",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_max_left",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "le_total",
+    "le_trans",
+    "map_add",
+    "map_ofNat",
+    "map_one",
+    "map_sub",
+    "max_eq_left",
+    "max_eq_right",
+    "max_le",
+    "neg_eq_zero",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_exists",
+    "not_false_eq_true",
+    "not_le",
+    "not_lt_zero._simp_1",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_true",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "true_and",
+    "true_or",
+    "zero_le._simp_1"
+  ]
+}
