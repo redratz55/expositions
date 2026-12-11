@@ -123,6 +123,8 @@ export async function refreshInterest(db: D1Database, url: string, now: number, 
     .prepare(`INSERT INTO cached (key, value, at) VALUES ('interest_scores', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, at = excluded.at`)
     .bind(JSON.stringify({ scores: keep }), now)
     .run();
+  // New scores change every priority: drop the cached snapshot so the next request prices with them.
+  if (scores) await db.prepare(`DELETE FROM cached WHERE key = 'steer'`).run();
   return scores !== null;
 }
 

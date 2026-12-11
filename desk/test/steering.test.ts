@@ -280,6 +280,13 @@ describe('interest scores', () => {
     const v = JSON.parse(((await rows(`SELECT value FROM cached WHERE key = 'interest_scores'`))[0].value) as string);
     expect(v.scores).toEqual({ p: 77 });
   });
+  it('new scores drop the cached priorities, so prices use them at once', async () => {
+    await openProof('p');
+    expect((await snapshot(env.DB, NOW)).units.find((u) => u.proof === 'p')!.pi).toBe(0.5);
+    const ok = (async () => Response.json({ proofs: [{ id: 'p', score: 90 }] })) as unknown as typeof fetch;
+    await refreshInterest(env.DB, 'https://site.test/interest.json', NOW + 1000, ok);
+    expect((await snapshot(env.DB, NOW + 2000)).units.find((u) => u.proof === 'p')!.pi).toBe(0.9);
+  });
 });
 
 describe('firewall', () => {
