@@ -1,0 +1,4510 @@
+{
+  "proofId": "oeis-a216211",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "FourColumn.AdjPos",
+      "kind": "def",
+      "statement": "FourColumn.Pos → FourColumn.Pos → Prop",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Pos",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.AtHeight",
+      "kind": "def",
+      "statement": "ℕ → List (Fin 4) → Type",
+      "deps": [
+        "FourColumn.Board"
+      ]
+    },
+    {
+      "id": "FourColumn.Board",
+      "kind": "def",
+      "statement": "ℕ → List (Fin 4) → List (Fin 4) → Type",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Run",
+        "FourColumn.dst",
+        "FourColumn.lower",
+        "FourColumn.src",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.Control",
+      "kind": "other",
+      "statement": "Type u_1 → Type u_2 → Type u_3 → Type (max (max u_1 u_2) u_3)",
+      "deps": [
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.Control.ctorElimType",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  {B : Type u_2} →\n    {C : Type u_3} →\n      {motive : FourColumn.Control A B C → Sort u} →\n        ℕ → Sort (max 1 (imax (u_1 + 1) u) (imax (u_2 + 1) u) (imax (u_3 + 1) u))",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.Control.enterLeft",
+      "kind": "other",
+      "statement": "{A : Type u_1} → {B : Type u_2} → {C : Type u_3} → C → FourColumn.Control A B C",
+      "deps": [
+        "FourColumn.Control"
+      ]
+    },
+    {
+      "id": "FourColumn.Control.enterRight",
+      "kind": "other",
+      "statement": "{A : Type u_1} → {B : Type u_2} → {C : Type u_3} → C → FourColumn.Control A B C",
+      "deps": [
+        "FourColumn.Control"
+      ]
+    },
+    {
+      "id": "FourColumn.Control.left",
+      "kind": "other",
+      "statement": "{A : Type u_1} → {B : Type u_2} → {C : Type u_3} → A → FourColumn.Control A B C",
+      "deps": [
+        "FourColumn.Control"
+      ]
+    },
+    {
+      "id": "FourColumn.Control.right",
+      "kind": "other",
+      "statement": "{A : Type u_1} → {B : Type u_2} → {C : Type u_3} → B → FourColumn.Control A B C",
+      "deps": [
+        "FourColumn.Control"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : FourColumn.Dir → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.east",
+      "kind": "other",
+      "statement": "FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.north",
+      "kind": "other",
+      "statement": "FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.ofNat",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.ofNat_ctorIdx",
+      "kind": "theorem",
+      "statement": "∀ (x : FourColumn.Dir), FourColumn.Dir.ofNat x.ctorIdx = x",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.ofNat",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.south",
+      "kind": "other",
+      "statement": "FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.toCtorIdx",
+      "kind": "def",
+      "statement": "FourColumn.Dir → ℕ",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.Dir.west",
+      "kind": "other",
+      "statement": "FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir"
+      ]
+    },
+    {
+      "id": "FourColumn.Ev",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.Fits",
+      "kind": "def",
+      "statement": "ℕ → List FourColumn.Ev → Prop",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.distinctSites"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.finish_ready",
+      "kind": "theorem",
+      "statement": "∀ {A B C L R : Type} (li lo : L → FourColumn.Port A C) (ri ro : R → FourColumn.Port B C) {s : FourColumn.Control A B C}\n  {u : List L} {v : List R} {b : B},\n  FourColumn.Glue.ready li lo ri ro s u v b →\n    (if FourColumn.Glue.onLeft s = true then u = [] else v = []) → u = [] ∧ v = [] ∧ s = FourColumn.Control.right b",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.ctorElimType",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Glue.history",
+        "FourColumn.Glue.leftPos",
+        "FourColumn.Glue.onLeft",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.rightPos",
+        "FourColumn.Glue.sync",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.label",
+        "FourColumn.Port.seam",
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.history",
+      "kind": "def",
+      "statement": "{C E S : Type} → (E → FourColumn.Port S C) → (E → FourColumn.Port S C) → List E → List C",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.Port.label"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.input",
+      "kind": "def",
+      "statement": "{A B C L R : Type} → (L → FourColumn.Port A C) → (R → FourColumn.Port B C) → L ⊕ R → FourColumn.Control A B C",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.leftPos",
+      "kind": "def",
+      "statement": "{A B C : Type} → FourColumn.Control A B C → Option A",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.lefts",
+      "kind": "def",
+      "statement": "{L R : Type} → List (L ⊕ R) → List L",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.Glue.onLeft",
+      "kind": "def",
+      "statement": "{A B C : Type} → FourColumn.Control A B C → Bool",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.onLeft_no",
+      "kind": "theorem",
+      "statement": "∀ {A B C : Type} (s : FourColumn.Control A B C),\n  ¬FourColumn.Glue.onLeft s = true → (∃ a, s = FourColumn.Control.right a) ∨ ∃ c, s = FourColumn.Control.enterRight c",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.ctorElimType",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Glue.onLeft"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.onLeft_yes",
+      "kind": "theorem",
+      "statement": "∀ {A B C : Type} (s : FourColumn.Control A B C),\n  FourColumn.Glue.onLeft s = true → (∃ a, s = FourColumn.Control.left a) ∨ ∃ c, s = FourColumn.Control.enterLeft c",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.ctorElimType",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Glue.onLeft"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.output",
+      "kind": "def",
+      "statement": "{A B C L R : Type} → (L → FourColumn.Port A C) → (R → FourColumn.Port B C) → L ⊕ R → FourColumn.Control A B C",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.proj_run",
+      "kind": "theorem",
+      "statement": "∀ {A B C L R : Type} (li lo : L → FourColumn.Port A C) (ri ro : R → FourColumn.Port B C) {s : FourColumn.Control A B C}\n  {w : List (L ⊕ R)} {b : B},\n  FourColumn.Run (FourColumn.Glue.input li ri) (FourColumn.Glue.output lo ro) s w (FourColumn.Control.right b) →\n    FourColumn.Glue.ready li lo ri ro s (FourColumn.Glue.lefts w) (FourColumn.Glue.rights w) b ∧\n      ∀ fuel ≥ w.length, FourColumn.Glue.weave lo ro fuel s (FourColumn.Glue.lefts w) (FourColumn.Glue.rights w) = w",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Glue.history",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.leftPos",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.onLeft",
+        "FourColumn.Glue.onLeft_no",
+        "FourColumn.Glue.onLeft_yes",
+        "FourColumn.Glue.output",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.ready_left",
+        "FourColumn.Glue.ready_right",
+        "FourColumn.Glue.rightPos",
+        "FourColumn.Glue.rights",
+        "FourColumn.Glue.sync",
+        "FourColumn.Glue.weave",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.label",
+        "FourColumn.Port.seam",
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.ready",
+      "kind": "def",
+      "statement": "{A B C L R : Type} →\n  (L → FourColumn.Port A C) →\n    (L → FourColumn.Port A C) →\n      (R → FourColumn.Port B C) → (R → FourColumn.Port B C) → FourColumn.Control A B C → List L → List R → B → Prop",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Glue.history",
+        "FourColumn.Glue.leftPos",
+        "FourColumn.Glue.rightPos",
+        "FourColumn.Glue.sync",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.ready_left",
+      "kind": "theorem",
+      "statement": "∀ {A B C L R : Type} (li lo : L → FourColumn.Port A C) (ri ro : R → FourColumn.Port B C) (e : L) (u : List L)\n  (v : List R) (b : B) (s : FourColumn.Control A B C),\n  ((∃ a, s = FourColumn.Control.left a) ∨ ∃ c, s = FourColumn.Control.enterLeft c) →\n    (FourColumn.Glue.ready li lo ri ro s (e :: u) v b ↔\n      s = FourColumn.Glue.input li ri (Sum.inl e) ∧\n        FourColumn.Glue.ready li lo ri ro (FourColumn.Glue.output lo ro (Sum.inl e)) u v b)",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.ctorElimType",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Glue.history",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.leftPos",
+        "FourColumn.Glue.output",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.rightPos",
+        "FourColumn.Glue.sync",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam",
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.ready_right",
+      "kind": "theorem",
+      "statement": "∀ {A B C L R : Type} (li lo : L → FourColumn.Port A C) (ri ro : R → FourColumn.Port B C) (e : R) (u : List L)\n  (v : List R) (b : B) (s : FourColumn.Control A B C),\n  ((∃ a, s = FourColumn.Control.right a) ∨ ∃ c, s = FourColumn.Control.enterRight c) →\n    (FourColumn.Glue.ready li lo ri ro s u (e :: v) b ↔\n      s = FourColumn.Glue.input li ri (Sum.inr e) ∧\n        FourColumn.Glue.ready li lo ri ro (FourColumn.Glue.output lo ro (Sum.inr e)) u v b)",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.ctorElimType",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Glue.history",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.leftPos",
+        "FourColumn.Glue.output",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.rightPos",
+        "FourColumn.Glue.sync",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam",
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.rightPos",
+      "kind": "def",
+      "statement": "{A B C : Type} → FourColumn.Control A B C → Option B",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.rights",
+      "kind": "def",
+      "statement": "{L R : Type} → List (L ⊕ R) → List R",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.Glue.sync",
+      "kind": "def",
+      "statement": "{A B C : Type} → FourColumn.Control A B C → List C → List C → Prop",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.weave",
+      "kind": "def",
+      "statement": "{A B C L R : Type} →\n  (L → FourColumn.Port A C) → (R → FourColumn.Port B C) → ℕ → FourColumn.Control A B C → List L → List R → List (L ⊕ R)",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Glue.onLeft",
+        "FourColumn.Glue.output",
+        "FourColumn.Port"
+      ]
+    },
+    {
+      "id": "FourColumn.Glue.weave_ready",
+      "kind": "theorem",
+      "statement": "∀ {A B C L R : Type} (li lo : L → FourColumn.Port A C) (ri ro : R → FourColumn.Port B C) (fuel : ℕ)\n  (s : FourColumn.Control A B C) (u : List L) (v : List R) (b : B),\n  u.length + v.length ≤ fuel →\n    FourColumn.Glue.ready li lo ri ro s u v b →\n      have w := FourColumn.Glue.weave lo ro fuel s u v;\n      FourColumn.Run (FourColumn.Glue.input li ri) (FourColumn.Glue.output lo ro) s w (FourColumn.Control.right b) ∧\n        FourColumn.Glue.lefts w = u ∧ FourColumn.Glue.rights w = v",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.right",
+        "FourColumn.Glue.finish_ready",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.onLeft",
+        "FourColumn.Glue.onLeft_no",
+        "FourColumn.Glue.onLeft_yes",
+        "FourColumn.Glue.output",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.ready_left",
+        "FourColumn.Glue.ready_right",
+        "FourColumn.Glue.rights",
+        "FourColumn.Glue.weave",
+        "FourColumn.Port",
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.Key",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert"
+      ]
+    },
+    {
+      "id": "FourColumn.Key.bot",
+      "kind": "other",
+      "statement": "FourColumn.Key",
+      "deps": [
+        "FourColumn.Key"
+      ]
+    },
+    {
+      "id": "FourColumn.Key.ctorElimType",
+      "kind": "def",
+      "statement": "{motive : FourColumn.Key → Sort u} → ℕ → Sort (max 1 u)",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert"
+      ]
+    },
+    {
+      "id": "FourColumn.Key.horiz",
+      "kind": "other",
+      "statement": "ℕ → ℕ → Bool → FourColumn.Key",
+      "deps": [
+        "FourColumn.Key"
+      ]
+    },
+    {
+      "id": "FourColumn.Key.top",
+      "kind": "other",
+      "statement": "FourColumn.Key",
+      "deps": [
+        "FourColumn.Key"
+      ]
+    },
+    {
+      "id": "FourColumn.Key.vert",
+      "kind": "other",
+      "statement": "ℕ → Fin 4 → Bool → FourColumn.Key",
+      "deps": [
+        "FourColumn.Key"
+      ]
+    },
+    {
+      "id": "FourColumn.Match",
+      "kind": "def",
+      "statement": "FourColumn.Pos → FourColumn.Pos → List FourColumn.Ev → Prop",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.Port",
+      "kind": "other",
+      "statement": "Type u_1 → Type u_2 → Type (max u_1 u_2)",
+      "deps": [
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.Port.collapse",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {C : Type u_2} → FourColumn.Port A C → Option A",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.Port.ctorElimType",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  {C : Type u_2} → {motive : FourColumn.Port A C → Sort u} → ℕ → Sort (max 1 (imax (u_1 + 1) u) (imax (u_2 + 1) u))",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.Port.inner",
+      "kind": "other",
+      "statement": "{A : Type u_1} → {C : Type u_2} → A → FourColumn.Port A C",
+      "deps": [
+        "FourColumn.Port"
+      ]
+    },
+    {
+      "id": "FourColumn.Port.label",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {C : Type u_2} → FourColumn.Port A C → List C",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.Port.seam",
+      "kind": "other",
+      "statement": "{A : Type u_1} → {C : Type u_2} → C → FourColumn.Port A C",
+      "deps": [
+        "FourColumn.Port"
+      ]
+    },
+    {
+      "id": "FourColumn.Pos",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.Row",
+      "kind": "def",
+      "statement": "List (Fin 4) → Type",
+      "deps": [
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.RowFits",
+      "kind": "def",
+      "statement": "List FourColumn.Tile → Prop",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev"
+      ]
+    },
+    {
+      "id": "FourColumn.RowRun",
+      "kind": "def",
+      "statement": "List FourColumn.Tile → Prop",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.top",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.li",
+        "FourColumn.lo"
+      ]
+    },
+    {
+      "id": "FourColumn.Run",
+      "kind": "def",
+      "statement": "{E : Type u_1} → {S : Type u_2} → (E → S) → (E → S) → S → List E → S → Prop",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.Tile",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "FourColumn.Tile.mk"
+      ]
+    },
+    {
+      "id": "FourColumn.Tile.col",
+      "kind": "def",
+      "statement": "FourColumn.Tile → Fin 4",
+      "deps": [
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.Tile.mk",
+      "kind": "other",
+      "statement": "Fin 4 → FourColumn.Dir → FourColumn.Dir → FourColumn.Tile",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.Tile.next",
+      "kind": "def",
+      "statement": "FourColumn.Tile → FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.Tile.prev",
+      "kind": "def",
+      "statement": "FourColumn.Tile → FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.Vec",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.Walks",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.act",
+      "kind": "def",
+      "statement": "FourColumn.Vec →ₗ[ℤ] FourColumn.Vec",
+      "deps": [
+        "FourColumn.Vec",
+        "FourColumn.advance",
+        "FourColumn.edges"
+      ]
+    },
+    {
+      "id": "FourColumn.adj_loc",
+      "kind": "theorem",
+      "statement": "∀ (u v : OMA.S_oeis_a216211.Site),\n  OMA.S_oeis_a216211.adjacent u v ↔ FourColumn.AdjPos (FourColumn.loc u) (FourColumn.loc v)",
+      "deps": [
+        "FourColumn.AdjPos",
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Pos",
+        "FourColumn.loc",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.adj_rev",
+      "kind": "theorem",
+      "statement": "∀ {p q : FourColumn.Pos}, FourColumn.AdjPos p q → FourColumn.AdjPos q p",
+      "deps": [
+        "FourColumn.AdjPos",
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Pos",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.advance",
+      "kind": "def",
+      "statement": "FourColumn.Vec → Fin 20 → ℤ",
+      "deps": [
+        "FourColumn.Vec",
+        "FourColumn.edges"
+      ]
+    },
+    {
+      "id": "FourColumn.all_relation",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), FourColumn.total (n + 12) = FourColumn.mix FourColumn.total n",
+      "deps": [
+        "FourColumn.Vec",
+        "FourColumn.act",
+        "FourColumn.advance",
+        "FourColumn.base_relation",
+        "FourColumn.mix",
+        "FourColumn.total",
+        "FourColumn.total_succ"
+      ]
+    },
+    {
+      "id": "FourColumn.all_split",
+      "kind": "theorem",
+      "statement": "∀ {P : FourColumn.Tile ⊕ FourColumn.Ev → Prop} {w : List (FourColumn.Tile ⊕ FourColumn.Ev)},\n  (∀ e ∈ w, P e) ↔ (∀ t ∈ FourColumn.Glue.lefts w, P (Sum.inl t)) ∧ ∀ t ∈ FourColumn.Glue.rights w, P (Sum.inr t)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.rights",
+        "FourColumn.Tile",
+        "FourColumn.mem_lefts",
+        "FourColumn.mem_rights"
+      ]
+    },
+    {
+      "id": "FourColumn.base_relation",
+      "kind": "theorem",
+      "statement": "FourColumn.total 12 = FourColumn.mix FourColumn.total 0",
+      "deps": [
+        "FourColumn.Vec",
+        "FourColumn.mix",
+        "FourColumn.sample",
+        "FourColumn.sample_total",
+        "FourColumn.total"
+      ]
+    },
+    {
+      "id": "FourColumn.boardFinite",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p q : List (Fin 4)), Finite (FourColumn.Board (n + 1) p q)",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.cutEquiv",
+        "FourColumn.instFiniteRow",
+        "FourColumn.oneEquiv",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.board_of_raw",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {w : List FourColumn.Ev},\n  FourColumn.Fits (n + 1) w →\n    FourColumn.Run FourColumn.enter FourColumn.leave FourColumn.startPair w (FourColumn.endPair n) →\n      FourColumn.Run (FourColumn.src (n + 1)) (FourColumn.dst (n + 1)) FourColumn.Key.top w FourColumn.Key.bot ∧\n        FourColumn.upper w = [0] ∧ FourColumn.lower (n + 1) w = [0]",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Pos",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.classify",
+        "FourColumn.classify_enter",
+        "FourColumn.classify_leave",
+        "FourColumn.column",
+        "FourColumn.distinctSites",
+        "FourColumn.dst",
+        "FourColumn.endPair",
+        "FourColumn.enter",
+        "FourColumn.leave",
+        "FourColumn.lower",
+        "FourColumn.lower_mark",
+        "FourColumn.marked",
+        "FourColumn.marked_run",
+        "FourColumn.push_run",
+        "FourColumn.src",
+        "FourColumn.startPair",
+        "FourColumn.upper",
+        "FourColumn.upper_mark"
+      ]
+    },
+    {
+      "id": "FourColumn.botKey",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Ev) (b : Bool) (d : FourColumn.Dir),\n  FourColumn.key (n + 1) e.1 e.2.col b d = FourColumn.Key.bot ↔ e.1 + 1 = n + 1 ∧ d = FourColumn.Dir.south",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.key"
+      ]
+    },
+    {
+      "id": "FourColumn.bound_bot",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List FourColumn.Ev), FourColumn.boundary FourColumn.Key.bot (n + 1) w = FourColumn.lower (n + 1) w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.south",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.botKey",
+        "FourColumn.boundary",
+        "FourColumn.dst",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.key",
+        "FourColumn.lower",
+        "FourColumn.sideLabels",
+        "FourColumn.src"
+      ]
+    },
+    {
+      "id": "FourColumn.bound_top",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List FourColumn.Ev), FourColumn.boundary FourColumn.Key.top (n + 1) w = FourColumn.upper w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.north",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.top",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.boundary",
+        "FourColumn.dst",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.key",
+        "FourColumn.sideLabels",
+        "FourColumn.src",
+        "FourColumn.topKey",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.boundary",
+      "kind": "def",
+      "statement": "FourColumn.Key → ℕ → List FourColumn.Ev → List (Fin 4)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.dst",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.src"
+      ]
+    },
+    {
+      "id": "FourColumn.boundary_length",
+      "kind": "theorem",
+      "statement": "∀ (k : FourColumn.Key) (h : ℕ) (w : List FourColumn.Ev),\n  (FourColumn.boundary k h w).length = FourColumn.calls (FourColumn.src h) k w + FourColumn.calls (FourColumn.dst h) k w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.boundary",
+        "FourColumn.calls",
+        "FourColumn.calls_cons",
+        "FourColumn.dst",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.src"
+      ]
+    },
+    {
+      "id": "FourColumn.bounds_split",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  FourColumn.Fits (n + 2) (List.map FourColumn.untag w) ↔\n    FourColumn.RowFits (FourColumn.Glue.lefts w) ∧ FourColumn.Fits (n + 1) (FourColumn.Glue.rights w)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.rights",
+        "FourColumn.RowFits",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.all_split",
+        "FourColumn.disjoint_split",
+        "FourColumn.distinctSites",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.calls",
+      "kind": "def",
+      "statement": "{E : Type} → (E → FourColumn.Key) → FourColumn.Key → List E → ℕ",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.calls_cons",
+      "kind": "theorem",
+      "statement": "∀ {E : Type} (f : E → FourColumn.Key) (k : FourColumn.Key) (e : E) (w : List E),\n  FourColumn.calls f k (e :: w) = (if f e = k then 1 else 0) + FourColumn.calls f k w",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.calls",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.calls_zero",
+      "kind": "theorem",
+      "statement": "∀ {E : Type} {f : E → FourColumn.Key} {k : FourColumn.Key} {w : List E}, FourColumn.calls f k w = 0 → ∀ e ∈ w, f e ≠ k",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.calls",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.center",
+      "kind": "def",
+      "statement": "FourColumn.Ev → FourColumn.Pos",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col"
+      ]
+    },
+    {
+      "id": "FourColumn.checkpoint",
+      "kind": "def",
+      "statement": "Fin 5 → FourColumn.Vec",
+      "deps": [
+        "FourColumn.Vec"
+      ]
+    },
+    {
+      "id": "FourColumn.choose",
+      "kind": "def",
+      "statement": "FourColumn.Pos → FourColumn.Pos → FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.choose_move",
+      "kind": "theorem",
+      "statement": "∀ (p : FourColumn.Pos) (d : FourColumn.Dir), FourColumn.choose p (FourColumn.move p d) = d",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Pos",
+        "FourColumn.choose",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.classify",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Pos × FourColumn.Pos → FourColumn.Key",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Pos",
+        "FourColumn.column"
+      ]
+    },
+    {
+      "id": "FourColumn.classify_enter",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Ev), e.1 < n + 1 → FourColumn.classify n (FourColumn.enter e) = FourColumn.src (n + 1) e",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.classify",
+        "FourColumn.column",
+        "FourColumn.enter",
+        "FourColumn.src"
+      ]
+    },
+    {
+      "id": "FourColumn.classify_leave",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Ev), e.1 < n + 1 → FourColumn.classify n (FourColumn.leave e) = FourColumn.dst (n + 1) e",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.classify",
+        "FourColumn.column",
+        "FourColumn.dst",
+        "FourColumn.leave"
+      ]
+    },
+    {
+      "id": "FourColumn.col_mem",
+      "kind": "theorem",
+      "statement": "∀ {h : ℕ} {w : List FourColumn.Ev} {k : FourColumn.Key} {e : FourColumn.Ev},\n  e ∈ w → FourColumn.src h e = k ∨ FourColumn.dst h e = k → e.2.col ∈ FourColumn.boundary k h w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.boundary",
+        "FourColumn.dst",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.src"
+      ]
+    },
+    {
+      "id": "FourColumn.collapseL",
+      "kind": "theorem",
+      "statement": "∀ (t : FourColumn.Tile) (b : Bool) (d : FourColumn.Dir),\n  (FourColumn.portL t b d).collapse = FourColumn.dropBot (FourColumn.key 1 0 t.col b d)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Key",
+        "FourColumn.Port.collapse",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.dropBot",
+        "FourColumn.key",
+        "FourColumn.portL"
+      ]
+    },
+    {
+      "id": "FourColumn.collapseR",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Ev) (b : Bool) (d : FourColumn.Dir),\n  (FourColumn.portR (n + 1) e b d).collapse = FourColumn.dropTop (FourColumn.key (n + 1) e.1 e.2.col b d)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.dropTop",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.key",
+        "FourColumn.portR"
+      ]
+    },
+    {
+      "id": "FourColumn.column",
+      "kind": "def",
+      "statement": "FourColumn.Pos → Fin 4",
+      "deps": [
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.count_none",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a216211.count 0 = 0",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.count_total",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a216211.count (n + 1) = FourColumn.total (n + 1) 0",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Walks",
+        "FourColumn.total",
+        "FourColumn.walksEquiv"
+      ]
+    },
+    {
+      "id": "FourColumn.cut",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  {p q : List (Fin 4)} →\n    FourColumn.Board (n + 2) p q → (t : FourColumn.Row p) × FourColumn.Board (n + 1) (FourColumn.rowLower ↑t) q",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Control",
+        "FourColumn.Control.left",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.output",
+        "FourColumn.Glue.proj_run",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.rights",
+        "FourColumn.Glue.weave",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.bounds_split",
+        "FourColumn.dst",
+        "FourColumn.histories_split",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.lower",
+        "FourColumn.proj_tag",
+        "FourColumn.ready_grid",
+        "FourColumn.ri",
+        "FourColumn.ro",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper",
+        "FourColumn.run_split",
+        "FourColumn.splitKey",
+        "FourColumn.src",
+        "FourColumn.tag",
+        "FourColumn.untag",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.cutEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) →\n  (p q : List (Fin 4)) →\n    FourColumn.Board (n + 2) p q ≃ (t : FourColumn.Row p) × FourColumn.Board (n + 1) (FourColumn.rowLower ↑t) q",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Control",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.output",
+        "FourColumn.Glue.proj_run",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.rights",
+        "FourColumn.Glue.weave",
+        "FourColumn.Glue.weave_ready",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.cut",
+        "FourColumn.dst",
+        "FourColumn.lengths",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.lower",
+        "FourColumn.paste",
+        "FourColumn.proj_tag",
+        "FourColumn.proj_untag",
+        "FourColumn.ready_grid",
+        "FourColumn.ri",
+        "FourColumn.ro",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper",
+        "FourColumn.run_split",
+        "FourColumn.splitKey",
+        "FourColumn.src",
+        "FourColumn.tag",
+        "FourColumn.untag",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.dirs",
+      "kind": "def",
+      "statement": "List FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.disjoint_split",
+      "kind": "theorem",
+      "statement": "∀ (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  FourColumn.distinctSites (List.map FourColumn.untag w) ↔\n    (List.map FourColumn.Tile.col (FourColumn.Glue.lefts w)).Nodup ∧ FourColumn.distinctSites (FourColumn.Glue.rights w)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.rights",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.all_split",
+        "FourColumn.distinctSites",
+        "FourColumn.distinct_cons",
+        "FourColumn.mem_lefts",
+        "FourColumn.mem_rights",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.distinctSites",
+      "kind": "def",
+      "statement": "List FourColumn.Ev → Prop",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col"
+      ]
+    },
+    {
+      "id": "FourColumn.distinct_cons",
+      "kind": "theorem",
+      "statement": "∀ (e : FourColumn.Ev) (w : List FourColumn.Ev),\n  FourColumn.distinctSites (e :: w) ↔ (∀ f ∈ w, e.1 ≠ f.1 ∨ e.2.col ≠ f.2.col) ∧ FourColumn.distinctSites w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.distinctSites"
+      ]
+    },
+    {
+      "id": "FourColumn.dropBot",
+      "kind": "def",
+      "statement": "FourColumn.Key → Option FourColumn.Key",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.dropBot_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective FourColumn.dropBot",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.ctorElimType",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.dropBot",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.dropTop",
+      "kind": "def",
+      "statement": "FourColumn.Key → Option FourColumn.Key",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.top",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.dropTop_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective FourColumn.dropTop",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.ctorElimType",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.dropTop",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.dst",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Ev → FourColumn.Key",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.key"
+      ]
+    },
+    {
+      "id": "FourColumn.edgeLength",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 20), (FourColumn.edges i).length = (FourColumn.rows i).length",
+      "deps": [
+        "FourColumn.Tile",
+        "FourColumn.edges",
+        "FourColumn.profile",
+        "FourColumn.rowLower",
+        "FourColumn.rowTable",
+        "FourColumn.rows"
+      ]
+    },
+    {
+      "id": "FourColumn.edges",
+      "kind": "def",
+      "statement": "Fin 20 → List (Fin 20)",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.endPair",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Pos × FourColumn.Pos",
+      "deps": [
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.enter",
+      "kind": "def",
+      "statement": "FourColumn.Ev → FourColumn.Pos × FourColumn.Pos",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.enumerate",
+      "kind": "def",
+      "statement": "ℕ → Option FourColumn.Key → List (Fin 4) → List (List FourColumn.Tile)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Key",
+        "FourColumn.Port.collapse",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.outWords",
+        "FourColumn.tiles"
+      ]
+    },
+    {
+      "id": "FourColumn.firstRow",
+      "kind": "def",
+      "statement": "FourColumn.Tile → FourColumn.Ev",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.flow",
+      "kind": "theorem",
+      "statement": "∀ {E : Type} {i o : E → FourColumn.Key} {s t : FourColumn.Key} {w : List E},\n  FourColumn.Run i o s w t →\n    ∀ (k : FourColumn.Key),\n      (FourColumn.calls i k w + if t = k then 1 else 0) = FourColumn.calls o k w + if s = k then 1 else 0",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Run",
+        "FourColumn.calls",
+        "FourColumn.calls_cons",
+        "FourColumn.instDecidableEqKey"
+      ]
+    },
+    {
+      "id": "FourColumn.generating",
+      "kind": "theorem",
+      "statement": "have x := PowerSeries.X;\nFourColumn.series *\n    ((1 - 8 * x + 15 * x ^ 2 - 5 * x ^ 3 - 9 * x ^ 4 + 2 * x ^ 5 + x ^ 6) *\n      (1 - 4 * x + 7 * x ^ 2 - 3 * x ^ 3 - 7 * x ^ 4 + 2 * x ^ 5 + x ^ 6)) =\n  x *\n    (1 - 8 * x + 34 * x ^ 2 - 66 * x ^ 3 + 21 * x ^ 4 + 85 * x ^ 5 - 64 * x ^ 6 - 45 * x ^ 7 + 26 * x ^ 8 + 11 * x ^ 9 -\n        3 * x ^ 10 -\n      x ^ 11)",
+      "deps": [
+        "FourColumn.initialColumn",
+        "FourColumn.initials",
+        "FourColumn.recurrence",
+        "FourColumn.sample",
+        "FourColumn.series"
+      ]
+    },
+    {
+      "id": "FourColumn.histL",
+      "kind": "theorem",
+      "statement": "∀ (w : List FourColumn.Tile), FourColumn.Glue.history FourColumn.li FourColumn.lo w = FourColumn.rowLower w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Glue.history",
+        "FourColumn.Key",
+        "FourColumn.Port.label",
+        "FourColumn.Tile",
+        "FourColumn.Tile.mk",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.rowLower",
+        "FourColumn.sideLabels"
+      ]
+    },
+    {
+      "id": "FourColumn.histR",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ) (w : List FourColumn.Ev), FourColumn.Glue.history (FourColumn.ri h) (FourColumn.ro h) w = FourColumn.upper w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.north",
+        "FourColumn.Ev",
+        "FourColumn.Glue.history",
+        "FourColumn.Key",
+        "FourColumn.Port.label",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.labelR",
+        "FourColumn.portR",
+        "FourColumn.ri",
+        "FourColumn.ro",
+        "FourColumn.sideLabels",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.histories_split",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  FourColumn.upper (List.map FourColumn.untag w) = FourColumn.rowUpper (FourColumn.Glue.lefts w) ∧\n    FourColumn.lower (n + 2) (List.map FourColumn.untag w) = FourColumn.lower (n + 1) (FourColumn.Glue.rights w)",
+      "deps": [
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Ev",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.rights",
+        "FourColumn.Tile",
+        "FourColumn.lower",
+        "FourColumn.rowUpper",
+        "FourColumn.sideLabels",
+        "FourColumn.untag",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.horizPair",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool → FourColumn.Pos × FourColumn.Pos",
+      "deps": [
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.initialColumn",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 13),\n  FourColumn.sample k 0 = ![1, 1, 4, 28, 178, 1008, 5493, 29879, 163357, 895519, 4911542, 26932856, 147666219] k",
+      "deps": [
+        "FourColumn.sample"
+      ]
+    },
+    {
+      "id": "FourColumn.initials",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 13), OMA.S_oeis_a216211.count ↑k = if ↑k = 0 then 0 else FourColumn.sample k 0",
+      "deps": [
+        "FourColumn.count_none",
+        "FourColumn.count_total",
+        "FourColumn.sample",
+        "FourColumn.sample_total",
+        "FourColumn.total"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqControl",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  {B : Type u_2} →\n    {C : Type u_3} → [DecidableEq A] → [DecidableEq B] → [DecidableEq C] → DecidableEq (FourColumn.Control A B C)",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.instDecidableEqControl.decEq"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqControl.decEq",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  {B : Type u_2} →\n    {C : Type u_3} →\n      [DecidableEq A] → [DecidableEq B] → [DecidableEq C] → (x x_1 : FourColumn.Control A B C) → Decidable (x = x_1)",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.ctorElimType",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqDir",
+      "kind": "def",
+      "statement": "DecidableEq FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.ofNat",
+        "FourColumn.Dir.ofNat_ctorIdx",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqKey",
+      "kind": "def",
+      "statement": "DecidableEq FourColumn.Key",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.instDecidableEqKey.decEq"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqKey.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : FourColumn.Key) → Decidable (x = x_1)",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.ctorElimType",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqPort",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {C : Type u_2} → [DecidableEq A] → [DecidableEq C] → DecidableEq (FourColumn.Port A C)",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.instDecidableEqPort.decEq"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqPort.decEq",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  {C : Type u_2} → [DecidableEq A] → [DecidableEq C] → (x x_1 : FourColumn.Port A C) → Decidable (x = x_1)",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqTile",
+      "kind": "def",
+      "statement": "DecidableEq FourColumn.Tile",
+      "deps": [
+        "FourColumn.Tile",
+        "FourColumn.instDecidableEqTile.decEq"
+      ]
+    },
+    {
+      "id": "FourColumn.instDecidableEqTile.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : FourColumn.Tile) → Decidable (x = x_1)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile",
+        "FourColumn.Tile.mk",
+        "FourColumn.instDecidableEqDir"
+      ]
+    },
+    {
+      "id": "FourColumn.instFiniteAtHeight",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (p : List (Fin 4)), Finite (FourColumn.AtHeight n p)",
+      "deps": [
+        "FourColumn.AtHeight",
+        "FourColumn.boardFinite"
+      ]
+    },
+    {
+      "id": "FourColumn.instFiniteRow",
+      "kind": "theorem",
+      "statement": "∀ (p : List (Fin 4)), Finite (FourColumn.Row p)",
+      "deps": [
+        "FourColumn.Row",
+        "FourColumn.Tile",
+        "FourColumn.rowEquiv",
+        "FourColumn.rowSet"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprControl",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {B : Type u_2} → {C : Type u_3} → [Repr A] → [Repr B] → [Repr C] → Repr (FourColumn.Control A B C)",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.instReprControl.repr"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprControl.repr",
+      "kind": "def",
+      "statement": "{A : Type u_1} →\n  {B : Type u_2} → {C : Type u_3} → [Repr A] → [Repr B] → [Repr C] → FourColumn.Control A B C → ℕ → Format",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprDir",
+      "kind": "def",
+      "statement": "Repr FourColumn.Dir",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.instReprDir.repr"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprDir.repr",
+      "kind": "def",
+      "statement": "FourColumn.Dir → ℕ → Format",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprKey",
+      "kind": "def",
+      "statement": "Repr FourColumn.Key",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.instReprKey.repr"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprKey.repr",
+      "kind": "def",
+      "statement": "FourColumn.Key → ℕ → Format",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprPort",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {C : Type u_2} → [Repr A] → [Repr C] → Repr (FourColumn.Port A C)",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.instReprPort.repr"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprPort.repr",
+      "kind": "def",
+      "statement": "{A : Type u_1} → {C : Type u_2} → [Repr A] → [Repr C] → FourColumn.Port A C → ℕ → Format",
+      "deps": [
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprTile",
+      "kind": "def",
+      "statement": "Repr FourColumn.Tile",
+      "deps": [
+        "FourColumn.Tile",
+        "FourColumn.instReprTile.repr"
+      ]
+    },
+    {
+      "id": "FourColumn.instReprTile.repr",
+      "kind": "def",
+      "statement": "FourColumn.Tile → ℕ → Format",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.instReprDir"
+      ]
+    },
+    {
+      "id": "FourColumn.ithLower",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 20) (k : Fin (FourColumn.edges i).length),\n  FourColumn.rowLower ↑((FourColumn.ithRow i) k) = FourColumn.profile ((FourColumn.edges i).get k)",
+      "deps": [
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.edgeLength",
+        "FourColumn.edges",
+        "FourColumn.ithRow",
+        "FourColumn.profile",
+        "FourColumn.rowLower",
+        "FourColumn.rowTable",
+        "FourColumn.rowUpper",
+        "FourColumn.rows"
+      ]
+    },
+    {
+      "id": "FourColumn.ithRow",
+      "kind": "def",
+      "statement": "(i : Fin 20) → Fin (FourColumn.edges i).length ≃ FourColumn.Row (FourColumn.profile i)",
+      "deps": [
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.edgeLength",
+        "FourColumn.edges",
+        "FourColumn.instDecidableEqTile",
+        "FourColumn.profile",
+        "FourColumn.rowLower",
+        "FourColumn.rowTable",
+        "FourColumn.rowUpper",
+        "FourColumn.rows",
+        "FourColumn.rows_mem"
+      ]
+    },
+    {
+      "id": "FourColumn.key",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Fin 4 → Bool → FourColumn.Dir → FourColumn.Key",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert"
+      ]
+    },
+    {
+      "id": "FourColumn.labelR",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ) (e : FourColumn.Ev) (b : Bool) (d : FourColumn.Dir),\n  (FourColumn.portR h e b d).label = if e.1 = 0 ∧ d = FourColumn.Dir.north then [e.2.col] else []",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.north",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.label",
+        "FourColumn.Port.seam",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.key",
+        "FourColumn.portR"
+      ]
+    },
+    {
+      "id": "FourColumn.leave",
+      "kind": "def",
+      "statement": "FourColumn.Ev → FourColumn.Pos × FourColumn.Pos",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.center",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.lengths",
+      "kind": "theorem",
+      "statement": "∀ (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  (FourColumn.Glue.lefts w).length + (FourColumn.Glue.rights w).length = w.length",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.rights",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.li",
+      "kind": "def",
+      "statement": "FourColumn.Tile → FourColumn.Port FourColumn.Key (Fin 4)",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Tile",
+        "FourColumn.Tile.prev",
+        "FourColumn.portL"
+      ]
+    },
+    {
+      "id": "FourColumn.lift_site",
+      "kind": "theorem",
+      "statement": "∀ (e : FourColumn.Ev), FourColumn.loc (FourColumn.site e) = FourColumn.center e",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.center",
+        "FourColumn.loc",
+        "FourColumn.site"
+      ]
+    },
+    {
+      "id": "FourColumn.lo",
+      "kind": "def",
+      "statement": "FourColumn.Tile → FourColumn.Port FourColumn.Key (Fin 4)",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.portL"
+      ]
+    },
+    {
+      "id": "FourColumn.loc",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a216211.Site → FourColumn.Pos",
+      "deps": [
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.loc_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective FourColumn.loc",
+      "deps": [
+        "FourColumn.Pos",
+        "FourColumn.loc"
+      ]
+    },
+    {
+      "id": "FourColumn.lower",
+      "kind": "def",
+      "statement": "ℕ → List FourColumn.Ev → List (Fin 4)",
+      "deps": [
+        "FourColumn.Dir.south",
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.sideLabels"
+      ]
+    },
+    {
+      "id": "FourColumn.lower_mark",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List FourColumn.Ev),\n  (∀ e ∈ w, e.1 < n + 1) → FourColumn.lower (n + 1) w = FourColumn.marked (fun p => ↑n < p.1) w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.column",
+        "FourColumn.enter",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.leave",
+        "FourColumn.lower",
+        "FourColumn.marked",
+        "FourColumn.sideLabels"
+      ]
+    },
+    {
+      "id": "FourColumn.marked",
+      "kind": "def",
+      "statement": "(out : FourColumn.Pos → Prop) → [DecidablePred out] → List FourColumn.Ev → List (Fin 4)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.center",
+        "FourColumn.column",
+        "FourColumn.enter",
+        "FourColumn.leave"
+      ]
+    },
+    {
+      "id": "FourColumn.marked_run",
+      "kind": "theorem",
+      "statement": "∀ (out : FourColumn.Pos → Prop) [inst : DecidablePred out] (e : FourColumn.Ev) (w : List FourColumn.Ev)\n  (s t : FourColumn.Pos × FourColumn.Pos),\n  FourColumn.Run FourColumn.enter FourColumn.leave s (e :: w) t →\n    (∀ f ∈ e :: w, ¬out (FourColumn.center f)) →\n      FourColumn.marked out (e :: w) =\n        (if out s.1 then [FourColumn.column s.2] else []) ++ if out t.2 then [FourColumn.column t.1] else []",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.column",
+        "FourColumn.enter",
+        "FourColumn.leave",
+        "FourColumn.marked",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.match_chain",
+      "kind": "theorem",
+      "statement": "∀ (p q : FourColumn.Pos) (w : List FourColumn.Ev),\n  FourColumn.Match p q w → List.IsChain OMA.S_oeis_a216211.adjacent (List.map FourColumn.site w)",
+      "deps": [
+        "FourColumn.AdjPos",
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Match",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.adj_loc",
+        "FourColumn.center",
+        "FourColumn.loc",
+        "FourColumn.move",
+        "FourColumn.site"
+      ]
+    },
+    {
+      "id": "FourColumn.mem_enum",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (s : Option FourColumn.Key) (used : List (Fin 4)) (w : List FourColumn.Tile),\n  w ∈ FourColumn.enumerate k s used ↔\n    w.length ≤ k ∧\n      FourColumn.RowFits w ∧\n        (∀ t ∈ w, t.col ∉ used) ∧\n          FourColumn.Run (FourColumn.Port.collapse ∘ FourColumn.li) (FourColumn.Port.collapse ∘ FourColumn.lo) s w none",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.RowFits",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.enumerate",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.mem_tiles",
+        "FourColumn.outWords",
+        "FourColumn.tiles"
+      ]
+    },
+    {
+      "id": "FourColumn.mem_lefts",
+      "kind": "theorem",
+      "statement": "∀ {L R : Type} (e : L) (w : List (L ⊕ R)), e ∈ FourColumn.Glue.lefts w ↔ Sum.inl e ∈ w",
+      "deps": [
+        "FourColumn.Glue.lefts"
+      ]
+    },
+    {
+      "id": "FourColumn.mem_rights",
+      "kind": "theorem",
+      "statement": "∀ {L R : Type} (e : R) (w : List (L ⊕ R)), e ∈ FourColumn.Glue.rights w ↔ Sum.inr e ∈ w",
+      "deps": [
+        "FourColumn.Glue.rights"
+      ]
+    },
+    {
+      "id": "FourColumn.mem_rowSet",
+      "kind": "theorem",
+      "statement": "∀ (p : List (Fin 4)) (w : List FourColumn.Tile),\n  w ∈ FourColumn.rowSet p ↔ FourColumn.RowFits w ∧ FourColumn.RowRun w ∧ FourColumn.rowUpper w = p",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Key",
+        "FourColumn.Key.top",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.enumerate",
+        "FourColumn.instDecidableEqTile",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.mem_enum",
+        "FourColumn.rowSet",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.mem_tiles",
+      "kind": "theorem",
+      "statement": "∀ (t : FourColumn.Tile), t ∈ FourColumn.tiles",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Tile",
+        "FourColumn.Tile.mk",
+        "FourColumn.dirs",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.tiles"
+      ]
+    },
+    {
+      "id": "FourColumn.mix",
+      "kind": "def",
+      "statement": "(ℕ → FourColumn.Vec) → ℕ → FourColumn.Vec",
+      "deps": [
+        "FourColumn.Vec"
+      ]
+    },
+    {
+      "id": "FourColumn.move",
+      "kind": "def",
+      "statement": "FourColumn.Pos → FourColumn.Dir → FourColumn.Pos",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.move_choose",
+      "kind": "theorem",
+      "statement": "∀ {p q : FourColumn.Pos}, FourColumn.AdjPos p q → FourColumn.move p (FourColumn.choose p q) = q",
+      "deps": [
+        "FourColumn.AdjPos",
+        "FourColumn.Dir",
+        "FourColumn.Pos",
+        "FourColumn.choose",
+        "FourColumn.choose_move",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.nextEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) →\n  (i : Fin 20) →\n    FourColumn.AtHeight (n + 1) (FourColumn.profile i) ≃\n      (k : Fin (FourColumn.edges i).length) × FourColumn.AtHeight n (FourColumn.profile ((FourColumn.edges i).get k))",
+      "deps": [
+        "FourColumn.AtHeight",
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.edges",
+        "FourColumn.ithLower",
+        "FourColumn.ithRow",
+        "FourColumn.peel",
+        "FourColumn.profile",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.noOuter",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {w : List FourColumn.Ev},\n  FourColumn.Run (FourColumn.src (n + 1)) (FourColumn.dst (n + 1)) FourColumn.Key.top w FourColumn.Key.bot →\n    FourColumn.upper w = [0] →\n      FourColumn.lower (n + 1) w = [0] →\n        ∀ e ∈ w,\n          FourColumn.dst (n + 1) e ≠ FourColumn.Key.top ∧\n            FourColumn.src (n + 1) e ≠ FourColumn.Key.bot ∧\n              (FourColumn.src (n + 1) e = FourColumn.Key.top → e.2.col = 0) ∧\n                (FourColumn.dst (n + 1) e = FourColumn.Key.bot → e.2.col = 0)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.bound_bot",
+        "FourColumn.bound_top",
+        "FourColumn.boundary",
+        "FourColumn.boundary_length",
+        "FourColumn.calls",
+        "FourColumn.calls_zero",
+        "FourColumn.col_mem",
+        "FourColumn.dst",
+        "FourColumn.flow",
+        "FourColumn.instDecidableEqKey",
+        "FourColumn.lower",
+        "FourColumn.src",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.ofWalk",
+      "kind": "def",
+      "statement": "(n : ℕ) → FourColumn.Walks n → FourColumn.Board (n + 1) [0] [0]",
+      "deps": [
+        "FourColumn.AdjPos",
+        "FourColumn.Board",
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Match",
+        "FourColumn.Pos",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.Walks",
+        "FourColumn.board_of_raw",
+        "FourColumn.center",
+        "FourColumn.distinctSites",
+        "FourColumn.dst",
+        "FourColumn.endPair",
+        "FourColumn.enter",
+        "FourColumn.leave",
+        "FourColumn.loc",
+        "FourColumn.lower",
+        "FourColumn.padded_walk",
+        "FourColumn.paint",
+        "FourColumn.paint_centers",
+        "FourColumn.paint_sites",
+        "FourColumn.paint_valid",
+        "FourColumn.raw_match",
+        "FourColumn.site",
+        "FourColumn.sites_distinct",
+        "FourColumn.src",
+        "FourColumn.startPair",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.oneBack",
+      "kind": "theorem",
+      "statement": "∀ {w : List FourColumn.Ev}, FourColumn.Fits 1 w → List.map FourColumn.firstRow (List.map Prod.snd w) = w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.distinctSites",
+        "FourColumn.firstRow"
+      ]
+    },
+    {
+      "id": "FourColumn.oneEquiv",
+      "kind": "def",
+      "statement": "(p q : List (Fin 4)) → FourColumn.Board 1 p q ≃ { t // FourColumn.rowLower ↑t = q }",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.dropBot",
+        "FourColumn.dst",
+        "FourColumn.firstRow",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.lower",
+        "FourColumn.oneBack",
+        "FourColumn.oneFits",
+        "FourColumn.oneHist",
+        "FourColumn.oneRun",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper",
+        "FourColumn.src",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.oneFits",
+      "kind": "theorem",
+      "statement": "∀ (u : List FourColumn.Tile), FourColumn.Fits 1 (List.map FourColumn.firstRow u) ↔ FourColumn.RowFits u",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.RowFits",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.distinctSites",
+        "FourColumn.firstRow"
+      ]
+    },
+    {
+      "id": "FourColumn.oneHist",
+      "kind": "theorem",
+      "statement": "∀ (u : List FourColumn.Tile),\n  FourColumn.upper (List.map FourColumn.firstRow u) = FourColumn.rowUpper u ∧\n    FourColumn.lower 1 (List.map FourColumn.firstRow u) = FourColumn.rowLower u",
+      "deps": [
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.firstRow",
+        "FourColumn.lower",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper",
+        "FourColumn.sideLabels",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.oneRun",
+      "kind": "theorem",
+      "statement": "∀ (u : List FourColumn.Tile) (s t : FourColumn.Key),\n  FourColumn.Run (FourColumn.src 1) (FourColumn.dst 1) s (List.map FourColumn.firstRow u) t ↔\n    FourColumn.Run (FourColumn.Port.collapse ∘ FourColumn.li) (FourColumn.Port.collapse ∘ FourColumn.lo)\n      (FourColumn.dropBot s) u (FourColumn.dropBot t)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.collapseL",
+        "FourColumn.dropBot",
+        "FourColumn.dropBot_inj",
+        "FourColumn.dst",
+        "FourColumn.firstRow",
+        "FourColumn.key",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.src"
+      ]
+    },
+    {
+      "id": "FourColumn.outWords",
+      "kind": "def",
+      "statement": "Option FourColumn.Key → List (List FourColumn.Tile)",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.padded_walk",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {w : List OMA.S_oeis_a216211.Site},\n  OMA.S_oeis_a216211.isWalk (n + 1) 4 (0, 0) (n, 0) w →\n    List.IsChain FourColumn.AdjPos\n        (FourColumn.startPair.1 :: (List.map FourColumn.loc w ++ [(FourColumn.endPair n).2])) ∧\n      (FourColumn.startPair.1 :: (List.map FourColumn.loc w ++ [(FourColumn.endPair n).2])).Nodup",
+      "deps": [
+        "FourColumn.AdjPos",
+        "FourColumn.Dir",
+        "FourColumn.Dir.south",
+        "FourColumn.Pos",
+        "FourColumn.adj_loc",
+        "FourColumn.endPair",
+        "FourColumn.loc",
+        "FourColumn.loc_inj",
+        "FourColumn.move",
+        "FourColumn.startPair"
+      ]
+    },
+    {
+      "id": "FourColumn.paint",
+      "kind": "def",
+      "statement": "FourColumn.Pos → FourColumn.Pos → List OMA.S_oeis_a216211.Site → List FourColumn.Ev",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.loc",
+        "FourColumn.shape"
+      ]
+    },
+    {
+      "id": "FourColumn.paint_back",
+      "kind": "theorem",
+      "statement": "∀ (p q : FourColumn.Pos) (w : List FourColumn.Ev),\n  FourColumn.Match p q w → FourColumn.paint p q (List.map FourColumn.site w) = w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Match",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.mk",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.choose",
+        "FourColumn.choose_move",
+        "FourColumn.loc",
+        "FourColumn.move",
+        "FourColumn.paint",
+        "FourColumn.shape",
+        "FourColumn.site"
+      ]
+    },
+    {
+      "id": "FourColumn.paint_centers",
+      "kind": "theorem",
+      "statement": "∀ (p q : FourColumn.Pos) (w : List OMA.S_oeis_a216211.Site),\n  (∀ a ∈ w, a.2 < 4) → List.map FourColumn.center (FourColumn.paint p q w) = List.map FourColumn.loc w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.center",
+        "FourColumn.loc",
+        "FourColumn.paint",
+        "FourColumn.paint_sites",
+        "FourColumn.site"
+      ]
+    },
+    {
+      "id": "FourColumn.paint_sites",
+      "kind": "theorem",
+      "statement": "∀ (p q : FourColumn.Pos) (w : List OMA.S_oeis_a216211.Site),\n  (∀ a ∈ w, a.2 < 4) → List.map FourColumn.site (FourColumn.paint p q w) = w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.loc",
+        "FourColumn.paint",
+        "FourColumn.shape",
+        "FourColumn.site",
+        "FourColumn.site_shape"
+      ]
+    },
+    {
+      "id": "FourColumn.paint_valid",
+      "kind": "theorem",
+      "statement": "∀ (p q : FourColumn.Pos) (w : List OMA.S_oeis_a216211.Site),\n  (∀ a ∈ w, a.2 < 4) →\n    List.IsChain FourColumn.AdjPos (p :: (List.map FourColumn.loc w ++ [q])) →\n      (p :: (List.map FourColumn.loc w ++ [q])).Nodup →\n        FourColumn.Match p q (FourColumn.paint p q w) ∧ ∀ e ∈ FourColumn.paint p q w, e.2.prev ≠ e.2.next",
+      "deps": [
+        "FourColumn.AdjPos",
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Match",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.adj_rev",
+        "FourColumn.center",
+        "FourColumn.choose",
+        "FourColumn.lift_site",
+        "FourColumn.loc",
+        "FourColumn.move",
+        "FourColumn.move_choose",
+        "FourColumn.paint",
+        "FourColumn.paint_centers",
+        "FourColumn.shape",
+        "FourColumn.site",
+        "FourColumn.site_shape"
+      ]
+    },
+    {
+      "id": "FourColumn.paste",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  {p q : List (Fin 4)} →\n    (t : FourColumn.Row p) × FourColumn.Board (n + 1) (FourColumn.rowLower ↑t) q → FourColumn.Board (n + 2) p q",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Control",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Glue.output",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.rights",
+        "FourColumn.Glue.weave",
+        "FourColumn.Glue.weave_ready",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.bounds_split",
+        "FourColumn.dst",
+        "FourColumn.histories_split",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.lower",
+        "FourColumn.ready_grid",
+        "FourColumn.ri",
+        "FourColumn.ro",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper",
+        "FourColumn.run_split",
+        "FourColumn.splitKey",
+        "FourColumn.src",
+        "FourColumn.untag",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.peel",
+      "kind": "def",
+      "statement": "(n : ℕ) →\n  (p : List (Fin 4)) →\n    FourColumn.AtHeight (n + 1) p ≃ (t : FourColumn.Row p) × FourColumn.AtHeight n (FourColumn.rowLower ↑t)",
+      "deps": [
+        "FourColumn.AtHeight",
+        "FourColumn.Board",
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.cutEquiv",
+        "FourColumn.oneEquiv",
+        "FourColumn.rowLower",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.portL",
+      "kind": "def",
+      "statement": "FourColumn.Tile → Bool → FourColumn.Dir → FourColumn.Port FourColumn.Key (Fin 4)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.south",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.key"
+      ]
+    },
+    {
+      "id": "FourColumn.portR",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Ev → Bool → FourColumn.Dir → FourColumn.Port FourColumn.Key (Fin 4)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.north",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.key"
+      ]
+    },
+    {
+      "id": "FourColumn.profile",
+      "kind": "def",
+      "statement": "Fin 20 → List (Fin 4)",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.proj_tag",
+      "kind": "theorem",
+      "statement": "∀ (w : List FourColumn.Ev), List.map FourColumn.untag (List.map FourColumn.tag w) = w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.tag",
+        "FourColumn.untag",
+        "FourColumn.untag_tag"
+      ]
+    },
+    {
+      "id": "FourColumn.proj_untag",
+      "kind": "theorem",
+      "statement": "∀ (w : List (FourColumn.Tile ⊕ FourColumn.Ev)), List.map FourColumn.tag (List.map FourColumn.untag w) = w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.tag",
+        "FourColumn.tag_untag",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.push_run",
+      "kind": "theorem",
+      "statement": "∀ {E S T : Type} {i o : E → S} {j p : E → T} (f : S → T) {s t : S} {w : List E},\n  FourColumn.Run i o s w t → (∀ e ∈ w, f (i e) = j e) → (∀ e ∈ w, f (o e) = p e) → FourColumn.Run j p (f s) w (f t)",
+      "deps": [
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.raw_match",
+      "kind": "theorem",
+      "statement": "∀ (p c l q : FourColumn.Pos) (w : List FourColumn.Ev),\n  FourColumn.Run FourColumn.enter FourColumn.leave (p, c) w (l, q) ↔\n    c = (List.map FourColumn.center w).headD q ∧ l = (List.map FourColumn.center w).getLastD p ∧ FourColumn.Match p q w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Match",
+        "FourColumn.Pos",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.enter",
+        "FourColumn.leave",
+        "FourColumn.move"
+      ]
+    },
+    {
+      "id": "FourColumn.raw_of_board",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : FourColumn.Board (n + 1) [0] [0]),\n  FourColumn.Run FourColumn.enter FourColumn.leave FourColumn.startPair (↑x) (FourColumn.endPair n)",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Pos",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.dst",
+        "FourColumn.endPair",
+        "FourColumn.enter",
+        "FourColumn.leave",
+        "FourColumn.lower",
+        "FourColumn.noOuter",
+        "FourColumn.push_run",
+        "FourColumn.realize",
+        "FourColumn.realize_dst",
+        "FourColumn.realize_src",
+        "FourColumn.src",
+        "FourColumn.startPair",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.ready_grid",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u : List FourColumn.Tile) (v : List FourColumn.Ev),\n  FourColumn.Glue.ready FourColumn.li FourColumn.lo (FourColumn.ri (n + 1)) (FourColumn.ro (n + 1))\n      (FourColumn.Control.left FourColumn.Key.top) u v FourColumn.Key.bot ↔\n    FourColumn.RowRun u ∧\n      FourColumn.Run (FourColumn.src (n + 1)) (FourColumn.dst (n + 1)) FourColumn.Key.top v FourColumn.Key.bot ∧\n        FourColumn.rowLower u = FourColumn.upper v",
+      "deps": [
+        "FourColumn.Control.left",
+        "FourColumn.Ev",
+        "FourColumn.Glue.history",
+        "FourColumn.Glue.ready",
+        "FourColumn.Glue.sync",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.RowRun",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.dropTop",
+        "FourColumn.dst",
+        "FourColumn.histL",
+        "FourColumn.histR",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.ri",
+        "FourColumn.ro",
+        "FourColumn.rowLower",
+        "FourColumn.run_lo",
+        "FourColumn.src",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.realize",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Key → FourColumn.Pos × FourColumn.Pos",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Pos",
+        "FourColumn.endPair",
+        "FourColumn.horizPair",
+        "FourColumn.startPair",
+        "FourColumn.vertPair"
+      ]
+    },
+    {
+      "id": "FourColumn.realize_dst",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Ev),\n  FourColumn.dst (n + 1) e ≠ FourColumn.Key.top →\n    (FourColumn.dst (n + 1) e = FourColumn.Key.bot → e.2.col = 0) →\n      FourColumn.realize n (FourColumn.dst (n + 1) e) = FourColumn.leave e",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.Tile.next",
+        "FourColumn.center",
+        "FourColumn.dst",
+        "FourColumn.endPair",
+        "FourColumn.horizPair",
+        "FourColumn.leave",
+        "FourColumn.move",
+        "FourColumn.realize",
+        "FourColumn.startPair",
+        "FourColumn.vertPair"
+      ]
+    },
+    {
+      "id": "FourColumn.realize_src",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Ev),\n  FourColumn.src (n + 1) e ≠ FourColumn.Key.bot →\n    (FourColumn.src (n + 1) e = FourColumn.Key.top → e.2.col = 0) →\n      FourColumn.realize n (FourColumn.src (n + 1) e) = FourColumn.enter e",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.endPair",
+        "FourColumn.enter",
+        "FourColumn.horizPair",
+        "FourColumn.move",
+        "FourColumn.realize",
+        "FourColumn.src",
+        "FourColumn.startPair",
+        "FourColumn.vertPair"
+      ]
+    },
+    {
+      "id": "FourColumn.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a216211.count (n + 13) =\n    12 * OMA.S_oeis_a216211.count (n + 12) - 54 * OMA.S_oeis_a216211.count (n + 11) +\n                        124 * OMA.S_oeis_a216211.count (n + 10) -\n                      133 * OMA.S_oeis_a216211.count (n + 9) -\n                    16 * OMA.S_oeis_a216211.count (n + 8) +\n                  175 * OMA.S_oeis_a216211.count (n + 7) -\n                94 * OMA.S_oeis_a216211.count (n + 6) -\n              69 * OMA.S_oeis_a216211.count (n + 5) +\n            40 * OMA.S_oeis_a216211.count (n + 4) +\n          12 * OMA.S_oeis_a216211.count (n + 3) -\n        4 * OMA.S_oeis_a216211.count (n + 2) -\n      OMA.S_oeis_a216211.count (n + 1)",
+      "deps": [
+        "FourColumn.Vec",
+        "FourColumn.all_relation",
+        "FourColumn.count_total",
+        "FourColumn.mix",
+        "FourColumn.total"
+      ]
+    },
+    {
+      "id": "FourColumn.ri",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Ev → FourColumn.Port FourColumn.Key (Fin 4)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Tile",
+        "FourColumn.Tile.prev",
+        "FourColumn.portR"
+      ]
+    },
+    {
+      "id": "FourColumn.ro",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Ev → FourColumn.Port FourColumn.Key (Fin 4)",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Tile",
+        "FourColumn.Tile.next",
+        "FourColumn.portR"
+      ]
+    },
+    {
+      "id": "FourColumn.rowEquiv",
+      "kind": "def",
+      "statement": "(p : List (Fin 4)) → FourColumn.Row p ≃ ↥(FourColumn.rowSet p)",
+      "deps": [
+        "FourColumn.Row",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.mem_rowSet",
+        "FourColumn.rowSet",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.rowLower",
+      "kind": "def",
+      "statement": "List FourColumn.Tile → List (Fin 4)",
+      "deps": [
+        "FourColumn.Dir.south",
+        "FourColumn.Tile",
+        "FourColumn.sideLabels"
+      ]
+    },
+    {
+      "id": "FourColumn.rowSet",
+      "kind": "def",
+      "statement": "List (Fin 4) → Finset (List FourColumn.Tile)",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.top",
+        "FourColumn.Tile",
+        "FourColumn.enumerate",
+        "FourColumn.instDecidableEqTile",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.rowTable",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 20),\n  (FourColumn.rows i).Nodup ∧\n    List.map FourColumn.rowLower (FourColumn.rows i) = List.map FourColumn.profile (FourColumn.edges i)",
+      "deps": [
+        "FourColumn.Tile",
+        "FourColumn.edges",
+        "FourColumn.instDecidableEqTile",
+        "FourColumn.profile",
+        "FourColumn.rowLower",
+        "FourColumn.rows"
+      ]
+    },
+    {
+      "id": "FourColumn.rowUpper",
+      "kind": "def",
+      "statement": "List FourColumn.Tile → List (Fin 4)",
+      "deps": [
+        "FourColumn.Dir.north",
+        "FourColumn.Tile",
+        "FourColumn.sideLabels"
+      ]
+    },
+    {
+      "id": "FourColumn.rows",
+      "kind": "def",
+      "statement": "Fin 20 → List (List FourColumn.Tile)",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.top",
+        "FourColumn.Tile",
+        "FourColumn.enumerate",
+        "FourColumn.profile",
+        "FourColumn.rowUpper"
+      ]
+    },
+    {
+      "id": "FourColumn.rows_mem",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 20) (w : List FourColumn.Tile),\n  w ∈ FourColumn.rows i ↔ FourColumn.RowFits w ∧ FourColumn.RowRun w ∧ FourColumn.rowUpper w = FourColumn.profile i",
+      "deps": [
+        "FourColumn.Key",
+        "FourColumn.Key.top",
+        "FourColumn.RowFits",
+        "FourColumn.RowRun",
+        "FourColumn.Tile",
+        "FourColumn.enumerate",
+        "FourColumn.instDecidableEqTile",
+        "FourColumn.mem_rowSet",
+        "FourColumn.profile",
+        "FourColumn.rowSet",
+        "FourColumn.rowUpper",
+        "FourColumn.rows"
+      ]
+    },
+    {
+      "id": "FourColumn.run_lo",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List FourColumn.Ev) (s t : FourColumn.Key),\n  FourColumn.Run (FourColumn.Port.collapse ∘ FourColumn.ri (n + 1)) (FourColumn.Port.collapse ∘ FourColumn.ro (n + 1))\n      (FourColumn.dropTop s) w (FourColumn.dropTop t) ↔\n    FourColumn.Run (FourColumn.src (n + 1)) (FourColumn.dst (n + 1)) s w t",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Port",
+        "FourColumn.Port.collapse",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.collapseR",
+        "FourColumn.dropTop",
+        "FourColumn.dropTop_inj",
+        "FourColumn.dst",
+        "FourColumn.key",
+        "FourColumn.ri",
+        "FourColumn.ro",
+        "FourColumn.src"
+      ]
+    },
+    {
+      "id": "FourColumn.run_map",
+      "kind": "theorem",
+      "statement": "∀ {E F S T : Type} (i o : E → S) (j p : F → T) (f : E → F) (g : S → T),\n  Function.Injective g →\n    (∀ (e : E), j (f e) = g (i e)) →\n      (∀ (e : E), p (f e) = g (o e)) →\n        ∀ (w : List E) (s t : S), FourColumn.Run j p (g s) (List.map f w) (g t) ↔ FourColumn.Run i o s w t",
+      "deps": [
+        "FourColumn.Run"
+      ]
+    },
+    {
+      "id": "FourColumn.run_split",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (w : List (FourColumn.Tile ⊕ FourColumn.Ev)) (s t : FourColumn.Key),\n  FourColumn.Run (FourColumn.Glue.input FourColumn.li (FourColumn.ri (n + 1)))\n      (FourColumn.Glue.output FourColumn.lo (FourColumn.ro (n + 1))) (FourColumn.splitKey s) w (FourColumn.splitKey t) ↔\n    FourColumn.Run (FourColumn.src (n + 2)) (FourColumn.dst (n + 2)) s (List.map FourColumn.untag w) t",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Ev",
+        "FourColumn.Glue.input",
+        "FourColumn.Glue.output",
+        "FourColumn.Key",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.dst",
+        "FourColumn.li",
+        "FourColumn.lo",
+        "FourColumn.ri",
+        "FourColumn.ro",
+        "FourColumn.splitKey",
+        "FourColumn.splitKey_inj",
+        "FourColumn.split_dst",
+        "FourColumn.split_src",
+        "FourColumn.src",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.sample",
+      "kind": "def",
+      "statement": "Fin 13 → FourColumn.Vec",
+      "deps": [
+        "FourColumn.Vec",
+        "FourColumn.advance",
+        "FourColumn.checkpoint"
+      ]
+    },
+    {
+      "id": "FourColumn.sample_step",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 12) (i : Fin 20), FourColumn.advance (FourColumn.sample k.castSucc) i = FourColumn.sample k.succ i",
+      "deps": [
+        "FourColumn.advance",
+        "FourColumn.sample"
+      ]
+    },
+    {
+      "id": "FourColumn.sample_total",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 13), FourColumn.total ↑k = FourColumn.sample k",
+      "deps": [
+        "FourColumn.advance",
+        "FourColumn.sample",
+        "FourColumn.sample_step",
+        "FourColumn.total",
+        "FourColumn.total_succ",
+        "FourColumn.total_zero"
+      ]
+    },
+    {
+      "id": "FourColumn.series",
+      "kind": "def",
+      "statement": "PowerSeries ℤ",
+      "deps": []
+    },
+    {
+      "id": "FourColumn.shape",
+      "kind": "def",
+      "statement": "OMA.S_oeis_a216211.Site → FourColumn.Pos → FourColumn.Pos → FourColumn.Ev",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.mk",
+        "FourColumn.choose",
+        "FourColumn.loc"
+      ]
+    },
+    {
+      "id": "FourColumn.sideLabels",
+      "kind": "def",
+      "statement": "FourColumn.Dir → FourColumn.Tile → List (Fin 4)",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.instDecidableEqDir"
+      ]
+    },
+    {
+      "id": "FourColumn.site",
+      "kind": "def",
+      "statement": "FourColumn.Ev → OMA.S_oeis_a216211.Site",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col"
+      ]
+    },
+    {
+      "id": "FourColumn.site_shape",
+      "kind": "theorem",
+      "statement": "∀ (a : OMA.S_oeis_a216211.Site) (p q : FourColumn.Pos), a.2 < 4 → FourColumn.site (FourColumn.shape a p q) = a",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.choose",
+        "FourColumn.loc",
+        "FourColumn.shape",
+        "FourColumn.site"
+      ]
+    },
+    {
+      "id": "FourColumn.sites_distinct",
+      "kind": "theorem",
+      "statement": "∀ (w : List FourColumn.Ev), FourColumn.distinctSites w ↔ (List.map FourColumn.site w).Nodup",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.distinctSites",
+        "FourColumn.site"
+      ]
+    },
+    {
+      "id": "FourColumn.splitKey",
+      "kind": "def",
+      "statement": "FourColumn.Key → FourColumn.Control FourColumn.Key FourColumn.Key (Fin 4)",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert"
+      ]
+    },
+    {
+      "id": "FourColumn.splitKey_inj",
+      "kind": "theorem",
+      "statement": "Function.Injective FourColumn.splitKey",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.splitKey",
+        "FourColumn.unsplitKey"
+      ]
+    },
+    {
+      "id": "FourColumn.split_dst",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Tile ⊕ FourColumn.Ev),\n  FourColumn.splitKey (FourColumn.dst (n + 2) (FourColumn.untag e)) =\n    FourColumn.Glue.output FourColumn.lo (FourColumn.ro (n + 1)) e",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Glue.output",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.Tile.next",
+        "FourColumn.dst",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.key",
+        "FourColumn.lo",
+        "FourColumn.ro",
+        "FourColumn.splitKey",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.split_l_cons",
+      "kind": "theorem",
+      "statement": "∀ (t : FourColumn.Tile) (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  FourColumn.Glue.lefts (Sum.inl t :: w) = t :: FourColumn.Glue.lefts w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.split_l_skip",
+      "kind": "theorem",
+      "statement": "∀ (e : FourColumn.Ev) (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  FourColumn.Glue.lefts (Sum.inr e :: w) = FourColumn.Glue.lefts w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Glue.lefts",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.split_r_cons",
+      "kind": "theorem",
+      "statement": "∀ (e : FourColumn.Ev) (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  FourColumn.Glue.rights (Sum.inr e :: w) = e :: FourColumn.Glue.rights w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Glue.rights",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.split_r_skip",
+      "kind": "theorem",
+      "statement": "∀ (t : FourColumn.Tile) (w : List (FourColumn.Tile ⊕ FourColumn.Ev)),\n  FourColumn.Glue.rights (Sum.inl t :: w) = FourColumn.Glue.rights w",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Glue.rights",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.split_src",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Tile ⊕ FourColumn.Ev),\n  FourColumn.splitKey (FourColumn.src (n + 2) (FourColumn.untag e)) =\n    FourColumn.Glue.input FourColumn.li (FourColumn.ri (n + 1)) e",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Glue.input",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Port",
+        "FourColumn.Port.inner",
+        "FourColumn.Port.seam",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.Tile.prev",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.key",
+        "FourColumn.li",
+        "FourColumn.ri",
+        "FourColumn.splitKey",
+        "FourColumn.src",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.src",
+      "kind": "def",
+      "statement": "ℕ → FourColumn.Ev → FourColumn.Key",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.prev",
+        "FourColumn.key"
+      ]
+    },
+    {
+      "id": "FourColumn.startPair",
+      "kind": "def",
+      "statement": "FourColumn.Pos × FourColumn.Pos",
+      "deps": [
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.tag",
+      "kind": "def",
+      "statement": "FourColumn.Ev → FourColumn.Tile ⊕ FourColumn.Ev",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.tag_untag",
+      "kind": "theorem",
+      "statement": "∀ (x : FourColumn.Tile ⊕ FourColumn.Ev), FourColumn.tag (FourColumn.untag x) = x",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.tag",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.tiles",
+      "kind": "def",
+      "statement": "List FourColumn.Tile",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Tile",
+        "FourColumn.Tile.mk",
+        "FourColumn.dirs"
+      ]
+    },
+    {
+      "id": "FourColumn.toWalk",
+      "kind": "def",
+      "statement": "(n : ℕ) → FourColumn.Board (n + 1) [0] [0] → FourColumn.Walks n",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Dir",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Match",
+        "FourColumn.Pos",
+        "FourColumn.Run",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.Walks",
+        "FourColumn.center",
+        "FourColumn.distinctSites",
+        "FourColumn.dst",
+        "FourColumn.endPair",
+        "FourColumn.enter",
+        "FourColumn.leave",
+        "FourColumn.loc_inj",
+        "FourColumn.lower",
+        "FourColumn.match_chain",
+        "FourColumn.raw_match",
+        "FourColumn.raw_of_board",
+        "FourColumn.site",
+        "FourColumn.sites_distinct",
+        "FourColumn.src",
+        "FourColumn.startPair",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.topKey",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (e : FourColumn.Ev) (b : Bool) (d : FourColumn.Dir),\n  FourColumn.key (n + 1) e.1 e.2.col b d = FourColumn.Key.top ↔ e.1 = 0 ∧ d = FourColumn.Dir.north",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.key"
+      ]
+    },
+    {
+      "id": "FourColumn.total",
+      "kind": "def",
+      "statement": "ℕ → Fin 20 → ℤ",
+      "deps": [
+        "FourColumn.AtHeight",
+        "FourColumn.profile"
+      ]
+    },
+    {
+      "id": "FourColumn.total_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), FourColumn.total (n + 1) = FourColumn.advance (FourColumn.total n)",
+      "deps": [
+        "FourColumn.AtHeight",
+        "FourColumn.advance",
+        "FourColumn.edges",
+        "FourColumn.instFiniteAtHeight",
+        "FourColumn.nextEquiv",
+        "FourColumn.profile",
+        "FourColumn.total"
+      ]
+    },
+    {
+      "id": "FourColumn.total_zero",
+      "kind": "theorem",
+      "statement": "FourColumn.total 0 = FourColumn.sample 0",
+      "deps": [
+        "FourColumn.profile",
+        "FourColumn.sample",
+        "FourColumn.total"
+      ]
+    },
+    {
+      "id": "FourColumn.unsplitKey",
+      "kind": "def",
+      "statement": "FourColumn.Control FourColumn.Key FourColumn.Key (Fin 4) → FourColumn.Key",
+      "deps": [
+        "FourColumn.Control",
+        "FourColumn.Control.enterLeft",
+        "FourColumn.Control.enterRight",
+        "FourColumn.Control.left",
+        "FourColumn.Control.right",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.horiz",
+        "FourColumn.Key.top",
+        "FourColumn.Key.vert"
+      ]
+    },
+    {
+      "id": "FourColumn.untag",
+      "kind": "def",
+      "statement": "FourColumn.Tile ⊕ FourColumn.Ev → FourColumn.Ev",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile"
+      ]
+    },
+    {
+      "id": "FourColumn.untag_tag",
+      "kind": "theorem",
+      "statement": "∀ (e : FourColumn.Ev), FourColumn.untag (FourColumn.tag e) = e",
+      "deps": [
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.tag",
+        "FourColumn.untag"
+      ]
+    },
+    {
+      "id": "FourColumn.upper",
+      "kind": "def",
+      "statement": "List FourColumn.Ev → List (Fin 4)",
+      "deps": [
+        "FourColumn.Dir.north",
+        "FourColumn.Ev",
+        "FourColumn.Tile",
+        "FourColumn.sideLabels"
+      ]
+    },
+    {
+      "id": "FourColumn.upper_mark",
+      "kind": "theorem",
+      "statement": "∀ (w : List FourColumn.Ev), FourColumn.upper w = FourColumn.marked (fun p => p.1 < 0) w",
+      "deps": [
+        "FourColumn.Dir",
+        "FourColumn.Dir.east",
+        "FourColumn.Dir.north",
+        "FourColumn.Dir.south",
+        "FourColumn.Dir.west",
+        "FourColumn.Ev",
+        "FourColumn.Pos",
+        "FourColumn.Tile",
+        "FourColumn.Tile.col",
+        "FourColumn.Tile.mk",
+        "FourColumn.Tile.next",
+        "FourColumn.Tile.prev",
+        "FourColumn.center",
+        "FourColumn.column",
+        "FourColumn.enter",
+        "FourColumn.instDecidableEqDir",
+        "FourColumn.leave",
+        "FourColumn.marked",
+        "FourColumn.move",
+        "FourColumn.sideLabels",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "FourColumn.vertPair",
+      "kind": "def",
+      "statement": "ℕ → Fin 4 → Bool → FourColumn.Pos × FourColumn.Pos",
+      "deps": [
+        "FourColumn.Pos"
+      ]
+    },
+    {
+      "id": "FourColumn.walksEquiv",
+      "kind": "def",
+      "statement": "(n : ℕ) → FourColumn.Walks n ≃ FourColumn.Board (n + 1) [0] [0]",
+      "deps": [
+        "FourColumn.Board",
+        "FourColumn.Ev",
+        "FourColumn.Fits",
+        "FourColumn.Key",
+        "FourColumn.Key.bot",
+        "FourColumn.Key.top",
+        "FourColumn.Match",
+        "FourColumn.Pos",
+        "FourColumn.Run",
+        "FourColumn.Walks",
+        "FourColumn.center",
+        "FourColumn.dst",
+        "FourColumn.endPair",
+        "FourColumn.enter",
+        "FourColumn.leave",
+        "FourColumn.lower",
+        "FourColumn.ofWalk",
+        "FourColumn.paint_back",
+        "FourColumn.paint_sites",
+        "FourColumn.raw_match",
+        "FourColumn.raw_of_board",
+        "FourColumn.src",
+        "FourColumn.startPair",
+        "FourColumn.toWalk",
+        "FourColumn.upper"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(have x := PowerSeries.X;\n  PowerSeries.mk OMA.S_oeis_a216211.count *\n      ((1 - 8 * x + 15 * x ^ 2 - 5 * x ^ 3 - 9 * x ^ 4 + 2 * x ^ 5 + x ^ 6) *\n        (1 - 4 * x + 7 * x ^ 2 - 3 * x ^ 3 - 7 * x ^ 4 + 2 * x ^ 5 + x ^ 6)) =\n    x *\n      (1 - 8 * x + 34 * x ^ 2 - 66 * x ^ 3 + 21 * x ^ 4 + 85 * x ^ 5 - 64 * x ^ 6 - 45 * x ^ 7 + 26 * x ^ 8 +\n            11 * x ^ 9 -\n          3 * x ^ 10 -\n        x ^ 11)) ∧\n  ∀ (n : ℕ),\n    OMA.S_oeis_a216211.count (n + 13) =\n      12 * OMA.S_oeis_a216211.count (n + 12) - 54 * OMA.S_oeis_a216211.count (n + 11) +\n                          124 * OMA.S_oeis_a216211.count (n + 10) -\n                        133 * OMA.S_oeis_a216211.count (n + 9) -\n                      16 * OMA.S_oeis_a216211.count (n + 8) +\n                    175 * OMA.S_oeis_a216211.count (n + 7) -\n                  94 * OMA.S_oeis_a216211.count (n + 6) -\n                69 * OMA.S_oeis_a216211.count (n + 5) +\n              40 * OMA.S_oeis_a216211.count (n + 4) +\n            12 * OMA.S_oeis_a216211.count (n + 3) -\n          4 * OMA.S_oeis_a216211.count (n + 2) -\n        OMA.S_oeis_a216211.count (n + 1)",
+      "deps": [
+        "FourColumn.generating",
+        "FourColumn.recurrence"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroup.toIntModule",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddCommSemigroup",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.toOrderedSub",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddHom.mk",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.of_not_eq_true",
+    "Bool.true",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_not._simp_1",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulAction.toDistribSMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.propIntro",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.cast",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.sigmaCongrLeft",
+    "Equiv.sigmaCongrRight",
+    "Equiv.subtypeEquivRight",
+    "Equiv.symm",
+    "Equiv.trans",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.cast_val_eq_self",
+    "Fin.fintype",
+    "Fin.instLawfulEqOrd",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.natCast_zero",
+    "Fin.ofNat",
+    "Fin.ofNat._proof_1",
+    "Fin.ofNat.congr_simp",
+    "Fin.succ",
+    "Fin.sum_univ_fun_getElem",
+    "Fin.val",
+    "Finite",
+    "Finite.instSigma",
+    "Finite.of_equiv",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.Subtype.fintype",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.instSetLike",
+    "Finset.mem_filter._simp_1",
+    "Finset.mul_sum",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_eq_zero",
+    "Fintype.card_fin",
+    "Function.Injective",
+    "Function.Injective.eq_iff",
+    "Function.LeftInverse.injective",
+    "Function.comp",
+    "GE.ge",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Iff.symm",
+    "Int",
+    "Int.Internal.Linear.Expr",
+    "Int.Internal.Linear.Expr.add",
+    "Int.Internal.Linear.Expr.mulL",
+    "Int.Internal.Linear.Expr.neg",
+    "Int.Internal.Linear.Expr.num",
+    "Int.Internal.Linear.Expr.var",
+    "Int.Internal.Linear.Poly",
+    "Int.Internal.Linear.Poly.add",
+    "Int.Internal.Linear.Poly.num",
+    "Int.Internal.Linear.diseq_unsat",
+    "Int.Internal.Linear.eq_def",
+    "Int.Internal.Linear.eq_diseq_subst",
+    "Int.Internal.Linear.eq_eq_subst'",
+    "Int.Internal.Linear.eq_le_subst_nonpos",
+    "Int.Internal.Linear.eq_norm_expr",
+    "Int.Internal.Linear.eq_of_core",
+    "Int.Internal.Linear.le_norm_expr",
+    "Int.Internal.Linear.le_unsat",
+    "Int.Internal.Linear.norm_eq",
+    "Int.Internal.Linear.not_eq_norm_expr",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.ctorIdx",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMul",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_eq_zero._simp_1",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.neg_lt_zero_iff._simp_1",
+    "Int.neg_ofNat_le_natCast._simp_1",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "IntCast.intCast",
+    "InvolutiveNeg.toNeg",
+    "IsEmpty",
+    "IsEmpty.forall_iff._simp_1",
+    "IsEmpty.mk",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "LawfulBEq",
+    "Lean.Grind.CommRing.Expr.add",
+    "Lean.Grind.CommRing.Expr.intCast",
+    "Lean.Grind.CommRing.Expr.num",
+    "Lean.Grind.CommRing.Expr.var",
+    "Lean.Grind.CommRing.le_norm_expr",
+    "Lean.Grind.CommRing.toRing",
+    "Lean.Grind.IntInterval.co",
+    "Lean.Grind.Nat.lt_eq",
+    "Lean.Grind.Order.eq_mp",
+    "Lean.Grind.Order.eq_trans_false",
+    "Lean.Grind.Order.eq_trans_true'",
+    "Lean.Grind.Order.le_eq_false_of_le_k",
+    "Lean.Grind.ToInt.of_diseq",
+    "Lean.Grind.ToInt.of_eq",
+    "Lean.Grind.ToInt.toInt",
+    "Lean.Grind._simp_1",
+    "Lean.Grind.and_eq_of_eq_true_right",
+    "Lean.Grind.eq_congr",
+    "Lean.Grind.eq_congr'",
+    "Lean.Grind.eq_false_of_imp_eq_false",
+    "Lean.Grind.eq_false_of_imp_eq_true",
+    "Lean.Grind.eq_false_of_not_eq_true",
+    "Lean.Grind.eq_false_of_or_eq_false_right",
+    "Lean.Grind.eq_true_of_and_eq_true_right",
+    "Lean.Grind.eq_true_of_imp_eq_false",
+    "Lean.Grind.eq_true_of_not_eq_false",
+    "Lean.Grind.false_of_not_eq_self",
+    "Lean.Grind.forall_and",
+    "Lean.Grind.forall_forall_or",
+    "Lean.Grind.iff_eq",
+    "Lean.Grind.imp_eq_of_eq_true_left",
+    "Lean.Grind.imp_false_eq",
+    "Lean.Grind.instCommRingInt",
+    "Lean.Grind.instLawfulOrderLTInt",
+    "Lean.Grind.instOrderedRingInt",
+    "Lean.Grind.instToIntFinCoOfNatIntCast",
+    "Lean.Grind.intro_with_eq",
+    "Lean.Grind.ne_of_ne_of_eq_left",
+    "Lean.Grind.ne_of_ne_of_eq_right",
+    "Lean.Grind.not_and",
+    "Lean.Grind.not_eq_of_eq_true",
+    "Lean.Grind.not_eq_prop",
+    "Lean.Grind.not_exists",
+    "Lean.Grind.not_not",
+    "Lean.Grind.not_or",
+    "Lean.Grind.of_eq_eq_true",
+    "Lean.Grind.of_forall_eq_false",
+    "Lean.Grind.or_eq_of_eq_false_left",
+    "Lean.Grind.or_eq_of_eq_false_right",
+    "Lean.Grind.or_eq_of_eq_true_right",
+    "Lean.Grind.true_imp_eq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_fst_mk",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "Lean.RArray",
+    "Lean.RArray.branch",
+    "Lean.RArray.leaf",
+    "Lean.injEq_helper",
+    "Left.neg_nonpos_iff._simp_1",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.mk",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.IsChain",
+    "List.IsChain.iff",
+    "List.IsChain.nil",
+    "List.IsChain.rel_head?",
+    "List.IsChain.singleton",
+    "List.Nodup",
+    "List.Nodup.getEquiv",
+    "List.Nodup.length_le_card",
+    "List.Nodup.map",
+    "List.Pairwise",
+    "List.Pairwise.imp",
+    "List.Pairwise.nil._simp_1",
+    "List.append_cancel_left_eq",
+    "List.append_eq_nil_iff._simp_1",
+    "List.append_left_eq_self._simp_1",
+    "List.append_nil",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.injEq",
+    "List.cons_ne_self._simp_1",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.filter",
+    "List.filterMap",
+    "List.filterMap_cons_some",
+    "List.filter_cons_of_neg",
+    "List.filter_cons_of_pos",
+    "List.filter_eq_nil_iff._simp_1",
+    "List.finRange",
+    "List.flatMap",
+    "List.flatMap_congr",
+    "List.flatMap_cons",
+    "List.flatMap_eq_nil_iff._simp_1",
+    "List.flatMap_map",
+    "List.flatMap_nil",
+    "List.forall_mem_cons",
+    "List.forall_mem_map",
+    "List.get",
+    "List.getElem?_eq_getElem",
+    "List.getElem?_map",
+    "List.getElem_map",
+    "List.getLast",
+    "List.getLast?",
+    "List.getLast?_cons",
+    "List.getLast?_eq_some_getLast",
+    "List.getLast?_map",
+    "List.getLastD",
+    "List.getLastD_eq_getLast?",
+    "List.head",
+    "List.head?",
+    "List.head?_append",
+    "List.head?_eq_some_head",
+    "List.head?_map",
+    "List.headD",
+    "List.headD_eq_head?_getD",
+    "List.instAppend",
+    "List.instBEq",
+    "List.instDecidableMemOfLawfulBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulBEq",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.isChain_append",
+    "List.isChain_cons",
+    "List.isChain_cons_cons",
+    "List.isChain_map",
+    "List.length",
+    "List.length_append",
+    "List.length_eq_zero_iff",
+    "List.length_eq_zero_iff._simp_1",
+    "List.length_flatMap",
+    "List.length_map",
+    "List.map",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_id",
+    "List.map_id_fun'",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_append",
+    "List.mem_append._simp_1",
+    "List.mem_cons",
+    "List.mem_cons._simp_1",
+    "List.mem_filter",
+    "List.mem_filter._simp_1",
+    "List.mem_filterMap._simp_1",
+    "List.mem_finRange._simp_1",
+    "List.mem_flatMap",
+    "List.mem_ite_nil_right._simp_1",
+    "List.mem_map",
+    "List.mem_map._simp_1",
+    "List.mem_map_of_mem",
+    "List.mem_of_head?",
+    "List.mem_singleton",
+    "List.mem_toFinset",
+    "List.mem_toFinset._simp_1",
+    "List.ne_cons_self._simp_1",
+    "List.nil",
+    "List.nil_eq._simp_1",
+    "List.nodupDecidable",
+    "List.nodup_append",
+    "List.nodup_cons",
+    "List.nodup_cons._simp_1",
+    "List.nodup_iff_pairwise_ne",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil",
+    "List.not_mem_nil._simp_1",
+    "List.pairwise_cons",
+    "List.pairwise_map",
+    "List.rec",
+    "List.self_eq_append_left._simp_1",
+    "List.sum",
+    "List.sum_map_add",
+    "List.toFinset",
+    "List.toFinset_filter",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Matrix.cons_val_fin_one",
+    "Matrix.cons_val_succ'",
+    "Matrix.vecCons",
+    "Matrix.vecEmpty",
+    "Max.max",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toNPow",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.Simproc.add_le_add_le",
+    "Nat.Simproc.add_le_le",
+    "Nat.ToInt.add_congr",
+    "Nat.ToInt.finVal",
+    "Nat.ToInt.le_eq",
+    "Nat.ToInt.natCast_ofNat",
+    "Nat.ToInt.of_diseq",
+    "Nat.ToInt.of_eq",
+    "Nat.ToInt.of_le",
+    "Nat.ToInt.toNat_nonneg",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_eq_right._simp_1",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_right_cancel_iff",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.add_sub_assoc",
+    "Nat.below",
+    "Nat.ble",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_eq_one_iff_unique",
+    "Nat.card_of_isEmpty",
+    "Nat.card_sigma",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_nonneg._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_sum",
+    "Nat.decEq",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.dist",
+    "Nat.exists_eq_add_of_le",
+    "Nat.ge_of_not_lt",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.iterate",
+    "Nat.land",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.not_le_eq",
+    "Nat.not_lt_zero",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.right_eq_add._simp_1",
+    "Nat.shiftRight",
+    "Nat.succ",
+    "Nat.succ.inj",
+    "Nat.succ_add",
+    "Nat.succ_le_succ_iff",
+    "Nat.succ_lt_succ_iff",
+    "Nat.zero",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Nat.zero_lt_one",
+    "Nat.zero_lt_succ",
+    "NatCast.natCast",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Nonempty",
+    "Nonempty.intro",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a216211.Site",
+    "OMA.S_oeis_a216211.adjacent",
+    "OMA.S_oeis_a216211.count",
+    "OMA.S_oeis_a216211.isWalk",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.decidableEqNone",
+    "Option.getD",
+    "Option.getD_map",
+    "Option.instDecidableEq",
+    "Option.instMembership",
+    "Option.map",
+    "Option.mem_def._simp_1",
+    "Option.mem_some_iff",
+    "Option.none",
+    "Option.or",
+    "Option.or_some",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "Order.lt_add_one_iff._simp_1",
+    "PLift",
+    "PLift.down",
+    "PLift.fintypeProp",
+    "PLift.up",
+    "PULift",
+    "PULift.down",
+    "PULift.up",
+    "PartialOrder.toPreorder",
+    "Pi.addCommGroup",
+    "Pi.addCommMonoid",
+    "Pi.addGroup",
+    "Pi.addMonoid",
+    "Pi.instAdd",
+    "Pi.instNeg",
+    "Pi.instSub",
+    "Pi.nonAssocSemiring",
+    "Pi.subtractionMonoid",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.exists._simp_1",
+    "Prod.ext_iff",
+    "Prod.forall._simp_1",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Repr",
+    "Repr.addAppParen",
+    "Repr.mk",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "SMulZeroClass.toSMul",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.ext",
+    "Sigma.fst",
+    "Sigma.mk",
+    "Sigma.snd",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Format",
+    "Std.Format.FlattenBehavior.allOrNone",
+    "Std.Format.bracket",
+    "Std.Format.group",
+    "Std.Format.instAppend",
+    "Std.Format.line",
+    "Std.Format.nest",
+    "Std.Format.nil",
+    "Std.Format.text",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.lawfulBEq",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "Subsingleton",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.heq_iff_coe_eq",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.getLeft?",
+    "Sum.getLeft?_eq_some_iff._simp_1",
+    "Sum.getRight?",
+    "Sum.getRight?_eq_some_iff._simp_1",
+    "Sum.inl",
+    "Sum.inr",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "ZSMul.toSMul",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_eq_left._simp_1",
+    "add_le_add_iff_right._simp_1",
+    "add_lt_iff_neg_left._simp_1",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_assoc",
+    "and_comm",
+    "and_congr_left_iff._simp_1",
+    "and_congr_right",
+    "and_false",
+    "and_imp._simp_1",
+    "and_left_comm",
+    "and_self",
+    "and_true",
+    "beq_iff_eq",
+    "beq_iff_eq._simp_1",
+    "cond",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eagerReduce",
+    "eq_comm",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "exists_const._simp_1",
+    "exists_eq'._simp_1",
+    "exists_eq_right._simp_1",
+    "exists_false._simp_1",
+    "false_and",
+    "false_or",
+    "finCongr",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_eq'._simp_1",
+    "forall_eq._simp_1",
+    "forall_eq_or_imp._simp_1",
+    "forall_exists_index._simp_1",
+    "funext",
+    "ge_iff_le._simp_1",
+    "getElem?_pos",
+    "heq_of_eq",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "imp_false._simp_1",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instEquivBEqOfLawfulBEq",
+    "instFinitePLift",
+    "instFiniteProp",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedList",
+    "instInhabitedTrue",
+    "instIntCastInt",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsPreorder_mathlib",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEq",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdFin",
+    "instReflLe",
+    "instReprBool",
+    "instReprFin",
+    "instReprNat",
+    "instSubNat",
+    "instSubsingleton",
+    "instSubsingletonPLift",
+    "instTransEq",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_left_iff._simp_1",
+    "ite_eq_right_iff._simp_1",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "left_eq_add._simp_1",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_self_iff_false._simp_1",
+    "map_add",
+    "map_neg",
+    "map_nsmul",
+    "map_sub",
+    "map_zsmul",
+    "mul_one",
+    "ne_self_iff_false",
+    "neg_eq_zero",
+    "neg_eq_zero._simp_1",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and._simp_1",
+    "not_exists",
+    "not_exists._simp_1",
+    "not_false_eq_true",
+    "not_lt._simp_1",
+    "not_or",
+    "not_true_eq_false",
+    "nsmul_eq_mul",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "propext",
+    "repr",
+    "reprArg",
+    "rfl",
+    "right_eq_ite_iff._simp_1",
+    "sub_add_cancel",
+    "sub_eq_self._simp_1",
+    "sub_eq_zero_of_eq",
+    "sub_lt_self_iff._simp_1",
+    "sub_self",
+    "sup_of_le_left",
+    "sup_of_le_right",
+    "true_and",
+    "true_or",
+    "tsub_le_iff_right._simp_1",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_le_one._simp_1",
+    "zero_lt_one._simp_1",
+    "zero_ne_one._simp_1",
+    "zero_sub",
+    "zero_tsub",
+    "zsmul_eq_mul"
+  ]
+}
