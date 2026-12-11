@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aboutPoints, neededNow, unitPoints } from '../src/lib/needed';
+import { aboutPoints, bestPoints, neededNow, unitPoints } from '../src/lib/needed';
 import type { ProofView } from '../src/lib/content';
 
 const K = 'a'.repeat(16);
@@ -65,4 +65,13 @@ describe('neededNow', () => {
     expect(none).toEqual([]);
   });
   it('empty without the desk', () => expect(neededNow(all, undefined, O)).toEqual([]));
+});
+
+describe('bestPoints', () => {
+  it('the most any one open task on a proof pays; null when the desk lists nothing', () => {
+    const pri = { p: { structure: 0.2, [`draft:${K}:full`]: 0.9, 'vote:s:p': 1.1 } };
+    expect(bestPoints(pri, 'p')).toBe(28);
+    expect(bestPoints(pri, 'q')).toBeNull();
+    expect(bestPoints(undefined, 'p')).toBeNull();
+  });
 });

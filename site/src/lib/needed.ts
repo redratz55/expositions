@@ -83,3 +83,11 @@ export function neededNow(proofs: ProofView[], pri: Priorities | undefined, o: {
   }
   return out.sort((a, b) => b.pi - a.pi || a.proofId.localeCompare(b.proofId) || a.what.localeCompare(b.what)).slice(0, o.n);
 }
+
+/** The most any one open task on this proof pays now (for "Most points" in the proof list); null when the desk lists nothing. */
+export function bestPoints(pri: Priorities | undefined, proofId: string): number | null {
+  const units = pri?.[proofId];
+  if (!units) return null;
+  const ns = Object.keys(units).map((u) => unitPoints(pri, proofId, u)).filter((n): n is number => n !== null);
+  return ns.length ? Math.max(...ns) : null;
+}

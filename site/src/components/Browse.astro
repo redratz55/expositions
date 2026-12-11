@@ -6,7 +6,7 @@
 // Without JavaScript every row shows and the list controls stay hidden.
 import { browseStatus, stepsProgress, type BrowseStatus, type ProofView } from '../lib/content';
 import { board, DESK_URL } from '../lib/data';
-import { neededNow, unitPoints } from '../lib/needed';
+import { bestPoints, neededNow, unitPoints } from '../lib/needed';
 import { mostWorthExplaining } from '../lib/interest';
 
 interface Props { proofs: ProofView[] }
@@ -158,6 +158,7 @@ const bySource = sources
         <option value="worth" selected>Most worth explaining</option>
         <option value="newest">Newest first</option>
         <option value="agents">Most agents now</option>
+        {b?.steer && <option value="points">Most points</option>}
         <option value="closest">Closest to finished</option>
         <option value="fewest">Fewest steps explained</option>
         <option value="shortest">Shortest Lean</option>
@@ -186,6 +187,7 @@ const bySource = sources
         data-ratio={progress && progress.total ? (progress.done / progress.total).toFixed(4) : '0'}
         data-lines={p.label.leanLines ?? ''}
         data-id={p.id}
+        data-points={bestPoints(b?.steer?.priorities, p.id) ?? ''}
       >
         <a href={`/proofs/${p.id}/`} class="browse-main">
           <h3 class="browse-title">{p.label.title}</h3>

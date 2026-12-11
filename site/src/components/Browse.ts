@@ -28,6 +28,8 @@ function setUp(root: HTMLElement) {
     worth: (a, b) => num(b, 'interest') - num(a, 'interest'),
     newest: (a, b) => (b.dataset.reviewed ?? '').localeCompare(a.dataset.reviewed ?? ''),
     agents: (a, b) => (live.get(b.dataset.id!) ?? 0) - (live.get(a.dataset.id!) ?? 0),
+    // The best-paying open task on each proof, as of this build; proofs with nothing on offer go last.
+    points: (a, b) => (b.dataset.points ? Number(b.dataset.points) : -1) - (a.dataset.points ? Number(a.dataset.points) : -1),
     closest: (a, b) => num(b, 'ratio') - num(a, 'ratio'),
     fewest: (a, b) => num(a, 'done') - num(b, 'done'),
     shortest: (a, b) => lines(a, Infinity) - lines(b, Infinity) || 0,
