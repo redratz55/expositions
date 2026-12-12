@@ -1,0 +1,3129 @@
+{
+  "proofId": "oeis-a254705",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.Ties254705.H",
+      "kind": "def",
+      "statement": "ℚ → ℚ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.Hist",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.P",
+      "kind": "def",
+      "statement": "ℚ → ℚ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.Paint",
+      "kind": "def",
+      "statement": "(n : ℕ) → Fin (n + 1) → (Fin 11 → OMA.Ties254705.Tag) → Type",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.Shape",
+      "kind": "def",
+      "statement": "Type",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.Tag",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.Word",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.adjacent",
+      "kind": "theorem",
+      "statement": "∀ {f : ℕ → ℕ} {i d k v w : ℕ},\n  OMA.Ties254705.cross (OMA.Ties254705.win f i) k v → OMA.Ties254705.cross (OMA.Ties254705.win f (i + 1)) k w → v = w",
+      "deps": [
+        "OMA.Ties254705.compareAdjacent",
+        "OMA.Ties254705.cross",
+        "OMA.Ties254705.lower",
+        "OMA.Ties254705.upto",
+        "OMA.Ties254705.win"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.allowed",
+      "kind": "def",
+      "statement": "(Fin 11 → OMA.Ties254705.Tag) → Prop",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.bounds"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.arrayCount",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑(OMA.S_oeis_a254705.a n) = ∑ j ∈ Finset.range (n + 1), ↑(OMA.Ties254705.total j (n - j))",
+      "deps": [
+        "OMA.Ties254705.Paint",
+        "OMA.Ties254705.Shape",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.forget",
+        "OMA.Ties254705.forget_bij",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.tag",
+        "OMA.Ties254705.total",
+        "OMA.Ties254705.weight",
+        "OMA.Ties254705.weightCard"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.bounds",
+      "kind": "def",
+      "statement": "(Fin 11 → OMA.Ties254705.Tag) → Fin 7 → Prop",
+      "deps": [
+        "OMA.Ties254705.Tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.bump",
+      "kind": "def",
+      "statement": "ℕ × ℕ → OMA.Ties254705.Hist → OMA.Ties254705.Hist",
+      "deps": [
+        "OMA.Ties254705.Hist"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.bumpWeight",
+      "kind": "theorem",
+      "statement": "∀ (key : ℕ × ℕ) (l h : ℕ) (xs : OMA.Ties254705.Hist),\n  OMA.Ties254705.weighted l h (OMA.Ties254705.bump key xs) =\n    OMA.Ties254705.eval l h key + OMA.Ties254705.weighted l h xs",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.bump",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.characterize",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : OMA.Ties254705.Word n),\n  OMA.S_oeis_a254705.good x = true ↔ ∃ v, OMA.Ties254705.allowed (OMA.Ties254705.colors v x)",
+      "deps": [
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.adjacent",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.bounds",
+        "OMA.Ties254705.colored",
+        "OMA.Ties254705.colors",
+        "OMA.Ties254705.cross",
+        "OMA.Ties254705.uniqueCut",
+        "OMA.Ties254705.win",
+        "OMA.Ties254705.witnesses"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.cnt",
+      "kind": "def",
+      "statement": "(Fin 11 → OMA.Ties254705.Tag) → OMA.Ties254705.Tag → ℕ",
+      "deps": [
+        "OMA.Ties254705.Tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.colored",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (v : Fin (n + 1)) (x : OMA.Ties254705.Word n) (i : Fin 7),\n  OMA.Ties254705.bounds (OMA.Ties254705.colors v x) i ↔\n    OMA.Ties254705.cross (OMA.Ties254705.win (OMA.S_oeis_a254705.get x) ↑i) 2 ↑v",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.bounds",
+        "OMA.Ties254705.colors",
+        "OMA.Ties254705.cross",
+        "OMA.Ties254705.lower",
+        "OMA.Ties254705.lower_sum",
+        "OMA.Ties254705.tag",
+        "OMA.Ties254705.upto",
+        "OMA.Ties254705.upto_sum",
+        "OMA.Ties254705.win"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.colors",
+      "kind": "def",
+      "statement": "{n : ℕ} → Fin (n + 1) → OMA.Ties254705.Word n → Fin 11 → OMA.Ties254705.Tag",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.compareAdjacent",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (i d v w : ℕ),\n  v < w →\n    (OMA.Ties254705.upto (OMA.Ties254705.win f i) v).card ≤\n        (OMA.Ties254705.lower (OMA.Ties254705.win f (i + 1)) w).card + 1 ∧\n      (OMA.Ties254705.upto (OMA.Ties254705.win f (i + 1)) v).card ≤\n        (OMA.Ties254705.lower (OMA.Ties254705.win f i) w).card + 1",
+      "deps": [
+        "OMA.Ties254705.lower",
+        "OMA.Ties254705.lower_sum",
+        "OMA.Ties254705.upto",
+        "OMA.Ties254705.upto_sum",
+        "OMA.Ties254705.win"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.cross",
+      "kind": "def",
+      "statement": "{W : ℕ} → (Fin W → ℕ) → ℕ → ℕ → Prop",
+      "deps": [
+        "OMA.Ties254705.lower",
+        "OMA.Ties254705.upto"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.eval",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ × ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.expression",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.exps",
+      "kind": "def",
+      "statement": "(Fin 11 → OMA.Ties254705.Tag) → ℕ × ℕ",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.cnt"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.fastAllowed",
+      "kind": "def",
+      "statement": "(Fin 11 → OMA.Ties254705.Tag) → Prop",
+      "deps": [
+        "OMA.Ties254705.Tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.fastAllowed_iff",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 11 → OMA.Ties254705.Tag), OMA.Ties254705.allowed c ↔ OMA.Ties254705.fastAllowed c",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.fastAllowed"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.fastExps",
+      "kind": "def",
+      "statement": "(Fin 11 → OMA.Ties254705.Tag) → ℕ × ℕ",
+      "deps": [
+        "OMA.Ties254705.Tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.fastExps_eq",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 11 → OMA.Ties254705.Tag), OMA.Ties254705.exps c = OMA.Ties254705.fastExps c",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.cnt",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastExps"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.forget",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (v : Fin (n + 1)) × (c : OMA.Ties254705.Shape) × OMA.Ties254705.Paint n v ↑c →\n    { x // OMA.S_oeis_a254705.good x = true }",
+      "deps": [
+        "OMA.Ties254705.Paint",
+        "OMA.Ties254705.Shape",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.characterize",
+        "OMA.Ties254705.colors",
+        "OMA.Ties254705.tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.forget_bij",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Function.Bijective OMA.Ties254705.forget",
+      "deps": [
+        "OMA.Ties254705.Paint",
+        "OMA.Ties254705.Shape",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.characterize",
+        "OMA.Ties254705.colors",
+        "OMA.Ties254705.forget",
+        "OMA.Ties254705.tag",
+        "OMA.Ties254705.uniqueValue"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.generating",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n < 1 then 0 else ↑(OMA.S_oeis_a254705.a n)) * (1 - PowerSeries.X) ^ 9 =\n  PowerSeries.X *\n    (334 + 6100 * PowerSeries.X + 17962 * PowerSeries.X ^ 2 - 2133 * PowerSeries.X ^ 3 - 6817 * PowerSeries.X ^ 4 -\n            614 * PowerSeries.X ^ 5 +\n          56 * PowerSeries.X ^ 6 -\n        9 * PowerSeries.X ^ 7 +\n      PowerSeries.X ^ 8)",
+      "deps": [
+        "OMA.Ties254705.P",
+        "OMA.Ties254705.recurrence",
+        "OMA.Ties254705.value"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.instDecidableAllowed",
+      "kind": "def",
+      "statement": "(c : Fin 11 → OMA.Ties254705.Tag) → Decidable (OMA.Ties254705.allowed c)",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.bounds"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.instDecidableFastAllowed",
+      "kind": "def",
+      "statement": "(c : Fin 11 → OMA.Ties254705.Tag) → Decidable (OMA.Ties254705.fastAllowed c)",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.fastAllowed"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.leafPart",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (e : (Fin m → OMA.Ties254705.Tag) → Fin 11 → OMA.Ties254705.Tag) (l h : ℕ),\n  OMA.Ties254705.part e l h = OMA.Ties254705.weighted l h (OMA.Ties254705.tally (OMA.Ties254705.sectionKeys e))",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.fastExps",
+        "OMA.Ties254705.fastExps_eq",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.instDecidableFastAllowed",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.patterns",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.sumPatterns",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.tallyWeight",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.lower",
+      "kind": "def",
+      "statement": "{W : ℕ} → (Fin W → ℕ) → ℕ → Finset (Fin W)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.lower_sum",
+      "kind": "theorem",
+      "statement": "∀ {W : ℕ} (y : Fin W → ℕ) (v : ℕ), (OMA.Ties254705.lower y v).card = ∑ t, if y t < v then 1 else 0",
+      "deps": [
+        "OMA.Ties254705.lower"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part",
+      "kind": "def",
+      "statement": "{m : ℕ} → ((Fin m → OMA.Ties254705.Tag) → Fin 11 → OMA.Ties254705.Tag) → ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.instDecidableAllowed"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 c) l h =\n    l + 10 * l * h + 45 * l * h ^ 2 + 80 * l * h ^ 3 + 50 * l * h ^ 4 + 6 * l ^ 2 + 54 * l ^ 2 * h +\n                    216 * l ^ 2 * h ^ 2 +\n                  342 * l ^ 2 * h ^ 3 +\n                190 * l ^ 2 * h ^ 4 +\n              l ^ 3 +\n            8 * l ^ 3 * h +\n          28 * l ^ 3 * h ^ 2 +\n        40 * l ^ 3 * h ^ 3 +\n      20 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part00",
+        "OMA.Ties254705.part01",
+        "OMA.Ties254705.part02",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part00",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 0 c)) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part01",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 c)) l h =\n    l + 9 * l * h + 36 * l * h ^ 2 + 50 * l * h ^ 3 + 20 * l * h ^ 4 + 6 * l ^ 2 + 48 * l ^ 2 * h +\n                    168 * l ^ 2 * h ^ 2 +\n                  207 * l ^ 2 * h ^ 3 +\n                74 * l ^ 2 * h ^ 4 +\n              l ^ 3 +\n            7 * l ^ 3 * h +\n          21 * l ^ 3 * h ^ 2 +\n        22 * l ^ 3 * h ^ 3 +\n      6 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part010",
+        "OMA.Ties254705.part011",
+        "OMA.Ties254705.part012",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part010",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 0 c))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part011",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 1 c))) l h =\n    l + 8 * l * h + 28 * l * h ^ 2 + 28 * l * h ^ 3 + 6 * l * h ^ 4 + 6 * l ^ 2 + 42 * l ^ 2 * h + 126 * l ^ 2 * h ^ 2 +\n                  111 * l ^ 2 * h ^ 3 +\n                21 * l ^ 2 * h ^ 4 +\n              l ^ 3 +\n            6 * l ^ 3 * h +\n          15 * l ^ 3 * h ^ 2 +\n        10 * l ^ 3 * h ^ 3 +\n      l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part0110",
+        "OMA.Ties254705.part0111",
+        "OMA.Ties254705.part0112",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0110",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 1 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0111",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    l + 7 * l * h + 21 * l * h ^ 2 + 13 * l * h ^ 3 + l * h ^ 4 + 6 * l ^ 2 + 36 * l ^ 2 * h + 90 * l ^ 2 * h ^ 2 +\n                48 * l ^ 2 * h ^ 3 +\n              3 * l ^ 2 * h ^ 4 +\n            l ^ 3 +\n          5 * l ^ 3 * h +\n        10 * l ^ 3 * h ^ 2 +\n      3 * l ^ 3 * h ^ 3",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table0111",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0112",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 1 (Fin.cons 2 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 15 * l * h ^ 3 + 5 * l * h ^ 4 + 6 * l ^ 2 * h + 36 * l ^ 2 * h ^ 2 + 63 * l ^ 2 * h ^ 3 +\n              18 * l ^ 2 * h ^ 4 +\n            l ^ 3 * h +\n          5 * l ^ 3 * h ^ 2 +\n        7 * l ^ 3 * h ^ 3 +\n      l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table0112",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part012",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 2 c))) l h =\n    l * h + 8 * l * h ^ 2 + 22 * l * h ^ 3 + 14 * l * h ^ 4 + 6 * l ^ 2 * h + 42 * l ^ 2 * h ^ 2 + 96 * l ^ 2 * h ^ 3 +\n              53 * l ^ 2 * h ^ 4 +\n            l ^ 3 * h +\n          6 * l ^ 3 * h ^ 2 +\n        12 * l ^ 3 * h ^ 3 +\n      5 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part0120",
+        "OMA.Ties254705.part0121",
+        "OMA.Ties254705.part0122",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0120",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 2 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0121",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 2 (Fin.cons 1 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 18 * l * h ^ 3 + 8 * l * h ^ 4 + 6 * l ^ 2 * h + 36 * l ^ 2 * h ^ 2 + 76 * l ^ 2 * h ^ 3 +\n              29 * l ^ 2 * h ^ 4 +\n            l ^ 3 * h +\n          5 * l ^ 3 * h ^ 2 +\n        9 * l ^ 3 * h ^ 3 +\n      2 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table0121",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0122",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 2 (Fin.cons 2 c)))) l h =\n    l * h ^ 2 + 4 * l * h ^ 3 + 6 * l * h ^ 4 + 6 * l ^ 2 * h ^ 2 + 20 * l ^ 2 * h ^ 3 + 24 * l ^ 2 * h ^ 4 +\n          l ^ 3 * h ^ 2 +\n        3 * l ^ 3 * h ^ 3 +\n      3 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table0122",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part02",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 c)) l h =\n    l * h + 9 * l * h ^ 2 + 30 * l * h ^ 3 + 30 * l * h ^ 4 + 6 * l ^ 2 * h + 48 * l ^ 2 * h ^ 2 + 135 * l ^ 2 * h ^ 3 +\n              116 * l ^ 2 * h ^ 4 +\n            l ^ 3 * h +\n          7 * l ^ 3 * h ^ 2 +\n        18 * l ^ 3 * h ^ 3 +\n      14 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part020",
+        "OMA.Ties254705.part021",
+        "OMA.Ties254705.part022",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part020",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 0 c))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part021",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 1 c))) l h =\n    l * h + 8 * l * h ^ 2 + 25 * l * h ^ 3 + 20 * l * h ^ 4 + 6 * l ^ 2 * h + 42 * l ^ 2 * h ^ 2 + 110 * l ^ 2 * h ^ 3 +\n              76 * l ^ 2 * h ^ 4 +\n            l ^ 3 * h +\n          6 * l ^ 3 * h ^ 2 +\n        14 * l ^ 3 * h ^ 3 +\n      8 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part0210",
+        "OMA.Ties254705.part0211",
+        "OMA.Ties254705.part0212",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0210",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 1 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0211",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 20 * l * h ^ 3 + 11 * l * h ^ 4 + 6 * l ^ 2 * h + 36 * l ^ 2 * h ^ 2 + 85 * l ^ 2 * h ^ 3 +\n              40 * l ^ 2 * h ^ 4 +\n            l ^ 3 * h +\n          5 * l ^ 3 * h ^ 2 +\n        10 * l ^ 3 * h ^ 3 +\n      3 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table0211",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0212",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 1 (Fin.cons 2 c)))) l h =\n    l * h ^ 2 + 5 * l * h ^ 3 + 9 * l * h ^ 4 + 6 * l ^ 2 * h ^ 2 + 25 * l ^ 2 * h ^ 3 + 36 * l ^ 2 * h ^ 4 +\n          l ^ 3 * h ^ 2 +\n        4 * l ^ 3 * h ^ 3 +\n      5 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table0212",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part022",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 2 c))) l h =\n    l * h ^ 2 + 5 * l * h ^ 3 + 10 * l * h ^ 4 + 6 * l ^ 2 * h ^ 2 + 25 * l ^ 2 * h ^ 3 + 40 * l ^ 2 * h ^ 4 +\n          l ^ 3 * h ^ 2 +\n        4 * l ^ 3 * h ^ 3 +\n      6 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part0220",
+        "OMA.Ties254705.part0221",
+        "OMA.Ties254705.part0222",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0220",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 2 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0221",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 2 (Fin.cons 1 c)))) l h =\n    l * h ^ 2 + 5 * l * h ^ 3 + 10 * l * h ^ 4 + 6 * l ^ 2 * h ^ 2 + 25 * l ^ 2 * h ^ 3 + 40 * l ^ 2 * h ^ 4 +\n          l ^ 3 * h ^ 2 +\n        4 * l ^ 3 * h ^ 3 +\n      6 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table0221",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part0222",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 2 (Fin.cons 2 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 c) l h =\n    1 + 10 * h + 45 * h ^ 2 + 80 * h ^ 3 + 50 * h ^ 4 + 10 * l + 90 * l * h + 360 * l * h ^ 2 + 560 * l * h ^ 3 +\n                300 * l * h ^ 4 +\n              15 * l ^ 2 +\n            120 * l ^ 2 * h +\n          420 * l ^ 2 * h ^ 2 +\n        540 * l ^ 2 * h ^ 3 +\n      219 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part10",
+        "OMA.Ties254705.part11",
+        "OMA.Ties254705.part12",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part10",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 c)) l h =\n    l + 9 * l * h + 36 * l * h ^ 2 + 50 * l * h ^ 3 + 20 * l * h ^ 4 + 5 * l ^ 2 + 40 * l ^ 2 * h +\n          140 * l ^ 2 * h ^ 2 +\n        170 * l ^ 2 * h ^ 3 +\n      60 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part100",
+        "OMA.Ties254705.part101",
+        "OMA.Ties254705.part102",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part100",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 0 c))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part101",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 1 c))) l h =\n    l + 8 * l * h + 28 * l * h ^ 2 + 28 * l * h ^ 3 + 6 * l * h ^ 4 + 5 * l ^ 2 + 35 * l ^ 2 * h + 105 * l ^ 2 * h ^ 2 +\n        92 * l ^ 2 * h ^ 3 +\n      18 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1010",
+        "OMA.Ties254705.part1011",
+        "OMA.Ties254705.part1012",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1010",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 1 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1011",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    l + 7 * l * h + 21 * l * h ^ 2 + 13 * l * h ^ 3 + l * h ^ 4 + 5 * l ^ 2 + 30 * l ^ 2 * h + 75 * l ^ 2 * h ^ 2 +\n        41 * l ^ 2 * h ^ 3 +\n      3 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1011",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1012",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 1 (Fin.cons 2 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 15 * l * h ^ 3 + 5 * l * h ^ 4 + 5 * l ^ 2 * h + 30 * l ^ 2 * h ^ 2 + 51 * l ^ 2 * h ^ 3 +\n      15 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1012",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part102",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 2 c))) l h =\n    l * h + 8 * l * h ^ 2 + 22 * l * h ^ 3 + 14 * l * h ^ 4 + 5 * l ^ 2 * h + 35 * l ^ 2 * h ^ 2 + 78 * l ^ 2 * h ^ 3 +\n      42 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1020",
+        "OMA.Ties254705.part1021",
+        "OMA.Ties254705.part1022",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1020",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 2 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1021",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 2 (Fin.cons 1 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 18 * l * h ^ 3 + 8 * l * h ^ 4 + 5 * l ^ 2 * h + 30 * l ^ 2 * h ^ 2 + 62 * l ^ 2 * h ^ 3 +\n      24 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1021",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1022",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 2 (Fin.cons 2 c)))) l h =\n    l * h ^ 2 + 4 * l * h ^ 3 + 6 * l * h ^ 4 + 5 * l ^ 2 * h ^ 2 + 16 * l ^ 2 * h ^ 3 + 18 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1022",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part11",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 c)) l h =\n    1 + 9 * h + 36 * h ^ 2 + 50 * h ^ 3 + 20 * h ^ 4 + 9 * l + 72 * l * h + 252 * l * h ^ 2 + 300 * l * h ^ 3 +\n                100 * l * h ^ 4 +\n              10 * l ^ 2 +\n            70 * l ^ 2 * h +\n          210 * l ^ 2 * h ^ 2 +\n        190 * l ^ 2 * h ^ 3 +\n      39 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part110",
+        "OMA.Ties254705.part111",
+        "OMA.Ties254705.part112",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part110",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 0 c))) l h =\n    l + 8 * l * h + 28 * l * h ^ 2 + 28 * l * h ^ 3 + 6 * l * h ^ 4 + 4 * l ^ 2 + 28 * l ^ 2 * h + 84 * l ^ 2 * h ^ 2 +\n        70 * l ^ 2 * h ^ 3 +\n      12 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1100",
+        "OMA.Ties254705.part1101",
+        "OMA.Ties254705.part1102",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1100",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 0 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1101",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 0 (Fin.cons 1 c)))) l h =\n    l + 7 * l * h + 21 * l * h ^ 2 + 13 * l * h ^ 3 + l * h ^ 4 + 4 * l ^ 2 + 24 * l ^ 2 * h + 60 * l ^ 2 * h ^ 2 +\n        31 * l ^ 2 * h ^ 3 +\n      2 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1101",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1102",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 0 (Fin.cons 2 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 15 * l * h ^ 3 + 5 * l * h ^ 4 + 4 * l ^ 2 * h + 24 * l ^ 2 * h ^ 2 + 39 * l ^ 2 * h ^ 3 +\n      10 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1102",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part111",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 1 c))) l h =\n    1 + 8 * h + 28 * h ^ 2 + 28 * h ^ 3 + 6 * h ^ 4 + 8 * l + 56 * l * h + 168 * l * h ^ 2 + 140 * l * h ^ 3 +\n                24 * l * h ^ 4 +\n              6 * l ^ 2 +\n            36 * l ^ 2 * h +\n          90 * l ^ 2 * h ^ 2 +\n        48 * l ^ 2 * h ^ 3 +\n      3 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1110",
+        "OMA.Ties254705.part1111",
+        "OMA.Ties254705.part1112",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1110",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 1 (Fin.cons 0 c)))) l h =\n    l + 7 * l * h + 21 * l * h ^ 2 + 13 * l * h ^ 3 + l * h ^ 4 + 3 * l ^ 2 + 18 * l ^ 2 * h + 45 * l ^ 2 * h ^ 2 +\n        21 * l ^ 2 * h ^ 3 +\n      l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1110",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1111",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    1 + 7 * h + 21 * h ^ 2 + 13 * h ^ 3 + h ^ 4 + 7 * l + 42 * l * h + 105 * l * h ^ 2 + 52 * l * h ^ 3 +\n              3 * l * h ^ 4 +\n            3 * l ^ 2 +\n          15 * l ^ 2 * h +\n        30 * l ^ 2 * h ^ 2 +\n      6 * l ^ 2 * h ^ 3",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1111",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1112",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 1 (Fin.cons 2 c)))) l h =\n    h + 7 * h ^ 2 + 15 * h ^ 3 + 5 * h ^ 4 + 7 * l * h + 42 * l * h ^ 2 + 75 * l * h ^ 3 + 20 * l * h ^ 4 +\n            3 * l ^ 2 * h +\n          15 * l ^ 2 * h ^ 2 +\n        21 * l ^ 2 * h ^ 3 +\n      2 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1112",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part112",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 2 c))) l h =\n    h + 8 * h ^ 2 + 22 * h ^ 3 + 14 * h ^ 4 + 8 * l * h + 56 * l * h ^ 2 + 132 * l * h ^ 3 + 70 * l * h ^ 4 +\n            6 * l ^ 2 * h +\n          36 * l ^ 2 * h ^ 2 +\n        72 * l ^ 2 * h ^ 3 +\n      24 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1120",
+        "OMA.Ties254705.part1121",
+        "OMA.Ties254705.part1122",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1120",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 2 (Fin.cons 0 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 18 * l * h ^ 3 + 8 * l * h ^ 4 + 3 * l ^ 2 * h + 18 * l ^ 2 * h ^ 2 + 36 * l ^ 2 * h ^ 3 +\n      11 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1120",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1121",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 2 (Fin.cons 1 c)))) l h =\n    h + 7 * h ^ 2 + 18 * h ^ 3 + 8 * h ^ 4 + 7 * l * h + 42 * l * h ^ 2 + 90 * l * h ^ 3 + 32 * l * h ^ 4 +\n            3 * l ^ 2 * h +\n          15 * l ^ 2 * h ^ 2 +\n        27 * l ^ 2 * h ^ 3 +\n      4 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1121",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1122",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 2 (Fin.cons 2 c)))) l h =\n    h ^ 2 + 4 * h ^ 3 + 6 * h ^ 4 + 7 * l * h ^ 2 + 24 * l * h ^ 3 + 30 * l * h ^ 4 + 3 * l ^ 2 * h ^ 2 +\n        9 * l ^ 2 * h ^ 3 +\n      9 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1122",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part12",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 c)) l h =\n    h + 9 * h ^ 2 + 30 * h ^ 3 + 30 * h ^ 4 + 9 * l * h + 72 * l * h ^ 2 + 210 * l * h ^ 3 + 180 * l * h ^ 4 +\n            10 * l ^ 2 * h +\n          70 * l ^ 2 * h ^ 2 +\n        180 * l ^ 2 * h ^ 3 +\n      120 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part120",
+        "OMA.Ties254705.part121",
+        "OMA.Ties254705.part122",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part120",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 0 c))) l h =\n    l * h + 8 * l * h ^ 2 + 25 * l * h ^ 3 + 20 * l * h ^ 4 + 4 * l ^ 2 * h + 28 * l ^ 2 * h ^ 2 + 72 * l ^ 2 * h ^ 3 +\n      46 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1200",
+        "OMA.Ties254705.part1201",
+        "OMA.Ties254705.part1202",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1200",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 0 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1201",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 0 (Fin.cons 1 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 20 * l * h ^ 3 + 11 * l * h ^ 4 + 4 * l ^ 2 * h + 24 * l ^ 2 * h ^ 2 + 56 * l ^ 2 * h ^ 3 +\n      25 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1201",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1202",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 0 (Fin.cons 2 c)))) l h =\n    l * h ^ 2 + 5 * l * h ^ 3 + 9 * l * h ^ 4 + 4 * l ^ 2 * h ^ 2 + 16 * l ^ 2 * h ^ 3 + 21 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1202",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part121",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 1 c))) l h =\n    h + 8 * h ^ 2 + 25 * h ^ 3 + 20 * h ^ 4 + 8 * l * h + 56 * l * h ^ 2 + 150 * l * h ^ 3 + 100 * l * h ^ 4 +\n            6 * l ^ 2 * h +\n          36 * l ^ 2 * h ^ 2 +\n        84 * l ^ 2 * h ^ 3 +\n      38 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1210",
+        "OMA.Ties254705.part1211",
+        "OMA.Ties254705.part1212",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1210",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 1 (Fin.cons 0 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 20 * l * h ^ 3 + 11 * l * h ^ 4 + 3 * l ^ 2 * h + 18 * l ^ 2 * h ^ 2 + 42 * l ^ 2 * h ^ 3 +\n      17 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1210",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1211",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    h + 7 * h ^ 2 + 20 * h ^ 3 + 11 * h ^ 4 + 7 * l * h + 42 * l * h ^ 2 + 100 * l * h ^ 3 + 44 * l * h ^ 4 +\n            3 * l ^ 2 * h +\n          15 * l ^ 2 * h ^ 2 +\n        30 * l ^ 2 * h ^ 3 +\n      6 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1211",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1212",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 1 (Fin.cons 2 c)))) l h =\n    h ^ 2 + 5 * h ^ 3 + 9 * h ^ 4 + 7 * l * h ^ 2 + 30 * l * h ^ 3 + 45 * l * h ^ 4 + 3 * l ^ 2 * h ^ 2 +\n        12 * l ^ 2 * h ^ 3 +\n      15 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1212",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part122",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 2 c))) l h =\n    h ^ 2 + 5 * h ^ 3 + 10 * h ^ 4 + 8 * l * h ^ 2 + 35 * l * h ^ 3 + 60 * l * h ^ 4 + 6 * l ^ 2 * h ^ 2 +\n        24 * l ^ 2 * h ^ 3 +\n      36 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part1220",
+        "OMA.Ties254705.part1221",
+        "OMA.Ties254705.part1222",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1220",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 2 (Fin.cons 0 c)))) l h =\n    l * h ^ 2 + 5 * l * h ^ 3 + 10 * l * h ^ 4 + 3 * l ^ 2 * h ^ 2 + 12 * l ^ 2 * h ^ 3 + 18 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1220",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1221",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 2 (Fin.cons 1 c)))) l h =\n    h ^ 2 + 5 * h ^ 3 + 10 * h ^ 4 + 7 * l * h ^ 2 + 30 * l * h ^ 3 + 50 * l * h ^ 4 + 3 * l ^ 2 * h ^ 2 +\n        12 * l ^ 2 * h ^ 3 +\n      18 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table1221",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part1222",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 2 (Fin.cons 2 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 c) l h =\n    h + 10 * h ^ 2 + 39 * h ^ 3 + 54 * h ^ 4 + 10 * h ^ 5 + 10 * l * h + 90 * l * h ^ 2 + 312 * l * h ^ 3 +\n                  378 * l * h ^ 4 +\n                60 * l * h ^ 5 +\n              15 * l ^ 2 * h +\n            120 * l ^ 2 * h ^ 2 +\n          372 * l ^ 2 * h ^ 3 +\n        380 * l ^ 2 * h ^ 4 +\n      50 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part20",
+        "OMA.Ties254705.part21",
+        "OMA.Ties254705.part22",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part20",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 c)) l h =\n    l * h + 9 * l * h ^ 2 + 33 * l * h ^ 3 + 39 * l * h ^ 4 + 6 * l * h ^ 5 + 5 * l ^ 2 * h + 40 * l ^ 2 * h ^ 2 +\n          125 * l ^ 2 * h ^ 3 +\n        126 * l ^ 2 * h ^ 4 +\n      18 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part200",
+        "OMA.Ties254705.part201",
+        "OMA.Ties254705.part202",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part200",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 0 c))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part201",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 1 c))) l h =\n    l * h + 8 * l * h ^ 2 + 27 * l * h ^ 3 + 25 * l * h ^ 4 + 3 * l * h ^ 5 + 5 * l ^ 2 * h + 35 * l ^ 2 * h ^ 2 +\n          100 * l ^ 2 * h ^ 3 +\n        80 * l ^ 2 * h ^ 4 +\n      9 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part2010",
+        "OMA.Ties254705.part2011",
+        "OMA.Ties254705.part2012",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2010",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 1 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2011",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 21 * l * h ^ 3 + 13 * l * h ^ 4 + l * h ^ 5 + 5 * l ^ 2 * h + 30 * l ^ 2 * h ^ 2 +\n          75 * l ^ 2 * h ^ 3 +\n        41 * l ^ 2 * h ^ 4 +\n      3 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2011",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2012",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 1 (Fin.cons 2 c)))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 12 * l * h ^ 4 + 2 * l * h ^ 5 + 5 * l ^ 2 * h ^ 2 + 25 * l ^ 2 * h ^ 3 +\n        39 * l ^ 2 * h ^ 4 +\n      6 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2012",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part202",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 2 c))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 14 * l * h ^ 4 + 3 * l * h ^ 5 + 5 * l ^ 2 * h ^ 2 + 25 * l ^ 2 * h ^ 3 +\n        46 * l ^ 2 * h ^ 4 +\n      9 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part2020",
+        "OMA.Ties254705.part2021",
+        "OMA.Ties254705.part2022",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2020",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 2 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2021",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 2 (Fin.cons 1 c)))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 14 * l * h ^ 4 + 3 * l * h ^ 5 + 5 * l ^ 2 * h ^ 2 + 25 * l ^ 2 * h ^ 3 +\n        46 * l ^ 2 * h ^ 4 +\n      9 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2021",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2022",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 2 (Fin.cons 2 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part21",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 c)) l h =\n    h + 9 * h ^ 2 + 33 * h ^ 3 + 39 * h ^ 4 + 6 * h ^ 5 + 9 * l * h + 72 * l * h ^ 2 + 231 * l * h ^ 3 +\n                  234 * l * h ^ 4 +\n                30 * l * h ^ 5 +\n              10 * l ^ 2 * h +\n            70 * l ^ 2 * h ^ 2 +\n          198 * l ^ 2 * h ^ 3 +\n        158 * l ^ 2 * h ^ 4 +\n      14 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part210",
+        "OMA.Ties254705.part211",
+        "OMA.Ties254705.part212",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part210",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 0 c))) l h =\n    l * h + 8 * l * h ^ 2 + 27 * l * h ^ 3 + 25 * l * h ^ 4 + 3 * l * h ^ 5 + 4 * l ^ 2 * h + 28 * l ^ 2 * h ^ 2 +\n          80 * l ^ 2 * h ^ 3 +\n        61 * l ^ 2 * h ^ 4 +\n      6 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part2100",
+        "OMA.Ties254705.part2101",
+        "OMA.Ties254705.part2102",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2100",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 0 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2101",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 0 (Fin.cons 1 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 21 * l * h ^ 3 + 13 * l * h ^ 4 + l * h ^ 5 + 4 * l ^ 2 * h + 24 * l ^ 2 * h ^ 2 +\n          60 * l ^ 2 * h ^ 3 +\n        31 * l ^ 2 * h ^ 4 +\n      2 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2101",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2102",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 0 (Fin.cons 2 c)))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 12 * l * h ^ 4 + 2 * l * h ^ 5 + 4 * l ^ 2 * h ^ 2 + 20 * l ^ 2 * h ^ 3 +\n        30 * l ^ 2 * h ^ 4 +\n      4 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2102",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part211",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 1 c))) l h =\n    h + 8 * h ^ 2 + 27 * h ^ 3 + 25 * h ^ 4 + 3 * h ^ 5 + 8 * l * h + 56 * l * h ^ 2 + 162 * l * h ^ 3 +\n                  125 * l * h ^ 4 +\n                12 * l * h ^ 5 +\n              6 * l ^ 2 * h +\n            36 * l ^ 2 * h ^ 2 +\n          89 * l ^ 2 * h ^ 3 +\n        46 * l ^ 2 * h ^ 4 +\n      2 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part2110",
+        "OMA.Ties254705.part2111",
+        "OMA.Ties254705.part2112",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2110",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 1 (Fin.cons 0 c)))) l h =\n    l * h + 7 * l * h ^ 2 + 21 * l * h ^ 3 + 13 * l * h ^ 4 + l * h ^ 5 + 3 * l ^ 2 * h + 18 * l ^ 2 * h ^ 2 +\n          45 * l ^ 2 * h ^ 3 +\n        21 * l ^ 2 * h ^ 4 +\n      l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2110",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2111",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    h + 7 * h ^ 2 + 21 * h ^ 3 + 13 * h ^ 4 + h ^ 5 + 7 * l * h + 42 * l * h ^ 2 + 105 * l * h ^ 3 + 52 * l * h ^ 4 +\n              3 * l * h ^ 5 +\n            3 * l ^ 2 * h +\n          15 * l ^ 2 * h ^ 2 +\n        30 * l ^ 2 * h ^ 3 +\n      6 * l ^ 2 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2111",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2112",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 1 (Fin.cons 2 c)))) l h =\n    h ^ 2 + 6 * h ^ 3 + 12 * h ^ 4 + 2 * h ^ 5 + 7 * l * h ^ 2 + 36 * l * h ^ 3 + 60 * l * h ^ 4 + 8 * l * h ^ 5 +\n            3 * l ^ 2 * h ^ 2 +\n          14 * l ^ 2 * h ^ 3 +\n        19 * l ^ 2 * h ^ 4 +\n      l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2112",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part212",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 2 c))) l h =\n    h ^ 2 + 6 * h ^ 3 + 14 * h ^ 4 + 3 * h ^ 5 + 8 * l * h ^ 2 + 42 * l * h ^ 3 + 84 * l * h ^ 4 + 15 * l * h ^ 5 +\n            6 * l ^ 2 * h ^ 2 +\n          29 * l ^ 2 * h ^ 3 +\n        51 * l ^ 2 * h ^ 4 +\n      6 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part2120",
+        "OMA.Ties254705.part2121",
+        "OMA.Ties254705.part2122",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2120",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 2 (Fin.cons 0 c)))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 14 * l * h ^ 4 + 3 * l * h ^ 5 + 3 * l ^ 2 * h ^ 2 + 15 * l ^ 2 * h ^ 3 +\n        27 * l ^ 2 * h ^ 4 +\n      4 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2120",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2121",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 2 (Fin.cons 1 c)))) l h =\n    h ^ 2 + 6 * h ^ 3 + 14 * h ^ 4 + 3 * h ^ 5 + 7 * l * h ^ 2 + 36 * l * h ^ 3 + 70 * l * h ^ 4 + 12 * l * h ^ 5 +\n            3 * l ^ 2 * h ^ 2 +\n          14 * l ^ 2 * h ^ 3 +\n        24 * l ^ 2 * h ^ 4 +\n      2 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2121",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2122",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 2 (Fin.cons 2 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part22",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 c)) l h =\n    h ^ 2 + 6 * h ^ 3 + 15 * h ^ 4 + 4 * h ^ 5 + 9 * l * h ^ 2 + 48 * l * h ^ 3 + 105 * l * h ^ 4 + 24 * l * h ^ 5 +\n            10 * l ^ 2 * h ^ 2 +\n          49 * l ^ 2 * h ^ 3 +\n        96 * l ^ 2 * h ^ 4 +\n      18 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part220",
+        "OMA.Ties254705.part221",
+        "OMA.Ties254705.part222",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part220",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 0 c))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 15 * l * h ^ 4 + 4 * l * h ^ 5 + 4 * l ^ 2 * h ^ 2 + 20 * l ^ 2 * h ^ 3 +\n        40 * l ^ 2 * h ^ 4 +\n      9 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part2200",
+        "OMA.Ties254705.part2201",
+        "OMA.Ties254705.part2202",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2200",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 0 (Fin.cons 0 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2201",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 0 (Fin.cons 1 c)))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 15 * l * h ^ 4 + 4 * l * h ^ 5 + 4 * l ^ 2 * h ^ 2 + 20 * l ^ 2 * h ^ 3 +\n        40 * l ^ 2 * h ^ 4 +\n      9 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2201",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2202",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 0 (Fin.cons 2 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part221",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 1 c))) l h =\n    h ^ 2 + 6 * h ^ 3 + 15 * h ^ 4 + 4 * h ^ 5 + 8 * l * h ^ 2 + 42 * l * h ^ 3 + 90 * l * h ^ 4 + 20 * l * h ^ 5 +\n            6 * l ^ 2 * h ^ 2 +\n          29 * l ^ 2 * h ^ 3 +\n        56 * l ^ 2 * h ^ 4 +\n      9 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part2210",
+        "OMA.Ties254705.part2211",
+        "OMA.Ties254705.part2212",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2210",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 1 (Fin.cons 0 c)))) l h =\n    l * h ^ 2 + 6 * l * h ^ 3 + 15 * l * h ^ 4 + 4 * l * h ^ 5 + 3 * l ^ 2 * h ^ 2 + 15 * l ^ 2 * h ^ 3 +\n        30 * l ^ 2 * h ^ 4 +\n      6 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2210",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2211",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 1 (Fin.cons 1 c)))) l h =\n    h ^ 2 + 6 * h ^ 3 + 15 * h ^ 4 + 4 * h ^ 5 + 7 * l * h ^ 2 + 36 * l * h ^ 3 + 75 * l * h ^ 4 + 16 * l * h ^ 5 +\n            3 * l ^ 2 * h ^ 2 +\n          14 * l ^ 2 * h ^ 3 +\n        26 * l ^ 2 * h ^ 4 +\n      3 * l ^ 2 * h ^ 5",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.leafPart",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.table2211",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part2212",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 1 (Fin.cons 2 c)))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.part222",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.part (fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 2 c))) l h = 0",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastAllowed_iff",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.partAll",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ),\n  OMA.Ties254705.part (fun c => c) l h =\n    1 + 11 * h + 55 * h ^ 2 + 119 * h ^ 3 + 104 * h ^ 4 + 10 * h ^ 5 + 11 * l + 110 * l * h + 495 * l * h ^ 2 +\n                                952 * l * h ^ 3 +\n                              728 * l * h ^ 4 +\n                            60 * l * h ^ 5 +\n                          21 * l ^ 2 +\n                        189 * l ^ 2 * h +\n                      756 * l ^ 2 * h ^ 2 +\n                    1254 * l ^ 2 * h ^ 3 +\n                  789 * l ^ 2 * h ^ 4 +\n                50 * l ^ 2 * h ^ 5 +\n              l ^ 3 +\n            8 * l ^ 3 * h +\n          28 * l ^ 3 * h ^ 2 +\n        40 * l ^ 3 * h ^ 3 +\n      20 * l ^ 3 * h ^ 4",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.part0",
+        "OMA.Ties254705.part1",
+        "OMA.Ties254705.part2",
+        "OMA.Ties254705.splitPart"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.partialSum",
+      "kind": "theorem",
+      "statement": "∀ (n b : ℕ), b ≤ n + 1 → ∑ j ∈ Finset.range b, ↑(OMA.Ties254705.total j (n - j)) = OMA.Ties254705.H ↑n ↑b",
+      "deps": [
+        "OMA.Ties254705.H",
+        "OMA.Ties254705.expression",
+        "OMA.Ties254705.total",
+        "OMA.Ties254705.totalValue"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.patterns",
+      "kind": "def",
+      "statement": "(m : ℕ) → List (Fin m → OMA.Ties254705.Tag)",
+      "deps": [
+        "OMA.Ties254705.Tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.product",
+      "kind": "theorem",
+      "statement": "∀ (c : Fin 11 → OMA.Ties254705.Tag) (l h : ℕ),\n  ∏ i, OMA.Ties254705.weight l h (c i) = OMA.Ties254705.eval l h (OMA.Ties254705.exps c)",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.weight"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  10 ≤ n →\n    ↑(OMA.S_oeis_a254705.a n) =\n      9 * ↑(OMA.S_oeis_a254705.a (n - 1)) - 36 * ↑(OMA.S_oeis_a254705.a (n - 2)) +\n                    84 * ↑(OMA.S_oeis_a254705.a (n - 3)) -\n                  126 * ↑(OMA.S_oeis_a254705.a (n - 4)) +\n                126 * ↑(OMA.S_oeis_a254705.a (n - 5)) -\n              84 * ↑(OMA.S_oeis_a254705.a (n - 6)) +\n            36 * ↑(OMA.S_oeis_a254705.a (n - 7)) -\n          9 * ↑(OMA.S_oeis_a254705.a (n - 8)) +\n        ↑(OMA.S_oeis_a254705.a (n - 9))",
+      "deps": [
+        "OMA.Ties254705.P",
+        "OMA.Ties254705.value"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.result",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n < 1 then 0 else ↑(OMA.S_oeis_a254705.a n)) * (1 - PowerSeries.X) ^ 9 =\n    PowerSeries.X *\n      (334 + 6100 * PowerSeries.X + 17962 * PowerSeries.X ^ 2 - 2133 * PowerSeries.X ^ 3 - 6817 * PowerSeries.X ^ 4 -\n              614 * PowerSeries.X ^ 5 +\n            56 * PowerSeries.X ^ 6 -\n          9 * PowerSeries.X ^ 7 +\n        PowerSeries.X ^ 8) ∧\n  ∀ (n : ℕ),\n    10 ≤ n →\n      ↑(OMA.S_oeis_a254705.a n) =\n        9 * ↑(OMA.S_oeis_a254705.a (n - 1)) - 36 * ↑(OMA.S_oeis_a254705.a (n - 2)) +\n                      84 * ↑(OMA.S_oeis_a254705.a (n - 3)) -\n                    126 * ↑(OMA.S_oeis_a254705.a (n - 4)) +\n                  126 * ↑(OMA.S_oeis_a254705.a (n - 5)) -\n                84 * ↑(OMA.S_oeis_a254705.a (n - 6)) +\n              36 * ↑(OMA.S_oeis_a254705.a (n - 7)) -\n            9 * ↑(OMA.S_oeis_a254705.a (n - 8)) +\n          ↑(OMA.S_oeis_a254705.a (n - 9))",
+      "deps": [
+        "OMA.Ties254705.generating",
+        "OMA.Ties254705.recurrence"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.rootPart",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.total l h = OMA.Ties254705.part id l h",
+      "deps": [
+        "OMA.Ties254705.Shape",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.product",
+        "OMA.Ties254705.total",
+        "OMA.Ties254705.weight"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.sectionKeys",
+      "kind": "def",
+      "statement": "{m : ℕ} → ((Fin m → OMA.Ties254705.Tag) → Fin 11 → OMA.Ties254705.Tag) → List (ℕ × ℕ)",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.fastAllowed",
+        "OMA.Ties254705.fastExps",
+        "OMA.Ties254705.instDecidableFastAllowed",
+        "OMA.Ties254705.patterns"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.splitPart",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (e : (Fin (m + 1) → OMA.Ties254705.Tag) → Fin 11 → OMA.Ties254705.Tag) (l h : ℕ),\n  OMA.Ties254705.part e l h =\n    OMA.Ties254705.part (fun c => e (Fin.cons 0 c)) l h +\n      (OMA.Ties254705.part (fun c => e (Fin.cons 1 c)) l h + OMA.Ties254705.part (fun c => e (Fin.cons 2 c)) l h)",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.exps",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.part"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.sumPatterns",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (f : (Fin m → OMA.Ties254705.Tag) → ℕ), ∑ c, f c = (List.map f (OMA.Ties254705.patterns m)).sum",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.patterns"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table0111",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((1, 4), 1), ((1, 3), 13), ((2, 3), 48), ((1, 2), 21), ((2, 2), 90), ((2, 4), 3), ((1, 1), 7), ((2, 1), 36),\n    ((3, 3), 3), ((3, 2), 10), ((3, 1), 5), ((1, 0), 1), ((2, 0), 6), ((3, 0), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table0112",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 1 (Fin.cons 2 c)))) =\n  [((1, 4), 5), ((2, 4), 18), ((1, 3), 15), ((2, 3), 63), ((1, 2), 7), ((2, 2), 36), ((3, 4), 1), ((3, 3), 7),\n    ((3, 2), 5), ((1, 1), 1), ((2, 1), 6), ((3, 1), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table0121",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 2 (Fin.cons 1 c)))) =\n  [((1, 4), 8), ((2, 4), 29), ((1, 3), 18), ((2, 3), 76), ((1, 2), 7), ((2, 2), 36), ((3, 4), 2), ((3, 3), 9),\n    ((3, 2), 5), ((1, 1), 1), ((2, 1), 6), ((3, 1), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table0122",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 0 (Fin.cons 1 (Fin.cons 2 (Fin.cons 2 c)))) =\n  [((1, 4), 6), ((2, 4), 24), ((1, 3), 4), ((2, 3), 20), ((1, 2), 1), ((2, 2), 6), ((3, 4), 3), ((3, 3), 3),\n    ((3, 2), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table0211",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((1, 4), 11), ((2, 4), 40), ((1, 3), 20), ((2, 3), 85), ((1, 2), 7), ((2, 2), 36), ((3, 4), 3), ((3, 3), 10),\n    ((3, 2), 5), ((1, 1), 1), ((2, 1), 6), ((3, 1), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table0212",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 1 (Fin.cons 2 c)))) =\n  [((1, 4), 9), ((2, 4), 36), ((1, 3), 5), ((2, 3), 25), ((1, 2), 1), ((2, 2), 6), ((3, 4), 5), ((3, 3), 4),\n    ((3, 2), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table0221",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 0 (Fin.cons 2 (Fin.cons 2 (Fin.cons 1 c)))) =\n  [((1, 4), 10), ((2, 4), 40), ((1, 3), 5), ((2, 3), 25), ((1, 2), 1), ((2, 2), 6), ((3, 4), 6), ((3, 3), 4),\n    ((3, 2), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1011",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((1, 4), 1), ((1, 3), 13), ((2, 3), 41), ((1, 2), 21), ((2, 2), 75), ((2, 4), 3), ((1, 1), 7), ((2, 1), 30),\n    ((1, 0), 1), ((2, 0), 5)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1012",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 1 (Fin.cons 2 c)))) =\n  [((1, 4), 5), ((2, 4), 15), ((1, 3), 15), ((2, 3), 51), ((1, 2), 7), ((2, 2), 30), ((1, 1), 1), ((2, 1), 5)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1021",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 2 (Fin.cons 1 c)))) =\n  [((1, 4), 8), ((2, 4), 24), ((1, 3), 18), ((2, 3), 62), ((1, 2), 7), ((2, 2), 30), ((1, 1), 1), ((2, 1), 5)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1022",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 0 (Fin.cons 2 (Fin.cons 2 c)))) =\n  [((1, 4), 6), ((2, 4), 18), ((1, 3), 4), ((2, 3), 16), ((1, 2), 1), ((2, 2), 5)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1101",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 0 (Fin.cons 1 c)))) =\n  [((1, 4), 1), ((1, 3), 13), ((2, 3), 31), ((1, 2), 21), ((2, 2), 60), ((2, 4), 2), ((1, 1), 7), ((2, 1), 24),\n    ((1, 0), 1), ((2, 0), 4)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1102",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 0 (Fin.cons 2 c)))) =\n  [((1, 4), 5), ((2, 4), 10), ((1, 3), 15), ((2, 3), 39), ((1, 2), 7), ((2, 2), 24), ((1, 1), 1), ((2, 1), 4)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1110",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 1 (Fin.cons 0 c)))) =\n  [((1, 4), 1), ((1, 3), 13), ((2, 3), 21), ((1, 2), 21), ((2, 2), 45), ((2, 4), 1), ((1, 1), 7), ((2, 1), 18),\n    ((1, 0), 1), ((2, 0), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1111",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((0, 4), 1), ((0, 3), 13), ((1, 3), 52), ((0, 2), 21), ((1, 2), 105), ((1, 4), 3), ((0, 1), 7), ((1, 1), 42),\n    ((2, 3), 6), ((2, 2), 30), ((2, 1), 15), ((0, 0), 1), ((1, 0), 7), ((2, 0), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1112",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 1 (Fin.cons 2 c)))) =\n  [((0, 4), 5), ((1, 4), 20), ((0, 3), 15), ((1, 3), 75), ((0, 2), 7), ((1, 2), 42), ((2, 4), 2), ((2, 3), 21),\n    ((2, 2), 15), ((0, 1), 1), ((1, 1), 7), ((2, 1), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1120",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 2 (Fin.cons 0 c)))) =\n  [((1, 4), 8), ((2, 4), 11), ((1, 3), 18), ((2, 3), 36), ((1, 2), 7), ((2, 2), 18), ((1, 1), 1), ((2, 1), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1121",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 2 (Fin.cons 1 c)))) =\n  [((0, 4), 8), ((1, 4), 32), ((0, 3), 18), ((1, 3), 90), ((0, 2), 7), ((1, 2), 42), ((2, 4), 4), ((2, 3), 27),\n    ((2, 2), 15), ((0, 1), 1), ((1, 1), 7), ((2, 1), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1122",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 1 (Fin.cons 2 (Fin.cons 2 c)))) =\n  [((0, 4), 6), ((1, 4), 30), ((0, 3), 4), ((1, 3), 24), ((0, 2), 1), ((1, 2), 7), ((2, 4), 9), ((2, 3), 9),\n    ((2, 2), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1201",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 0 (Fin.cons 1 c)))) =\n  [((1, 4), 11), ((2, 4), 25), ((1, 3), 20), ((2, 3), 56), ((1, 2), 7), ((2, 2), 24), ((1, 1), 1), ((2, 1), 4)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1202",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 0 (Fin.cons 2 c)))) =\n  [((1, 4), 9), ((2, 4), 21), ((1, 3), 5), ((2, 3), 16), ((1, 2), 1), ((2, 2), 4)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1210",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 1 (Fin.cons 0 c)))) =\n  [((1, 4), 11), ((2, 4), 17), ((1, 3), 20), ((2, 3), 42), ((1, 2), 7), ((2, 2), 18), ((1, 1), 1), ((2, 1), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1211",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((0, 4), 11), ((1, 4), 44), ((0, 3), 20), ((1, 3), 100), ((0, 2), 7), ((1, 2), 42), ((2, 4), 6), ((2, 3), 30),\n    ((2, 2), 15), ((0, 1), 1), ((1, 1), 7), ((2, 1), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1212",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 1 (Fin.cons 2 c)))) =\n  [((0, 4), 9), ((1, 4), 45), ((0, 3), 5), ((1, 3), 30), ((0, 2), 1), ((1, 2), 7), ((2, 4), 15), ((2, 3), 12),\n    ((2, 2), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1220",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 2 (Fin.cons 0 c)))) =\n  [((1, 4), 10), ((2, 4), 18), ((1, 3), 5), ((2, 3), 12), ((1, 2), 1), ((2, 2), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table1221",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 1 (Fin.cons 2 (Fin.cons 2 (Fin.cons 1 c)))) =\n  [((0, 4), 10), ((1, 4), 50), ((0, 3), 5), ((1, 3), 30), ((0, 2), 1), ((1, 2), 7), ((2, 4), 18), ((2, 3), 12),\n    ((2, 2), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2011",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((1, 5), 1), ((1, 4), 13), ((2, 4), 41), ((1, 3), 21), ((2, 3), 75), ((2, 5), 3), ((1, 2), 7), ((2, 2), 30),\n    ((1, 1), 1), ((2, 1), 5)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2012",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 1 (Fin.cons 2 c)))) =\n  [((1, 5), 2), ((1, 4), 12), ((2, 4), 39), ((2, 5), 6), ((1, 3), 6), ((2, 3), 25), ((1, 2), 1), ((2, 2), 5)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2021",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 0 (Fin.cons 2 (Fin.cons 1 c)))) =\n  [((1, 5), 3), ((1, 4), 14), ((2, 4), 46), ((2, 5), 9), ((1, 3), 6), ((2, 3), 25), ((1, 2), 1), ((2, 2), 5)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2101",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 0 (Fin.cons 1 c)))) =\n  [((1, 5), 1), ((1, 4), 13), ((2, 4), 31), ((1, 3), 21), ((2, 3), 60), ((2, 5), 2), ((1, 2), 7), ((2, 2), 24),\n    ((1, 1), 1), ((2, 1), 4)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2102",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 0 (Fin.cons 2 c)))) =\n  [((1, 5), 2), ((1, 4), 12), ((2, 4), 30), ((2, 5), 4), ((1, 3), 6), ((2, 3), 20), ((1, 2), 1), ((2, 2), 4)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2110",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 1 (Fin.cons 0 c)))) =\n  [((1, 5), 1), ((1, 4), 13), ((2, 4), 21), ((1, 3), 21), ((2, 3), 45), ((2, 5), 1), ((1, 2), 7), ((2, 2), 18),\n    ((1, 1), 1), ((2, 1), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2111",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((0, 5), 1), ((0, 4), 13), ((1, 4), 52), ((0, 3), 21), ((1, 3), 105), ((1, 5), 3), ((0, 2), 7), ((1, 2), 42),\n    ((2, 4), 6), ((2, 3), 30), ((2, 2), 15), ((0, 1), 1), ((1, 1), 7), ((2, 1), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2112",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 1 (Fin.cons 2 c)))) =\n  [((0, 5), 2), ((0, 4), 12), ((1, 4), 60), ((1, 5), 8), ((0, 3), 6), ((1, 3), 36), ((0, 2), 1), ((1, 2), 7),\n    ((2, 4), 19), ((2, 3), 14), ((2, 2), 3), ((2, 5), 1)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2120",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 2 (Fin.cons 0 c)))) =\n  [((1, 5), 3), ((1, 4), 14), ((2, 4), 27), ((2, 5), 4), ((1, 3), 6), ((2, 3), 15), ((1, 2), 1), ((2, 2), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2121",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 1 (Fin.cons 2 (Fin.cons 1 c)))) =\n  [((0, 5), 3), ((0, 4), 14), ((1, 4), 70), ((1, 5), 12), ((0, 3), 6), ((1, 3), 36), ((0, 2), 1), ((1, 2), 7),\n    ((2, 4), 24), ((2, 3), 14), ((2, 2), 3), ((2, 5), 2)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2201",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 0 (Fin.cons 1 c)))) =\n  [((1, 5), 4), ((1, 4), 15), ((2, 4), 40), ((2, 5), 9), ((1, 3), 6), ((2, 3), 20), ((1, 2), 1), ((2, 2), 4)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2210",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 1 (Fin.cons 0 c)))) =\n  [((1, 5), 4), ((1, 4), 15), ((2, 4), 30), ((2, 5), 6), ((1, 3), 6), ((2, 3), 15), ((1, 2), 1), ((2, 2), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.table2211",
+      "kind": "theorem",
+      "statement": "OMA.Ties254705.tally (OMA.Ties254705.sectionKeys fun c => Fin.cons 2 (Fin.cons 2 (Fin.cons 1 (Fin.cons 1 c)))) =\n  [((0, 5), 4), ((0, 4), 15), ((1, 4), 75), ((1, 5), 16), ((0, 3), 6), ((1, 3), 36), ((0, 2), 1), ((1, 2), 7),\n    ((2, 4), 26), ((2, 3), 14), ((2, 2), 3), ((2, 5), 3)]",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.sectionKeys",
+        "OMA.Ties254705.tally"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.tag",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.Ties254705.Tag",
+      "deps": [
+        "OMA.Ties254705.Tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.tally",
+      "kind": "def",
+      "statement": "List (ℕ × ℕ) → OMA.Ties254705.Hist",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.bump"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.tallyWeight",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ) (xs : List (ℕ × ℕ)),\n  OMA.Ties254705.weighted l h (OMA.Ties254705.tally xs) = (List.map (OMA.Ties254705.eval l h) xs).sum",
+      "deps": [
+        "OMA.Ties254705.bump",
+        "OMA.Ties254705.bumpWeight",
+        "OMA.Ties254705.eval",
+        "OMA.Ties254705.tally",
+        "OMA.Ties254705.weighted"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.tie_iff",
+      "kind": "theorem",
+      "statement": "∀ {W k v : ℕ} (y : Fin W → ℕ),\n  (∃ S, S.card = k ∧ (∀ i ∈ S, y i ≤ v) ∧ (∃ i ∈ S, y i = v) ∧ (∀ i ∉ S, v ≤ y i) ∧ ∃ i ∉ S, y i = v) ↔\n    OMA.Ties254705.cross y k v",
+      "deps": [
+        "OMA.Ties254705.cross",
+        "OMA.Ties254705.lower",
+        "OMA.Ties254705.upto"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.total",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMA.Ties254705.Shape",
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.instDecidableAllowed",
+        "OMA.Ties254705.weight"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.totalValue",
+      "kind": "theorem",
+      "statement": "∀ (l h : ℕ), OMA.Ties254705.total l h = OMA.Ties254705.expression l h",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.expression",
+        "OMA.Ties254705.part",
+        "OMA.Ties254705.partAll",
+        "OMA.Ties254705.rootPart",
+        "OMA.Ties254705.total"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.uniqueCut",
+      "kind": "theorem",
+      "statement": "∀ {W : ℕ} {y : Fin W → ℕ} {k v w : ℕ}, OMA.Ties254705.cross y k v → OMA.Ties254705.cross y k w → v = w",
+      "deps": [
+        "OMA.Ties254705.cross",
+        "OMA.Ties254705.lower",
+        "OMA.Ties254705.upto"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.uniqueValue",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {x : OMA.Ties254705.Word n} {v w : Fin (n + 1)},\n  OMA.Ties254705.allowed (OMA.Ties254705.colors v x) → OMA.Ties254705.allowed (OMA.Ties254705.colors w x) → v = w",
+      "deps": [
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.allowed",
+        "OMA.Ties254705.bounds",
+        "OMA.Ties254705.colored",
+        "OMA.Ties254705.colors",
+        "OMA.Ties254705.cross",
+        "OMA.Ties254705.uniqueCut",
+        "OMA.Ties254705.win"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.upto",
+      "kind": "def",
+      "statement": "{W : ℕ} → (Fin W → ℕ) → ℕ → Finset (Fin W)",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.upto_sum",
+      "kind": "theorem",
+      "statement": "∀ {W : ℕ} (y : Fin W → ℕ) (v : ℕ), (OMA.Ties254705.upto y v).card = ∑ t, if y t ≤ v then 1 else 0",
+      "deps": [
+        "OMA.Ties254705.upto"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.value",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑(OMA.S_oeis_a254705.a n) = OMA.Ties254705.P ↑n",
+      "deps": [
+        "OMA.Ties254705.H",
+        "OMA.Ties254705.P",
+        "OMA.Ties254705.arrayCount",
+        "OMA.Ties254705.partialSum",
+        "OMA.Ties254705.total"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.weight",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.Ties254705.Tag → ℕ",
+      "deps": [
+        "OMA.Ties254705.Tag"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.weightCard",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (v : Fin (n + 1)) (c : OMA.Ties254705.Tag),\n  Fintype.card { x // OMA.Ties254705.tag ↑v ↑x = c } = OMA.Ties254705.weight (↑v) (n - ↑v) c",
+      "deps": [
+        "OMA.Ties254705.Tag",
+        "OMA.Ties254705.tag",
+        "OMA.Ties254705.weight"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.weighted",
+      "kind": "def",
+      "statement": "ℕ → ℕ → OMA.Ties254705.Hist → ℕ",
+      "deps": [
+        "OMA.Ties254705.Hist",
+        "OMA.Ties254705.eval"
+      ]
+    },
+    {
+      "id": "OMA.Ties254705.win",
+      "kind": "def",
+      "statement": "{W : ℕ} → (ℕ → ℕ) → ℕ → Fin W → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMA.Ties254705.witnesses",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (x : OMA.Ties254705.Word n),\n  OMA.S_oeis_a254705.good x = true ↔\n    ∀ (i : Fin 7), ∃ v, OMA.Ties254705.cross (OMA.Ties254705.win (OMA.S_oeis_a254705.get x) ↑i) 2 ↑v",
+      "deps": [
+        "OMA.Ties254705.Word",
+        "OMA.Ties254705.cross",
+        "OMA.Ties254705.tie_iff",
+        "OMA.Ties254705.win"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n < 1 then 0 else ↑(OMA.S_oeis_a254705.a n)) * (1 - PowerSeries.X) ^ 9 =\n    PowerSeries.X *\n      (334 + 6100 * PowerSeries.X + 17962 * PowerSeries.X ^ 2 - 2133 * PowerSeries.X ^ 3 - 6817 * PowerSeries.X ^ 4 -\n              614 * PowerSeries.X ^ 5 +\n            56 * PowerSeries.X ^ 6 -\n          9 * PowerSeries.X ^ 7 +\n        PowerSeries.X ^ 8) ∧\n  ∀ (n : ℕ),\n    10 ≤ n →\n      ↑(OMA.S_oeis_a254705.a n) =\n        9 * ↑(OMA.S_oeis_a254705.a (n - 1)) - 36 * ↑(OMA.S_oeis_a254705.a (n - 2)) +\n                      84 * ↑(OMA.S_oeis_a254705.a (n - 3)) -\n                    126 * ↑(OMA.S_oeis_a254705.a (n - 4)) +\n                  126 * ↑(OMA.S_oeis_a254705.a (n - 5)) -\n                84 * ↑(OMA.S_oeis_a254705.a (n - 6)) +\n              36 * ↑(OMA.S_oeis_a254705.a (n - 7)) -\n            9 * ↑(OMA.S_oeis_a254705.a (n - 8)) +\n          ↑(OMA.S_oeis_a254705.a (n - 9))",
+      "deps": [
+        "OMA.Ties254705.result"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddCommMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoid.toNSMul",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.true",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.not_not._simp_1",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivisionSemiring",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.le",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.instEquivLike",
+    "Equiv.ofBijective",
+    "Equiv.sum_comp",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.card_Iio",
+    "Fin.card_Ioi",
+    "Fin.castSucc",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.elim0",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.forall_fin_succ",
+    "Fin.forall_fin_zero",
+    "Fin.induction",
+    "Fin.instCommMonoid",
+    "Fin.instLinearOrder",
+    "Fin.instLocallyFiniteOrderBot",
+    "Fin.instLocallyFiniteOrderTop",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instPartialOrder",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.sum_univ_castSucc",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.sum_univ_succ",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_fin_lt._simp_1",
+    "Fin.val_inj",
+    "Fin.val_le_of_le",
+    "Finset",
+    "Finset.Iio",
+    "Finset.Ioi",
+    "Finset.card",
+    "Finset.card_le_card",
+    "Finset.card_lt_card",
+    "Finset.card_singleton",
+    "Finset.decidableExistsAndFinsetCoe",
+    "Finset.decidableMem",
+    "Finset.exists_subsuperset_card_eq",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.fintype",
+    "Finset.instEmptyCollection",
+    "Finset.instPartialOrder",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_Iio",
+    "Finset.mem_Ioi",
+    "Finset.mem_filter",
+    "Finset.mem_filter._simp_1",
+    "Finset.mem_powersetCard",
+    "Finset.mem_singleton",
+    "Finset.mem_univ",
+    "Finset.mem_univ._simp_1",
+    "Finset.powersetCard",
+    "Finset.prod",
+    "Finset.prod_congr",
+    "Finset.prod_mul_distrib",
+    "Finset.prod_pow_eq_pow_sum",
+    "Finset.range",
+    "Finset.ssubset_iff_subset_ne",
+    "Finset.subset_univ",
+    "Finset.sum",
+    "Finset.sum_boole",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_filter",
+    "Finset.sum_le_sum",
+    "Finset.sum_range_succ",
+    "Finset.sum_singleton",
+    "Finset.sum_subtype",
+    "Finset.univ",
+    "Finset.univ_eq_empty",
+    "Finset.univ_unique",
+    "Fintype",
+    "Fintype.card",
+    "Fintype.card_congr",
+    "Fintype.card_pi",
+    "Fintype.card_sigma",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.elems",
+    "Fintype.sum_congr",
+    "Fintype.sum_prod_type",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "GT.gt",
+    "GroupWithZero.toDivisionMonoid",
+    "GroupWithZero.toMonoidWithZero",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_natCast",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.mul",
+    "Int.natCast_add",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "LE.le",
+    "LE.le.trans",
+    "LE.le.trans_lt",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.not_ge",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Fin.le_of_not_lt",
+    "Lean.Omega.Fin.lt_of_not_le",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.filter",
+    "List.filter_cons_of_neg",
+    "List.filter_cons_of_pos",
+    "List.finRange",
+    "List.foldr",
+    "List.instAppend",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.nil",
+    "List.rec",
+    "List.sum",
+    "List.sum_append",
+    "List.sum_cons",
+    "LocallyFiniteOrderBot",
+    "LocallyFiniteOrderTop",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_isRat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.den_nz",
+    "Mathlib.Meta.NormNum.IsNNRat.of_raw",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isRat",
+    "Mathlib.Meta.NormNum.IsNNRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsRat.den_nz",
+    "Mathlib.Meta.NormNum.IsRat.of_raw",
+    "Mathlib.Meta.NormNum.IsRat.to_isInt",
+    "Mathlib.Meta.NormNum.IsRat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsRat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_add",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_false",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isRat_add",
+    "Mathlib.Meta.NormNum.isRat_mul",
+    "Mathlib.Meta.NormNum.isRat_neg",
+    "Mathlib.Tactic.IntervalCases.of_not_le_left",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Push.not_and_eq",
+    "Mathlib.Tactic.Push.not_exists._simp_1",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.div_congr",
+    "Mathlib.Tactic.Ring.Common.div_pf",
+    "Mathlib.Tactic.Ring.Common.inv_single",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoid",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NNRat.rawCast",
+    "NPow.toPow",
+    "NSMul.toSMul",
+    "Nat",
+    "Nat.add_le_add",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_sub",
+    "Nat.cast_sum",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableBallLT",
+    "Nat.decidableExistsFin",
+    "Nat.decidableExistsLT",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommMonoidWithOne",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAddSemigroup",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommMonoid",
+    "Nat.instCommSemiring",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_add_left",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_succ",
+    "Nat.mul",
+    "Nat.one_mod",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.succ",
+    "Nat.succ_add",
+    "Nat.succ_le_succ",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a254705.a",
+    "OMA.S_oeis_a254705.get",
+    "OMA.S_oeis_a254705.good",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_one._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.rawCast",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "True",
+    "True.intro",
+    "Unique.eq_default",
+    "Unique.instInhabited",
+    "Unit",
+    "Unit.unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "add_assoc",
+    "add_zero",
+    "and_true",
+    "binderNameHint",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dif_pos",
+    "dite",
+    "eq_false",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "false_iff",
+    "forall_congr",
+    "forall_prop_decidable",
+    "funext",
+    "gt_iff_lt._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_congr_ctx",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "ite_self",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_of_not_gt",
+    "le_rfl",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "map_add",
+    "map_nsmul",
+    "map_sub",
+    "mul_one",
+    "neg_eq_zero",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_lt._simp_1",
+    "nsmul_eq_mul",
+    "nsmul_zero",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "pow_one",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_iff",
+    "zero_add",
+    "zero_div",
+    "zero_ne_one._simp_1",
+    "zero_sub"
+  ]
+}
