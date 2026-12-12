@@ -1,0 +1,1677 @@
+{
+  "proofId": "oeis-a272921",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), countOn 571 (2 ^ n - 1) = a n) ∧\n  (∀ (n : ℕ), 1 < n → ↑(OMA.S_oeis_a272921.a n) = 3 * 4 ^ n - 4 * 3 ^ (n - 2) - 4 * 2 ^ n + 1) ∧\n    (∀ (n : ℕ),\n        5 < n →\n          ↑(OMA.S_oeis_a272921.a n) =\n            10 * ↑(OMA.S_oeis_a272921.a (n - 1)) - 35 * ↑(OMA.S_oeis_a272921.a (n - 2)) +\n                50 * ↑(OMA.S_oeis_a272921.a (n - 3)) -\n              24 * ↑(OMA.S_oeis_a272921.a (n - 4))) ∧\n      (mk fun n => ↑(a n)) * ((1 - X) * (1 - 2 * X) * (1 - 3 * X) * (1 - 4 * X)) =\n        1 - 5 * X + 14 * X ^ 2 - 16 * X ^ 3 - 32 * X ^ 4 + 32 * X ^ 5",
+      "deps": [
+        "Scale555.count",
+        "Scale555.sampled_eq",
+        "a_init",
+        "a_rec",
+        "alg_a272921"
+      ]
+    },
+    {
+      "id": "Scale555.Index",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Scale555.Local",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.Local.c",
+      "kind": "def",
+      "statement": "Scale555.Local → ℕ",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.down",
+      "kind": "def",
+      "statement": "Scale555.Local → ℕ",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.left",
+      "kind": "def",
+      "statement": "Scale555.Local → ℕ",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool → Bool → Bool → Scale555.Local",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.next",
+      "kind": "def",
+      "statement": "Scale555.Local → ℕ",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.right",
+      "kind": "def",
+      "statement": "Scale555.Local → ℕ",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.up",
+      "kind": "def",
+      "statement": "Scale555.Local → ℕ",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.zt",
+      "kind": "def",
+      "statement": "Scale555.Local → Bool",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.zx",
+      "kind": "def",
+      "statement": "Scale555.Local → Bool",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.Local.zy",
+      "kind": "def",
+      "statement": "Scale555.Local → Bool",
+      "deps": [
+        "Scale555.Local"
+      ]
+    },
+    {
+      "id": "Scale555.address",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "Scale555.go"
+      ]
+    },
+    {
+      "id": "Scale555.address_digit",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ) (bt bx by' : Bool),\n  Scale555.address (w + 1) (Scale555.digit t bt) (Scale555.digit x bx) (Scale555.digit y by') =\n    Scale555.go (Scale555.address w t x y) bt bx by'",
+      "deps": [
+        "Scale555.address",
+        "Scale555.digit",
+        "Scale555.digit_half",
+        "Scale555.digit_parity",
+        "Scale555.go"
+      ]
+    },
+    {
+      "id": "Scale555.address_stable",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → Scale555.address (w + 1) t x y = Scale555.address w t x y",
+      "deps": [
+        "Scale555.address",
+        "Scale555.go"
+      ]
+    },
+    {
+      "id": "Scale555.address_wider",
+      "kind": "theorem",
+      "statement": "∀ (w u t x y : ℕ), w ≤ u → t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → Scale555.address u t x y = Scale555.address w t x y",
+      "deps": [
+        "Scale555.address",
+        "Scale555.address_stable"
+      ]
+    },
+    {
+      "id": "Scale555.applyRule_eq_localRule",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ) (c n s w e : Bool), applyRule r c n s w e = Scale555.localRule r c w e n s",
+      "deps": [
+        "Scale555.localRule"
+      ]
+    },
+    {
+      "id": "Scale555.at_origin",
+      "kind": "theorem",
+      "statement": "Scale555.position 0 0 0 0 = Scale555.window 0",
+      "deps": [
+        "Scale555.Index",
+        "Scale555.Local",
+        "Scale555.instDecidableEqLocal",
+        "Scale555.position",
+        "Scale555.window"
+      ]
+    },
+    {
+      "id": "Scale555.at_width",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → Scale555.value t x y = Scale555.lit (Scale555.address w t x y)",
+      "deps": [
+        "Scale555.address",
+        "Scale555.address_wider",
+        "Scale555.lit",
+        "Scale555.value"
+      ]
+    },
+    {
+      "id": "Scale555.background",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale555.certificate",
+      "kind": "theorem",
+      "statement": "∀ (i : Scale555.Index),\n  Scale555.valid (Scale555.window i) ∧\n    ∀ (t x y : Bool), Scale555.window (Scale555.link i t x y) = Scale555.descend (Scale555.window i) t x y",
+      "deps": [
+        "Scale555.Index",
+        "Scale555.Local",
+        "Scale555.descend",
+        "Scale555.instDecidableEqLocal",
+        "Scale555.instDecidableValid",
+        "Scale555.link",
+        "Scale555.valid",
+        "Scale555.window"
+      ]
+    },
+    {
+      "id": "Scale555.code",
+      "kind": "def",
+      "statement": "Bool → Bool → Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale555.count",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → ℤ",
+      "deps": [
+        "Scale555.total",
+        "Scale555.weight"
+      ]
+    },
+    {
+      "id": "Scale555.count_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool),\n  Scale555.count n u v =\n    ∑ j ∈ Finset.range (Scale555.span v n),\n      ∑ i ∈ Finset.range (Scale555.span u n), ↑(Scale555.value (2 ^ n - 1) i j).toNat",
+      "deps": [
+        "Scale555.address",
+        "Scale555.at_width",
+        "Scale555.count",
+        "Scale555.lit",
+        "Scale555.span",
+        "Scale555.total",
+        "Scale555.value",
+        "Scale555.weight"
+      ]
+    },
+    {
+      "id": "Scale555.count_eq_iterVec",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (u v : Bool), Scale555.count k u v = (Scale555.iterVec k u v).getD 0 0",
+      "deps": [
+        "Scale555.address",
+        "Scale555.count",
+        "Scale555.iterVec",
+        "Scale555.iterVec_eq",
+        "Scale555.iterate",
+        "Scale555.shift_total",
+        "Scale555.span",
+        "Scale555.total"
+      ]
+    },
+    {
+      "id": "Scale555.count_map_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (g : ℕ → Bool), ↑(List.count true (List.map g (List.range n))) = ∑ i ∈ Finset.range n, ↑(g i).toNat",
+      "deps": []
+    },
+    {
+      "id": "Scale555.count_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool),\n  Scale555.count (n + 6) u v =\n    10 * Scale555.count (n + 5) u v - 35 * Scale555.count (n + 4) u v + 50 * Scale555.count (n + 3) u v -\n      24 * Scale555.count (n + 2) u v",
+      "deps": [
+        "Scale555.address",
+        "Scale555.count",
+        "Scale555.iter_rec",
+        "Scale555.iterate",
+        "Scale555.shift_total",
+        "Scale555.small_address",
+        "Scale555.span"
+      ]
+    },
+    {
+      "id": "Scale555.covered",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → ∃ i, Scale555.position w t x y = Scale555.window i",
+      "deps": [
+        "Scale555.Index",
+        "Scale555.Local",
+        "Scale555.at_origin",
+        "Scale555.certificate",
+        "Scale555.decomposes",
+        "Scale555.descend",
+        "Scale555.digit",
+        "Scale555.link",
+        "Scale555.position",
+        "Scale555.position_digit",
+        "Scale555.valid",
+        "Scale555.window"
+      ]
+    },
+    {
+      "id": "Scale555.decomposes",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Scale555.digit (n / 2) (n % 2 == 1) = n",
+      "deps": [
+        "Scale555.digit"
+      ]
+    },
+    {
+      "id": "Scale555.descend",
+      "kind": "def",
+      "statement": "Scale555.Local → Bool → Bool → Bool → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.c",
+        "Scale555.Local.down",
+        "Scale555.Local.left",
+        "Scale555.Local.mk",
+        "Scale555.Local.next",
+        "Scale555.Local.right",
+        "Scale555.Local.up",
+        "Scale555.Local.zt",
+        "Scale555.Local.zx",
+        "Scale555.Local.zy",
+        "Scale555.go"
+      ]
+    },
+    {
+      "id": "Scale555.digit",
+      "kind": "def",
+      "statement": "ℕ → Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale555.digit_half",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), Scale555.digit n b / 2 = n",
+      "deps": [
+        "Scale555.digit"
+      ]
+    },
+    {
+      "id": "Scale555.digit_next",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), Scale555.digit n b + 1 = Scale555.digit (if b = true then n + 1 else n) !b",
+      "deps": [
+        "Scale555.digit"
+      ]
+    },
+    {
+      "id": "Scale555.digit_parity",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), (Scale555.digit n b % 2 == 1) = b",
+      "deps": [
+        "Scale555.digit"
+      ]
+    },
+    {
+      "id": "Scale555.digit_prev",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool),\n  Scale555.prev (Scale555.digit n b) = Scale555.digit (if (b || n == 0) = true then n else Scale555.prev n) !b",
+      "deps": [
+        "Scale555.digit",
+        "Scale555.prev"
+      ]
+    },
+    {
+      "id": "Scale555.digit_zero",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), (Scale555.digit n b == 0) = (n == 0 && !b)",
+      "deps": [
+        "Scale555.digit"
+      ]
+    },
+    {
+      "id": "Scale555.flatMap_pure_map",
+      "kind": "theorem",
+      "statement": "∀ {α β γ : Type} (xs : List α) (c : α → β) (f : β → γ),\n  List.map f (List.flatMap (fun a => [c a]) xs) = List.map (fun a => f (c a)) xs",
+      "deps": []
+    },
+    {
+      "id": "Scale555.getCell_gridRows",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (bg : Bool) (f : ℤ → ℤ → Bool),\n  (∀ (u v : ℤ), u < -↑t ∨ ↑t < u ∨ v < -↑t ∨ ↑t < v → f u v = bg) →\n    ∀ (x y : ℤ), getCell t (bg, Scale555.gridRows t f) x y = f x y",
+      "deps": [
+        "Scale555.getD_map_range",
+        "Scale555.gridRows"
+      ]
+    },
+    {
+      "id": "Scale555.getD_map_range",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (n : ℕ) (f : ℕ → α) (i : ℕ) (d : α), i < n → (List.map f (List.range n)).getD i d = f i",
+      "deps": []
+    },
+    {
+      "id": "Scale555.go",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → Bool → ℕ",
+      "deps": [
+        "Scale555.code",
+        "Scale555.transitions"
+      ]
+    },
+    {
+      "id": "Scale555.gridRows",
+      "kind": "def",
+      "statement": "ℕ → (ℤ → ℤ → Bool) → List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "Scale555.instDecidableEqLocal",
+      "kind": "def",
+      "statement": "DecidableEq Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.instDecidableEqLocal.decEq"
+      ]
+    },
+    {
+      "id": "Scale555.instDecidableEqLocal.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : Scale555.Local) → Decidable (x = x_1)",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.instDecidableValid",
+      "kind": "def",
+      "statement": "(s : Scale555.Local) → Decidable (Scale555.valid s)",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.c",
+        "Scale555.Local.down",
+        "Scale555.Local.left",
+        "Scale555.Local.next",
+        "Scale555.Local.right",
+        "Scale555.Local.up",
+        "Scale555.Local.zt",
+        "Scale555.Local.zx",
+        "Scale555.Local.zy",
+        "Scale555.lit",
+        "Scale555.localRule",
+        "Scale555.valid"
+      ]
+    },
+    {
+      "id": "Scale555.instInhabitedLocal",
+      "kind": "def",
+      "statement": "Inhabited Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.instInhabitedLocal.default"
+      ]
+    },
+    {
+      "id": "Scale555.instInhabitedLocal.default",
+      "kind": "def",
+      "statement": "Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.iterVec",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → List ℤ",
+      "deps": [
+        "Scale555.mix",
+        "Scale555.weight"
+      ]
+    },
+    {
+      "id": "Scale555.iterVec_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (u v : Bool), ∀ q < 40, (Scale555.iterVec k u v).getD q 0 = Scale555.iterate k u v q",
+      "deps": [
+        "Scale555.getD_map_range",
+        "Scale555.go",
+        "Scale555.iterVec",
+        "Scale555.iterate",
+        "Scale555.mix",
+        "Scale555.pick",
+        "Scale555.small_go",
+        "Scale555.weight"
+      ]
+    },
+    {
+      "id": "Scale555.iter_rec",
+      "kind": "theorem",
+      "statement": "∀ (u v : Bool) (q : Fin 40),\n  Scale555.iterate 6 u v ↑q =\n    10 * Scale555.iterate 5 u v ↑q - 35 * Scale555.iterate 4 u v ↑q + 50 * Scale555.iterate 3 u v ↑q -\n      24 * Scale555.iterate 2 u v ↑q",
+      "deps": [
+        "Scale555.iterVec",
+        "Scale555.iterVec_eq",
+        "Scale555.iter_vec_rec",
+        "Scale555.iterate"
+      ]
+    },
+    {
+      "id": "Scale555.iter_vec_rec",
+      "kind": "theorem",
+      "statement": "∀ (u v : Bool),\n  have v2 := Scale555.iterVec 2 u v;\n  have v3 := Scale555.iterVec 3 u v;\n  have v4 := Scale555.iterVec 4 u v;\n  have v5 := Scale555.iterVec 5 u v;\n  have v6 := Scale555.iterVec 6 u v;\n  ∀ (q : Fin 40), v6.getD (↑q) 0 = 10 * v5.getD (↑q) 0 - 35 * v4.getD (↑q) 0 + 50 * v3.getD (↑q) 0 - 24 * v2.getD (↑q) 0",
+      "deps": [
+        "Scale555.iterVec"
+      ]
+    },
+    {
+      "id": "Scale555.iterate",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → ℕ → ℤ",
+      "deps": [
+        "Scale555.mix",
+        "Scale555.weight"
+      ]
+    },
+    {
+      "id": "Scale555.k0",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.k1",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.k2",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.k3",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.k4",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.k5",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.k6",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.k7",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale555.link",
+      "kind": "def",
+      "statement": "Scale555.Index → Bool → Bool → Bool → Scale555.Index",
+      "deps": [
+        "Scale555.Index",
+        "Scale555.code",
+        "Scale555.links"
+      ]
+    },
+    {
+      "id": "Scale555.links",
+      "kind": "def",
+      "statement": "Array (Array (Array ℕ))",
+      "deps": []
+    },
+    {
+      "id": "Scale555.lit",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": [
+        "Scale555.outputs"
+      ]
+    },
+    {
+      "id": "Scale555.localRule",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → Bool → Bool → Bool → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale555.mix",
+      "kind": "def",
+      "statement": "Bool → Bool → (ℕ → ℤ) → ℕ → ℤ",
+      "deps": [
+        "Scale555.go",
+        "Scale555.pick"
+      ]
+    },
+    {
+      "id": "Scale555.natural_law",
+      "kind": "theorem",
+      "statement": "∀ (r t x y : ℕ),\n  r = 555 ∨ r = 571 →\n    (t = 0 → Scale555.value t x y = decide (x = 0 ∧ y = 0)) ∧\n      Scale555.value (t + 1) x y =\n        Scale555.localRule r (Scale555.value t x y) (Scale555.value t (Scale555.prev x) y) (Scale555.value t (x + 1) y)\n          (Scale555.value t x (Scale555.prev y)) (Scale555.value t x (y + 1))",
+      "deps": [
+        "Scale555.Index",
+        "Scale555.Local",
+        "Scale555.address",
+        "Scale555.at_width",
+        "Scale555.certificate",
+        "Scale555.covered",
+        "Scale555.descend",
+        "Scale555.link",
+        "Scale555.lit",
+        "Scale555.localRule",
+        "Scale555.position",
+        "Scale555.prev",
+        "Scale555.valid",
+        "Scale555.value",
+        "Scale555.window"
+      ]
+    },
+    {
+      "id": "Scale555.neighbors",
+      "kind": "theorem",
+      "statement": "∀ (x : ℤ),\n  (x - 1).natAbs = Scale555.prev x.natAbs ∧ (x + 1).natAbs = x.natAbs + 1 ∨\n    (x + 1).natAbs = Scale555.prev x.natAbs ∧ (x - 1).natAbs = x.natAbs + 1",
+      "deps": [
+        "Scale555.prev"
+      ]
+    },
+    {
+      "id": "Scale555.outputs",
+      "kind": "def",
+      "statement": "Array Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale555.outside",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ),\n  r = 555 ∨ r = 571 → ∀ (x y : ℤ), x < -↑t ∨ ↑t < x ∨ y < -↑t ∨ ↑t < y → Scale555.plane t x y = Scale555.background r t",
+      "deps": [
+        "Scale555.applyRule_eq_localRule",
+        "Scale555.background",
+        "Scale555.localRule",
+        "Scale555.plane",
+        "Scale555.plane_step",
+        "Scale555.plane_zero"
+      ]
+    },
+    {
+      "id": "Scale555.paired",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (f : ℕ → ℤ), ∑ i ∈ Finset.range (2 * k), f i = ∑ i ∈ Finset.range k, (f (2 * i) + f (2 * i + 1))",
+      "deps": []
+    },
+    {
+      "id": "Scale555.pick",
+      "kind": "def",
+      "statement": "Bool → (Bool → ℤ) → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Scale555.plane",
+      "kind": "def",
+      "statement": "ℕ → ℤ → ℤ → Bool",
+      "deps": [
+        "Scale555.value"
+      ]
+    },
+    {
+      "id": "Scale555.plane_step",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ) (x y : ℤ),\n  r = 555 ∨ r = 571 →\n    Scale555.plane (t + 1) x y =\n      Scale555.localRule r (Scale555.plane t x y) (Scale555.plane t (x - 1) y) (Scale555.plane t (x + 1) y)\n        (Scale555.plane t x (y - 1)) (Scale555.plane t x (y + 1))",
+      "deps": [
+        "Scale555.localRule",
+        "Scale555.natural_law",
+        "Scale555.neighbors",
+        "Scale555.plane",
+        "Scale555.prev",
+        "Scale555.value"
+      ]
+    },
+    {
+      "id": "Scale555.plane_zero",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), Scale555.plane 0 x y = decide (x = 0 ∧ y = 0)",
+      "deps": [
+        "Scale555.localRule",
+        "Scale555.natural_law",
+        "Scale555.plane",
+        "Scale555.prev",
+        "Scale555.value"
+      ]
+    },
+    {
+      "id": "Scale555.position",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Scale555.Local",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk",
+        "Scale555.address",
+        "Scale555.prev"
+      ]
+    },
+    {
+      "id": "Scale555.position_digit",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ) (bt bx by' : Bool),\n  Scale555.position (w + 1) (Scale555.digit t bt) (Scale555.digit x bx) (Scale555.digit y by') =\n    Scale555.descend (Scale555.position w t x y) bt bx by'",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.mk",
+        "Scale555.Local.zx",
+        "Scale555.Local.zy",
+        "Scale555.address",
+        "Scale555.address_digit",
+        "Scale555.descend",
+        "Scale555.digit",
+        "Scale555.digit_next",
+        "Scale555.digit_prev",
+        "Scale555.digit_zero",
+        "Scale555.go",
+        "Scale555.position",
+        "Scale555.prev"
+      ]
+    },
+    {
+      "id": "Scale555.prev",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale555.reflect_square",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℕ → ℕ → ℤ),\n  ∑ j ∈ Finset.range (2 * t + 1), ∑ i ∈ Finset.range (2 * t + 1), f (↑i - ↑t).natAbs (↑j - ↑t).natAbs =\n    4 * ∑ j ∈ Finset.range (t + 1), ∑ i ∈ Finset.range (t + 1), f i j - 2 * ∑ j ∈ Finset.range (t + 1), f 0 j -\n        2 * ∑ i ∈ Finset.range (t + 1), f i 0 +\n      f 0 0",
+      "deps": [
+        "Scale555.reflect_sum"
+      ]
+    },
+    {
+      "id": "Scale555.reflect_sum",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℕ → ℤ), ∑ i ∈ Finset.range (2 * t + 1), f (↑i - ↑t).natAbs = 2 * ∑ i ∈ Finset.range (t + 1), f i - f 0",
+      "deps": []
+    },
+    {
+      "id": "Scale555.sampled_eq",
+      "kind": "theorem",
+      "statement": "∀ (n r : ℕ),\n  r = 555 ∨ r = 571 →\n    ↑(countOn r (2 ^ n - 1)) =\n      4 * Scale555.count n true true - 2 * Scale555.count n false true - 2 * Scale555.count n true false +\n        Scale555.count n false false",
+      "deps": [
+        "Scale555.background",
+        "Scale555.count",
+        "Scale555.count_eq",
+        "Scale555.gridRows",
+        "Scale555.plane",
+        "Scale555.reflect_square",
+        "Scale555.span",
+        "Scale555.stages",
+        "Scale555.sum_gridRows",
+        "Scale555.value"
+      ]
+    },
+    {
+      "id": "Scale555.sampled_fast",
+      "kind": "theorem",
+      "statement": "∀ (n r : ℕ),\n  r = 555 ∨ r = 571 →\n    ↑(countOn r (2 ^ n - 1)) =\n      4 * (Scale555.iterVec n true true).getD 0 0 - 2 * (Scale555.iterVec n false true).getD 0 0 -\n          2 * (Scale555.iterVec n true false).getD 0 0 +\n        (Scale555.iterVec n false false).getD 0 0",
+      "deps": [
+        "Scale555.count",
+        "Scale555.count_eq_iterVec",
+        "Scale555.iterVec",
+        "Scale555.sampled_eq"
+      ]
+    },
+    {
+      "id": "Scale555.shift_total",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (u v : Bool), Scale555.count (n + k) u v = Scale555.total n u v (Scale555.iterate k u v)",
+      "deps": [
+        "Scale555.count",
+        "Scale555.iterate",
+        "Scale555.mix",
+        "Scale555.total",
+        "Scale555.total_step"
+      ]
+    },
+    {
+      "id": "Scale555.small_address",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), Scale555.address w t x y < 40",
+      "deps": [
+        "Scale555.address",
+        "Scale555.small_go"
+      ]
+    },
+    {
+      "id": "Scale555.small_go",
+      "kind": "theorem",
+      "statement": "∀ (q : Fin 40) (t x y : Bool), Scale555.go (↑q) t x y < 40",
+      "deps": [
+        "Scale555.go"
+      ]
+    },
+    {
+      "id": "Scale555.span",
+      "kind": "def",
+      "statement": "Bool → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale555.span_split",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool) (n : ℕ) (f : ℕ → ℤ),\n  ∑ i ∈ Finset.range (Scale555.span b (n + 1)), f i =\n    ∑ i ∈ Finset.range (Scale555.span b n), Scale555.pick b fun bit => f (Scale555.digit i bit)",
+      "deps": [
+        "Scale555.digit",
+        "Scale555.paired",
+        "Scale555.pick",
+        "Scale555.span"
+      ]
+    },
+    {
+      "id": "Scale555.stages",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ), r = 555 ∨ r = 571 → stageCfg r t = (Scale555.background r t, Scale555.gridRows t (Scale555.plane t))",
+      "deps": [
+        "Scale555.applyRule_eq_localRule",
+        "Scale555.background",
+        "Scale555.flatMap_pure_map",
+        "Scale555.getCell_gridRows",
+        "Scale555.gridRows",
+        "Scale555.localRule",
+        "Scale555.outside",
+        "Scale555.plane",
+        "Scale555.plane_step",
+        "Scale555.plane_zero"
+      ]
+    },
+    {
+      "id": "Scale555.sum_gridRows",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℤ → ℤ → Bool),\n  ↑(List.map (fun row => List.count true row) (Scale555.gridRows t f)).sum =\n    ∑ j ∈ Finset.range (2 * t + 1), ∑ i ∈ Finset.range (2 * t + 1), ↑(f (↑i - ↑t) (↑j - ↑t)).toNat",
+      "deps": [
+        "Scale555.count_map_range",
+        "Scale555.gridRows",
+        "Scale555.sum_map_range"
+      ]
+    },
+    {
+      "id": "Scale555.sum_map_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (g : ℕ → ℕ), ↑(List.map g (List.range n)).sum = ∑ i ∈ Finset.range n, ↑(g i)",
+      "deps": []
+    },
+    {
+      "id": "Scale555.total",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → (ℕ → ℤ) → ℤ",
+      "deps": [
+        "Scale555.address",
+        "Scale555.span"
+      ]
+    },
+    {
+      "id": "Scale555.total_step",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool) (f : ℕ → ℤ), Scale555.total (n + 1) u v f = Scale555.total n u v (Scale555.mix u v f)",
+      "deps": [
+        "Scale555.address",
+        "Scale555.address_digit",
+        "Scale555.digit",
+        "Scale555.go",
+        "Scale555.mix",
+        "Scale555.pick",
+        "Scale555.span",
+        "Scale555.span_split",
+        "Scale555.total"
+      ]
+    },
+    {
+      "id": "Scale555.transitions",
+      "kind": "def",
+      "statement": "Array (Array (Array ℕ))",
+      "deps": []
+    },
+    {
+      "id": "Scale555.valid",
+      "kind": "def",
+      "statement": "Scale555.Local → Prop",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.Local.c",
+        "Scale555.Local.down",
+        "Scale555.Local.left",
+        "Scale555.Local.next",
+        "Scale555.Local.right",
+        "Scale555.Local.up",
+        "Scale555.Local.zt",
+        "Scale555.Local.zx",
+        "Scale555.Local.zy",
+        "Scale555.lit",
+        "Scale555.localRule"
+      ]
+    },
+    {
+      "id": "Scale555.value",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "Scale555.address",
+        "Scale555.lit"
+      ]
+    },
+    {
+      "id": "Scale555.weight",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "Scale555.lit"
+      ]
+    },
+    {
+      "id": "Scale555.window",
+      "kind": "def",
+      "statement": "Scale555.Index → Scale555.Local",
+      "deps": [
+        "Scale555.Index",
+        "Scale555.Local",
+        "Scale555.instInhabitedLocal",
+        "Scale555.windows"
+      ]
+    },
+    {
+      "id": "Scale555.windows",
+      "kind": "def",
+      "statement": "Array (Array Scale555.Local)",
+      "deps": [
+        "Scale555.Local",
+        "Scale555.k0",
+        "Scale555.k1",
+        "Scale555.k2",
+        "Scale555.k3",
+        "Scale555.k4",
+        "Scale555.k5",
+        "Scale555.k6",
+        "Scale555.k7"
+      ]
+    },
+    {
+      "id": "a_init",
+      "kind": "theorem",
+      "statement": "↑(a 0) = 1 ∧ ↑(a 1) = 5 ∧ ↑(a 2) = 29 ∧ ↑(a 3) = 149 ∧ ↑(a 4) = 669 ∧ ↑(a 5) = 2837",
+      "deps": [
+        "Scale555.iterVec",
+        "Scale555.sampled_fast"
+      ]
+    },
+    {
+      "id": "a_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑(a (n + 6)) = 10 * ↑(a (n + 5)) - 35 * ↑(a (n + 4)) + 50 * ↑(a (n + 3)) - 24 * ↑(a (n + 2))",
+      "deps": [
+        "Scale555.count",
+        "Scale555.count_rec",
+        "Scale555.sampled_eq"
+      ]
+    },
+    {
+      "id": "alg_a272921",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ → ℤ),\n  F 0 = 1 ∧ F 1 = 5 ∧ F 2 = 29 ∧ F 3 = 149 ∧ F 4 = 669 ∧ F 5 = 2837 →\n    (∀ (n : ℕ), F (n + 6) = 10 * F (n + 5) - 35 * F (n + 4) + 50 * F (n + 3) - 24 * F (n + 2)) →\n      (∀ (n : ℕ), 1 < n → F n = 3 * 4 ^ n - 4 * 3 ^ (n - 2) - 4 * 2 ^ n + 1) ∧\n        (∀ (n : ℕ), 5 < n → F n = 10 * F (n - 1) - 35 * F (n - 2) + 50 * F (n - 3) - 24 * F (n - 4)) ∧\n          mk F * ((1 - X) * (1 - 2 * X) * (1 - 3 * X) * (1 - 4 * X)) =\n            1 - 5 * X + 14 * X ^ 2 - 16 * X ^ 3 - 32 * X ^ 4 + 32 * X ^ 5",
+      "deps": []
+    },
+    {
+      "id": "recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 5 < n → ↑(a n) = 10 * ↑(a (n - 1)) - 35 * ↑(a (n - 2)) + 50 * ↑(a (n - 3)) - 24 * ↑(a (n - 4))",
+      "deps": [
+        "a_rec"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Applicative.toPure",
+    "Array",
+    "Array.instGetElem?NatLtSize",
+    "Array.size",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bind.bind",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_false_imp._simp_1",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.decide_and",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.instDecidableForallOfDecidablePred",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.toNat",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_or",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EquivBEq.toReflBEq",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Fin",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_range_add",
+    "Finset.sum_range_one",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.mpr",
+    "Inhabited",
+    "Inhabited.default",
+    "Inhabited.mk",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_eq_zero._simp_1",
+    "Int.natAbs_of_nonneg",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_eq_zero._simp_1",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat.inj",
+    "Int.ofNat_natAbs_of_nonpos",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "InvolutiveNeg.toNeg",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.Nodup",
+    "List.cons",
+    "List.count",
+    "List.count_append",
+    "List.count_cons_of_ne",
+    "List.count_eq_one_of_mem",
+    "List.decidableBAll",
+    "List.flatMap",
+    "List.flatMap_cons",
+    "List.getD",
+    "List.getElem_map",
+    "List.getElem_range",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.instMonad",
+    "List.length",
+    "List.length_map",
+    "List.length_range",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.nil",
+    "List.nodup_cons._simp_1",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range_succ",
+    "List.rec",
+    "List.sum",
+    "List.sum_append",
+    "List.toArray",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isintCast",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Tactic.IntervalCases.of_lt_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monad.toApplicative",
+    "Monad.toBind",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.Simproc.beqFalseOfEqFalse",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.brecOn.eq",
+    "Nat.brecOn.go",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_one",
+    "Nat.cast_succ",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.gt_of_not_le",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAssociativeHMul",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHAdd",
+    "Nat.instCommutativeHMul",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulDivCancelClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_two_pow_self",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_comm",
+    "Nat.mul_mod_right",
+    "Nat.one_le_two_pow",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.pred_eq_succ_iff._simp_1",
+    "Nat.rawCast",
+    "Nat.rec",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a272921.a",
+    "OMA.S_oeis_a272921.applyRule",
+    "OMA.S_oeis_a272921.countOn",
+    "OMA.S_oeis_a272921.getCell",
+    "OMA.S_oeis_a272921.stageCfg",
+    "OMA.S_oeis_a272921.stepCfg",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "PLift",
+    "PLift.up",
+    "PProd",
+    "PUnit",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Pure.pure",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.LawfulIdentity",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "ZSMul.toSMul",
+    "Zero.toOfNat0",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_eq_beq._simp_1",
+    "beq_iff_eq._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "forall_prop_decidable",
+    "funext",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instInhabitedBool",
+    "instInhabitedNat",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEqBool",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_of_lt_of_le",
+    "lt_trichotomy",
+    "map_add",
+    "map_zsmul",
+    "mul_div_cancel_left₀",
+    "mul_eq_zero._simp_1",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "pow_add",
+    "pow_pos",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_zero",
+    "tsub_self",
+    "zero_add",
+    "zsmul_eq_mul"
+  ]
+}

@@ -1,0 +1,1555 @@
+{
+  "proofId": "oeis-a273327",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ↑(OMA.S_oeis_a273327.a n) = 19 * 4 ^ (n - 2) - 16 * 3 ^ (n - 3) + 1",
+      "deps": [
+        "OeisA273327.main_proof"
+      ]
+    },
+    {
+      "id": "OeisA273327.A",
+      "kind": "def",
+      "statement": "ℕ → ℤ → ℤ → Bool",
+      "deps": [
+        "OeisA273327.step526"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_cone",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {x y : ℤ}, OeisA273327.A k x y = true → ↑x.natAbs + ↑y.natAbs ≤ ↑k",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_invariants"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_cone_false",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {x y : ℤ}, ↑k < ↑x.natAbs + ↑y.natAbs → OeisA273327.A k x y = false",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_cone"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_diag",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) {x y : ℤ}, ↑x.natAbs = ↑y.natAbs → x ≠ 0 → OeisA273327.A k x y = false",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_invariants",
+        "OeisA273327.A_sym_y"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_invariants",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  (∀ (x y : ℤ), OeisA273327.A k x y = true → ↑x.natAbs + ↑y.natAbs ≤ ↑k) ∧\n    (∀ (x y : ℤ), OeisA273327.A k (-x) y = OeisA273327.A k x y) ∧\n      (∀ (x y : ℤ), OeisA273327.A k x (-y) = OeisA273327.A k x y) ∧\n        (∀ (x y : ℤ), OeisA273327.A k y x = OeisA273327.A k x y) ∧\n          OeisA273327.A k 0 0 = true ∧ ∀ (x : ℤ), x ≠ 0 → OeisA273327.A k x x = false",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.cnt526",
+        "OeisA273327.step526_of_eq"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_origin",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OeisA273327.A k 0 0 = true",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_invariants"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_pow2_sub_one",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, 3 ≤ m → OeisA273327.A (2 ^ m - 1) = OeisA273327.UG (↑(2 ^ (m - 1))) (OeisA273327.A (2 ^ (m - 1) - 1))",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.UG",
+        "OeisA273327.doubling_theorem",
+        "OeisA273327.iter_UG_step"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_sym_t",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (x y : ℤ), OeisA273327.A k y x = OeisA273327.A k x y",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_invariants"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_sym_x",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (x y : ℤ), OeisA273327.A k (-x) y = OeisA273327.A k x y",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_invariants"
+      ]
+    },
+    {
+      "id": "OeisA273327.A_sym_y",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (x y : ℤ), OeisA273327.A k x (-y) = OeisA273327.A k x y",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_invariants"
+      ]
+    },
+    {
+      "id": "OeisA273327.Aset",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℤ × ℤ)",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.boxB"
+      ]
+    },
+    {
+      "id": "OeisA273327.Aset_total_counts",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  3 ≤ m →\n    (OeisA273327.Aset (2 ^ m - 1)).card = 1 + 4 * (OeisA273327.SCset m).card ∧\n      OeisA273327.edgesOf (OeisA273327.Aset (2 ^ m - 1)) = 4 + 4 * OeisA273327.edgesOf (OeisA273327.SCset m)",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_diag",
+        "OeisA273327.A_origin",
+        "OeisA273327.A_pow2_sub_one",
+        "OeisA273327.A_sym_t",
+        "OeisA273327.A_sym_x",
+        "OeisA273327.A_sym_y",
+        "OeisA273327.Aset",
+        "OeisA273327.F",
+        "OeisA273327.F_odd",
+        "OeisA273327.SCset",
+        "OeisA273327.UG",
+        "OeisA273327.edgesOf",
+        "OeisA273327.edgesOf_sym_t",
+        "OeisA273327.edgesOf_sym_x",
+        "OeisA273327.edgesOf_union_no_cross",
+        "OeisA273327.mem_Aset"
+      ]
+    },
+    {
+      "id": "OeisA273327.EC_base",
+      "kind": "theorem",
+      "statement": "OeisA273327.edgesOf (OeisA273327.SCset 3) = 10",
+      "deps": [
+        "OeisA273327.FCset",
+        "OeisA273327.FCset_counts",
+        "OeisA273327.SC_and_EC_step",
+        "OeisA273327.SCset",
+        "OeisA273327.edgesOf"
+      ]
+    },
+    {
+      "id": "OeisA273327.EC_card_closed",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 3 ≤ m → 3 * OeisA273327.edgesOf (OeisA273327.SCset m) + 4 = 4 ^ (m - 1) + 6 * 3 ^ (m - 2)",
+      "deps": [
+        "OeisA273327.EC_base",
+        "OeisA273327.FCset",
+        "OeisA273327.FCset_counts",
+        "OeisA273327.SC_and_EC_step",
+        "OeisA273327.SCset",
+        "OeisA273327.edgesOf"
+      ]
+    },
+    {
+      "id": "OeisA273327.F",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Bool",
+      "deps": [
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.FCset",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℤ × ℤ)",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.coneBox"
+      ]
+    },
+    {
+      "id": "OeisA273327.FCset_counts",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  3 ≤ m →\n    3 * (OeisA273327.FCset m).card = 13 * 4 ^ (m - 3) + 2 ∧\n      3 * OeisA273327.edgesOf (OeisA273327.FCset m) + 1 = 4 ^ (m - 2)",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.FCset",
+        "OeisA273327.F_odd",
+        "OeisA273327.F_pow2_bd",
+        "OeisA273327.Fodd",
+        "OeisA273327.Fodd_even_card",
+        "OeisA273327.Nset",
+        "OeisA273327.Nset_card",
+        "OeisA273327.card_filter_split",
+        "OeisA273327.coneBox",
+        "OeisA273327.edgesOf",
+        "OeisA273327.mem_Nset",
+        "OeisA273327.mem_coneBox",
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_mul_four"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_diag",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℤ}, ↑x.natAbs = ↑y.natAbs → x ≠ 0 → OeisA273327.F x y = false",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_odd",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℤ}, (x + y) % 2 ≠ 0 → OeisA273327.F x y = true",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_pow2_bd",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, 2 ≤ m → ∀ {x y : ℤ}, ↑x.natAbs + ↑y.natAbs = ↑(2 ^ m) → OeisA273327.F x y = decide (x = 0 ∨ y = 0)",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_sub_pow_two"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_shift",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    ∀ {x y : ℤ},\n      ↑y.natAbs < x →\n        ↑(2 ^ m) < x + ↑y.natAbs → x + ↑y.natAbs ≤ 2 * ↑(2 ^ m) → OeisA273327.F x y = OeisA273327.F (x - ↑(2 ^ m)) y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.F_odd",
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_lt_of_lt_pow_two",
+        "OeisA273327.v2Nat_pow_two",
+        "OeisA273327.v2Nat_sub_pow_two"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_still_life",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), OeisA273327.step526 OeisA273327.F x y = OeisA273327.F x y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.F_odd",
+        "OeisA273327.cnt526",
+        "OeisA273327.step526",
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_sym_t",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), OeisA273327.F y x = OeisA273327.F x y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_sym_x",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), OeisA273327.F (-x) y = OeisA273327.F x y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.F_sym_y",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), OeisA273327.F x (-y) = OeisA273327.F x y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.Fodd",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℤ × ℤ)",
+      "deps": [
+        "OeisA273327.coneBox"
+      ]
+    },
+    {
+      "id": "OeisA273327.Fodd_even_card",
+      "kind": "theorem",
+      "statement": "∀ (h : ℕ), (OeisA273327.Fodd (2 * h)).card = h ^ 2",
+      "deps": [
+        "OeisA273327.Fodd",
+        "OeisA273327.coneBox",
+        "OeisA273327.mem_coneBox"
+      ]
+    },
+    {
+      "id": "OeisA273327.Nset",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℤ × ℤ)",
+      "deps": [
+        "OeisA273327.v2Nat",
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.Nset_card",
+      "kind": "theorem",
+      "statement": "∀ (K : ℕ), 3 * (OeisA273327.Nset K).card + 1 = 4 ^ K",
+      "deps": [
+        "OeisA273327.Nset",
+        "OeisA273327.mem_Nset",
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_lt_of_lt_pow_two",
+        "OeisA273327.v2Nat_pow_two",
+        "OeisA273327.v2Nat_sub_pow_two"
+      ]
+    },
+    {
+      "id": "OeisA273327.SC_and_EC_step",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  3 ≤ m →\n    (OeisA273327.SCset m).card = 3 * (OeisA273327.SCset (m - 1)).card + (OeisA273327.FCset m).card ∧\n      (m = 3 →\n          OeisA273327.edgesOf (OeisA273327.SCset 3) =\n            3 * OeisA273327.edgesOf (OeisA273327.SCset 2) + OeisA273327.edgesOf (OeisA273327.FCset 3)) ∧\n        (4 ≤ m →\n          OeisA273327.edgesOf (OeisA273327.SCset m) =\n            3 * OeisA273327.edgesOf (OeisA273327.SCset (m - 1)) + OeisA273327.edgesOf (OeisA273327.FCset m) + 3)",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_cone",
+        "OeisA273327.A_diag",
+        "OeisA273327.A_pow2_sub_one",
+        "OeisA273327.A_sym_t",
+        "OeisA273327.A_sym_x",
+        "OeisA273327.A_sym_y",
+        "OeisA273327.Aset",
+        "OeisA273327.F",
+        "OeisA273327.FCset",
+        "OeisA273327.F_odd",
+        "OeisA273327.F_pow2_bd",
+        "OeisA273327.SCset",
+        "OeisA273327.UG",
+        "OeisA273327.coneBox",
+        "OeisA273327.edgesOf",
+        "OeisA273327.edgesOf_image_shift",
+        "OeisA273327.edgesOf_sym_t",
+        "OeisA273327.edgesOf_sym_x",
+        "OeisA273327.edgesOf_union_no_cross",
+        "OeisA273327.mem_Aset",
+        "OeisA273327.mem_SCset",
+        "OeisA273327.mem_coneBox"
+      ]
+    },
+    {
+      "id": "OeisA273327.SC_base",
+      "kind": "theorem",
+      "statement": "(OeisA273327.SCset 2).card = 4",
+      "deps": [
+        "OeisA273327.SCset"
+      ]
+    },
+    {
+      "id": "OeisA273327.SC_card_closed",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 2 ≤ m → 3 * (OeisA273327.SCset m).card + 1 = 13 * 4 ^ (m - 2)",
+      "deps": [
+        "OeisA273327.FCset",
+        "OeisA273327.FCset_counts",
+        "OeisA273327.SC_and_EC_step",
+        "OeisA273327.SC_base",
+        "OeisA273327.SCset",
+        "OeisA273327.edgesOf"
+      ]
+    },
+    {
+      "id": "OeisA273327.SCset",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℤ × ℤ)",
+      "deps": [
+        "OeisA273327.Aset"
+      ]
+    },
+    {
+      "id": "OeisA273327.UG",
+      "kind": "def",
+      "statement": "ℤ → (ℤ → ℤ → Bool) → ℤ → ℤ → Bool",
+      "deps": [
+        "OeisA273327.F"
+      ]
+    },
+    {
+      "id": "OeisA273327.UG_sym_t",
+      "kind": "theorem",
+      "statement": "∀ (d : ℤ) {P : ℤ → ℤ → Bool},\n  (∀ (u v : ℤ), P v u = P u v) → ∀ (x y : ℤ), OeisA273327.UG d P y x = OeisA273327.UG d P x y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.F_sym_t",
+        "OeisA273327.UG"
+      ]
+    },
+    {
+      "id": "OeisA273327.UG_sym_x",
+      "kind": "theorem",
+      "statement": "∀ (d : ℤ) {P : ℤ → ℤ → Bool},\n  (∀ (u v : ℤ), P (-u) v = P u v) → ∀ (x y : ℤ), OeisA273327.UG d P (-x) y = OeisA273327.UG d P x y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.F_sym_x",
+        "OeisA273327.UG"
+      ]
+    },
+    {
+      "id": "OeisA273327.UG_sym_y",
+      "kind": "theorem",
+      "statement": "∀ (d : ℤ) {P : ℤ → ℤ → Bool},\n  (∀ (u v : ℤ), P u (-v) = P u v) → ∀ (x y : ℤ), OeisA273327.UG d P x (-y) = OeisA273327.UG d P x y",
+      "deps": [
+        "OeisA273327.F",
+        "OeisA273327.F_sym_y",
+        "OeisA273327.UG"
+      ]
+    },
+    {
+      "id": "OeisA273327.a_three",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a273327.a 3 = 61",
+      "deps": [
+        "OeisA273327.Aset",
+        "OeisA273327.edgesOf",
+        "OeisA273327.onCount_odd_eq"
+      ]
+    },
+    {
+      "id": "OeisA273327.base_m2",
+      "kind": "theorem",
+      "statement": "(∀ (x y : ℤ), ↑x.natAbs + ↑y.natAbs = ↑(2 ^ 2) → OeisA273327.A (2 ^ 2) x y = decide (x = 0 ∨ y = 0)) ∧\n  (∀ (x y : ℤ), ↑x.natAbs + ↑y.natAbs = ↑(2 ^ 2) - 2 → OeisA273327.A (2 ^ 2) x y = false) ∧\n    OeisA273327.A (2 ^ 2) 0 (↑(2 ^ 2) - 1) = true ∧\n      OeisA273327.A (2 ^ 2 + 1) = OeisA273327.UG (↑(2 ^ 2)) (OeisA273327.A 1)",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_cone_false",
+        "OeisA273327.A_sym_t",
+        "OeisA273327.A_sym_x",
+        "OeisA273327.A_sym_y",
+        "OeisA273327.F",
+        "OeisA273327.UG",
+        "OeisA273327.UG_sym_t",
+        "OeisA273327.UG_sym_x",
+        "OeisA273327.UG_sym_y",
+        "OeisA273327.eq_of_D4_wedge"
+      ]
+    },
+    {
+      "id": "OeisA273327.bit646_ee",
+      "kind": "theorem",
+      "statement": "∀ (c n1 n2 n3 n4 : Bool),\n  Nat.testBit 646 (c.toNat + 2 * ((c ^^ n1).toNat + (n2 ^^ c).toNat + (c ^^ n3).toNat + (n4 ^^ c).toNat)) =\n    if c = true then\n      n1.toNat + n2.toNat + n3.toNat + n4.toNat == 0 || n1.toNat + n2.toNat + n3.toNat + n4.toNat == 1 ||\n        n1.toNat + n2.toNat + n3.toNat + n4.toNat == 4\n    else n1.toNat + n2.toNat + n3.toNat + n4.toNat == 1",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.bit646_eo",
+      "kind": "theorem",
+      "statement": "∀ (a b : Bool), Nat.testBit 646 ((a ^^ b).toNat + 2 * (0 + 0 + b.toNat + a.toNat)) = false",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.bit646_oe",
+      "kind": "theorem",
+      "statement": "∀ (a b : Bool), Nat.testBit 646 ((a ^^ b).toNat + 2 * (b.toNat + a.toNat + 0 + 0)) = false",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.bit646_oo",
+      "kind": "theorem",
+      "statement": "∀ (a b c d : Bool),\n  Nat.testBit 646 (0 + 2 * ((b ^^ d).toNat + (a ^^ c).toNat + (c ^^ d).toNat + (a ^^ b).toNat)) = false",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.bit646_xor_h",
+      "kind": "theorem",
+      "statement": "∀ (a b : Bool), Nat.testBit 646 (0 + 2 * (b.toNat + a.toNat + 0 + 0)) = (a ^^ b)",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.bit646_xor_v",
+      "kind": "theorem",
+      "statement": "∀ (a b : Bool), Nat.testBit 646 (0 + 2 * (0 + 0 + b.toNat + a.toNat)) = (a ^^ b)",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.bit646_zero",
+      "kind": "theorem",
+      "statement": "∀ (c : Bool), Nat.testBit 646 (c.toNat + 2 * (0 + 0 + 0 + 0)) = c",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.boxB",
+      "kind": "def",
+      "statement": "ℤ → Finset (ℤ × ℤ)",
+      "deps": [
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.card_filter_split",
+      "kind": "theorem",
+      "statement": "∀ {α : Type u_1} [DecidableEq α] (s : Finset α) (p : α → Prop) [inst : DecidablePred p],\n  (Finset.filter p s).card + {x ∈ s | ¬p x}.card = s.card",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.cell_even_and_odd",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  (∀ (i j : ℤ),\n      OMA.S_oeis_a273327.cell 646 (2 * k) i j = (decide (i % 2 = 0 ∧ j % 2 = 0) && OeisA273327.A k (i / 2) (j / 2))) ∧\n    (∀ (x y : ℤ), OMA.S_oeis_a273327.cell 646 (2 * k + 1) (2 * x) (2 * y) = OeisA273327.A k x y) ∧\n      (∀ (x y : ℤ),\n          OMA.S_oeis_a273327.cell 646 (2 * k + 1) (2 * x + 1) (2 * y) =\n            (OeisA273327.A k x y ^^ OeisA273327.A k (x + 1) y)) ∧\n        (∀ (x y : ℤ),\n            OMA.S_oeis_a273327.cell 646 (2 * k + 1) (2 * x) (2 * y + 1) =\n              (OeisA273327.A k x y ^^ OeisA273327.A k x (y + 1))) ∧\n          ∀ (x y : ℤ), OMA.S_oeis_a273327.cell 646 (2 * k + 1) (2 * x + 1) (2 * y + 1) = false",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.bit646_ee",
+        "OeisA273327.bit646_eo",
+        "OeisA273327.bit646_oe",
+        "OeisA273327.bit646_oo",
+        "OeisA273327.bit646_xor_h",
+        "OeisA273327.bit646_xor_v",
+        "OeisA273327.bit646_zero",
+        "OeisA273327.cell_succ"
+      ]
+    },
+    {
+      "id": "OeisA273327.cell_succ",
+      "kind": "theorem",
+      "statement": "∀ (code t : ℕ) (i j : ℤ),\n  OMA.S_oeis_a273327.cell code (t + 1) i j =\n    code.testBit\n      ((OMA.S_oeis_a273327.cell code t i j).toNat +\n        2 *\n          ((OMA.S_oeis_a273327.cell code t (i + 1) j).toNat + (OMA.S_oeis_a273327.cell code t (i - 1) j).toNat +\n              (OMA.S_oeis_a273327.cell code t i (j + 1)).toNat +\n            (OMA.S_oeis_a273327.cell code t i (j - 1)).toNat))",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.cnt526",
+      "kind": "def",
+      "statement": "(ℤ → ℤ → Bool) → ℤ → ℤ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.coneBox",
+      "kind": "def",
+      "statement": "ℕ → Finset (ℤ × ℤ)",
+      "deps": [
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.doubling_step",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    (∀ (x y : ℤ), ↑x.natAbs + ↑y.natAbs = ↑(2 ^ m) → OeisA273327.A (2 ^ m) x y = decide (x = 0 ∨ y = 0)) →\n      (∀ (x y : ℤ), ↑x.natAbs + ↑y.natAbs = ↑(2 ^ m) - 2 → OeisA273327.A (2 ^ m) x y = false) →\n        OeisA273327.A (2 ^ m) 0 (↑(2 ^ m) - 1) = true →\n          OeisA273327.A (2 ^ m + 1) = OeisA273327.UG (↑(2 ^ m)) (OeisA273327.A 1) →\n            (∀ (x y : ℤ),\n                ↑x.natAbs + ↑y.natAbs = ↑(2 ^ (m + 1)) → OeisA273327.A (2 ^ (m + 1)) x y = decide (x = 0 ∨ y = 0)) ∧\n              (∀ (x y : ℤ), ↑x.natAbs + ↑y.natAbs = ↑(2 ^ (m + 1)) - 2 → OeisA273327.A (2 ^ (m + 1)) x y = false) ∧\n                OeisA273327.A (2 ^ (m + 1)) 0 (↑(2 ^ (m + 1)) - 1) = true ∧\n                  OeisA273327.A (2 ^ (m + 1) + 1) = OeisA273327.UG (↑(2 ^ (m + 1))) (OeisA273327.A 1)",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_cone_false",
+        "OeisA273327.A_diag",
+        "OeisA273327.A_origin",
+        "OeisA273327.A_sym_t",
+        "OeisA273327.A_sym_x",
+        "OeisA273327.A_sym_y",
+        "OeisA273327.F",
+        "OeisA273327.F_diag",
+        "OeisA273327.F_odd",
+        "OeisA273327.F_pow2_bd",
+        "OeisA273327.F_shift",
+        "OeisA273327.F_still_life",
+        "OeisA273327.UG",
+        "OeisA273327.UG_sym_t",
+        "OeisA273327.UG_sym_x",
+        "OeisA273327.UG_sym_y",
+        "OeisA273327.cnt526",
+        "OeisA273327.eq_of_D4_wedge",
+        "OeisA273327.iter_UG_step",
+        "OeisA273327.step526",
+        "OeisA273327.step526_congr",
+        "OeisA273327.step526_shift_x"
+      ]
+    },
+    {
+      "id": "OeisA273327.doubling_theorem",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ),\n  2 ≤ m →\n    (∀ (x y : ℤ), ↑x.natAbs + ↑y.natAbs = ↑(2 ^ m) → OeisA273327.A (2 ^ m) x y = decide (x = 0 ∨ y = 0)) ∧\n      (∀ (x y : ℤ), ↑x.natAbs + ↑y.natAbs = ↑(2 ^ m) - 2 → OeisA273327.A (2 ^ m) x y = false) ∧\n        OeisA273327.A (2 ^ m) 0 (↑(2 ^ m) - 1) = true ∧\n          OeisA273327.A (2 ^ m + 1) = OeisA273327.UG (↑(2 ^ m)) (OeisA273327.A 1)",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.UG",
+        "OeisA273327.base_m2",
+        "OeisA273327.doubling_step"
+      ]
+    },
+    {
+      "id": "OeisA273327.edgesOf",
+      "kind": "def",
+      "statement": "Finset (ℤ × ℤ) → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.edgesOf_image_shift",
+      "kind": "theorem",
+      "statement": "∀ (S : Finset (ℤ × ℤ)) (dx dy : ℤ),\n  OeisA273327.edgesOf (Finset.image (fun p => (p.1 + dx, p.2 + dy)) S) = OeisA273327.edgesOf S",
+      "deps": [
+        "OeisA273327.edgesOf"
+      ]
+    },
+    {
+      "id": "OeisA273327.edgesOf_sym_t",
+      "kind": "theorem",
+      "statement": "∀ {S T : Finset (ℤ × ℤ)}, (∀ (x y : ℤ), (x, y) ∈ T ↔ (y, x) ∈ S) → OeisA273327.edgesOf T = OeisA273327.edgesOf S",
+      "deps": [
+        "OeisA273327.edgesOf"
+      ]
+    },
+    {
+      "id": "OeisA273327.edgesOf_sym_x",
+      "kind": "theorem",
+      "statement": "∀ {S T : Finset (ℤ × ℤ)}, (∀ (x y : ℤ), (x, y) ∈ T ↔ (-x, y) ∈ S) → OeisA273327.edgesOf T = OeisA273327.edgesOf S",
+      "deps": [
+        "OeisA273327.edgesOf"
+      ]
+    },
+    {
+      "id": "OeisA273327.edgesOf_union_no_cross",
+      "kind": "theorem",
+      "statement": "∀ {S T : Finset (ℤ × ℤ)},\n  Disjoint S T →\n    (∀ p ∈ S, ∀ q ∈ T, ↑(p.1 - q.1).natAbs + ↑(p.2 - q.2).natAbs ≠ 1) →\n      OeisA273327.edgesOf (S ∪ T) = OeisA273327.edgesOf S + OeisA273327.edgesOf T",
+      "deps": [
+        "OeisA273327.edgesOf"
+      ]
+    },
+    {
+      "id": "OeisA273327.eq_of_D4_wedge",
+      "kind": "theorem",
+      "statement": "∀ {P Q : ℤ → ℤ → Bool},\n  (∀ (u v : ℤ), P (-u) v = P u v) →\n    (∀ (u v : ℤ), P u (-v) = P u v) →\n      (∀ (u v : ℤ), P v u = P u v) →\n        (∀ (u v : ℤ), Q (-u) v = Q u v) →\n          (∀ (u v : ℤ), Q u (-v) = Q u v) →\n            (∀ (u v : ℤ), Q v u = Q u v) → (∀ (x y : ℤ), 0 ≤ y → y ≤ x → P x y = Q x y) → ∀ (x y : ℤ), P x y = Q x y",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.iter_UG_step",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    OeisA273327.A (2 ^ m + 1) = OeisA273327.UG (↑(2 ^ m)) (OeisA273327.A 1) →\n      ∀ (r : ℕ), 1 ≤ r → r ≤ 2 ^ m → OeisA273327.A (2 ^ m + r) = OeisA273327.UG (↑(2 ^ m)) (OeisA273327.A r)",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.UG",
+        "OeisA273327.step526",
+        "OeisA273327.step526_UG_step"
+      ]
+    },
+    {
+      "id": "OeisA273327.main_proof",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ↑(OMA.S_oeis_a273327.a n) = 19 * 4 ^ (n - 2) - 16 * 3 ^ (n - 3) + 1",
+      "deps": [
+        "OeisA273327.Aset",
+        "OeisA273327.Aset_total_counts",
+        "OeisA273327.EC_card_closed",
+        "OeisA273327.SC_card_closed",
+        "OeisA273327.SCset",
+        "OeisA273327.a_three",
+        "OeisA273327.edgesOf",
+        "OeisA273327.onCount_odd_eq"
+      ]
+    },
+    {
+      "id": "OeisA273327.mem_Aset",
+      "kind": "theorem",
+      "statement": "∀ {k : ℕ} {p : ℤ × ℤ}, p ∈ OeisA273327.Aset k ↔ OeisA273327.A k p.1 p.2 = true",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_cone",
+        "OeisA273327.Aset",
+        "OeisA273327.mem_zIcc",
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.mem_Nset",
+      "kind": "theorem",
+      "statement": "∀ {K : ℕ} {p : ℤ × ℤ},\n  p ∈ OeisA273327.Nset K ↔\n    ↑p.2.natAbs < p.1 ∧\n      p.1 + ↑p.2.natAbs < ↑(2 ^ K) ∧ (p.2 = 0 ∨ OeisA273327.v2Nat p.1.natAbs ≠ OeisA273327.v2Nat p.2.natAbs)",
+      "deps": [
+        "OeisA273327.Nset",
+        "OeisA273327.mem_zIcc",
+        "OeisA273327.v2Nat",
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.mem_SCset",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {p : ℤ × ℤ}, p ∈ OeisA273327.SCset m ↔ OeisA273327.A (2 ^ m - 1) p.1 p.2 = true ∧ ↑p.2.natAbs < p.1",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.Aset",
+        "OeisA273327.SCset",
+        "OeisA273327.mem_Aset"
+      ]
+    },
+    {
+      "id": "OeisA273327.mem_coneBox",
+      "kind": "theorem",
+      "statement": "∀ {d : ℕ} {p : ℤ × ℤ}, p ∈ OeisA273327.coneBox d ↔ ↑p.2.natAbs < p.1 ∧ p.1 + ↑p.2.natAbs ≤ ↑d",
+      "deps": [
+        "OeisA273327.coneBox",
+        "OeisA273327.mem_zIcc",
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.mem_zIcc",
+      "kind": "theorem",
+      "statement": "∀ {a b x : ℤ}, x ∈ OeisA273327.zIcc a b ↔ a ≤ x ∧ x ≤ b",
+      "deps": [
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.onCount_odd_eq",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA.S_oeis_a273327.onCount 646 (2 * k + 1) + 2 * OeisA273327.edgesOf (OeisA273327.Aset k) =\n    5 * (OeisA273327.Aset k).card",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_cone",
+        "OeisA273327.Aset",
+        "OeisA273327.boxB",
+        "OeisA273327.card_filter_split",
+        "OeisA273327.cell_even_and_odd",
+        "OeisA273327.edgesOf",
+        "OeisA273327.mem_Aset",
+        "OeisA273327.mem_zIcc",
+        "OeisA273327.zIcc"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526",
+      "kind": "def",
+      "statement": "(ℤ → ℤ → Bool) → ℤ → ℤ → Bool",
+      "deps": [
+        "OeisA273327.cnt526"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_UG_step",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    ∀ {r : ℕ},\n      1 ≤ r →\n        r ≤ 2 ^ m - 1 →\n          OeisA273327.step526 (OeisA273327.UG (↑(2 ^ m)) (OeisA273327.A r)) =\n            OeisA273327.UG (↑(2 ^ m)) (OeisA273327.A (r + 1))",
+      "deps": [
+        "OeisA273327.A",
+        "OeisA273327.A_cone_false",
+        "OeisA273327.A_diag",
+        "OeisA273327.A_origin",
+        "OeisA273327.A_sym_t",
+        "OeisA273327.A_sym_x",
+        "OeisA273327.A_sym_y",
+        "OeisA273327.F",
+        "OeisA273327.F_odd",
+        "OeisA273327.F_pow2_bd",
+        "OeisA273327.F_still_life",
+        "OeisA273327.UG",
+        "OeisA273327.UG_sym_t",
+        "OeisA273327.UG_sym_x",
+        "OeisA273327.UG_sym_y",
+        "OeisA273327.cnt526",
+        "OeisA273327.eq_of_D4_wedge",
+        "OeisA273327.step526",
+        "OeisA273327.step526_congr",
+        "OeisA273327.step526_shift_x",
+        "OeisA273327.step526_sym_t",
+        "OeisA273327.step526_sym_x",
+        "OeisA273327.step526_sym_y"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_congr",
+      "kind": "theorem",
+      "statement": "∀ {P Q : ℤ → ℤ → Bool} {x y : ℤ},\n  P x y = Q x y →\n    P (x + 1) y = Q (x + 1) y →\n      P (x - 1) y = Q (x - 1) y →\n        P x (y + 1) = Q x (y + 1) → P x (y - 1) = Q x (y - 1) → OeisA273327.step526 P x y = OeisA273327.step526 Q x y",
+      "deps": [
+        "OeisA273327.cnt526",
+        "OeisA273327.step526"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_of_eq",
+      "kind": "theorem",
+      "statement": "∀ {P Q : ℤ → ℤ → Bool} {x y x' y' : ℤ},\n  P x y = Q x' y' →\n    OeisA273327.cnt526 P x y = OeisA273327.cnt526 Q x' y' → OeisA273327.step526 P x y = OeisA273327.step526 Q x' y'",
+      "deps": [
+        "OeisA273327.cnt526",
+        "OeisA273327.step526"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_shift",
+      "kind": "theorem",
+      "statement": "∀ (P : ℤ → ℤ → Bool) (dx dy x y : ℤ),\n  OeisA273327.step526 (fun u v => P (u - dx) (v - dy)) x y = OeisA273327.step526 P (x - dx) (y - dy)",
+      "deps": [
+        "OeisA273327.cnt526",
+        "OeisA273327.step526"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_shift_x",
+      "kind": "theorem",
+      "statement": "∀ (P : ℤ → ℤ → Bool) (dx x y : ℤ), OeisA273327.step526 (fun u v => P (u - dx) v) x y = OeisA273327.step526 P (x - dx) y",
+      "deps": [
+        "OeisA273327.step526",
+        "OeisA273327.step526_shift"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_sym_t",
+      "kind": "theorem",
+      "statement": "∀ {P : ℤ → ℤ → Bool}, (∀ (u v : ℤ), P v u = P u v) → ∀ (x y : ℤ), OeisA273327.step526 P y x = OeisA273327.step526 P x y",
+      "deps": [
+        "OeisA273327.cnt526",
+        "OeisA273327.step526",
+        "OeisA273327.step526_of_eq"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_sym_x",
+      "kind": "theorem",
+      "statement": "∀ {P : ℤ → ℤ → Bool},\n  (∀ (u v : ℤ), P (-u) v = P u v) → ∀ (x y : ℤ), OeisA273327.step526 P (-x) y = OeisA273327.step526 P x y",
+      "deps": [
+        "OeisA273327.cnt526",
+        "OeisA273327.step526",
+        "OeisA273327.step526_of_eq"
+      ]
+    },
+    {
+      "id": "OeisA273327.step526_sym_y",
+      "kind": "theorem",
+      "statement": "∀ {P : ℤ → ℤ → Bool},\n  (∀ (u v : ℤ), P u (-v) = P u v) → ∀ (x y : ℤ), OeisA273327.step526 P x (-y) = OeisA273327.step526 P x y",
+      "deps": [
+        "OeisA273327.cnt526",
+        "OeisA273327.step526",
+        "OeisA273327.step526_of_eq"
+      ]
+    },
+    {
+      "id": "OeisA273327.v2Nat",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OeisA273327.v2Nat_dvd_and_not_dvd",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), n ≠ 0 → 2 ^ OeisA273327.v2Nat n ∣ n ∧ ¬2 ^ (OeisA273327.v2Nat n + 1) ∣ n",
+      "deps": [
+        "OeisA273327.v2Nat"
+      ]
+    },
+    {
+      "id": "OeisA273327.v2Nat_eq_of_dvd",
+      "kind": "theorem",
+      "statement": "∀ {n e : ℕ}, n ≠ 0 → 2 ^ e ∣ n → ¬2 ^ (e + 1) ∣ n → OeisA273327.v2Nat n = e",
+      "deps": [
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_dvd_and_not_dvd"
+      ]
+    },
+    {
+      "id": "OeisA273327.v2Nat_lt_of_lt_pow_two",
+      "kind": "theorem",
+      "statement": "∀ {a m : ℕ}, 0 < a → a < 2 ^ m → OeisA273327.v2Nat a < m",
+      "deps": [
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_dvd_and_not_dvd"
+      ]
+    },
+    {
+      "id": "OeisA273327.v2Nat_mul_four",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n ≠ 0 → OeisA273327.v2Nat (4 * n) = OeisA273327.v2Nat n + 2",
+      "deps": [
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_dvd_and_not_dvd",
+        "OeisA273327.v2Nat_eq_of_dvd"
+      ]
+    },
+    {
+      "id": "OeisA273327.v2Nat_pow_two",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OeisA273327.v2Nat (2 ^ m) = m",
+      "deps": [
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_eq_of_dvd"
+      ]
+    },
+    {
+      "id": "OeisA273327.v2Nat_sub_pow_two",
+      "kind": "theorem",
+      "statement": "∀ {a m : ℕ},\n  0 < a →\n    a < 2 ^ (m + 1) →\n      a ≠ 2 ^ m → OeisA273327.v2Nat a < m ∧ OeisA273327.v2Nat (↑a - ↑(2 ^ m)).natAbs = OeisA273327.v2Nat a",
+      "deps": [
+        "OeisA273327.v2Nat",
+        "OeisA273327.v2Nat_dvd_and_not_dvd",
+        "OeisA273327.v2Nat_eq_of_dvd"
+      ]
+    },
+    {
+      "id": "OeisA273327.zIcc",
+      "kind": "def",
+      "statement": "ℤ → ℤ → Finset ℤ",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.eq_false_iff",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_ne_true",
+    "Bool.false_or",
+    "Bool.false_xor",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.or_false",
+    "Bool.or_true",
+    "Bool.toNat",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_or",
+    "Bool.xor",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.byContradiction",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toNonUnitalCommSemiring",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "DecidablePred",
+    "Disjoint",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DivisionRing.toRing",
+    "Dvd.dvd",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EquivBEq.toReflBEq",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Finset",
+    "Finset.Icc",
+    "Finset.card",
+    "Finset.card_bij",
+    "Finset.card_empty",
+    "Finset.card_filter",
+    "Finset.card_image_of_injective",
+    "Finset.card_pair",
+    "Finset.card_singleton",
+    "Finset.card_union_of_disjoint",
+    "Finset.decidableMem",
+    "Finset.disjoint_filter_filter",
+    "Finset.disjoint_left",
+    "Finset.disjoint_right",
+    "Finset.disjoint_union_right",
+    "Finset.ext",
+    "Finset.filter",
+    "Finset.filter_congr",
+    "Finset.filter_true_of_mem",
+    "Finset.filter_union",
+    "Finset.image",
+    "Finset.instEmptyCollection",
+    "Finset.instInsert",
+    "Finset.instOrderBot",
+    "Finset.instPartialOrder",
+    "Finset.instSProd",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.instUnion",
+    "Finset.mem_Icc",
+    "Finset.mem_filter",
+    "Finset.mem_image",
+    "Finset.mem_insert",
+    "Finset.mem_product",
+    "Finset.mem_range",
+    "Finset.mem_singleton",
+    "Finset.mem_singleton_self",
+    "Finset.mem_union",
+    "Finset.mem_union_left",
+    "Finset.mem_union_right",
+    "Finset.notMem_empty",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_product",
+    "GT.gt",
+    "HAdd",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.of_eq",
+    "Iff.rfl",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.card_Icc",
+    "Int.cast",
+    "Int.cast_abs",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_one",
+    "Int.cast_subNatNat._simp_1",
+    "Int.ctorIdx",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.emod_eq_zero_of_dvd",
+    "Int.emod_lt_of_pos",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommSemigroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instDvd",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instLocallyFiniteOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNeZeroOfNatOfNat",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemigroup",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.le_sub_one_of_not_le",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_eq_zero",
+    "Int.natAbs_natCast",
+    "Int.natAbs_neg",
+    "Int.natAbs_of_isUnit",
+    "Int.natAbs_pos",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_eq_zero._simp_1",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.natCast_succ",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_dvd._simp_1",
+    "Int.ofNat_inj._simp_2",
+    "Int.ofNat_lt._simp_2",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "InvImage",
+    "InvolutiveNeg.toNeg",
+    "IsOrderedRing.toMulPosMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsUnit",
+    "IsUnit.dvd._simp_1",
+    "IsUnit.neg_iff._simp_1",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_pos_of_pos",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.Prod.fst_mk",
+    "Lean.Omega.Prod.snd_mk",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.natCast_nonneg",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulZeroClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_sub_cancel",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_natAbs",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.dvd_add",
+    "Nat.dvd_sub",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instDvd",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instPreorder",
+    "Nat.instSemigroup",
+    "Nat.instSemiring",
+    "Nat.instTransOrd",
+    "Nat.le_of_dvd",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_zero_of_dvd",
+    "Nat.mul_dvd_mul_iff_left",
+    "Nat.mul_dvd_mul_left",
+    "Nat.ne_of_gt",
+    "Nat.one_le_pow",
+    "Nat.pow_dvd_pow",
+    "Nat.pow_le_pow_right",
+    "Nat.pow_pos",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.two_pow_pos",
+    "Nat.unique_units",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalCommSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalCommSemiring.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalCommSemiring.toNonUnitalSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a273327.a",
+    "OMA.S_oeis_a273327.cell",
+    "OMA.S_oeis_a273327.onCount",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Rat",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDivisionRing",
+    "Rat.instIntCast",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPowNat",
+    "Rat.instSub",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SProd.sprod",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Union.union",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Unit.unit",
+    "Units",
+    "WellFounded.Nat.fix",
+    "WellFounded.Nat.fix_eq",
+    "Zero.toOfNat0",
+    "abs",
+    "absurd",
+    "add_comm",
+    "add_sub_cancel_left",
+    "add_sub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_iff_right_iff_imp",
+    "and_self",
+    "and_true",
+    "beq_eq_false_iff_ne",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false",
+    "decide_eq_false_iff_not",
+    "decide_eq_true",
+    "decide_eq_true_eq",
+    "decide_true",
+    "dite",
+    "dvd_mul_right",
+    "dvd_pow_self",
+    "dvd_refl",
+    "dvd_trans",
+    "eq_false",
+    "eq_false'",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "false_or",
+    "funext",
+    "ge_iff_le._simp_1",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_false",
+    "iff_self",
+    "iff_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instLENat",
+    "instLTNat",
+    "instLatticeInt",
+    "instLawfulBCmpCompare_mathlib",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instSubNat",
+    "isUnit_iff_eq_one._simp_2",
+    "isUnit_one._simp_2",
+    "ite",
+    "ite.congr_simp",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "le_refl",
+    "lt_or_gt_of_ne",
+    "mul_comm",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "mul_one",
+    "neg_add_cancel",
+    "neg_eq_zero",
+    "neg_eq_zero._simp_1",
+    "neg_neg",
+    "neg_neg_of_pos",
+    "noConfusion_of_Nat",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_true",
+    "pow_add",
+    "pow_mul",
+    "pow_succ",
+    "pow_succ'",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_add_cancel",
+    "sub_add_cancel_left",
+    "sub_eq_add_neg",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_eq_neg._simp_1",
+    "zero_pow",
+    "zero_sub"
+  ]
+}

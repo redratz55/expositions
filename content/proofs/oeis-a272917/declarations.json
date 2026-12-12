@@ -1,0 +1,1293 @@
+{
+  "proofId": "oeis-a272917",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), OMA.S_oeis_a272917.ConsecutiveBoth x y → OMA.S_oeis_a272917.Both (y - x)",
+      "deps": [
+        "OpenMath.A272917.main"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.F",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A272917.Small",
+      "kind": "def",
+      "statement": "ℤ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A272917.block",
+      "kind": "def",
+      "statement": "ℕ → ℤ → Prop",
+      "deps": [
+        "OpenMath.A272917.entry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.either_block",
+      "kind": "theorem",
+      "statement": "∀ {x : ℤ}, OMA.S_oeis_a272917.Both x → OpenMath.A272917.Small x ∨ ∃ s, OpenMath.A272917.mixed s x",
+      "deps": [
+        "OpenMath.A272917.Small",
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fmem_block",
+        "OpenMath.A272917.instDecidableSmall",
+        "OpenMath.A272917.mem_block",
+        "OpenMath.A272917.mixed"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.entry",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A272917.entry_formula",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ),\n  2 * i ≤ s →\n    OpenMath.A272917.entry s i =\n      if i % 2 = 0 then OMA.S_oeis_a272917.L s + OMA.S_oeis_a272917.L (s - 2 * i)\n      else OMA.S_oeis_a272917.L s - OMA.S_oeis_a272917.L (s - 2 * i)",
+      "deps": [
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.prod_formula"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.entry_order",
+      "kind": "theorem",
+      "statement": "∀ (s i j : ℕ),\n  2 * i ≤ s →\n    2 * j ≤ s →\n      i % 2 = j % 2 →\n        i < j →\n          if i % 2 = 0 then OpenMath.A272917.entry s j < OpenMath.A272917.entry s i\n          else OpenMath.A272917.entry s i < OpenMath.A272917.entry s j",
+      "deps": [
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_formula",
+        "OpenMath.A272917.lfar"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.even_above",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ), 2 * i ≤ s → i % 2 = 0 → OMA.S_oeis_a272917.L s < OpenMath.A272917.entry s i",
+      "deps": [
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_formula",
+        "OpenMath.A272917.lpos"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.even_gap",
+      "kind": "theorem",
+      "statement": "∀ {s i j : ℕ},\n  2 * i ≤ s →\n    2 * j ≤ s →\n      i % 2 = 0 →\n        j % 2 = 0 →\n          OMA.S_oeis_a272917.Consecutive (OpenMath.A272917.entry s i) (OpenMath.A272917.entry s j) →\n            OMA.S_oeis_a272917.FProduct (OpenMath.A272917.entry s j - OpenMath.A272917.entry s i)",
+      "deps": [
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_order",
+        "OpenMath.A272917.fib_gap",
+        "OpenMath.A272917.member_of_block",
+        "OpenMath.A272917.step_gap"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fabove",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ), 2 * i ≤ s → i % 2 ≠ 0 → OMA.S_oeis_a272917.L s < 5 * OpenMath.A272917.fentry s i",
+      "deps": [
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_formula",
+        "OpenMath.A272917.lpos"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fbelow",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ), 2 * i ≤ s → i % 2 = 0 → 5 * OpenMath.A272917.fentry s i < OMA.S_oeis_a272917.L s",
+      "deps": [
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_formula",
+        "OpenMath.A272917.lpos"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fblock",
+      "kind": "def",
+      "statement": "ℕ → ℤ → Prop",
+      "deps": [
+        "OpenMath.A272917.fentry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fblock_gap",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x y : ℤ},\n  OpenMath.A272917.fblock s x →\n    OpenMath.A272917.fblock s y →\n      x < y → (∀ (z : ℤ), x < z → z < y → ¬OMA.S_oeis_a272917.FProduct z) → OMA.S_oeis_a272917.FProduct (y - x)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fabove",
+        "OpenMath.A272917.fbelow",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_formula",
+        "OpenMath.A272917.fentry_order",
+        "OpenMath.A272917.fmember_of_block",
+        "OpenMath.A272917.fphase_close",
+        "OpenMath.A272917.fsmall_gap",
+        "OpenMath.A272917.fstep_gap"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fentry",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℤ",
+      "deps": [
+        "OpenMath.A272917.F"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fentry_formula",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ),\n  2 * i ≤ s →\n    5 * OpenMath.A272917.fentry s i =\n      if i % 2 = 0 then OMA.S_oeis_a272917.L s - OMA.S_oeis_a272917.L (s - 2 * i)\n      else OMA.S_oeis_a272917.L s + OMA.S_oeis_a272917.L (s - 2 * i)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fib_prod_formula"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fentry_order",
+      "kind": "theorem",
+      "statement": "∀ (s i j : ℕ),\n  2 * i ≤ s →\n    2 * j ≤ s →\n      i % 2 = j % 2 →\n        i < j →\n          if i % 2 = 0 then OpenMath.A272917.fentry s i < OpenMath.A272917.fentry s j\n          else OpenMath.A272917.fentry s j < OpenMath.A272917.fentry s i",
+      "deps": [
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_formula",
+        "OpenMath.A272917.lfar"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fib_gap",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), 1 ≤ i → OMA.S_oeis_a272917.FProduct (5 * ↑(Nat.fib i))",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A272917.fib_prod_formula",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ),\n  i ≤ j →\n    5 * (OpenMath.A272917.F i * OpenMath.A272917.F j) =\n      OMA.S_oeis_a272917.L (i + j) - (-1) ^ i * OMA.S_oeis_a272917.L (j - i)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.five_F",
+        "OpenMath.A272917.fs",
+        "OpenMath.A272917.ls"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.five_F",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ), 1 ≤ j → OMA.S_oeis_a272917.L (j + 1) + OMA.S_oeis_a272917.L (j - 1) = 5 * OpenMath.A272917.F j",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fs",
+        "OpenMath.A272917.l_fib"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmax",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OpenMath.A272917.fentry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmax_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.fblock s x → x ≤ OpenMath.A272917.fmax s",
+      "deps": [
+        "OpenMath.A272917.fabove",
+        "OpenMath.A272917.fbelow",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_order",
+        "OpenMath.A272917.fmax"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmax_mem",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 4 ≤ s → OpenMath.A272917.fblock s (OpenMath.A272917.fmax s)",
+      "deps": [
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fmax"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmem_block",
+      "kind": "theorem",
+      "statement": "∀ {x : ℤ}, OMA.S_oeis_a272917.FProduct x → ∃ s, OpenMath.A272917.fblock s x",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmember_of_block",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.fblock s x → OMA.S_oeis_a272917.FProduct x",
+      "deps": [
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmin",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OpenMath.A272917.fentry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmin_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.fblock s x → OpenMath.A272917.fmin s ≤ x",
+      "deps": [
+        "OpenMath.A272917.fabove",
+        "OpenMath.A272917.fbelow",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_order",
+        "OpenMath.A272917.fmin"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fmin_mem",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 4 ≤ s → OpenMath.A272917.fblock s (OpenMath.A272917.fmin s)",
+      "deps": [
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fmin"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fp",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), 1 ≤ i → 0 < OpenMath.A272917.F i",
+      "deps": [
+        "OpenMath.A272917.F"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fphase_close",
+      "kind": "theorem",
+      "statement": "∀ (s i j : ℕ),\n  2 * i ≤ s →\n    2 * j ≤ s →\n      i % 2 = j % 2 →\n        i < j →\n          (∀ (z : ℤ),\n              OMA.S_oeis_a272917.FProduct z →\n                ¬(OpenMath.A272917.fentry s i < z ∧ z < OpenMath.A272917.fentry s j ∨\n                    OpenMath.A272917.fentry s j < z ∧ z < OpenMath.A272917.fentry s i)) →\n            j = i + 2",
+      "deps": [
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_order",
+        "OpenMath.A272917.fmember_of_block"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fs",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OpenMath.A272917.F (n + 2) = OpenMath.A272917.F n + OpenMath.A272917.F (n + 1)",
+      "deps": [
+        "OpenMath.A272917.F"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fsmall_gap",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), 1 ≤ i → OMA.S_oeis_a272917.FProduct (OpenMath.A272917.F i)",
+      "deps": [
+        "OpenMath.A272917.F"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.fstep_gap",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ),\n  2 * (i + 2) ≤ s →\n    if i % 2 = 0 then\n      OpenMath.A272917.fentry s (i + 2) - OpenMath.A272917.fentry s i = OpenMath.A272917.F (s - 2 * i - 2)\n    else OpenMath.A272917.fentry s i - OpenMath.A272917.fentry s (i + 2) = OpenMath.A272917.F (s - 2 * i - 2)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fentry_formula",
+        "OpenMath.A272917.ldiff"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.instDecidableSmall",
+      "kind": "def",
+      "statement": "(x : ℤ) → Decidable (OpenMath.A272917.Small x)",
+      "deps": [
+        "OpenMath.A272917.Small"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.l_fib",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a272917.L (n + 1) = OpenMath.A272917.F n + OpenMath.A272917.F (n + 2)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fs",
+        "OpenMath.A272917.ls"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.large_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.mixed s x → 28 ≤ x",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.umin",
+        "OpenMath.A272917.umin_bound",
+        "OpenMath.A272917.umin_mono"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.ldiff",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), OMA.S_oeis_a272917.L (d + 4) - OMA.S_oeis_a272917.L d = 5 * ↑(Nat.fib (d + 2))",
+      "deps": [
+        "OpenMath.A272917.ls"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.left_boundary",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), 6 ≤ s → OpenMath.A272917.minValue s - OpenMath.A272917.fmax (s + 3) = 2 * OpenMath.A272917.F (s - 6)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fmax",
+        "OpenMath.A272917.fs",
+        "OpenMath.A272917.l_fib",
+        "OpenMath.A272917.minValue"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.lfar",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, a + 2 ≤ b → OMA.S_oeis_a272917.L a < OMA.S_oeis_a272917.L b",
+      "deps": [
+        "OpenMath.A272917.lle",
+        "OpenMath.A272917.lpos",
+        "OpenMath.A272917.ls"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.lle",
+      "kind": "theorem",
+      "statement": "∀ {a b : ℕ}, 1 ≤ a → a ≤ b → OMA.S_oeis_a272917.L a ≤ OMA.S_oeis_a272917.L b",
+      "deps": [
+        "OpenMath.A272917.lnext_lt"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.lnext_lt",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ), 1 ≤ a → OMA.S_oeis_a272917.L a < OMA.S_oeis_a272917.L (a + 1)",
+      "deps": [
+        "OpenMath.A272917.lpos",
+        "OpenMath.A272917.ls"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.lpos",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 0 < OMA.S_oeis_a272917.L n",
+      "deps": [
+        "OpenMath.A272917.ls"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.ls",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a272917.L (n + 2) = OMA.S_oeis_a272917.L n + OMA.S_oeis_a272917.L (n + 1)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A272917.lucas_gap",
+      "kind": "theorem",
+      "statement": "∀ (d : ℕ), OMA.S_oeis_a272917.Mem (OMA.S_oeis_a272917.L d) ∨ OMA.S_oeis_a272917.FProduct (OMA.S_oeis_a272917.L d)",
+      "deps": []
+    },
+    {
+      "id": "OpenMath.A272917.main",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), OMA.S_oeis_a272917.ConsecutiveBoth x y → OMA.S_oeis_a272917.Both (y - x)",
+      "deps": [
+        "OpenMath.A272917.Small",
+        "OpenMath.A272917.either_block",
+        "OpenMath.A272917.large_bound",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.mixed_gap",
+        "OpenMath.A272917.small_bounds",
+        "OpenMath.A272917.small_gap_both",
+        "OpenMath.A272917.transition_gap"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.maxValue",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OpenMath.A272917.entry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.max_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.block s x → x ≤ OpenMath.A272917.maxValue s",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_order",
+        "OpenMath.A272917.even_above",
+        "OpenMath.A272917.maxValue",
+        "OpenMath.A272917.odd_below"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.max_mem",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 1 ≤ s → OpenMath.A272917.block s (OpenMath.A272917.maxValue s)",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.maxValue"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.mem_block",
+      "kind": "theorem",
+      "statement": "∀ {x : ℤ}, OMA.S_oeis_a272917.Mem x → ∃ s, OpenMath.A272917.block s x",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.member_of_block",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.block s x → OMA.S_oeis_a272917.Mem x",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.member_of_mixed",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.mixed s x → OMA.S_oeis_a272917.Both x",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fmember_of_block",
+        "OpenMath.A272917.member_of_block",
+        "OpenMath.A272917.mixed"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.minValue",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OpenMath.A272917.entry"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.min_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.block s x → OpenMath.A272917.minValue s ≤ x",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_order",
+        "OpenMath.A272917.even_above",
+        "OpenMath.A272917.minValue",
+        "OpenMath.A272917.odd_below"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.min_mem",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 1 ≤ s → OpenMath.A272917.block s (OpenMath.A272917.minValue s)",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.minValue"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.mixed",
+      "kind": "def",
+      "statement": "ℕ → ℤ → Prop",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.mixed_gap",
+      "kind": "theorem",
+      "statement": "∀ {s t : ℕ} {x y : ℤ},\n  OpenMath.A272917.mixed s x →\n    OpenMath.A272917.mixed t y → OMA.S_oeis_a272917.ConsecutiveBoth x y → OMA.S_oeis_a272917.Both (y - x)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fblock_gap",
+        "OpenMath.A272917.fsmall_gap",
+        "OpenMath.A272917.member_of_block",
+        "OpenMath.A272917.member_of_mixed",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.mixed_order",
+        "OpenMath.A272917.same_block_gap",
+        "OpenMath.A272917.uboundary",
+        "OpenMath.A272917.umax",
+        "OpenMath.A272917.umax_bound",
+        "OpenMath.A272917.umax_mem",
+        "OpenMath.A272917.umin",
+        "OpenMath.A272917.umin_bound",
+        "OpenMath.A272917.umin_mem"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.mixed_order",
+      "kind": "theorem",
+      "statement": "∀ {s t : ℕ} {x y : ℤ}, OpenMath.A272917.mixed s x → OpenMath.A272917.mixed t y → s < t → x < y",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.umax",
+        "OpenMath.A272917.umax_bound",
+        "OpenMath.A272917.umin",
+        "OpenMath.A272917.umin_bound",
+        "OpenMath.A272917.umin_mono",
+        "OpenMath.A272917.useparate"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.odd_below",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ), 2 * i ≤ s → i % 2 ≠ 0 → OpenMath.A272917.entry s i < OMA.S_oeis_a272917.L s",
+      "deps": [
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_formula",
+        "OpenMath.A272917.lpos"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.odd_gap",
+      "kind": "theorem",
+      "statement": "∀ {s i j : ℕ},\n  2 * i ≤ s →\n    2 * j ≤ s →\n      i % 2 ≠ 0 →\n        j % 2 ≠ 0 →\n          OMA.S_oeis_a272917.Consecutive (OpenMath.A272917.entry s i) (OpenMath.A272917.entry s j) →\n            OMA.S_oeis_a272917.FProduct (OpenMath.A272917.entry s j - OpenMath.A272917.entry s i)",
+      "deps": [
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_order",
+        "OpenMath.A272917.fib_gap",
+        "OpenMath.A272917.member_of_block",
+        "OpenMath.A272917.step_gap"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.prod_formula",
+      "kind": "theorem",
+      "statement": "∀ (i j : ℕ),\n  i ≤ j →\n    OMA.S_oeis_a272917.L i * OMA.S_oeis_a272917.L j =\n      OMA.S_oeis_a272917.L (i + j) + (-1) ^ i * OMA.S_oeis_a272917.L (j - i)",
+      "deps": [
+        "OpenMath.A272917.ls"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.right_boundary",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ), 6 ≤ s → OpenMath.A272917.fmin (s + 4) - OpenMath.A272917.maxValue s = OpenMath.A272917.F (s - 6)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.fentry",
+        "OpenMath.A272917.fmin",
+        "OpenMath.A272917.fs",
+        "OpenMath.A272917.l_fib",
+        "OpenMath.A272917.maxValue"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.same_block_gap",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x y : ℤ},\n  OpenMath.A272917.block s x →\n    OpenMath.A272917.block s y →\n      OMA.S_oeis_a272917.Consecutive x y → OMA.S_oeis_a272917.Mem (y - x) ∨ OMA.S_oeis_a272917.FProduct (y - x)",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_formula",
+        "OpenMath.A272917.even_above",
+        "OpenMath.A272917.even_gap",
+        "OpenMath.A272917.lucas_gap",
+        "OpenMath.A272917.member_of_block",
+        "OpenMath.A272917.odd_below",
+        "OpenMath.A272917.odd_gap"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.small_bounds",
+      "kind": "theorem",
+      "statement": "∀ {x : ℤ}, OpenMath.A272917.Small x → 1 ≤ x ∧ x ≤ 26",
+      "deps": [
+        "OpenMath.A272917.Small"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.small_certificate",
+      "kind": "theorem",
+      "statement": "∀ (x y : Fin 27),\n  OpenMath.A272917.Small ↑↑x →\n    OpenMath.A272917.Small ↑↑y →\n      x < y → (∀ (z : Fin 27), x < z → z < y → ¬OpenMath.A272917.Small ↑↑z) → 1 ≤ ↑↑y - ↑↑x ∧ ↑↑y - ↑↑x ≤ 3",
+      "deps": [
+        "OpenMath.A272917.Small",
+        "OpenMath.A272917.instDecidableSmall"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.small_gap_both",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℤ},\n  OpenMath.A272917.Small x →\n    OpenMath.A272917.Small y → OMA.S_oeis_a272917.ConsecutiveBoth x y → OMA.S_oeis_a272917.Both (y - x)",
+      "deps": [
+        "OpenMath.A272917.Small",
+        "OpenMath.A272917.small_bounds",
+        "OpenMath.A272917.small_certificate",
+        "OpenMath.A272917.small_member"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.small_member",
+      "kind": "theorem",
+      "statement": "∀ {x : ℤ}, OpenMath.A272917.Small x → OMA.S_oeis_a272917.Both x",
+      "deps": [
+        "OpenMath.A272917.Small"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.step_gap",
+      "kind": "theorem",
+      "statement": "∀ (s i : ℕ),\n  2 * (i + 2) ≤ s →\n    if i % 2 = 0 then OpenMath.A272917.entry s i - OpenMath.A272917.entry s (i + 2) = 5 * ↑(Nat.fib (s - 2 * i - 2))\n    else OpenMath.A272917.entry s (i + 2) - OpenMath.A272917.entry s i = 5 * ↑(Nat.fib (s - 2 * i - 2))",
+      "deps": [
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.entry_formula",
+        "OpenMath.A272917.ldiff"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.transition_gap",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℤ} {s : ℕ},\n  OpenMath.A272917.Small x →\n    OpenMath.A272917.mixed s y → OMA.S_oeis_a272917.ConsecutiveBoth x y → OMA.S_oeis_a272917.Both (y - x)",
+      "deps": [
+        "OpenMath.A272917.Small",
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.entry",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.instDecidableSmall",
+        "OpenMath.A272917.large_bound",
+        "OpenMath.A272917.member_of_mixed",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.small_bounds",
+        "OpenMath.A272917.small_member"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.uboundary",
+      "kind": "theorem",
+      "statement": "∀ (s : ℕ),\n  14 ≤ s →\n    OpenMath.A272917.umin (s + 1) - OpenMath.A272917.umax s =\n      if s % 2 = 0 then OpenMath.A272917.F (s / 2 - 6) else 2 * OpenMath.A272917.F ((s + 1) / 2 - 6)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fmax",
+        "OpenMath.A272917.fmin",
+        "OpenMath.A272917.left_boundary",
+        "OpenMath.A272917.maxValue",
+        "OpenMath.A272917.minValue",
+        "OpenMath.A272917.right_boundary",
+        "OpenMath.A272917.umax",
+        "OpenMath.A272917.umin"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.umax",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OpenMath.A272917.fmax",
+        "OpenMath.A272917.maxValue"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.umax_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.mixed s x → x ≤ OpenMath.A272917.umax s",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fmax",
+        "OpenMath.A272917.fmax_bound",
+        "OpenMath.A272917.maxValue",
+        "OpenMath.A272917.max_bound",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.umax"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.umax_mem",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 14 ≤ s → OpenMath.A272917.mixed s (OpenMath.A272917.umax s)",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fmax",
+        "OpenMath.A272917.fmax_mem",
+        "OpenMath.A272917.maxValue",
+        "OpenMath.A272917.max_mem",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.umax"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.umin",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "OpenMath.A272917.fmin",
+        "OpenMath.A272917.minValue"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.umin_bound",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ} {x : ℤ}, OpenMath.A272917.mixed s x → OpenMath.A272917.umin s ≤ x",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fmin",
+        "OpenMath.A272917.fmin_bound",
+        "OpenMath.A272917.minValue",
+        "OpenMath.A272917.min_bound",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.umin"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.umin_mem",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 14 ≤ s → OpenMath.A272917.mixed s (OpenMath.A272917.umin s)",
+      "deps": [
+        "OpenMath.A272917.block",
+        "OpenMath.A272917.fblock",
+        "OpenMath.A272917.fmin",
+        "OpenMath.A272917.fmin_mem",
+        "OpenMath.A272917.minValue",
+        "OpenMath.A272917.min_mem",
+        "OpenMath.A272917.mixed",
+        "OpenMath.A272917.umin"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.umin_mono",
+      "kind": "theorem",
+      "statement": "∀ {s t : ℕ}, 14 ≤ s → s ≤ t → OpenMath.A272917.umin s ≤ OpenMath.A272917.umin t",
+      "deps": [
+        "OpenMath.A272917.umax",
+        "OpenMath.A272917.umax_bound",
+        "OpenMath.A272917.umin",
+        "OpenMath.A272917.umin_mem",
+        "OpenMath.A272917.useparate"
+      ]
+    },
+    {
+      "id": "OpenMath.A272917.useparate",
+      "kind": "theorem",
+      "statement": "∀ {s : ℕ}, 14 ≤ s → OpenMath.A272917.umax s < OpenMath.A272917.umin (s + 1)",
+      "deps": [
+        "OpenMath.A272917.F",
+        "OpenMath.A272917.fp",
+        "OpenMath.A272917.uboundary",
+        "OpenMath.A272917.umax",
+        "OpenMath.A272917.umin"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.addLeftReflectLE_of_addLeftMono",
+    "AddGroup.existsAddOfLE",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.propDecidable",
+    "CommMagma.toMul",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "DecidableEq",
+    "Distrib.leftDistribClass",
+    "Distrib.rightDistribClass",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Even",
+    "Even.neg_one_pow",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.decLt",
+    "Fin.mk",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_fin_lt._simp_1",
+    "Finset",
+    "Finset.decidableMem",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_insert",
+    "Finset.mem_singleton",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "HasDistribNeg",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff.mpr",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddGroup",
+    "Int.instAddLeftMono",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instDecidableEq",
+    "Int.instDistrib",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.instZeroLEOneClass",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_eq_zero._simp_1",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "InvolutiveNeg.toNeg",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "LE.le",
+    "LE.le.trans",
+    "LT.lt",
+    "LT.lt.le",
+    "LT.lt.trans_le",
+    "Lattice.toSemilatticeInf",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toMax",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit1",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.IntervalCases.of_not_le_left",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Monoid",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_add._simp_1",
+    "Nat.cast_inj._simp_1",
+    "Nat.cast_lt._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.fib",
+    "Nat.fib_add_two",
+    "Nat.fib_eq_zero._simp_1",
+    "Nat.fib_pos",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLinearOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instNeZeroSucc",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_self",
+    "Nat.rawCast",
+    "Nat.strong_induction_on",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocCommSemiring",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocCommSemiring.toCommMagma",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a272917.Both",
+    "OMA.S_oeis_a272917.Consecutive",
+    "OMA.S_oeis_a272917.ConsecutiveBoth",
+    "OMA.S_oeis_a272917.FProduct",
+    "OMA.S_oeis_a272917.L",
+    "OMA.S_oeis_a272917.Mem",
+    "Odd",
+    "Odd._proof_1",
+    "Odd.neg_one_pow",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Zero.toOfNat0",
+    "add_mul",
+    "add_pos",
+    "add_sub_cancel_left",
+    "add_tsub_cancel_left",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableForall",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLatticeInt",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_max_right",
+    "le_of_le_of_eq",
+    "le_refl",
+    "le_rfl",
+    "max_eq_left",
+    "mul_add",
+    "mul_comm",
+    "mul_eq_zero._simp_1",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "not_and._simp_1",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_or._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "or_comm",
+    "or_true",
+    "pow_add",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_neg_eq_add",
+    "sub_self",
+    "sub_sub_cancel",
+    "true_or",
+    "tsub_zero",
+    "two_mul",
+    "zero_add"
+  ]
+}
