@@ -1,0 +1,1686 @@
+{
+  "proofId": "oeis-a264273",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A264273.Cell1",
+      "kind": "def",
+      "statement": "ℕ → Type",
+      "deps": []
+    },
+    {
+      "id": "A264273.F",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1"
+      ]
+    },
+    {
+      "id": "A264273.F_eq_cnt",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), A264273.F m = A264273.cnt m (false, false, false, false)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.F",
+        "A264273.Valid",
+        "A264273.ValidPred",
+        "A264273.allowed1",
+        "A264273.allowed1_castSucc",
+        "A264273.allowed1_not_zero_last",
+        "A264273.cnt"
+      ]
+    },
+    {
+      "id": "A264273.F_ge_two",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, 2 ≤ m → A264273.F m = 16 * 5 ^ (m - 2)",
+      "deps": [
+        "A264273.F",
+        "A264273.F_eq_cnt",
+        "A264273.cnt",
+        "A264273.cnt_ge_two",
+        "A264273.v2"
+      ]
+    },
+    {
+      "id": "A264273.F_one",
+      "kind": "theorem",
+      "statement": "A264273.F 1 = 3",
+      "deps": [
+        "A264273.F",
+        "A264273.F_eq_cnt",
+        "A264273.cnt",
+        "A264273.cnt_one",
+        "A264273.v1"
+      ]
+    },
+    {
+      "id": "A264273.State",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A264273.Step",
+      "kind": "def",
+      "statement": "A264273.State → A264273.State → Type",
+      "deps": [
+        "A264273.State",
+        "A264273.stepValid"
+      ]
+    },
+    {
+      "id": "A264273.Valid",
+      "kind": "def",
+      "statement": "ℕ → A264273.State → Type",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.ValidPred"
+      ]
+    },
+    {
+      "id": "A264273.ValidPred",
+      "kind": "def",
+      "statement": "(m : ℕ) → A264273.State → (A264273.Cell1 m → A264273.Cell1 (m + 1)) → Prop",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.allowed1"
+      ]
+    },
+    {
+      "id": "A264273.a_eq_mul",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a264273.a n = A264273.F (n / 2 + 1) * A264273.F ((n + 1) / 2)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.F",
+        "A264273.allowed1",
+        "A264273.splitPerm"
+      ]
+    },
+    {
+      "id": "A264273.a_formula",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, 2 < n → OMA.S_oeis_a264273.a n = 256 * 5 ^ (n - 3)",
+      "deps": [
+        "A264273.F",
+        "A264273.F_ge_two",
+        "A264273.a_eq_mul"
+      ]
+    },
+    {
+      "id": "A264273.a_one",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a264273.a 1 = 9",
+      "deps": [
+        "A264273.F",
+        "A264273.F_one",
+        "A264273.a_eq_mul"
+      ]
+    },
+    {
+      "id": "A264273.a_three",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a264273.a 3 = 256",
+      "deps": [
+        "A264273.F",
+        "A264273.F_ge_two",
+        "A264273.a_eq_mul"
+      ]
+    },
+    {
+      "id": "A264273.a_two",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a264273.a 2 = 48",
+      "deps": [
+        "A264273.F",
+        "A264273.F_ge_two",
+        "A264273.F_one",
+        "A264273.a_eq_mul"
+      ]
+    },
+    {
+      "id": "A264273.absCell",
+      "kind": "def",
+      "statement": "(m : ℕ) → Fin 3 × Fin 3 → A264273.Cell1 (m + 2)",
+      "deps": [
+        "A264273.Cell1"
+      ]
+    },
+    {
+      "id": "A264273.absCell_extract0",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {v : A264273.Cell1 (m + 2)},\n  A264273.allowed1 (0, (Fin.last m).castSucc) v → A264273.absCell m (A264273.target0 (A264273.extract0 m v)) = v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.allowed1",
+        "A264273.extract0",
+        "A264273.target0"
+      ]
+    },
+    {
+      "id": "A264273.absCell_extract1",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {v : A264273.Cell1 (m + 2)},\n  A264273.allowed1 (1, (Fin.last m).castSucc) v →\n    A264273.absCell m (A264273.target1 (A264273.extract1 m v)) = v ∧\n      (A264273.target1 (A264273.extract1 m v) = (0, 0) → 0 < m)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.allowed1",
+        "A264273.extract1",
+        "A264273.target1"
+      ]
+    },
+    {
+      "id": "A264273.absCell_extract2",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {v : A264273.Cell1 (m + 2)},\n  A264273.allowed1 (2, (Fin.last m).castSucc) v →\n    A264273.absCell m (A264273.target2 (A264273.extract2 m v)) = v ∧\n      (A264273.target2 (A264273.extract2 m v) = (1, 0) → 0 < m)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.allowed1",
+        "A264273.extract2",
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.absCell_inj",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {d1 d2 : Fin 3 × Fin 3},\n  (↑d1.2 = 0 → 0 < m) → (↑d2.2 = 0 → 0 < m) → A264273.absCell m d1 = A264273.absCell m d2 → d1 = d2",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell"
+      ]
+    },
+    {
+      "id": "A264273.absCell_one",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (r : Fin 3), A264273.absCell m (r, 1) = (r, (Fin.last m).castSucc)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell"
+      ]
+    },
+    {
+      "id": "A264273.absCell_two",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (r : Fin 3), A264273.absCell m (r, 2) = (r, Fin.last (m + 1))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell"
+      ]
+    },
+    {
+      "id": "A264273.allowed1",
+      "kind": "def",
+      "statement": "{m : ℕ} → A264273.Cell1 m → A264273.Cell1 m → Prop",
+      "deps": [
+        "A264273.Cell1"
+      ]
+    },
+    {
+      "id": "A264273.allowed1_castSucc",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (u v : A264273.Cell1 m), A264273.allowed1 (u.1, u.2.castSucc) (v.1, v.2.castSucc) ↔ A264273.allowed1 u v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1"
+      ]
+    },
+    {
+      "id": "A264273.allowed1_col_le",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {u v : A264273.Cell1 m}, A264273.allowed1 u v → ↑v.2 ≤ ↑u.2 + 1",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1"
+      ]
+    },
+    {
+      "id": "A264273.allowed1_not_zero_last",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} (u : A264273.Cell1 m), ¬A264273.allowed1 (u.1, u.2.castSucc) (0, Fin.last m)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1"
+      ]
+    },
+    {
+      "id": "A264273.allowed_inl_inl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (u v : A264273.Cell1 (n / 2 + 1)),\n  OMA.S_oeis_a264273.allowed ((A264273.splitCell n).symm (Sum.inl u)) ((A264273.splitCell n).symm (Sum.inl v)) ↔\n    A264273.allowed1 u v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.allowed_inr_inr",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (u v : A264273.Cell1 ((n + 1) / 2)),\n  OMA.S_oeis_a264273.allowed ((A264273.splitCell n).symm (Sum.inr u)) ((A264273.splitCell n).symm (Sum.inr v)) ↔\n    A264273.allowed1 u v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.beq_eq_dec",
+      "kind": "theorem",
+      "statement": "∀ (a b : Fin 3 × Fin 3), (a == b) = decide (a = b)",
+      "deps": []
+    },
+    {
+      "id": "A264273.cnt",
+      "kind": "def",
+      "statement": "ℕ → A264273.State → ℕ",
+      "deps": [
+        "A264273.State",
+        "A264273.Valid"
+      ]
+    },
+    {
+      "id": "A264273.cnt_ge_two",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (ns : A264273.State), A264273.cnt (k + 2) ns = A264273.v2 ns * 5 ^ k",
+      "deps": [
+        "A264273.State",
+        "A264273.cnt",
+        "A264273.cnt_succ",
+        "A264273.cnt_two",
+        "A264273.stepCard",
+        "A264273.sum_state_eq",
+        "A264273.sum_v2_stepCard",
+        "A264273.v1",
+        "A264273.v2"
+      ]
+    },
+    {
+      "id": "A264273.cnt_one",
+      "kind": "theorem",
+      "statement": "∀ (ns : A264273.State), A264273.cnt 1 ns = A264273.v1 ns",
+      "deps": [
+        "A264273.State",
+        "A264273.cnt",
+        "A264273.cnt_succ",
+        "A264273.cnt_zero",
+        "A264273.stepCard",
+        "A264273.stepCard_zero",
+        "A264273.v1"
+      ]
+    },
+    {
+      "id": "A264273.cnt_succ",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (ns : A264273.State), A264273.cnt (m + 1) ns = ∑ s, A264273.cnt m s * A264273.stepCard s ns",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.Step",
+        "A264273.Valid",
+        "A264273.ValidPred",
+        "A264273.cnt",
+        "A264273.splitStep",
+        "A264273.stepCard",
+        "A264273.stepValid"
+      ]
+    },
+    {
+      "id": "A264273.cnt_two",
+      "kind": "theorem",
+      "statement": "∀ (ns : A264273.State), A264273.cnt 2 ns = A264273.v2 ns",
+      "deps": [
+        "A264273.State",
+        "A264273.cnt",
+        "A264273.cnt_one",
+        "A264273.cnt_succ",
+        "A264273.stepCard",
+        "A264273.sum_state_eq",
+        "A264273.sum_v1_stepCard",
+        "A264273.v1",
+        "A264273.v2"
+      ]
+    },
+    {
+      "id": "A264273.cnt_zero",
+      "kind": "theorem",
+      "statement": "∀ (s : A264273.State), A264273.cnt 0 s = if s = (false, false, false, false) then 1 else 0",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.Valid",
+        "A264273.ValidPred",
+        "A264273.allowed1",
+        "A264273.cnt"
+      ]
+    },
+    {
+      "id": "A264273.combineFun",
+      "kind": "def",
+      "statement": "(m : ℕ) →\n  (A264273.Cell1 m → A264273.Cell1 (m + 1)) → Fin 3 × Fin 5 × Fin 3 → A264273.Cell1 (m + 1) → A264273.Cell1 (m + 2)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.targetOf"
+      ]
+    },
+    {
+      "id": "A264273.combineFun_last",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (f : A264273.Cell1 m → A264273.Cell1 (m + 1)) (x : Fin 3 × Fin 5 × Fin 3) (r : Fin 3),\n  A264273.combineFun m f x (r, Fin.last m) = A264273.absCell m (A264273.targetOf x r)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.combineFun",
+        "A264273.targetOf"
+      ]
+    },
+    {
+      "id": "A264273.combineFun_old",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (f : A264273.Cell1 m → A264273.Cell1 (m + 1)) (x : Fin 3 × Fin 5 × Fin 3) (u : A264273.Cell1 m),\n  A264273.combineFun m f x (u.1, u.2.castSucc) = ((f u).1, (f u).2.castSucc)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.combineFun",
+        "A264273.targetOf"
+      ]
+    },
+    {
+      "id": "A264273.combine_valid",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {s ns : A264273.State} {f : A264273.Cell1 m → A264273.Cell1 (m + 1)},\n  A264273.ValidPred m s f →\n    ∀ {x : Fin 3 × Fin 5 × Fin 3},\n      A264273.stepValid s ns x = true → A264273.ValidPred (m + 1) ns (A264273.combineFun m f x)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.ValidPred",
+        "A264273.absCell",
+        "A264273.absCell_inj",
+        "A264273.absCell_one",
+        "A264273.absCell_two",
+        "A264273.allowed1",
+        "A264273.allowed1_castSucc",
+        "A264273.allowed1_not_zero_last",
+        "A264273.beq_eq_dec",
+        "A264273.combineFun",
+        "A264273.combineFun_last",
+        "A264273.combineFun_old",
+        "A264273.stepValid",
+        "A264273.target0",
+        "A264273.target0_allowed",
+        "A264273.target0_ne_22",
+        "A264273.target1",
+        "A264273.target1_allowed",
+        "A264273.target1_ne_12",
+        "A264273.target2",
+        "A264273.target2_allowed",
+        "A264273.target2_ne_12",
+        "A264273.target2_ne_22",
+        "A264273.targetOf",
+        "A264273.target_col0_iff"
+      ]
+    },
+    {
+      "id": "A264273.conj_inl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)},\n  (∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) →\n    ∀ (u : A264273.Cell1 (n / 2 + 1)),\n      ∃ v, ((A264273.splitCell n).symm.trans (Equiv.trans p (A264273.splitCell n))) (Sum.inl u) = Sum.inl v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.not_allowed_inl_inr",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.conj_inr",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)},\n  (∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) →\n    ∀ (u : A264273.Cell1 ((n + 1) / 2)),\n      ∃ v, ((A264273.splitCell n).symm.trans (Equiv.trans p (A264273.splitCell n))) (Sum.inr u) = Sum.inr v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.not_allowed_inr_inl",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.conj_symm_inl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)},\n  (∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) →\n    ∀ (u : A264273.Cell1 (n / 2 + 1)),\n      ∃ v, ((A264273.splitCell n).symm.trans (Equiv.trans p (A264273.splitCell n))).symm (Sum.inl u) = Sum.inl v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.conj_inr",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.conj_symm_inr",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)},\n  (∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) →\n    ∀ (u : A264273.Cell1 ((n + 1) / 2)),\n      ∃ v, ((A264273.splitCell n).symm.trans (Equiv.trans p (A264273.splitCell n))).symm (Sum.inr u) = Sum.inr v",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.conj_inl",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.extract0",
+      "kind": "def",
+      "statement": "(m : ℕ) → A264273.Cell1 (m + 2) → Fin 3",
+      "deps": [
+        "A264273.Cell1"
+      ]
+    },
+    {
+      "id": "A264273.extract0_absCell",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i : Fin 3), A264273.extract0 m (A264273.absCell m (A264273.target0 i)) = i",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.extract0",
+        "A264273.target0"
+      ]
+    },
+    {
+      "id": "A264273.extract1",
+      "kind": "def",
+      "statement": "(m : ℕ) → A264273.Cell1 (m + 2) → Fin 5",
+      "deps": [
+        "A264273.Cell1"
+      ]
+    },
+    {
+      "id": "A264273.extract1_absCell",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i : Fin 5),\n  (A264273.target1 i = (0, 0) → 0 < m) → A264273.extract1 m (A264273.absCell m (A264273.target1 i)) = i",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.extract1",
+        "A264273.target1"
+      ]
+    },
+    {
+      "id": "A264273.extract2",
+      "kind": "def",
+      "statement": "(m : ℕ) → A264273.Cell1 (m + 2) → Fin 3",
+      "deps": [
+        "A264273.Cell1"
+      ]
+    },
+    {
+      "id": "A264273.extract2_absCell",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i : Fin 3),\n  (A264273.target2 i = (1, 0) → 0 < m) → A264273.extract2 m (A264273.absCell m (A264273.target2 i)) = i",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.extract2",
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.g_col_lt",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {g : A264273.Cell1 (m + 1) → A264273.Cell1 (m + 2)},\n  (∀ (u : A264273.Cell1 (m + 1)), A264273.allowed1 (u.1, u.2.castSucc) (g u)) →\n    ∀ (u : A264273.Cell1 m), ↑(g (u.1, u.2.castSucc)).2 < m + 1",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1",
+        "A264273.allowed1_col_le"
+      ]
+    },
+    {
+      "id": "A264273.gen_series",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a264273.a n)) * (1 - 5 * PowerSeries.X) =\n  PowerSeries.X * (9 + 3 * PowerSeries.X + 16 * PowerSeries.X ^ 2)",
+      "deps": [
+        "A264273.a_formula",
+        "A264273.a_one",
+        "A264273.a_three",
+        "A264273.a_two"
+      ]
+    },
+    {
+      "id": "A264273.not_allowed_inl_inr",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (u : A264273.Cell1 (n / 2 + 1)) (v : A264273.Cell1 ((n + 1) / 2)),\n  ¬OMA.S_oeis_a264273.allowed ((A264273.splitCell n).symm (Sum.inl u)) ((A264273.splitCell n).symm (Sum.inr v))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.not_allowed_inr_inl",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (u : A264273.Cell1 ((n + 1) / 2)) (v : A264273.Cell1 (n / 2 + 1)),\n  ¬OMA.S_oeis_a264273.allowed ((A264273.splitCell n).symm (Sum.inr u)) ((A264273.splitCell n).symm (Sum.inl v))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.restrictFun",
+      "kind": "def",
+      "statement": "(m : ℕ) →\n  (g : A264273.Cell1 (m + 1) → A264273.Cell1 (m + 2)) →\n    (∀ (u : A264273.Cell1 m), ↑(g (u.1, u.2.castSucc)).2 < m + 1) → A264273.Cell1 m → A264273.Cell1 (m + 1)",
+      "deps": [
+        "A264273.Cell1"
+      ]
+    },
+    {
+      "id": "A264273.splitCell",
+      "kind": "def",
+      "statement": "(n : ℕ) → OMA.S_oeis_a264273.Cell n ≃ A264273.Cell1 (n / 2 + 1) ⊕ A264273.Cell1 ((n + 1) / 2)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.splitCol"
+      ]
+    },
+    {
+      "id": "A264273.splitCell_symm_inl",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u : A264273.Cell1 (n / 2 + 1)), (A264273.splitCell n).symm (Sum.inl u) = (u.1, ⟨2 * ↑u.2, ⋯⟩)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.splitCell_symm_inr",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u : A264273.Cell1 ((n + 1) / 2)), (A264273.splitCell n).symm (Sum.inr u) = (u.1, ⟨2 * ↑u.2 + 1, ⋯⟩)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.splitCol",
+      "kind": "def",
+      "statement": "(n : ℕ) → Fin (n + 1) ≃ Fin (n / 2 + 1) ⊕ Fin ((n + 1) / 2)",
+      "deps": []
+    },
+    {
+      "id": "A264273.splitPerm",
+      "kind": "def",
+      "statement": "(n : ℕ) →\n  { p // ∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u) } ≃\n    { p // ∀ (u : A264273.Cell1 (n / 2 + 1)), A264273.allowed1 u (p u) } ×\n      { p // ∀ (u : A264273.Cell1 ((n + 1) / 2)), A264273.allowed1 u (p u) }",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.allowed1",
+        "A264273.allowed_inl_inl",
+        "A264273.allowed_inr_inr",
+        "A264273.splitCell",
+        "A264273.splitPermEven",
+        "A264273.splitPermEven_spec",
+        "A264273.splitPermOdd",
+        "A264273.splitPermOdd_spec"
+      ]
+    },
+    {
+      "id": "A264273.splitPermEven",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)) →\n    (∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) → Equiv.Perm (A264273.Cell1 (n / 2 + 1))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.conj_inl",
+        "A264273.conj_symm_inl",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.splitPermEven.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p p_1 : Equiv.Perm (OMA.S_oeis_a264273.Cell n)) (e_p : p = p_1)\n  (hp : ∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)),\n  A264273.splitPermEven p hp = A264273.splitPermEven p_1 ⋯",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.splitPermEven"
+      ]
+    },
+    {
+      "id": "A264273.splitPermEven_spec",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)}\n  (hp : ∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) (u : A264273.Cell1 (n / 2 + 1)),\n  p ((A264273.splitCell n).symm (Sum.inl u)) = (A264273.splitCell n).symm (Sum.inl ((A264273.splitPermEven p hp) u))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.conj_inl",
+        "A264273.splitCell",
+        "A264273.splitPermEven"
+      ]
+    },
+    {
+      "id": "A264273.splitPermOdd",
+      "kind": "def",
+      "statement": "{n : ℕ} →\n  (p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)) →\n    (∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) → Equiv.Perm (A264273.Cell1 ((n + 1) / 2))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.conj_inr",
+        "A264273.conj_symm_inr",
+        "A264273.splitCell"
+      ]
+    },
+    {
+      "id": "A264273.splitPermOdd.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p p_1 : Equiv.Perm (OMA.S_oeis_a264273.Cell n)) (e_p : p = p_1)\n  (hp : ∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)),\n  A264273.splitPermOdd p hp = A264273.splitPermOdd p_1 ⋯",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.splitPermOdd"
+      ]
+    },
+    {
+      "id": "A264273.splitPermOdd_spec",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p : Equiv.Perm (OMA.S_oeis_a264273.Cell n)}\n  (hp : ∀ (u : OMA.S_oeis_a264273.Cell n), OMA.S_oeis_a264273.allowed u (p u)) (u : A264273.Cell1 ((n + 1) / 2)),\n  p ((A264273.splitCell n).symm (Sum.inr u)) = (A264273.splitCell n).symm (Sum.inr ((A264273.splitPermOdd p hp) u))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.conj_inr",
+        "A264273.splitCell",
+        "A264273.splitPermOdd"
+      ]
+    },
+    {
+      "id": "A264273.splitState",
+      "kind": "def",
+      "statement": "(m : ℕ) → (A264273.Cell1 (m + 1) → A264273.Cell1 (m + 2)) → A264273.State",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.extract1",
+        "A264273.extract2",
+        "A264273.target1",
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.splitStep",
+      "kind": "def",
+      "statement": "(m : ℕ) → (ns : A264273.State) → A264273.Valid (m + 1) ns ≃ (s : A264273.State) × A264273.Valid m s × A264273.Step s ns",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.Step",
+        "A264273.Valid",
+        "A264273.ValidPred",
+        "A264273.absCell",
+        "A264273.absCell_extract0",
+        "A264273.absCell_extract1",
+        "A264273.absCell_extract2",
+        "A264273.allowed1",
+        "A264273.beq_eq_dec",
+        "A264273.combineFun",
+        "A264273.combineFun_last",
+        "A264273.combineFun_old",
+        "A264273.combine_valid",
+        "A264273.extract0",
+        "A264273.extract0_absCell",
+        "A264273.extract1",
+        "A264273.extract1_absCell",
+        "A264273.extract2",
+        "A264273.extract2_absCell",
+        "A264273.g_col_lt",
+        "A264273.restrictFun",
+        "A264273.splitState",
+        "A264273.splitTriple",
+        "A264273.split_valid_f",
+        "A264273.split_valid_step",
+        "A264273.stepValid",
+        "A264273.target0",
+        "A264273.target1",
+        "A264273.target2",
+        "A264273.targetOf"
+      ]
+    },
+    {
+      "id": "A264273.splitTriple",
+      "kind": "def",
+      "statement": "(m : ℕ) → (A264273.Cell1 (m + 1) → A264273.Cell1 (m + 2)) → Fin 3 × Fin 5 × Fin 3",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.extract0",
+        "A264273.extract1",
+        "A264273.extract2"
+      ]
+    },
+    {
+      "id": "A264273.split_valid_f",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {ns : A264273.State} {g : A264273.Cell1 (m + 1) → A264273.Cell1 (m + 2)}\n  (hg : A264273.ValidPred (m + 1) ns g), A264273.ValidPred m (A264273.splitState m g) (A264273.restrictFun m g ⋯)",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.ValidPred",
+        "A264273.absCell",
+        "A264273.absCell_extract1",
+        "A264273.absCell_extract2",
+        "A264273.absCell_inj",
+        "A264273.allowed1",
+        "A264273.allowed1_castSucc",
+        "A264273.extract0",
+        "A264273.extract1",
+        "A264273.extract2",
+        "A264273.g_col_lt",
+        "A264273.restrictFun",
+        "A264273.splitState",
+        "A264273.target0",
+        "A264273.target1",
+        "A264273.target2",
+        "A264273.target_col0_iff"
+      ]
+    },
+    {
+      "id": "A264273.split_valid_step",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ} {ns : A264273.State} {g : A264273.Cell1 (m + 1) → A264273.Cell1 (m + 2)},\n  A264273.ValidPred (m + 1) ns g → A264273.stepValid (A264273.splitState m g) ns (A264273.splitTriple m g) = true",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.State",
+        "A264273.ValidPred",
+        "A264273.absCell",
+        "A264273.absCell_extract0",
+        "A264273.absCell_extract1",
+        "A264273.absCell_extract2",
+        "A264273.absCell_inj",
+        "A264273.absCell_one",
+        "A264273.absCell_two",
+        "A264273.allowed1",
+        "A264273.allowed1_col_le",
+        "A264273.allowed1_not_zero_last",
+        "A264273.beq_eq_dec",
+        "A264273.extract0",
+        "A264273.extract1",
+        "A264273.extract2",
+        "A264273.g_col_lt",
+        "A264273.restrictFun",
+        "A264273.splitState",
+        "A264273.splitTriple",
+        "A264273.split_valid_f",
+        "A264273.stepValid",
+        "A264273.target0",
+        "A264273.target0_ne_22",
+        "A264273.target1",
+        "A264273.target1_ne_12",
+        "A264273.target2",
+        "A264273.target2_ne_12",
+        "A264273.target2_ne_22",
+        "A264273.target_col0_iff"
+      ]
+    },
+    {
+      "id": "A264273.stepCard",
+      "kind": "def",
+      "statement": "A264273.State → A264273.State → ℕ",
+      "deps": [
+        "A264273.State",
+        "A264273.stepValid"
+      ]
+    },
+    {
+      "id": "A264273.stepCard_zero",
+      "kind": "theorem",
+      "statement": "∀ (ns : A264273.State), A264273.stepCard (false, false, false, false) ns = A264273.v1 ns",
+      "deps": [
+        "A264273.State",
+        "A264273.stepCard",
+        "A264273.v1"
+      ]
+    },
+    {
+      "id": "A264273.stepValid",
+      "kind": "def",
+      "statement": "A264273.State → A264273.State → Fin 3 × Fin 5 × Fin 3 → Bool",
+      "deps": [
+        "A264273.State",
+        "A264273.target0",
+        "A264273.target1",
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.sum_state_eq",
+      "kind": "theorem",
+      "statement": "∀ (g : A264273.State → ℕ),\n  (∀ (s : A264273.State), A264273.v1 s = 0 → g s = 0) →\n    ∑ s, g s =\n      g (false, false, false, false) + g (false, false, true, true) + g (false, true, true, false) +\n            g (true, false, false, true) +\n          g (true, true, false, false) +\n        g (true, true, true, true)",
+      "deps": [
+        "A264273.State",
+        "A264273.v1"
+      ]
+    },
+    {
+      "id": "A264273.sum_v1_stepCard",
+      "kind": "theorem",
+      "statement": "∀ (ns : A264273.State),\n  A264273.v1 (false, false, false, false) * A264273.stepCard (false, false, false, false) ns +\n              A264273.v1 (false, false, true, true) * A264273.stepCard (false, false, true, true) ns +\n            A264273.v1 (false, true, true, false) * A264273.stepCard (false, true, true, false) ns +\n          A264273.v1 (true, false, false, true) * A264273.stepCard (true, false, false, true) ns +\n        A264273.v1 (true, true, false, false) * A264273.stepCard (true, true, false, false) ns +\n      A264273.v1 (true, true, true, true) * A264273.stepCard (true, true, true, true) ns =\n    A264273.v2 ns",
+      "deps": [
+        "A264273.State",
+        "A264273.stepCard",
+        "A264273.v1",
+        "A264273.v2"
+      ]
+    },
+    {
+      "id": "A264273.sum_v2_stepCard",
+      "kind": "theorem",
+      "statement": "∀ (ns : A264273.State),\n  A264273.v2 (false, false, false, false) * A264273.stepCard (false, false, false, false) ns +\n              A264273.v2 (false, false, true, true) * A264273.stepCard (false, false, true, true) ns +\n            A264273.v2 (false, true, true, false) * A264273.stepCard (false, true, true, false) ns +\n          A264273.v2 (true, false, false, true) * A264273.stepCard (true, false, false, true) ns +\n        A264273.v2 (true, true, false, false) * A264273.stepCard (true, true, false, false) ns +\n      A264273.v2 (true, true, true, true) * A264273.stepCard (true, true, true, true) ns =\n    5 * A264273.v2 ns",
+      "deps": [
+        "A264273.State",
+        "A264273.stepCard",
+        "A264273.v2"
+      ]
+    },
+    {
+      "id": "A264273.target0",
+      "kind": "def",
+      "statement": "Fin 3 → Fin 3 × Fin 3",
+      "deps": []
+    },
+    {
+      "id": "A264273.target0_allowed",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i : Fin 3), A264273.allowed1 (0, (Fin.last m).castSucc) (A264273.absCell m (A264273.target0 i))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.allowed1",
+        "A264273.target0"
+      ]
+    },
+    {
+      "id": "A264273.target0_ne_22",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3), A264273.target0 i ≠ (2, 2)",
+      "deps": [
+        "A264273.target0"
+      ]
+    },
+    {
+      "id": "A264273.target1",
+      "kind": "def",
+      "statement": "Fin 5 → Fin 3 × Fin 3",
+      "deps": []
+    },
+    {
+      "id": "A264273.target1_allowed",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i : Fin 5),\n  (A264273.target1 i = (0, 0) → 0 < m) →\n    A264273.allowed1 (1, (Fin.last m).castSucc) (A264273.absCell m (A264273.target1 i))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.allowed1",
+        "A264273.target1"
+      ]
+    },
+    {
+      "id": "A264273.target1_ne_12",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 5), A264273.target1 i ≠ (1, 2)",
+      "deps": [
+        "A264273.target1"
+      ]
+    },
+    {
+      "id": "A264273.target2",
+      "kind": "def",
+      "statement": "Fin 3 → Fin 3 × Fin 3",
+      "deps": []
+    },
+    {
+      "id": "A264273.target2_allowed",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (i : Fin 3),\n  (A264273.target2 i = (1, 0) → 0 < m) →\n    A264273.allowed1 (2, (Fin.last m).castSucc) (A264273.absCell m (A264273.target2 i))",
+      "deps": [
+        "A264273.Cell1",
+        "A264273.absCell",
+        "A264273.allowed1",
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.target2_ne_12",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3), A264273.target2 i ≠ (1, 2)",
+      "deps": [
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.target2_ne_22",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 3), A264273.target2 i ≠ (2, 2)",
+      "deps": [
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.targetOf",
+      "kind": "def",
+      "statement": "Fin 3 × Fin 5 × Fin 3 → Fin 3 → Fin 3 × Fin 3",
+      "deps": [
+        "A264273.target0",
+        "A264273.target1",
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.target_col0_iff",
+      "kind": "theorem",
+      "statement": "∀ (x : Fin 3 × Fin 5 × Fin 3),\n  (↑(A264273.target0 x.1).2 = 0 → False) ∧\n    (↑(A264273.target1 x.2.1).2 = 0 → A264273.target1 x.2.1 = (0, 0)) ∧\n      (↑(A264273.target2 x.2.2).2 = 0 → A264273.target2 x.2.2 = (1, 0))",
+      "deps": [
+        "A264273.target0",
+        "A264273.target1",
+        "A264273.target2"
+      ]
+    },
+    {
+      "id": "A264273.v1",
+      "kind": "def",
+      "statement": "A264273.State → ℕ",
+      "deps": [
+        "A264273.State"
+      ]
+    },
+    {
+      "id": "A264273.v2",
+      "kind": "def",
+      "statement": "A264273.State → ℕ",
+      "deps": [
+        "A264273.State"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a264273.a n)) * (1 - 5 * PowerSeries.X) =\n    PowerSeries.X * (9 + 3 * PowerSeries.X + 16 * PowerSeries.X ^ 2) ∧\n  ∀ (n : ℕ), 2 < n → OMA.S_oeis_a264273.a n = 256 * 5 ^ (n - 3)",
+      "deps": [
+        "A264273.a_formula",
+        "A264273.gen_series"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.ctorIdx",
+    "Bool.eq_iff_iff",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_ne_true",
+    "Bool.false_or",
+    "Bool.fintype",
+    "Bool.not",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_eq_true",
+    "Bool.not_eq_true'",
+    "Bool.not_or",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_eq_false_iff",
+    "Bool.or_eq_true",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.rec",
+    "Bool.true",
+    "Bool.true_eq_false",
+    "Bool.true_or",
+    "CharZero",
+    "Classical.not_not",
+    "Classical.not_not._simp_2",
+    "Classical.propDecidable",
+    "CommMonoid.toMonoid",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.not_or_of_imp",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DistribSMul.toSMulZeroClass",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.apply_symm_apply",
+    "Equiv.ext",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.mk",
+    "Equiv.ofBijective",
+    "Equiv.prodCongr",
+    "Equiv.prodSumDistrib",
+    "Equiv.refl",
+    "Equiv.sumCongr",
+    "Equiv.sumCongr_apply",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "Equiv.trans",
+    "EquivBEq.toReflBEq",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.choose",
+    "Exists.choose_spec",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.castSucc",
+    "Fin.castSucc_inj",
+    "Fin.ext",
+    "Fin.ext_iff",
+    "Fin.fintype",
+    "Fin.instCommMonoid",
+    "Fin.instLawfulEqOrd",
+    "Fin.instLinearOrder",
+    "Fin.instNeZeroHAddNatOfNat_mathlib_1",
+    "Fin.instNonUnitalCommRing",
+    "Fin.instOfNat",
+    "Fin.instTransOrd",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.last",
+    "Fin.last_zero",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.mk.inj",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Finset",
+    "Finset.card",
+    "Finset.decidableEq",
+    "Finset.filter",
+    "Finset.instInsert",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_insert",
+    "Finset.mem_singleton",
+    "Finset.mem_univ._simp_1",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.sum_eq_single",
+    "Finset.sum_insert",
+    "Finset.sum_mul",
+    "Finset.sum_singleton",
+    "Finset.univ",
+    "Fintype.card",
+    "Fintype.card_prod",
+    "Fintype.card_sigma",
+    "Fintype.card_subtype",
+    "Fintype.complete",
+    "Fintype.decidableExistsFintype",
+    "Fintype.decidableForallFintype",
+    "Fintype.elems",
+    "Function.Injective",
+    "Function.Surjective",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul",
+    "HMul.hMul",
+    "HPow",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inhabited.mk",
+    "Insert.insert",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_ofNat",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty",
+    "IsEmpty.exists_iff._simp_1",
+    "IsEmpty.forall_iff._simp_1",
+    "IsEmpty.mk",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "IsStrictOrderedRing.toIsOrderedRing",
+    "LE.le",
+    "LT.lt",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.lt_or_gt_of_ne",
+    "Lean.Omega.Fin.ofNat_val_natCast",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.finRange",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natDiv",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroClass.zero_mul",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.AtLeastTwo",
+    "Nat.Internal.elimOffset",
+    "Nat.add",
+    "Nat.add_eq_left._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_sub_assoc",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_of_isEmpty",
+    "Nat.card_prod",
+    "Nat.card_unique",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.ctorIdx",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableExistsFin",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLinearOrder",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulDivCancelClass",
+    "Nat.instMulOneClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.land",
+    "Nat.le",
+    "Nat.le.casesOn",
+    "Nat.le.refl",
+    "Nat.le.step",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.left_eq_add._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_succ",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_mod_right",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.one_mod",
+    "Nat.pred_eq_succ_iff._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.shiftRight",
+    "Nat.succ",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toDistribSMul",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Not",
+    "OMA.S_oeis_a264273.Cell",
+    "OMA.S_oeis_a264273.a",
+    "OMA.S_oeis_a264273.allowed",
+    "OfNat.ofNat",
+    "OfNat.ofNat_eq_ofNat._simp_1",
+    "OfNat.ofNat_ne_one._simp_1",
+    "OfNat.ofNat_ne_zero",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "OfNat.one_ne_ofNat._simp_1",
+    "OfNat.zero_ne_ofNat._simp_1",
+    "One",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_succ_mul_X",
+    "PowerSeries.coeff_zero_mul_X",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.casesOn",
+    "Prod.exists._simp_1",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.instLawfulBEq",
+    "Prod.instReflBEq",
+    "Prod.isEmpty_right",
+    "Prod.mk",
+    "Prod.mk.eta",
+    "Prod.mk.inj",
+    "Prod.mk.injEq",
+    "Prod.snd",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "Sigma.casesOn",
+    "Sigma.fst",
+    "Sigma.instFintype",
+    "Sigma.mk",
+    "Sigma.snd",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.LawfulBEqOrd.lawfulBEq",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.fintype",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Sum",
+    "Sum.casesOn",
+    "Sum.ctorIdx",
+    "Sum.inl",
+    "Sum.inl.inj",
+    "Sum.inl.injEq",
+    "Sum.inr",
+    "Sum.inr.inj",
+    "Sum.inr.injEq",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unique",
+    "Unique.instInhabited",
+    "Unique.instSubsingleton",
+    "Unique.mk",
+    "Unit",
+    "Unit.unit",
+    "ZSMul.toSMul",
+    "Zero",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "absurd",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_eq_false_iff_ne",
+    "beq_eq_false_iff_ne._simp_1",
+    "beq_iff_eq",
+    "bne",
+    "bne_iff_ne",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_false_iff_not",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "dite_cond_eq_false",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "false_iff",
+    "false_or",
+    "forall_prop_decidable",
+    "funext",
+    "id",
+    "iff_self",
+    "iff_true",
+    "iff_true_intro",
+    "imp_self._simp_1",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instBEqProd",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqNat",
+    "instDecidableEqProd",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEqBool",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdFin",
+    "instPowNat",
+    "instSubNat",
+    "instSubsingletonSubtype_mathlib",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_self_iff_false",
+    "lt_self_iff_false._simp_1",
+    "map_add",
+    "map_sub",
+    "map_zsmul",
+    "mul_div_cancel_left₀",
+    "mul_eq_zero._simp_1",
+    "mul_one",
+    "noConfusion_of_Nat",
+    "not_exists",
+    "not_false_eq_true",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_false",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero",
+    "one_ne_zero._simp_1",
+    "or_false",
+    "or_self",
+    "or_true",
+    "pow_add",
+    "pow_one",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "smul_zero",
+    "sub_self",
+    "sub_zero",
+    "zero_add",
+    "zero_ne_one._simp_1",
+    "zsmul_eq_mul"
+  ]
+}
