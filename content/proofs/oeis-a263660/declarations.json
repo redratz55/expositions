@@ -1,0 +1,2132 @@
+{
+  "proofId": "oeis-a263660",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "A263660Count.paths",
+      "kind": "def",
+      "statement": "{S : Type u_1} → (S → List S) → (S → ℕ) → ℕ → S → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Count.paths_eq_values",
+      "kind": "theorem",
+      "statement": "∀ {S : Type u_1} (succ : S → List S) (accept : S → ℕ) (v : ℕ → S → ℕ),\n  (∀ (s : S), accept s = v 0 s) →\n    (∀ n < 7, ∀ (s : S), (List.map (v n) (succ s)).sum = v (n + 1) s) →\n      ∀ n ≤ 7, ∀ (s : S), A263660Count.paths succ accept n s = v n s",
+      "deps": [
+        "A263660Count.paths"
+      ]
+    },
+    {
+      "id": "A263660Count.recurrence",
+      "kind": "theorem",
+      "statement": "∀ {S : Type u_1} (succ : S → List S) (accept : S → ℕ),\n  (∀ (s : S), A263660Count.paths succ accept 7 s = 2 * A263660Count.paths succ accept 5 s) →\n    ∀ (n : ℕ), 5 ≤ n → ∀ (s : S), A263660Count.paths succ accept (n + 2) s = 2 * A263660Count.paths succ accept n s",
+      "deps": [
+        "A263660Count.paths",
+        "A263660Count.recurrence_from_base"
+      ]
+    },
+    {
+      "id": "A263660Count.recurrence_from_base",
+      "kind": "theorem",
+      "statement": "∀ {S : Type u_1} (succ : S → List S) (accept : S → ℕ),\n  (∀ (s : S), A263660Count.paths succ accept 7 s = 2 * A263660Count.paths succ accept 5 s) →\n    ∀ (k : ℕ) (s : S), A263660Count.paths succ accept (k + 7) s = 2 * A263660Count.paths succ accept (k + 5) s",
+      "deps": [
+        "A263660Count.paths",
+        "A263660Count.sum_double"
+      ]
+    },
+    {
+      "id": "A263660Count.sum_double",
+      "kind": "theorem",
+      "statement": "∀ {S : Type u_1} (L : List S) (f : S → ℕ), (List.map (fun s => 2 * f s) L).sum = 2 * (List.map f L).sum",
+      "deps": []
+    },
+    {
+      "id": "A263660Formula.even_formula",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ),\n  a 6 = 12 → (∀ (n : ℕ), 5 ≤ n → a (n + 2) = 2 * a n) → ∀ (n : ℕ), 4 < n → Even n → a n = 3 * 2 ^ (n / 2 - 1)",
+      "deps": [
+        "A263660Formula.even_tail"
+      ]
+    },
+    {
+      "id": "A263660Formula.even_tail",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ), a 6 = 12 → (∀ (n : ℕ), 5 ≤ n → a (n + 2) = 2 * a n) → ∀ (k : ℕ), a (2 * k + 6) = 3 * 2 ^ (k + 2)",
+      "deps": []
+    },
+    {
+      "id": "A263660Formula.generating_function",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 2 →\n      a 3 = 4 →\n        a 4 = 7 →\n          a 5 = 8 →\n            a 6 = 12 →\n              (∀ (n : ℕ), 5 ≤ n → a (n + 2) = 2 * a n) →\n                (PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) * (1 - 2 * PowerSeries.X ^ 2) =\n                  PowerSeries.X * (1 + PowerSeries.X) * (1 + PowerSeries.X - PowerSeries.X ^ 2) *\n                    (1 + 2 * PowerSeries.X ^ 2)",
+      "deps": []
+    },
+    {
+      "id": "A263660Formula.odd_formula",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ),\n  a 5 = 8 → (∀ (n : ℕ), 5 ≤ n → a (n + 2) = 2 * a n) → ∀ (n : ℕ), 4 < n → Odd n → a n = 2 ^ ((n - 5) / 2 + 3)",
+      "deps": [
+        "A263660Formula.odd_tail"
+      ]
+    },
+    {
+      "id": "A263660Formula.odd_tail",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ), a 5 = 8 → (∀ (n : ℕ), 5 ≤ n → a (n + 2) = 2 * a n) → ∀ (k : ℕ), a (2 * k + 5) = 2 ^ (k + 3)",
+      "deps": []
+    },
+    {
+      "id": "A263660Formula.of_recurrence",
+      "kind": "theorem",
+      "statement": "∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 2 →\n      a 3 = 4 →\n        a 4 = 7 →\n          a 5 = 8 →\n            a 6 = 12 →\n              (∀ (n : ℕ), 5 ≤ n → a (n + 2) = 2 * a n) →\n                (PowerSeries.mk fun n => if n = 0 then 0 else ↑(a n)) * (1 - 2 * PowerSeries.X ^ 2) =\n                    PowerSeries.X * (1 + PowerSeries.X) * (1 + PowerSeries.X - PowerSeries.X ^ 2) *\n                      (1 + 2 * PowerSeries.X ^ 2) ∧\n                  (∀ (n : ℕ), 4 < n → Even n → a n = 3 * 2 ^ (n / 2 - 1)) ∧\n                    ∀ (n : ℕ), 4 < n → Odd n → a n = 2 ^ ((n - 5) / 2 + 3)",
+      "deps": [
+        "A263660Formula.even_formula",
+        "A263660Formula.generating_function",
+        "A263660Formula.odd_formula"
+      ]
+    },
+    {
+      "id": "A263660Proof.Digit",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "A263660Proof.GoodWord",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → Prop",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.run"
+      ]
+    },
+    {
+      "id": "A263660Proof.LegalWord",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → Prop",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.Separated",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → Prop",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.State",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "A263660Proof.State.mk"
+      ]
+    },
+    {
+      "id": "A263660Proof.State.history",
+      "kind": "def",
+      "statement": "A263660Proof.State → List A263660Proof.Digit",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State"
+      ]
+    },
+    {
+      "id": "A263660Proof.State.mk",
+      "kind": "other",
+      "statement": "List A263660Proof.Digit → ℕ → A263660Proof.State",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State"
+      ]
+    },
+    {
+      "id": "A263660Proof.State.phase",
+      "kind": "def",
+      "statement": "A263660Proof.State → ℕ",
+      "deps": [
+        "A263660Proof.State"
+      ]
+    },
+    {
+      "id": "A263660Proof.TailTriple",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → A263660Proof.Digit → Prop",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Triple"
+      ]
+    },
+    {
+      "id": "A263660Proof.Triple",
+      "kind": "def",
+      "statement": "A263660Proof.Digit → A263660Proof.Digit → A263660Proof.Digit → Prop",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.Zigzag",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → Prop",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Triple"
+      ]
+    },
+    {
+      "id": "A263660Proof.a_eq_legalCount",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a263660.a n = A263660Proof.legalCount n",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.encodeGood",
+        "A263660Proof.encodeGood_bijective",
+        "A263660Proof.legalCount"
+      ]
+    },
+    {
+      "id": "A263660Proof.a_eq_wordCount",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a263660.a n = A263660Proof.wordCount n",
+      "deps": [
+        "A263660Proof.a_eq_legalCount",
+        "A263660Proof.legalCount",
+        "A263660Proof.legalCount_eq_wordCount",
+        "A263660Proof.wordCount"
+      ]
+    },
+    {
+      "id": "A263660Proof.accept",
+      "kind": "def",
+      "statement": "A263660Proof.State → Bool",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.State.history",
+        "A263660Proof.push",
+        "A263660Proof.separate"
+      ]
+    },
+    {
+      "id": "A263660Proof.card_lists",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} (n : ℕ) (P : List A → Prop), Nat.card { w // w.length = n ∧ P w } = Nat.card { w // P (List.ofFn w) }",
+      "deps": []
+    },
+    {
+      "id": "A263660Proof.card_words_succ",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} [inst : Fintype A] (n : ℕ) (P : (Fin (n + 1) → A) → Prop),\n  Nat.card { w // P w } = ∑ a, Nat.card { v // P (Fin.cons a v) }",
+      "deps": []
+    },
+    {
+      "id": "A263660Proof.decode",
+      "kind": "def",
+      "statement": "{n : ℕ} → (w : List A263660Proof.Digit) → w.length = n → A263660Proof.LegalWord w → Equiv.Perm (Fin n)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.wordMap",
+        "A263660Proof.wordMap_injective"
+      ]
+    },
+    {
+      "id": "A263660Proof.decode.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w w_1 : List A263660Proof.Digit) (e_w : w = w_1) (hn : w.length = n) (hw : A263660Proof.LegalWord w),\n  A263660Proof.decode w hn hw = A263660Proof.decode w_1 ⋯ ⋯",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.decode"
+      ]
+    },
+    {
+      "id": "A263660Proof.decode_value",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w : List A263660Proof.Digit) (hn : w.length = n) (hw : A263660Proof.LegalWord w) (i : Fin n),\n  ↑((A263660Proof.decode w hn hw) i) + 2 = A263660Proof.value w (Fin.cast ⋯ i)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.decode",
+        "A263660Proof.value",
+        "A263660Proof.wordMap_value"
+      ]
+    },
+    {
+      "id": "A263660Proof.digit",
+      "kind": "def",
+      "statement": "{n : ℕ} → (p : Equiv.Perm (Fin n)) → OMA.S_oeis_a263660.Good p → Fin n → A263660Proof.Digit",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.digit.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p p_1 : Equiv.Perm (Fin n)) (e_p : p = p_1) (hp : OMA.S_oeis_a263660.Good p) (i i_1 : Fin n),\n  i = i_1 → A263660Proof.digit p hp i = A263660Proof.digit p_1 ⋯ i_1",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.digit_value",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Equiv.Perm (Fin n)) (hp : OMA.S_oeis_a263660.Good p) (i : Fin n),\n  ↑i + ↑(A263660Proof.digit p hp i) = ↑(p i) + 2",
+      "deps": [
+        "A263660Proof.digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.encode",
+      "kind": "def",
+      "statement": "{n : ℕ} → (p : Equiv.Perm (Fin n)) → OMA.S_oeis_a263660.Good p → List A263660Proof.Digit",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.encode.congr_simp",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p p_1 : Equiv.Perm (Fin n)) (e_p : p = p_1) (hp : OMA.S_oeis_a263660.Good p),\n  A263660Proof.encode p hp = A263660Proof.encode p_1 ⋯",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.encode"
+      ]
+    },
+    {
+      "id": "A263660Proof.encodeGood",
+      "kind": "def",
+      "statement": "(n : ℕ) → { p // OMA.S_oeis_a263660.Good p } → { w // w.length = n ∧ A263660Proof.LegalWord w }",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.encode",
+        "A263660Proof.encode_length",
+        "A263660Proof.legal_encode"
+      ]
+    },
+    {
+      "id": "A263660Proof.encodeGood_bijective",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Function.Bijective (A263660Proof.encodeGood n)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.decode",
+        "A263660Proof.encodeGood",
+        "A263660Proof.encode_decode",
+        "A263660Proof.encode_injective",
+        "A263660Proof.good_decode"
+      ]
+    },
+    {
+      "id": "A263660Proof.encode_decode",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w : List A263660Proof.Digit) (hn : w.length = n) (hw : A263660Proof.LegalWord w),\n  A263660Proof.encode (A263660Proof.decode w hn hw) ⋯ = w",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.decode",
+        "A263660Proof.decode_value",
+        "A263660Proof.digit",
+        "A263660Proof.encode",
+        "A263660Proof.encode_length",
+        "A263660Proof.good_decode",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.encode_injective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} {p q : Equiv.Perm (Fin n)} {hp : OMA.S_oeis_a263660.Good p} {hq : OMA.S_oeis_a263660.Good q},\n  A263660Proof.encode p hp = A263660Proof.encode q hq → p = q",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.digit",
+        "A263660Proof.digit_value",
+        "A263660Proof.encode"
+      ]
+    },
+    {
+      "id": "A263660Proof.encode_length",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Equiv.Perm (Fin n)) (hp : OMA.S_oeis_a263660.Good p), (A263660Proof.encode p hp).length = n",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.digit",
+        "A263660Proof.encode"
+      ]
+    },
+    {
+      "id": "A263660Proof.encode_value",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Equiv.Perm (Fin n)) (hp : OMA.S_oeis_a263660.Good p) (i : Fin (A263660Proof.encode p hp).length),\n  A263660Proof.value (A263660Proof.encode p hp) i = ↑(p (Fin.cast ⋯ i)) + 2",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.digit",
+        "A263660Proof.digit_value",
+        "A263660Proof.encode",
+        "A263660Proof.encode_length",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.goodWord_iff_legal",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit), A263660Proof.GoodWord w ↔ A263660Proof.LegalWord w",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.GoodWord",
+        "A263660Proof.LegalWord",
+        "A263660Proof.Separated",
+        "A263660Proof.Zigzag",
+        "A263660Proof.goodWord_iff_padded",
+        "A263660Proof.legal_iff_padded",
+        "A263660Proof.padded"
+      ]
+    },
+    {
+      "id": "A263660Proof.goodWord_iff_padded",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit),\n  A263660Proof.GoodWord w ↔ A263660Proof.Separated (A263660Proof.padded w) ∧ A263660Proof.Zigzag w",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.GoodWord",
+        "A263660Proof.Separated",
+        "A263660Proof.State",
+        "A263660Proof.Zigzag",
+        "A263660Proof.accept",
+        "A263660Proof.padded",
+        "A263660Proof.preword",
+        "A263660Proof.run",
+        "A263660Proof.run_formula",
+        "A263660Proof.separated_padded_iff",
+        "A263660Proof.stateOf"
+      ]
+    },
+    {
+      "id": "A263660Proof.good_decode",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w : List A263660Proof.Digit) (hn : w.length = n) (hw : A263660Proof.LegalWord w),\n  OMA.S_oeis_a263660.Good (A263660Proof.decode w hn hw)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.decode",
+        "A263660Proof.decode_value",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.history",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → List A263660Proof.Digit",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.history_snoc",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.history (w ++ [d]) = A263660Proof.push (A263660Proof.history w) d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.history",
+        "A263660Proof.push"
+      ]
+    },
+    {
+      "id": "A263660Proof.initial",
+      "kind": "def",
+      "statement": "A263660Proof.State",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.State.mk"
+      ]
+    },
+    {
+      "id": "A263660Proof.instDecidableEqState",
+      "kind": "def",
+      "statement": "DecidableEq A263660Proof.State",
+      "deps": [
+        "A263660Proof.State",
+        "A263660Proof.instDecidableEqState.decEq"
+      ]
+    },
+    {
+      "id": "A263660Proof.instDecidableEqState.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : A263660Proof.State) → Decidable (x = x_1)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.State.mk"
+      ]
+    },
+    {
+      "id": "A263660Proof.legalCount",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord"
+      ]
+    },
+    {
+      "id": "A263660Proof.legalCount_eq_wordCount",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A263660Proof.legalCount n = A263660Proof.wordCount n",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.GoodWord",
+        "A263660Proof.LegalWord",
+        "A263660Proof.goodWord_iff_legal",
+        "A263660Proof.legalCount",
+        "A263660Proof.wordCount"
+      ]
+    },
+    {
+      "id": "A263660Proof.legal_encode",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (p : Equiv.Perm (Fin n)) (hp : OMA.S_oeis_a263660.Good p), A263660Proof.LegalWord (A263660Proof.encode p hp)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.encode",
+        "A263660Proof.encode_length",
+        "A263660Proof.encode_value",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.legal_iff_padded",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit),\n  A263660Proof.LegalWord w ↔ A263660Proof.Separated (A263660Proof.padded w) ∧ A263660Proof.Zigzag w",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.Separated",
+        "A263660Proof.Zigzag",
+        "A263660Proof.padded",
+        "A263660Proof.separated_padded_iff_legal",
+        "A263660Proof.value",
+        "A263660Proof.zigzag_iff"
+      ]
+    },
+    {
+      "id": "A263660Proof.padLeft",
+      "kind": "def",
+      "statement": "(w : List A263660Proof.Digit) → Fin 2 → Fin (A263660Proof.padded w).length",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padded",
+        "A263660Proof.padded_length"
+      ]
+    },
+    {
+      "id": "A263660Proof.padLeft_value",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (j : Fin 2),\n  A263660Proof.value (A263660Proof.padded w) (A263660Proof.padLeft w j) = ↑j + 2",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padLeft",
+        "A263660Proof.padded",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.padMiddle",
+      "kind": "def",
+      "statement": "(w : List A263660Proof.Digit) → Fin w.length → Fin (A263660Proof.padded w).length",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padded",
+        "A263660Proof.padded_length"
+      ]
+    },
+    {
+      "id": "A263660Proof.padMiddle_value",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (j : Fin w.length),\n  A263660Proof.value (A263660Proof.padded w) (A263660Proof.padMiddle w j) = A263660Proof.value w j + 2",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padMiddle",
+        "A263660Proof.padded",
+        "A263660Proof.padded_length",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.padRight",
+      "kind": "def",
+      "statement": "(w : List A263660Proof.Digit) → Fin 2 → Fin (A263660Proof.padded w).length",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padded",
+        "A263660Proof.padded_length"
+      ]
+    },
+    {
+      "id": "A263660Proof.padRight_value",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (j : Fin 2),\n  A263660Proof.value (A263660Proof.padded w) (A263660Proof.padRight w j) = w.length + 4 + ↑j",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padRight",
+        "A263660Proof.padded",
+        "A263660Proof.padded_length",
+        "A263660Proof.preword",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.pad_cases",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (i : Fin (A263660Proof.padded w).length),\n  (∃ j, i = A263660Proof.padLeft w j) ∨ (∃ j, i = A263660Proof.padMiddle w j) ∨ ∃ j, i = A263660Proof.padRight w j",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padLeft",
+        "A263660Proof.padMiddle",
+        "A263660Proof.padRight",
+        "A263660Proof.padded",
+        "A263660Proof.padded_length"
+      ]
+    },
+    {
+      "id": "A263660Proof.padded",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → List A263660Proof.Digit",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.preword"
+      ]
+    },
+    {
+      "id": "A263660Proof.padded_length",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit), (A263660Proof.padded w).length = w.length + 4",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.padded"
+      ]
+    },
+    {
+      "id": "A263660Proof.preword",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → List A263660Proof.Digit",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.preword_snoc",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.preword (w ++ [d]) = A263660Proof.preword w ++ [d]",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.preword"
+      ]
+    },
+    {
+      "id": "A263660Proof.push",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → A263660Proof.Digit → List A263660Proof.Digit",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.run",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → Option A263660Proof.State",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.initial",
+        "A263660Proof.runFrom"
+      ]
+    },
+    {
+      "id": "A263660Proof.runFrom",
+      "kind": "def",
+      "statement": "A263660Proof.State → List A263660Proof.Digit → Option A263660Proof.State",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.step"
+      ]
+    },
+    {
+      "id": "A263660Proof.runFrom_snoc",
+      "kind": "theorem",
+      "statement": "∀ (s : A263660Proof.State) (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.runFrom s (w ++ [d]) = (A263660Proof.runFrom s w).bind fun t => A263660Proof.step t d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.runFrom",
+        "A263660Proof.step"
+      ]
+    },
+    {
+      "id": "A263660Proof.run_formula",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit),\n  A263660Proof.run w =\n    if A263660Proof.Separated (A263660Proof.preword w) ∧ A263660Proof.Zigzag w then some (A263660Proof.stateOf w)\n    else none",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Separated",
+        "A263660Proof.State",
+        "A263660Proof.State.history",
+        "A263660Proof.State.mk",
+        "A263660Proof.State.phase",
+        "A263660Proof.TailTriple",
+        "A263660Proof.Triple",
+        "A263660Proof.Zigzag",
+        "A263660Proof.history",
+        "A263660Proof.initial",
+        "A263660Proof.preword",
+        "A263660Proof.preword_snoc",
+        "A263660Proof.push",
+        "A263660Proof.run",
+        "A263660Proof.run_snoc",
+        "A263660Proof.separate",
+        "A263660Proof.separated_snoc_iff",
+        "A263660Proof.stateOf",
+        "A263660Proof.stateOf_nil",
+        "A263660Proof.stateOf_snoc",
+        "A263660Proof.step",
+        "A263660Proof.step_stateOf",
+        "A263660Proof.zigzag_snoc_iff"
+      ]
+    },
+    {
+      "id": "A263660Proof.run_snoc",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.run (w ++ [d]) = (A263660Proof.run w).bind fun t => A263660Proof.step t d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.initial",
+        "A263660Proof.run",
+        "A263660Proof.runFrom_snoc",
+        "A263660Proof.step"
+      ]
+    },
+    {
+      "id": "A263660Proof.separate",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → A263660Proof.Digit → Bool",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.separate_history_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.separate (A263660Proof.history w) d = true ↔ ∀ (i : ℕ) (hi : i < w.length), i + ↑w[i] ≠ w.length + ↑d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.history",
+        "A263660Proof.separate",
+        "A263660Proof.separate_iff",
+        "A263660Proof.separate_take_four"
+      ]
+    },
+    {
+      "id": "A263660Proof.separate_iff",
+      "kind": "theorem",
+      "statement": "∀ (h : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.separate h d = true ↔ ∀ (i : ℕ) (hi : i < h.length), ↑h[i] ≠ ↑d + i + 1",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.separate"
+      ]
+    },
+    {
+      "id": "A263660Proof.separate_take_four",
+      "kind": "theorem",
+      "statement": "∀ (h : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.separate (List.take 4 h) d = true ↔ A263660Proof.separate h d = true",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.separate",
+        "A263660Proof.separate_iff"
+      ]
+    },
+    {
+      "id": "A263660Proof.separated_iff_injective",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit), A263660Proof.Separated w ↔ Function.Injective (A263660Proof.value w)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Separated",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.separated_padded_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit),\n  A263660Proof.Separated (A263660Proof.padded w) ↔\n    A263660Proof.Separated (A263660Proof.preword w) ∧ A263660Proof.accept (A263660Proof.stateOf w) = true",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Separated",
+        "A263660Proof.accept",
+        "A263660Proof.history",
+        "A263660Proof.history_snoc",
+        "A263660Proof.padded",
+        "A263660Proof.preword",
+        "A263660Proof.push",
+        "A263660Proof.separate",
+        "A263660Proof.separated_snoc_iff",
+        "A263660Proof.stateOf"
+      ]
+    },
+    {
+      "id": "A263660Proof.separated_padded_iff_legal",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit),\n  A263660Proof.Separated (A263660Proof.padded w) ↔\n    (∀ (i : Fin w.length), 2 ≤ A263660Proof.value w i ∧ A263660Proof.value w i < w.length + 2) ∧\n      Function.Injective (A263660Proof.value w)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Separated",
+        "A263660Proof.padLeft",
+        "A263660Proof.padLeft_value",
+        "A263660Proof.padMiddle",
+        "A263660Proof.padMiddle_value",
+        "A263660Proof.padRight",
+        "A263660Proof.padRight_value",
+        "A263660Proof.pad_cases",
+        "A263660Proof.padded",
+        "A263660Proof.separated_iff_injective",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.separated_snoc_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.Separated (w ++ [d]) ↔ A263660Proof.Separated w ∧ A263660Proof.separate (A263660Proof.history w) d = true",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Separated",
+        "A263660Proof.history",
+        "A263660Proof.separate",
+        "A263660Proof.separate_history_iff"
+      ]
+    },
+    {
+      "id": "A263660Proof.stateOf",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → A263660Proof.State",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.State.mk",
+        "A263660Proof.history",
+        "A263660Proof.preword"
+      ]
+    },
+    {
+      "id": "A263660Proof.stateOf_nil",
+      "kind": "theorem",
+      "statement": "A263660Proof.stateOf [] = A263660Proof.initial",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.initial",
+        "A263660Proof.stateOf"
+      ]
+    },
+    {
+      "id": "A263660Proof.stateOf_snoc",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.stateOf (w ++ [d]) =\n    { history := A263660Proof.push (A263660Proof.stateOf w).history d,\n      phase := min 2 ((A263660Proof.stateOf w).phase + 1) }",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.State.history",
+        "A263660Proof.State.mk",
+        "A263660Proof.State.phase",
+        "A263660Proof.history",
+        "A263660Proof.history_snoc",
+        "A263660Proof.preword",
+        "A263660Proof.preword_snoc",
+        "A263660Proof.push",
+        "A263660Proof.stateOf"
+      ]
+    },
+    {
+      "id": "A263660Proof.step",
+      "kind": "def",
+      "statement": "A263660Proof.State → A263660Proof.Digit → Option A263660Proof.State",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.State.history",
+        "A263660Proof.State.mk",
+        "A263660Proof.State.phase",
+        "A263660Proof.push",
+        "A263660Proof.separate",
+        "A263660Proof.turnOK"
+      ]
+    },
+    {
+      "id": "A263660Proof.step_stateOf",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.step (A263660Proof.stateOf w) d =\n    if A263660Proof.separate (A263660Proof.history (A263660Proof.preword w)) d = true ∧ A263660Proof.TailTriple w d then\n      some (A263660Proof.stateOf (w ++ [d]))\n    else none",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.State.history",
+        "A263660Proof.State.mk",
+        "A263660Proof.State.phase",
+        "A263660Proof.TailTriple",
+        "A263660Proof.history",
+        "A263660Proof.preword",
+        "A263660Proof.push",
+        "A263660Proof.separate",
+        "A263660Proof.stateOf",
+        "A263660Proof.stateOf_snoc",
+        "A263660Proof.step",
+        "A263660Proof.turnOK",
+        "A263660Proof.turn_phase_iff"
+      ]
+    },
+    {
+      "id": "A263660Proof.suffixCount",
+      "kind": "def",
+      "statement": "A263660Proof.State → ℕ → ℕ",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.runFrom"
+      ]
+    },
+    {
+      "id": "A263660Proof.suffixCount_eq_paths",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_1} (state : I → A263660Proof.State) (succ : I → List I) (accepted : I → ℕ),\n  (∀ (i : I), List.filterMap (A263660Proof.step (state i)) (List.finRange 5) = List.map state (succ i)) →\n    (∀ (i : I), (if A263660Proof.accept (state i) = true then 1 else 0) = accepted i) →\n      ∀ (n : ℕ) (i : I), A263660Proof.suffixCount (state i) n = A263660Count.paths succ accepted n i",
+      "deps": [
+        "A263660Count.paths",
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.step",
+        "A263660Proof.suffixCount",
+        "A263660Proof.suffixCount_succ",
+        "A263660Proof.suffixCount_zero",
+        "A263660Proof.sum_digits",
+        "A263660Proof.sum_filterMap"
+      ]
+    },
+    {
+      "id": "A263660Proof.suffixCount_succ",
+      "kind": "theorem",
+      "statement": "∀ (s : A263660Proof.State) (n : ℕ),\n  A263660Proof.suffixCount s (n + 1) = ∑ d, (A263660Proof.step s d).elim 0 fun t => A263660Proof.suffixCount t n",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.card_words_succ",
+        "A263660Proof.runFrom",
+        "A263660Proof.step",
+        "A263660Proof.suffixCount"
+      ]
+    },
+    {
+      "id": "A263660Proof.suffixCount_zero",
+      "kind": "theorem",
+      "statement": "∀ (s : A263660Proof.State), A263660Proof.suffixCount s 0 = if A263660Proof.accept s = true then 1 else 0",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.runFrom",
+        "A263660Proof.suffixCount"
+      ]
+    },
+    {
+      "id": "A263660Proof.sum_digits",
+      "kind": "theorem",
+      "statement": "∀ (f : A263660Proof.Digit → ℕ), (List.map f (List.finRange 5)).sum = ∑ d, f d",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.sum_filterMap",
+      "kind": "theorem",
+      "statement": "∀ {A : Type u_1} {B : Type u_2} (L : List A) (f : A → Option B) (g : B → ℕ),\n  (List.map g (List.filterMap f L)).sum = (List.map (fun a => (f a).elim 0 g) L).sum",
+      "deps": []
+    },
+    {
+      "id": "A263660Proof.turnOK",
+      "kind": "def",
+      "statement": "List A263660Proof.Digit → A263660Proof.Digit → Bool",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.turnOK_iff",
+      "kind": "theorem",
+      "statement": "∀ (h : List A263660Proof.Digit) (d : A263660Proof.Digit) (hh : 2 ≤ h.length),\n  A263660Proof.turnOK h d = true ↔ A263660Proof.Triple h[1] h[0] d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Triple",
+        "A263660Proof.turnOK"
+      ]
+    },
+    {
+      "id": "A263660Proof.turn_history_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit) (hw : 2 ≤ w.length),\n  A263660Proof.turnOK (A263660Proof.history (A263660Proof.preword w)) d = true ↔\n    A263660Proof.Triple w[w.length - 2] w[w.length - 1] d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Triple",
+        "A263660Proof.history",
+        "A263660Proof.preword",
+        "A263660Proof.turnOK",
+        "A263660Proof.turnOK_iff"
+      ]
+    },
+    {
+      "id": "A263660Proof.turn_phase_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  (decide (min 2 w.length < 2) || A263660Proof.turnOK (A263660Proof.history (A263660Proof.preword w)) d) = true ↔\n    A263660Proof.TailTriple w d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.TailTriple",
+        "A263660Proof.Triple",
+        "A263660Proof.history",
+        "A263660Proof.preword",
+        "A263660Proof.turnOK",
+        "A263660Proof.turn_history_iff"
+      ]
+    },
+    {
+      "id": "A263660Proof.value",
+      "kind": "def",
+      "statement": "(w : List A263660Proof.Digit) → Fin w.length → ℕ",
+      "deps": [
+        "A263660Proof.Digit"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordCount",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.GoodWord"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordCount_eq_count",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A263660Proof.wordCount n = A263660Table.count n",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.step",
+        "A263660Proof.wordCount",
+        "A263660Proof.wordCount_eq_paths",
+        "A263660Table.accepted",
+        "A263660Table.count",
+        "A263660Table.initial_ok",
+        "A263660Table.local_certificate",
+        "A263660Table.state",
+        "A263660Table.succ",
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordCount_eq_paths",
+      "kind": "theorem",
+      "statement": "∀ {I : Type u_1} (state : I → A263660Proof.State) (succ : I → List I) (accepted : I → ℕ) (start : I),\n  (∀ (i : I), List.filterMap (A263660Proof.step (state i)) (List.finRange 5) = List.map state (succ i)) →\n    (∀ (i : I), (if A263660Proof.accept (state i) = true then 1 else 0) = accepted i) →\n      state start = A263660Proof.initial →\n        ∀ (n : ℕ), A263660Proof.wordCount n = A263660Count.paths succ accepted n start",
+      "deps": [
+        "A263660Count.paths",
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.initial",
+        "A263660Proof.step",
+        "A263660Proof.suffixCount",
+        "A263660Proof.suffixCount_eq_paths",
+        "A263660Proof.wordCount",
+        "A263660Proof.wordCount_eq_suffix"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordCount_eq_suffix",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), A263660Proof.wordCount n = A263660Proof.suffixCount A263660Proof.initial n",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.GoodWord",
+        "A263660Proof.card_lists",
+        "A263660Proof.initial",
+        "A263660Proof.suffixCount",
+        "A263660Proof.wordCount"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordCount_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 5 ≤ n → A263660Proof.wordCount (n + 2) = 2 * A263660Proof.wordCount n",
+      "deps": [
+        "A263660Proof.wordCount",
+        "A263660Proof.wordCount_eq_count",
+        "A263660Table.count",
+        "A263660Table.count_rec"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordCount_small",
+      "kind": "theorem",
+      "statement": "A263660Proof.wordCount 1 = 1 ∧\n  A263660Proof.wordCount 2 = 2 ∧\n    A263660Proof.wordCount 3 = 4 ∧\n      A263660Proof.wordCount 4 = 7 ∧ A263660Proof.wordCount 5 = 8 ∧ A263660Proof.wordCount 6 = 12",
+      "deps": [
+        "A263660Proof.wordCount",
+        "A263660Proof.wordCount_eq_count",
+        "A263660Table.count",
+        "A263660Table.count_small"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordMap",
+      "kind": "def",
+      "statement": "{n : ℕ} → (w : List A263660Proof.Digit) → w.length = n → A263660Proof.LegalWord w → Fin n → Fin n",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordMap_injective",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w : List A263660Proof.Digit) (hn : w.length = n) (hw : A263660Proof.LegalWord w),\n  Function.Injective (A263660Proof.wordMap w hn hw)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.value",
+        "A263660Proof.wordMap",
+        "A263660Proof.wordMap_value"
+      ]
+    },
+    {
+      "id": "A263660Proof.wordMap_value",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ} (w : List A263660Proof.Digit) (hn : w.length = n) (hw : A263660Proof.LegalWord w) (i : Fin n),\n  ↑(A263660Proof.wordMap w hn hw i) + 2 = A263660Proof.value w (Fin.cast ⋯ i)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.LegalWord",
+        "A263660Proof.value",
+        "A263660Proof.wordMap"
+      ]
+    },
+    {
+      "id": "A263660Proof.zigzag_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit),\n  A263660Proof.Zigzag w ↔\n    ∀ (i j k : Fin w.length),\n      ↑j = ↑i + 1 →\n        ↑k = ↑j + 1 →\n          ¬(A263660Proof.value w i < A263660Proof.value w j ∧ A263660Proof.value w j < A263660Proof.value w k) ∧\n            ¬(A263660Proof.value w k < A263660Proof.value w j ∧ A263660Proof.value w j < A263660Proof.value w i)",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.Triple",
+        "A263660Proof.Zigzag",
+        "A263660Proof.value"
+      ]
+    },
+    {
+      "id": "A263660Proof.zigzag_snoc_iff",
+      "kind": "theorem",
+      "statement": "∀ (w : List A263660Proof.Digit) (d : A263660Proof.Digit),\n  A263660Proof.Zigzag (w ++ [d]) ↔ A263660Proof.Zigzag w ∧ A263660Proof.TailTriple w d",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.TailTriple",
+        "A263660Proof.Triple",
+        "A263660Proof.Zigzag"
+      ]
+    },
+    {
+      "id": "A263660Table.Block",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "A263660Table.LocalAt",
+        "A263660Table.index"
+      ]
+    },
+    {
+      "id": "A263660Table.LocalAt",
+      "kind": "def",
+      "statement": "Fin 80 → Prop",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.step",
+        "A263660Table.accepted",
+        "A263660Table.state",
+        "A263660Table.succ",
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Table.accepted",
+      "kind": "def",
+      "statement": "Fin 80 → ℕ",
+      "deps": [
+        "A263660Table.v0Data"
+      ]
+    },
+    {
+      "id": "A263660Table.blocks",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 10), A263660Table.Block ↑k",
+      "deps": [
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.instDecidableEqState",
+        "A263660Proof.step",
+        "A263660Table.Block",
+        "A263660Table.LocalAt",
+        "A263660Table.accepted",
+        "A263660Table.index",
+        "A263660Table.state",
+        "A263660Table.succ",
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Table.count",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "A263660Count.paths",
+        "A263660Table.accepted",
+        "A263660Table.succ"
+      ]
+    },
+    {
+      "id": "A263660Table.count_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 5 ≤ n → A263660Table.count (n + 2) = 2 * A263660Table.count n",
+      "deps": [
+        "A263660Count.recurrence",
+        "A263660Table.accepted",
+        "A263660Table.count",
+        "A263660Table.paths_base",
+        "A263660Table.succ"
+      ]
+    },
+    {
+      "id": "A263660Table.count_small",
+      "kind": "theorem",
+      "statement": "A263660Table.count 1 = 1 ∧\n  A263660Table.count 2 = 2 ∧\n    A263660Table.count 3 = 4 ∧ A263660Table.count 4 = 7 ∧ A263660Table.count 5 = 8 ∧ A263660Table.count 6 = 12",
+      "deps": [
+        "A263660Table.count",
+        "A263660Table.initial_values",
+        "A263660Table.paths_values",
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Table.index",
+      "kind": "def",
+      "statement": "ℕ → Fin 80",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.initial_ok",
+      "kind": "theorem",
+      "statement": "A263660Table.state 0 = A263660Proof.initial",
+      "deps": [
+        "A263660Proof.State",
+        "A263660Proof.initial",
+        "A263660Proof.instDecidableEqState",
+        "A263660Table.state"
+      ]
+    },
+    {
+      "id": "A263660Table.initial_values",
+      "kind": "theorem",
+      "statement": "A263660Table.values 1 0 = 1 ∧\n  A263660Table.values 2 0 = 2 ∧\n    A263660Table.values 3 0 = 4 ∧\n      A263660Table.values 4 0 = 7 ∧ A263660Table.values 5 0 = 8 ∧ A263660Table.values 6 0 = 12",
+      "deps": [
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Table.local_certificate",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 80), A263660Table.LocalAt i",
+      "deps": [
+        "A263660Proof.accept",
+        "A263660Table.LocalAt",
+        "A263660Table.accepted",
+        "A263660Table.blocks",
+        "A263660Table.index",
+        "A263660Table.state",
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Table.paths_base",
+      "kind": "theorem",
+      "statement": "∀ (i : Fin 80),\n  A263660Count.paths A263660Table.succ A263660Table.accepted 7 i =\n    2 * A263660Count.paths A263660Table.succ A263660Table.accepted 5 i",
+      "deps": [
+        "A263660Count.paths",
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.step",
+        "A263660Table.accepted",
+        "A263660Table.local_certificate",
+        "A263660Table.paths_values",
+        "A263660Table.state",
+        "A263660Table.succ",
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Table.paths_values",
+      "kind": "theorem",
+      "statement": "∀ n ≤ 7, ∀ (i : Fin 80), A263660Count.paths A263660Table.succ A263660Table.accepted n i = A263660Table.values n i",
+      "deps": [
+        "A263660Count.paths",
+        "A263660Count.paths_eq_values",
+        "A263660Proof.Digit",
+        "A263660Proof.State",
+        "A263660Proof.accept",
+        "A263660Proof.step",
+        "A263660Table.accepted",
+        "A263660Table.local_certificate",
+        "A263660Table.state",
+        "A263660Table.succ",
+        "A263660Table.values"
+      ]
+    },
+    {
+      "id": "A263660Table.state",
+      "kind": "def",
+      "statement": "Fin 80 → A263660Proof.State",
+      "deps": [
+        "A263660Proof.State",
+        "A263660Proof.State.mk",
+        "A263660Table.stateData"
+      ]
+    },
+    {
+      "id": "A263660Table.stateData",
+      "kind": "def",
+      "statement": "ℕ → List (Fin 5) × ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.succ",
+      "kind": "def",
+      "statement": "Fin 80 → List (Fin 80)",
+      "deps": [
+        "A263660Table.successorData"
+      ]
+    },
+    {
+      "id": "A263660Table.successorData",
+      "kind": "def",
+      "statement": "ℕ → List (Fin 80)",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v0Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v1Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v2Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v3Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v4Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v5Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v6Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.v7Data",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "A263660Table.valueData",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "A263660Table.v0Data",
+        "A263660Table.v1Data",
+        "A263660Table.v2Data",
+        "A263660Table.v3Data",
+        "A263660Table.v4Data",
+        "A263660Table.v5Data",
+        "A263660Table.v6Data",
+        "A263660Table.v7Data"
+      ]
+    },
+    {
+      "id": "A263660Table.values",
+      "kind": "def",
+      "statement": "ℕ → Fin 80 → ℕ",
+      "deps": [
+        "A263660Table.valueData"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a263660.a n)) * (1 - 2 * PowerSeries.X ^ 2) =\n    PowerSeries.X * (1 + PowerSeries.X) * (1 + PowerSeries.X - PowerSeries.X ^ 2) * (1 + 2 * PowerSeries.X ^ 2) ∧\n  (∀ (n : ℕ), 4 < n → Even n → OMA.S_oeis_a263660.a n = 3 * 2 ^ (n / 2 - 1)) ∧\n    ∀ (n : ℕ), 4 < n → Odd n → OMA.S_oeis_a263660.a n = 2 ^ ((n - 5) / 2 + 3)",
+      "deps": [
+        "A263660Formula.of_recurrence",
+        "A263660Proof.a_eq_wordCount",
+        "A263660Proof.wordCount",
+        "A263660Proof.wordCount_rec",
+        "A263660Proof.wordCount_small"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toAddGroup",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.casesOn",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.not",
+    "Bool.not_and",
+    "Bool.not_eq_eq_eq_not._simp_1",
+    "Bool.not_true",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.or_eq_true",
+    "Bool.true",
+    "Bool.true_or",
+    "Classical.propDecidable",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "Decidable.not_or_of_imp",
+    "Decidable.of_not_not",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.substr",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.Perm",
+    "Equiv.ext",
+    "Equiv.injective",
+    "Equiv.instEquivLike",
+    "Equiv.instFintype",
+    "Equiv.ofBijective",
+    "Equiv.subtypeEquiv",
+    "Equiv.subtypeEquivRight",
+    "Equiv.subtypeProdEquivSigmaSubtype",
+    "Equiv.subtypeSubtypeEquivSubtypeInter",
+    "Equiv.symm",
+    "Equiv.trans",
+    "Equiv.vectorEquivFin",
+    "EquivLike.toFunLike",
+    "Even",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.cast",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.cons_self_tail",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.decLe",
+    "Fin.decLt",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instLinearOrder",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.is_lt._simp_1",
+    "Fin.lt_def",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.val",
+    "Fin.val_add_one_le_of_lt",
+    "Fin.val_congr",
+    "Fin.val_fin_le._simp_1",
+    "Fin.val_le_of_le",
+    "Finite.of_fintype",
+    "Finset",
+    "Finset.card",
+    "Finset.filter",
+    "Finset.instSetLike",
+    "Finset.sum",
+    "Finset.sum_congr",
+    "Finset.univ",
+    "Fintype",
+    "Fintype.bijective_iff_injective_and_card",
+    "Fintype.card",
+    "Fintype.card_eq_zero",
+    "Fintype.card_subtype",
+    "Fintype.card_subtype_true",
+    "Fintype.card_unique",
+    "Fintype.complete",
+    "Fintype.elems",
+    "Function.Bijective",
+    "Function.Injective",
+    "Function.Surjective",
+    "Function.comp",
+    "GT.gt",
+    "GetElem",
+    "GetElem.getElem",
+    "GetElem.getElem.congr_simp",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HEq",
+    "HEq.refl",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Iff.rfl",
+    "Iff.symm",
+    "Iff.trans",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddGroup",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsOrderedCancelAddMonoid.toAddLeftReflectLE",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lattice.toSemilatticeSup",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.and_not_of_not_imp",
+    "Lean.Omega.Decidable.and_not_or_not_and_of_not_iff",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Fin.le_of_not_lt",
+    "Lean.Omega.Fin.lt_of_not_le",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toLattice",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Mem",
+    "List.Mem.casesOn",
+    "List.Mem.head",
+    "List.Mem.tail",
+    "List.Vector",
+    "List.Vector.get",
+    "List.Vector.ofFn",
+    "List.Vector.ofFn_get",
+    "List.Vector.toList",
+    "List.Vector.toList_ofFn",
+    "List.all",
+    "List.all_eq_true",
+    "List.append_assoc",
+    "List.append_nil",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.cons.noConfusion",
+    "List.ctorIdx",
+    "List.decidableBAll",
+    "List.ext_getElem",
+    "List.filterMap",
+    "List.filterMap_cons_none",
+    "List.filterMap_cons_some",
+    "List.finRange",
+    "List.forall_mem_zipIdx'",
+    "List.get",
+    "List.getElem_append_left",
+    "List.getElem_append_right",
+    "List.getElem_append_right._proof_1",
+    "List.getElem_concat_length",
+    "List.getElem_ofFn",
+    "List.getElem_ofFn._proof_1",
+    "List.getElem_reverse",
+    "List.getElem_reverse._proof_1",
+    "List.getElem_take",
+    "List.get_ofFn",
+    "List.instAppend",
+    "List.instGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_append",
+    "List.length_ofFn",
+    "List.length_reverse",
+    "List.length_take",
+    "List.length_take_le'",
+    "List.map",
+    "List.map_cons",
+    "List.map_map",
+    "List.nil",
+    "List.ofFn",
+    "List.ofFn_eq_map",
+    "List.ofFn_injective",
+    "List.ofFn_succ",
+    "List.ofFn_zero",
+    "List.rec",
+    "List.reverse",
+    "List.reverseRecOn",
+    "List.reverse_append",
+    "List.reverse_cons",
+    "List.sum",
+    "List.sum_ofFn",
+    "List.take",
+    "List.take_take",
+    "List.zipIdx",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_assoc",
+    "Nat.add_comm",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_left_comm",
+    "Nat.add_lt_add_iff_right",
+    "Nat.add_right_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.card",
+    "Nat.card_congr",
+    "Nat.card_eq_fintype_card",
+    "Nat.card_sigma",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.hasNotBit",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsOrderedCancelAddMonoid",
+    "Nat.instLattice",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.instZeroLEOneClass",
+    "Nat.land",
+    "Nat.le_of_lt",
+    "Nat.le_of_not_lt",
+    "Nat.le_refl",
+    "Nat.lt_of_lt_of_le",
+    "Nat.lt_of_not_le",
+    "Nat.lt_of_succ_lt_succ",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.mul_add",
+    "Nat.mul_comm",
+    "Nat.ne_of_beq_eq_false",
+    "Nat.not_ofNat_le_one._simp_1",
+    "Nat.one_mod",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.shiftRight",
+    "Nat.sub_one_sub_lt_of_lt",
+    "Nat.succ",
+    "Nat.succ_add_sub_one",
+    "Nat.zero_le",
+    "Ne",
+    "NeZero",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "OMA.S_oeis_a263660.Good",
+    "OMA.S_oeis_a263660.a",
+    "OMA.S_oeis_a263660.instDecidableGood",
+    "Odd",
+    "Odd._proof_1",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.bind",
+    "Option.bind_assoc",
+    "Option.bind_congr'",
+    "Option.bind_fun_some",
+    "Option.casesOn",
+    "Option.ctorIdx",
+    "Option.decidableExistsMem",
+    "Option.elim",
+    "Option.instMembership",
+    "Option.none",
+    "Option.some",
+    "Option.some.injEq",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "Order.lt_two_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.finite",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instDivisionRing",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "SemilatticeInf.toMin",
+    "SemilatticeInf.toPartialOrder",
+    "SemilatticeSup.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Sigma",
+    "StarOrderedRing.toIsOrderedRing",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Subtype",
+    "Subtype.casesOn",
+    "Subtype.ext",
+    "Subtype.finite",
+    "Subtype.fintype",
+    "Subtype.isEmpty_false",
+    "Subtype.mk",
+    "Subtype.property",
+    "Subtype.val",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unit",
+    "Zero.ofOfNat0",
+    "Zero.toOfNat0",
+    "abs",
+    "abs_le",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_tsub_cancel_left",
+    "add_zero",
+    "and_assoc",
+    "and_congr",
+    "and_false",
+    "and_self",
+    "and_true",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_false'",
+    "eq_false_of_decide",
+    "eq_of_heq",
+    "eq_self",
+    "eq_true",
+    "eq_true_of_decide",
+    "exists_eq_left'._simp_1",
+    "exists_false._simp_1",
+    "false_and",
+    "forall_congr",
+    "forall_prop_decidable",
+    "forall_prop_domain_congr",
+    "forall_true_left._simp_1",
+    "funext",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inf_of_le_left",
+    "inferInstance",
+    "instAddNat",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableIff",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instIsEmptyFalse",
+    "instIsLeftCancelAddOfAddLeftReflectLE",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLEFin",
+    "instLENat",
+    "instLTFin",
+    "instLTNat",
+    "instLatticeInt",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_add_iff_nonneg_right._simp_1",
+    "le_antisymm",
+    "le_inf_iff._simp_1",
+    "le_of_le_of_eq",
+    "lt_add_iff_pos_right._simp_1",
+    "lt_inf_iff._simp_1",
+    "lt_min_iff",
+    "lt_self_iff_false._simp_1",
+    "lt_trichotomy",
+    "map_add",
+    "map_sub",
+    "min_eq_left",
+    "noConfusion_of_Nat",
+    "nonpos_iff_eq_zero._simp_1",
+    "not_and._simp_1",
+    "not_false_eq_true",
+    "not_le._simp_1",
+    "not_lt._simp_1",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "pow_succ",
+    "propext",
+    "rfl",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "tsub_zero",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_sub"
+  ]
+}
