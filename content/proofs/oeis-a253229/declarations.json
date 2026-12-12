@@ -1,0 +1,1839 @@
+{
+  "proofId": "oeis-a253229",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(PowerSeries.mk fun n => if n = 0 then 0 else ↑(OMA.S_oeis_a253229.a n)) *\n      ((1 - PowerSeries.X) ^ 3 * (1 - 2 * PowerSeries.X)) =\n    PowerSeries.X *\n      (2470 - 8192 * PowerSeries.X + 4681 * PowerSeries.X ^ 2 + 8417 * PowerSeries.X ^ 3 - 11033 * PowerSeries.X ^ 4 +\n            3599 * PowerSeries.X ^ 5 -\n          9 * PowerSeries.X ^ 6 +\n        PowerSeries.X ^ 7) ∧\n  ∀ (n : ℕ), 4 < n → ↑(OMA.S_oeis_a253229.a n) = 1128 + 2451 * 2 ^ (n - 5) + 402 * ↑n + 33 * ↑n ^ 2",
+      "deps": [
+        "a_rec",
+        "a_vals",
+        "closed"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.F_eq",
+      "kind": "theorem",
+      "statement": "∀ (m a b : ℕ), a < 128 → b < 128 → WalkEng.F Pb Qb (2 ^ 7) m a b = g m (kap a b)",
+      "deps": [
+        "OMAA253229Cert.K1_spec",
+        "OMAA253229Cert.K2_spec",
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.Qb",
+        "OMAA253229Cert.g",
+        "OMAA253229Cert.g_dead",
+        "OMAA253229Cert.g_succ",
+        "OMAA253229Cert.g_zero",
+        "OMAA253229Cert.kap",
+        "OMAA253229Cert.rows",
+        "OMAA253229Cert.succL",
+        "OMAA253229Cert.sum_filter_map",
+        "OMAA253229Cert.sum_fin_list",
+        "WalkEng.F"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K1",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.kap"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K1_ok",
+      "kind": "theorem",
+      "statement": "K1 = true",
+      "deps": [
+        "OMAA253229Cert.K1"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K1_spec",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), a < 128 → b < 128 → (Pb a b = true ↔ kap a b ≠ 0) ∧ kap a b < 278",
+      "deps": [
+        "OMAA253229Cert.K1",
+        "OMAA253229Cert.K1_ok",
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.kap"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.kap",
+        "OMAA253229Cert.rows",
+        "OMAA253229Cert.succL"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_0",
+      "kind": "theorem",
+      "statement": "K2 0 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_1",
+      "kind": "theorem",
+      "statement": "K2 16 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_2",
+      "kind": "theorem",
+      "statement": "K2 32 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_3",
+      "kind": "theorem",
+      "statement": "K2 48 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_4",
+      "kind": "theorem",
+      "statement": "K2 64 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_5",
+      "kind": "theorem",
+      "statement": "K2 80 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_6",
+      "kind": "theorem",
+      "statement": "K2 96 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_7",
+      "kind": "theorem",
+      "statement": "K2 112 16 = true",
+      "deps": [
+        "OMAA253229Cert.K2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K2_spec",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ),\n  a < 128 → b < 128 → Pb a b = true → List.insertionSort (fun x1 x2 => x1 ≤ x2) (succL a b) = rows.getD (kap a b) []",
+      "deps": [
+        "OMAA253229Cert.K2",
+        "OMAA253229Cert.K2_0",
+        "OMAA253229Cert.K2_1",
+        "OMAA253229Cert.K2_2",
+        "OMAA253229Cert.K2_3",
+        "OMAA253229Cert.K2_4",
+        "OMAA253229Cert.K2_5",
+        "OMAA253229Cert.K2_6",
+        "OMAA253229Cert.K2_7",
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.kap",
+        "OMAA253229Cert.rows",
+        "OMAA253229Cert.succL"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K3",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMAA253229Cert.L4",
+        "OMAA253229Cert.L5",
+        "OMAA253229Cert.L6",
+        "OMAA253229Cert.L7",
+        "OMAA253229Cert.L8"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K3_ok",
+      "kind": "theorem",
+      "statement": "K3 = true",
+      "deps": [
+        "OMAA253229Cert.K3"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K6",
+      "kind": "def",
+      "statement": "Bool",
+      "deps": [
+        "OMAA253229Cert.rows"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.K6_ok",
+      "kind": "theorem",
+      "statement": "K6 = true",
+      "deps": [
+        "OMAA253229Cert.K6"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L0",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.L1",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L0",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L2",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L1",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L3",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L2",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L4",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L3",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L5",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L4",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L6",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L5",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L7",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L6",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.L8",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": [
+        "OMAA253229Cert.L7",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.PK0",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.PK1",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.PK2",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.PK3",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.PK4",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.PK5",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.PK6",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.PK7",
+      "kind": "def",
+      "statement": "ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.Pb",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": [
+        "OMAA253229Cert.bt"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.Qb",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "OMAA253229Cert.bt"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.a_succ",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), OMA.S_oeis_a253229.a (m + 1) = s m",
+      "deps": [
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.Qb",
+        "OMAA253229Cert.bridge",
+        "OMAA253229Cert.s",
+        "WalkEng.F",
+        "WalkEng.VP",
+        "WalkEng.VQ",
+        "WalkEng.total"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.bit_enc",
+      "kind": "theorem",
+      "statement": "∀ (u : Fin 7 → Fin 2) (j : Fin 7), bt ↑(finFunctionFinEquiv u) ↑j = ↑(u j)",
+      "deps": [
+        "OMAA253229Cert.bt"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.bridge",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a253229.a n = ∑ y, if WalkEng.VP Pb y ∧ WalkEng.VQ Qb y then 1 else 0",
+      "deps": [
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.Qb",
+        "OMAA253229Cert.enc",
+        "OMAA253229Cert.gv_enc",
+        "OMAA253229Cert.hrow",
+        "OMAA253229Cert.hrowV",
+        "WalkEng.VP",
+        "WalkEng.VQ",
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.bt",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.enc",
+      "kind": "def",
+      "statement": "(n : ℕ) → (Fin (n + 1) → Fin 7 → Fin 2) ≃ (Fin (n + 1) → Fin (2 ^ 7))",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.g",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMAA253229Cert.gvec"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.g_dead",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), g m 0 = 0",
+      "deps": [
+        "OMAA253229Cert.g",
+        "OMAA253229Cert.g_succ",
+        "OMAA253229Cert.rows",
+        "OMAA253229Cert.rows_zero"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.g_succ",
+      "kind": "theorem",
+      "statement": "∀ (m d : ℕ), g (m + 1) d = (List.map (g m) (rows.getD d [])).sum",
+      "deps": [
+        "OMAA253229Cert.g",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.rows"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.g_zero",
+      "kind": "theorem",
+      "statement": "∀ d < 278, g 0 d = if d = 0 then 0 else 1",
+      "deps": [
+        "OMAA253229Cert.g"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv0",
+      "kind": "theorem",
+      "statement": "gvec 0 = L0",
+      "deps": [
+        "OMAA253229Cert.L0",
+        "OMAA253229Cert.gvec"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv1",
+      "kind": "theorem",
+      "statement": "gvec 1 = L1",
+      "deps": [
+        "OMAA253229Cert.L0",
+        "OMAA253229Cert.L1",
+        "OMAA253229Cert.gv0",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv2",
+      "kind": "theorem",
+      "statement": "gvec 2 = L2",
+      "deps": [
+        "OMAA253229Cert.L1",
+        "OMAA253229Cert.L2",
+        "OMAA253229Cert.gv1",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv3",
+      "kind": "theorem",
+      "statement": "gvec 3 = L3",
+      "deps": [
+        "OMAA253229Cert.L2",
+        "OMAA253229Cert.L3",
+        "OMAA253229Cert.gv2",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv4",
+      "kind": "theorem",
+      "statement": "gvec 4 = L4",
+      "deps": [
+        "OMAA253229Cert.L3",
+        "OMAA253229Cert.L4",
+        "OMAA253229Cert.gv3",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv5",
+      "kind": "theorem",
+      "statement": "gvec 5 = L5",
+      "deps": [
+        "OMAA253229Cert.L4",
+        "OMAA253229Cert.L5",
+        "OMAA253229Cert.gv4",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv6",
+      "kind": "theorem",
+      "statement": "gvec 6 = L6",
+      "deps": [
+        "OMAA253229Cert.L5",
+        "OMAA253229Cert.L6",
+        "OMAA253229Cert.gv5",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv7",
+      "kind": "theorem",
+      "statement": "gvec 7 = L7",
+      "deps": [
+        "OMAA253229Cert.L6",
+        "OMAA253229Cert.L7",
+        "OMAA253229Cert.gv6",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv8",
+      "kind": "theorem",
+      "statement": "gvec 8 = L8",
+      "deps": [
+        "OMAA253229Cert.L7",
+        "OMAA253229Cert.L8",
+        "OMAA253229Cert.gv7",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gv_enc",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (x : Fin (n + 1) → Fin 7 → Fin 2) (i : ℕ) (hi : i < n + 1),\n  WalkEng.gv ((enc n) x) i = ↑(finFunctionFinEquiv (x ⟨i, hi⟩))",
+      "deps": [
+        "OMAA253229Cert.enc",
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.gvec",
+      "kind": "def",
+      "statement": "ℕ → List ℕ",
+      "deps": [
+        "OMAA253229Cert.step"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.hrow",
+      "kind": "theorem",
+      "statement": "∀ (u v : Fin 7 → Fin 2),\n  (∀ (j j' j'' : Fin 7),\n      ↑j' = ↑j + 1 →\n        ↑j'' = ↑j' + 1 →\n          min ↑↑(u j) ↑↑(v j') - min ↑↑(u j') ↑↑(v j) ≤ min ↑↑(u j') ↑↑(v j'') - min ↑↑(u j'') ↑↑(v j')) ↔\n    Pb ↑(finFunctionFinEquiv u) ↑(finFunctionFinEquiv v) = true",
+      "deps": [
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.bit_enc",
+        "OMAA253229Cert.bt"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.hrowV",
+      "kind": "theorem",
+      "statement": "∀ (u v w : Fin 7 → Fin 2),\n  (∀ (j j' : Fin 7),\n      ↑j' = ↑j + 1 → max ↑↑(u j) ↑↑(v j') - max ↑↑(u j') ↑↑(v j) ≤ max ↑↑(v j) ↑↑(w j') - max ↑↑(v j') ↑↑(w j)) ↔\n    Qb ↑(finFunctionFinEquiv u) ↑(finFunctionFinEquiv v) ↑(finFunctionFinEquiv w) = true",
+      "deps": [
+        "OMAA253229Cert.Qb",
+        "OMAA253229Cert.bit_enc",
+        "OMAA253229Cert.bt"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.kTab",
+      "kind": "def",
+      "statement": "List ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.kap",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": [
+        "OMAA253229Cert.kTab"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk",
+      "kind": "def",
+      "statement": "List ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.pk0",
+      "kind": "theorem",
+      "statement": "pk L0 = PK0",
+      "deps": [
+        "OMAA253229Cert.L0",
+        "OMAA253229Cert.PK0",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk1",
+      "kind": "theorem",
+      "statement": "pk L1 = PK1",
+      "deps": [
+        "OMAA253229Cert.L1",
+        "OMAA253229Cert.PK1",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk2",
+      "kind": "theorem",
+      "statement": "pk L2 = PK2",
+      "deps": [
+        "OMAA253229Cert.L2",
+        "OMAA253229Cert.PK2",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk3",
+      "kind": "theorem",
+      "statement": "pk L3 = PK3",
+      "deps": [
+        "OMAA253229Cert.L3",
+        "OMAA253229Cert.PK3",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk4",
+      "kind": "theorem",
+      "statement": "pk L4 = PK4",
+      "deps": [
+        "OMAA253229Cert.L4",
+        "OMAA253229Cert.PK4",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk5",
+      "kind": "theorem",
+      "statement": "pk L5 = PK5",
+      "deps": [
+        "OMAA253229Cert.L5",
+        "OMAA253229Cert.PK5",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk6",
+      "kind": "theorem",
+      "statement": "pk L6 = PK6",
+      "deps": [
+        "OMAA253229Cert.L6",
+        "OMAA253229Cert.PK6",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.pk7",
+      "kind": "theorem",
+      "statement": "pk L7 = PK7",
+      "deps": [
+        "OMAA253229Cert.L7",
+        "OMAA253229Cert.PK7",
+        "OMAA253229Cert.pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.rows",
+      "kind": "def",
+      "statement": "List (List ℕ)",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.rows_len",
+      "kind": "theorem",
+      "statement": "rows.length = 278",
+      "deps": [
+        "OMAA253229Cert.K6",
+        "OMAA253229Cert.K6_ok",
+        "OMAA253229Cert.rows"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.rows_lt",
+      "kind": "theorem",
+      "statement": "∀ (d e : ℕ), e ∈ rows.getD d [] → e < 278",
+      "deps": [
+        "OMAA253229Cert.K6",
+        "OMAA253229Cert.K6_ok",
+        "OMAA253229Cert.rows"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.rows_zero",
+      "kind": "theorem",
+      "statement": "rows.getD 0 [] = []",
+      "deps": [
+        "OMAA253229Cert.K6",
+        "OMAA253229Cert.K6_ok",
+        "OMAA253229Cert.rows"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.Qb",
+        "WalkEng.F"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s0",
+      "kind": "theorem",
+      "statement": "s 0 = 2470",
+      "deps": [
+        "OMAA253229Cert.L0",
+        "OMAA253229Cert.PK0",
+        "OMAA253229Cert.gv0",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk0",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv0"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s1",
+      "kind": "theorem",
+      "statement": "s 1 = 4158",
+      "deps": [
+        "OMAA253229Cert.L1",
+        "OMAA253229Cert.PK1",
+        "OMAA253229Cert.gv1",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk1",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv1"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s2",
+      "kind": "theorem",
+      "statement": "s 2 = 3241",
+      "deps": [
+        "OMAA253229Cert.L2",
+        "OMAA253229Cert.PK2",
+        "OMAA253229Cert.gv2",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk2",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv2"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s3",
+      "kind": "theorem",
+      "statement": "s 3 = 4490",
+      "deps": [
+        "OMAA253229Cert.L3",
+        "OMAA253229Cert.PK3",
+        "OMAA253229Cert.gv3",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk3",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv3"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s4",
+      "kind": "theorem",
+      "statement": "s 4 = 6414",
+      "deps": [
+        "OMAA253229Cert.L4",
+        "OMAA253229Cert.PK4",
+        "OMAA253229Cert.gv4",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk4",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv4"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s5",
+      "kind": "theorem",
+      "statement": "s 5 = 9630",
+      "deps": [
+        "OMAA253229Cert.L5",
+        "OMAA253229Cert.PK5",
+        "OMAA253229Cert.gv5",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk5",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv5"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s6",
+      "kind": "theorem",
+      "statement": "s 6 = 15363",
+      "deps": [
+        "OMAA253229Cert.L6",
+        "OMAA253229Cert.PK6",
+        "OMAA253229Cert.gv6",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk6",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv6"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s7",
+      "kind": "theorem",
+      "statement": "s 7 = 26064",
+      "deps": [
+        "OMAA253229Cert.L7",
+        "OMAA253229Cert.PK7",
+        "OMAA253229Cert.gv7",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.pk7",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_num",
+        "OMAA253229Cert.sv7"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sNum",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMAA253229Cert.kap",
+        "OMAA253229Cert.up"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s_g",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), s m = ∑ a, ∑ b, g m (kap ↑a ↑b)",
+      "deps": [
+        "OMAA253229Cert.F_eq",
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.Qb",
+        "OMAA253229Cert.g",
+        "OMAA253229Cert.kap",
+        "OMAA253229Cert.s",
+        "WalkEng.F"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s_num",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ) (l : List ℕ), gvec m = l → (∀ x ∈ l, x < 2 ^ 16) → s m = sNum (pk l)",
+      "deps": [
+        "OMAA253229Cert.g",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.kap",
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.sNum",
+        "OMAA253229Cert.s_g",
+        "OMAA253229Cert.sum_fin_list",
+        "OMAA253229Cert.up",
+        "OMAA253229Cert.up_pk"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.s_rec",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 4 ≤ m → s (m + 4) + 9 * s (m + 2) + 2 * s m = 5 * s (m + 3) + 7 * s (m + 1)",
+      "deps": [
+        "OMAA253229Cert.K1_spec",
+        "OMAA253229Cert.Pb",
+        "OMAA253229Cert.g",
+        "OMAA253229Cert.kap",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.s_g",
+        "OMAA253229Cert.vec_id"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.step",
+      "kind": "def",
+      "statement": "List ℕ → List ℕ",
+      "deps": [
+        "OMAA253229Cert.rows"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.succL",
+      "kind": "def",
+      "statement": "ℕ → ℕ → List ℕ",
+      "deps": [
+        "OMAA253229Cert.Qb",
+        "OMAA253229Cert.kap"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sum_filter_map",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ) (p : ℕ → Bool) (f : ℕ → ℕ),\n  (List.map f (List.filter p l)).sum = (List.map (fun c => if p c = true then f c else 0) l).sum",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.sum_fin_list",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (f : ℕ → ℕ), ∑ c, f ↑c = (List.map f (List.range n)).sum",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.sv0",
+      "kind": "theorem",
+      "statement": "sNum PK0 = 2470",
+      "deps": [
+        "OMAA253229Cert.PK0",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sv1",
+      "kind": "theorem",
+      "statement": "sNum PK1 = 4158",
+      "deps": [
+        "OMAA253229Cert.PK1",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sv2",
+      "kind": "theorem",
+      "statement": "sNum PK2 = 3241",
+      "deps": [
+        "OMAA253229Cert.PK2",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sv3",
+      "kind": "theorem",
+      "statement": "sNum PK3 = 4490",
+      "deps": [
+        "OMAA253229Cert.PK3",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sv4",
+      "kind": "theorem",
+      "statement": "sNum PK4 = 6414",
+      "deps": [
+        "OMAA253229Cert.PK4",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sv5",
+      "kind": "theorem",
+      "statement": "sNum PK5 = 9630",
+      "deps": [
+        "OMAA253229Cert.PK5",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sv6",
+      "kind": "theorem",
+      "statement": "sNum PK6 = 15363",
+      "deps": [
+        "OMAA253229Cert.PK6",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.sv7",
+      "kind": "theorem",
+      "statement": "sNum PK7 = 26064",
+      "deps": [
+        "OMAA253229Cert.PK7",
+        "OMAA253229Cert.sNum"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.up",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "OMAA253229Cert.up_pk",
+      "kind": "theorem",
+      "statement": "∀ (l : List ℕ), (∀ x ∈ l, x < 2 ^ 16) → ∀ (d : ℕ), up (pk l) d = l.getD d 0",
+      "deps": [
+        "OMAA253229Cert.pk",
+        "OMAA253229Cert.up"
+      ]
+    },
+    {
+      "id": "OMAA253229Cert.vec_id",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 4 ≤ m → ∀ d < 278, g (m + 4) d + 9 * g (m + 2) d + 2 * g m d = 5 * g (m + 3) d + 7 * g (m + 1) d",
+      "deps": [
+        "OMAA253229Cert.K3",
+        "OMAA253229Cert.K3_ok",
+        "OMAA253229Cert.L4",
+        "OMAA253229Cert.L5",
+        "OMAA253229Cert.L6",
+        "OMAA253229Cert.L7",
+        "OMAA253229Cert.L8",
+        "OMAA253229Cert.g",
+        "OMAA253229Cert.g_succ",
+        "OMAA253229Cert.gv4",
+        "OMAA253229Cert.gv5",
+        "OMAA253229Cert.gv6",
+        "OMAA253229Cert.gv7",
+        "OMAA253229Cert.gv8",
+        "OMAA253229Cert.gvec",
+        "OMAA253229Cert.rows",
+        "OMAA253229Cert.rows_lt"
+      ]
+    },
+    {
+      "id": "WalkEng.F",
+      "kind": "def",
+      "statement": "(ℕ → ℕ → Bool) → (ℕ → ℕ → ℕ → Bool) → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "WalkEng.VP",
+      "kind": "def",
+      "statement": "(ℕ → ℕ → Bool) → {k N : ℕ} → (Fin k → Fin N) → Prop",
+      "deps": [
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "WalkEng.VP_cons",
+      "kind": "theorem",
+      "statement": "∀ {k N : ℕ} (P : ℕ → ℕ → Bool) (a : Fin N) (z : Fin (k + 1) → Fin N),\n  WalkEng.VP P (Fin.cons a z) ↔ P ↑a ↑(z 0) = true ∧ WalkEng.VP P z",
+      "deps": [
+        "WalkEng.VP",
+        "WalkEng.gv",
+        "WalkEng.gv_cons_succ",
+        "WalkEng.gv_cons_zero",
+        "WalkEng.gv_zero"
+      ]
+    },
+    {
+      "id": "WalkEng.VQ",
+      "kind": "def",
+      "statement": "(ℕ → ℕ → ℕ → Bool) → {k N : ℕ} → (Fin k → Fin N) → Prop",
+      "deps": [
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "WalkEng.VQ_cons",
+      "kind": "theorem",
+      "statement": "∀ {k N : ℕ} (Q : ℕ → ℕ → ℕ → Bool) (a : Fin N) (z : Fin (k + 2) → Fin N),\n  WalkEng.VQ Q (Fin.cons a z) ↔ Q ↑a ↑(z 0) ↑(z 1) = true ∧ WalkEng.VQ Q z",
+      "deps": [
+        "WalkEng.VQ",
+        "WalkEng.gv",
+        "WalkEng.gv_cons_succ",
+        "WalkEng.gv_cons_zero",
+        "WalkEng.gv_one",
+        "WalkEng.gv_zero"
+      ]
+    },
+    {
+      "id": "WalkEng.cnt",
+      "kind": "theorem",
+      "statement": "∀ (P : ℕ → ℕ → Bool) (Q : ℕ → ℕ → ℕ → Bool) (N m : ℕ) (a b : Fin N),\n  (∑ y, if WalkEng.VP P y ∧ WalkEng.VQ Q y ∧ y 0 = a ∧ y 1 = b then 1 else 0) = WalkEng.F P Q N m ↑a ↑b",
+      "deps": [
+        "WalkEng.F",
+        "WalkEng.VP",
+        "WalkEng.VP_cons",
+        "WalkEng.VQ",
+        "WalkEng.VQ_cons",
+        "WalkEng.gv",
+        "WalkEng.sum_cons"
+      ]
+    },
+    {
+      "id": "WalkEng.gv",
+      "kind": "def",
+      "statement": "{k N : ℕ} → (Fin k → Fin N) → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "WalkEng.gv_cons_succ",
+      "kind": "theorem",
+      "statement": "∀ {k N : ℕ} (a : Fin N) (z : Fin k → Fin N) (i : ℕ), WalkEng.gv (Fin.cons a z) (i + 1) = WalkEng.gv z i",
+      "deps": [
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "WalkEng.gv_cons_zero",
+      "kind": "theorem",
+      "statement": "∀ {k N : ℕ} (a : Fin N) (z : Fin k → Fin N), WalkEng.gv (Fin.cons a z) 0 = ↑a",
+      "deps": [
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "WalkEng.gv_one",
+      "kind": "theorem",
+      "statement": "∀ {k N : ℕ} (z : Fin (k + 2) → Fin N), WalkEng.gv z 1 = ↑(z 1)",
+      "deps": [
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "WalkEng.gv_zero",
+      "kind": "theorem",
+      "statement": "∀ {k N : ℕ} (z : Fin (k + 1) → Fin N), WalkEng.gv z 0 = ↑(z 0)",
+      "deps": [
+        "WalkEng.gv"
+      ]
+    },
+    {
+      "id": "WalkEng.sum_cons",
+      "kind": "theorem",
+      "statement": "∀ {k N : ℕ} (f : (Fin (k + 1) → Fin N) → ℕ), ∑ y, f y = ∑ c, ∑ z, f (Fin.cons c z)",
+      "deps": []
+    },
+    {
+      "id": "WalkEng.total",
+      "kind": "theorem",
+      "statement": "∀ (P : ℕ → ℕ → Bool) (Q : ℕ → ℕ → ℕ → Bool) (N m : ℕ),\n  (∑ y, if WalkEng.VP P y ∧ WalkEng.VQ Q y then 1 else 0) = ∑ a, ∑ b, WalkEng.F P Q N m ↑a ↑b",
+      "deps": [
+        "WalkEng.F",
+        "WalkEng.VP",
+        "WalkEng.VQ",
+        "WalkEng.cnt"
+      ]
+    },
+    {
+      "id": "a_rec",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  ↑(OMA.S_oeis_a253229.a (k + 9)) =\n    5 * ↑(OMA.S_oeis_a253229.a (k + 8)) - 9 * ↑(OMA.S_oeis_a253229.a (k + 7)) + 7 * ↑(OMA.S_oeis_a253229.a (k + 6)) -\n      2 * ↑(OMA.S_oeis_a253229.a (k + 5))",
+      "deps": [
+        "OMAA253229Cert.a_succ",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.s_rec"
+      ]
+    },
+    {
+      "id": "a_vals",
+      "kind": "theorem",
+      "statement": "↑(OMA.S_oeis_a253229.a 1) = 2470 ∧\n  ↑(OMA.S_oeis_a253229.a 2) = 4158 ∧\n    ↑(OMA.S_oeis_a253229.a 3) = 3241 ∧\n      ↑(OMA.S_oeis_a253229.a 4) = 4490 ∧\n        ↑(OMA.S_oeis_a253229.a 5) = 6414 ∧\n          ↑(OMA.S_oeis_a253229.a 6) = 9630 ∧ ↑(OMA.S_oeis_a253229.a 7) = 15363 ∧ ↑(OMA.S_oeis_a253229.a 8) = 26064",
+      "deps": [
+        "OMAA253229Cert.a_succ",
+        "OMAA253229Cert.s",
+        "OMAA253229Cert.s0",
+        "OMAA253229Cert.s1",
+        "OMAA253229Cert.s2",
+        "OMAA253229Cert.s3",
+        "OMAA253229Cert.s4",
+        "OMAA253229Cert.s5",
+        "OMAA253229Cert.s6",
+        "OMAA253229Cert.s7"
+      ]
+    },
+    {
+      "id": "closed",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), ↑(OMA.S_oeis_a253229.a (k + 5)) = 1128 + 2451 * 2 ^ k + 402 * (↑k + 5) + 33 * (↑k + 5) ^ 2",
+      "deps": [
+        "a_rec",
+        "a_vals"
+      ]
+    }
+  ],
+  "premises": [
+    "Add",
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddUnits",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "BEq",
+    "BEq.beq",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_true",
+    "Bool.and_false",
+    "Bool.false",
+    "Bool.false_and",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.not",
+    "Bool.not_eq_true",
+    "Bool.not_true",
+    "Bool.of_not_eq_true",
+    "Bool.or",
+    "Bool.true",
+    "Bool.true_and",
+    "Classical.propDecidable",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "CompTriple.comp_eq",
+    "CompTriple.instComp_id",
+    "CompTriple.instIsIdId",
+    "DFunLike.coe",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivisionRing.toRing",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Equiv",
+    "Equiv.arrowCongr",
+    "Equiv.arrowCongr_apply",
+    "Equiv.instEquivLike",
+    "Equiv.refl",
+    "Equiv.sum_comp",
+    "Equiv.symm",
+    "Equiv.symm_apply_apply",
+    "EquivLike.toFunLike",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "Fin",
+    "Fin.cons",
+    "Fin.consEquiv",
+    "Fin.cons_one",
+    "Fin.cons_succ",
+    "Fin.cons_zero",
+    "Fin.ext",
+    "Fin.fintype",
+    "Fin.instOfNat",
+    "Fin.isEmpty'",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.succ",
+    "Fin.sum_univ_eq_sum_range",
+    "Fin.val",
+    "Fin.val_congr",
+    "Finset",
+    "Finset.card",
+    "Finset.card_eq_zero._simp_1",
+    "Finset.card_filter",
+    "Finset.filter",
+    "Finset.filter_eq_empty_iff._simp_1",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_univ._simp_1",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_boole",
+    "Finset.sum_comm",
+    "Finset.sum_congr",
+    "Finset.sum_const_zero",
+    "Finset.sum_eq_single",
+    "Finset.sum_eq_zero",
+    "Finset.sum_eq_zero_iff._simp_1",
+    "Finset.sum_ite_irrel",
+    "Finset.sum_range_succ",
+    "Finset.sum_singleton",
+    "Finset.univ",
+    "Finset.univ_unique",
+    "Fintype.sum_prod_type",
+    "Function.comp",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "Inhabited.default",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.instAdd",
+    "Int.instLEInt",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.natCast_add",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT",
+    "IsRightCancelAdd.addRightStrictMono_of_addRightMono",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "LawfulBEq",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "List",
+    "List.Perm.map",
+    "List.Perm.sum_eq",
+    "List.all",
+    "List.all_eq_true",
+    "List.below",
+    "List.brecOn",
+    "List.casesOn",
+    "List.cons",
+    "List.decidableBAll",
+    "List.filter",
+    "List.filter_cons_of_neg",
+    "List.filter_cons_of_pos",
+    "List.getD",
+    "List.getD_cons_succ",
+    "List.getD_eq_default",
+    "List.getD_eq_getElem",
+    "List.getD_eq_getElem?_getD",
+    "List.getElem_map",
+    "List.getElem_mem",
+    "List.getElem_range",
+    "List.insertionSort",
+    "List.instAppend",
+    "List.instBEq",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulBEq",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.length",
+    "List.length_map",
+    "List.length_range",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.mem_range",
+    "List.mem_range'_1",
+    "List.nil",
+    "List.not_mem_nil._simp_1",
+    "List.perm_insertionSort",
+    "List.range",
+    "List.range'",
+    "List.range_succ",
+    "List.rec",
+    "List.sum",
+    "List.sum_append",
+    "List.sum_map_add",
+    "List.sum_map_mul_left",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Tactic.IntervalCases.of_le_right",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_bit1",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidHomClass.toOneHomClass",
+    "MonoidWithZeroHomClass.toMonoidHomClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.add_mul_div_left",
+    "Nat.add_mul_mod_self_left",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_one",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.div_div_eq_div_mul",
+    "Nat.div_eq_of_lt",
+    "Nat.div_one",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommMonoidWithOne",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instLawfulBEq",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNoMaxOrder",
+    "Nat.instNonUnitalNonAssocSemiring",
+    "Nat.instOne",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instSuccAddOrder",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mod_eq_of_lt",
+    "Nat.pow",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.shiftRight_eq_div_pow",
+    "Nat.succ",
+    "Nat.unique_addUnits",
+    "Nat.zero_div",
+    "Nat.zero_le",
+    "Ne",
+    "Ne.symm",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toMulZeroOneClass",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "NonUnitalNonAssocSemiring.toMulZeroClass",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a253229.a",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.elim",
+    "Order.lt_add_one_iff._simp_1",
+    "Order.lt_one_iff._simp_1",
+    "PartialOrder.toPreorder",
+    "Pi.instFintype",
+    "Pi.uniqueOfIsEmpty",
+    "PowerSeries",
+    "PowerSeries.C",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_C_mul",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_X_pow_mul'",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.mk",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addCommMonoid",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instDivisionRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPowNat",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "RingHom.instRingHomClass",
+    "RingHomClass.toMonoidWithZeroHomClass",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "SubNegMonoid.toAddMonoid",
+    "SubNegMonoid.toNeg",
+    "SubNegMonoid.toSub",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "Trans.trans",
+    "True",
+    "True.intro",
+    "Unique.instInhabited",
+    "Unique.instSubsingleton",
+    "Unit",
+    "Unit.unit",
+    "Zero",
+    "Zero.toOfNat0",
+    "addRightReflectLE_of_addLeftReflectLE",
+    "add_zero",
+    "and_congr",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_iff_eq",
+    "beq_iff_eq._simp_1",
+    "bne",
+    "bne_iff_ne._simp_1",
+    "bne_self_eq_false",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "contravariant_swap_add_of_contravariant_add",
+    "covariant_swap_add_of_covariant_add",
+    "decide_eq_true_eq",
+    "dif_neg",
+    "dif_pos",
+    "dite",
+    "dite_cond_eq_true",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_and",
+    "finFunctionFinEquiv",
+    "finFunctionFinEquiv_symm_apply_val",
+    "forall_apply_eq_imp_iff₂._simp_1",
+    "forall_congr",
+    "forall_const._simp_1",
+    "forall_prop_decidable",
+    "funext",
+    "getElem?_neg",
+    "getElem?_pos",
+    "id",
+    "if_congr",
+    "if_false",
+    "if_neg",
+    "if_pos",
+    "if_true",
+    "iff_self",
+    "imp_false._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqFin",
+    "instDecidableEqList",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instFintypeProd",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instInhabitedTrue",
+    "instIsEmptyFalse",
+    "instIsRightCancelAddOfAddRightReflectLE",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBEqBool",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instNonemptyOfInhabited",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "instTransEq",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "ite_eq_right_iff._simp_1",
+    "ite_self",
+    "le_add_iff_nonneg_left._simp_1",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_add_iff_pos_left._simp_1",
+    "map_add",
+    "map_ofNat",
+    "map_one",
+    "map_sub",
+    "mul_one",
+    "neg_eq_zero",
+    "not_and._simp_1",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "not_true_eq_false",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_ne_zero._simp_1",
+    "or_true",
+    "pow_add",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_self",
+    "sub_zero",
+    "true_and",
+    "true_or",
+    "zero_add",
+    "zero_le._simp_1",
+    "zero_sub"
+  ]
+}
