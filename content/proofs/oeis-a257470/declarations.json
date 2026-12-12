@@ -1,0 +1,1210 @@
+{
+  "proofId": "oeis-a257470",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.A257470Proof.Cov",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "OMA.A257470Proof.ell"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.D_even",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 0 < k → OMA.S_oeis_a257470.D (2 * k) = 1",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.fS",
+        "OMA.A257470Proof.fS_even",
+        "OMA.A257470Proof.fS_odd",
+        "OMA.A257470Proof.s_eq"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.E_cases",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  0 < k → OMA.S_oeis_a257470.E k = 4 ∧ k ∈ OMA.S_oeis_a257470.S ∨ OMA.S_oeis_a257470.E k = 8 ∧ k ∉ OMA.S_oeis_a257470.S",
+      "deps": [
+        "OMA.A257470Proof.E_val",
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases",
+        "OMA.A257470Proof.mem_S_iff"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.E_def",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a257470.E k = OMA.S_oeis_a257470.s (2 * k + 1) - OMA.S_oeis_a257470.s (2 * k)",
+      "deps": []
+    },
+    {
+      "id": "OMA.A257470Proof.E_eq4_iff",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 0 < k → (OMA.S_oeis_a257470.E k = 4 ↔ k ∈ OMA.S_oeis_a257470.S)",
+      "deps": [
+        "OMA.A257470Proof.E_cases"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.E_eq8_iff",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 0 < k → (OMA.S_oeis_a257470.E k = 8 ↔ k ∉ OMA.S_oeis_a257470.S)",
+      "deps": [
+        "OMA.A257470Proof.E_cases"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.E_val",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 0 < k → OMA.S_oeis_a257470.E k = 4 * (OMA.A257470Proof.ell k - OMA.A257470Proof.ell (k - 1))",
+      "deps": [
+        "OMA.A257470Proof.E_def",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.fS",
+        "OMA.A257470Proof.fS_even",
+        "OMA.A257470Proof.fS_odd",
+        "OMA.A257470Proof.s_eq"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.Inv",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "OMA.A257470Proof.Cov",
+        "OMA.A257470Proof.ell"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": []
+    },
+    {
+      "id": "OMA.A257470Proof.L_cover",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∃ x, OMA.A257470Proof.L x ∧ (n = x ∨ n = 2 * x ∨ n = 4 * x)",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_mul8",
+        "OMA.A257470Proof.L_odd",
+        "OMA.A257470Proof.L_two"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_even",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, OMA.A257470Proof.L n → n % 2 = 0 → n = 2 ∨ ∃ m, n = 8 * m ∧ OMA.A257470Proof.L m",
+      "deps": [
+        "OMA.A257470Proof.L"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_mul8",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, OMA.A257470Proof.L m → OMA.A257470Proof.L (8 * m)",
+      "deps": [
+        "OMA.A257470Proof.L"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_ne_dbl",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℕ}, OMA.A257470Proof.L x → OMA.A257470Proof.L y → x ≠ 2 * y",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_not_dbl"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_ne_quad",
+      "kind": "theorem",
+      "statement": "∀ {x y : ℕ}, OMA.A257470Proof.L x → OMA.A257470Proof.L y → x ≠ 4 * y",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_not_dbl"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_not_dbl",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℕ), OMA.A257470Proof.L x → OMA.A257470Proof.L y → x = 2 * y ∨ x = 4 * y → False",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_even",
+        "OMA.A257470Proof.L_two_le"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_odd",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n % 2 = 1 → 3 ≤ n → OMA.A257470Proof.L n",
+      "deps": [
+        "OMA.A257470Proof.L"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_of_mul8",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, OMA.A257470Proof.L (8 * m) → OMA.A257470Proof.L m",
+      "deps": [
+        "OMA.A257470Proof.L"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_two",
+      "kind": "theorem",
+      "statement": "OMA.A257470Proof.L 2",
+      "deps": [
+        "OMA.A257470Proof.L"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.L_two_le",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, OMA.A257470Proof.L n → 2 ≤ n",
+      "deps": [
+        "OMA.A257470Proof.L"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A257470Proof.ell"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P_gap",
+      "kind": "theorem",
+      "statement": "∀ (s t : ℕ), s < t → OMA.A257470Proof.P s + 5 ≤ OMA.A257470Proof.P t",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_succ_ge"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P_ge",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), r + 8 ≤ OMA.A257470Proof.P r",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_two_le"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P_mem_S",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.A257470Proof.P r ∈ OMA.S_oeis_a257470.S",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.mem_S_iff'"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P_mono",
+      "kind": "theorem",
+      "statement": "∀ {s t : ℕ}, s ≤ t → OMA.A257470Proof.P s ≤ OMA.A257470Proof.P t",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_gap"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P_succ_ge",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.A257470Proof.P r + 5 ≤ OMA.A257470Proof.P (r + 1)",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_lt_succ"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P_succ_mem_S",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.A257470Proof.P r + 1 ∈ OMA.S_oeis_a257470.S",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.mem_S_iff'"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.P_zero",
+      "kind": "theorem",
+      "statement": "OMA.A257470Proof.P 0 = 8",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_zero"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.R_one",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a257470.R 1 = 6",
+      "deps": [
+        "OMA.A257470Proof.E_eq8_iff",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_mem_S",
+        "OMA.A257470Proof.P_zero",
+        "OMA.A257470Proof.gR",
+        "OMA.A257470Proof.not_mem_S_lt",
+        "OMA.A257470Proof.nth_runStart",
+        "OMA.A257470Proof.sInf_eq_of"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.R_succ_succ",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.S_oeis_a257470.R (r + 2) = OMA.A257470Proof.P (r + 1) - OMA.A257470Proof.P r - 2",
+      "deps": [
+        "OMA.A257470Proof.E_eq8_iff",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_ge",
+        "OMA.A257470Proof.P_mem_S",
+        "OMA.A257470Proof.P_succ_ge",
+        "OMA.A257470Proof.gR",
+        "OMA.A257470Proof.not_mem_S_between",
+        "OMA.A257470Proof.nth_runStart",
+        "OMA.A257470Proof.sInf_eq_of"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.R_val",
+      "kind": "theorem",
+      "statement": "∀ (j : ℕ),\n  2 ≤ j →\n    OMA.S_oeis_a257470.R j = 3 ∧ j - 1 ∈ OMA.S_oeis_a257470.S ∨\n      OMA.S_oeis_a257470.R j = 7 ∧ j - 1 ∉ OMA.S_oeis_a257470.S",
+      "deps": [
+        "OMA.A257470Proof.E_cases",
+        "OMA.A257470Proof.E_val",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.R_succ_succ",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_lt_succ"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.S_infinite",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a257470.S.Infinite",
+      "deps": [
+        "OMA.A257470Proof.fS",
+        "OMA.A257470Proof.fS_strictMono",
+        "OMA.A257470Proof.mem_S_iff_fS"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.a_greedy",
+      "kind": "theorem",
+      "statement": "∀ (n m0 : ℕ),\n  (∀ i ≤ n, OMA.S_oeis_a257470.a i ≠ m0) →\n    2 * min (OMA.S_oeis_a257470.a n) m0 ≤ max (OMA.S_oeis_a257470.a n) m0 →\n      (∀ m < m0,\n          (∃ i ≤ n, OMA.S_oeis_a257470.a i = m) ∨\n            ¬2 * min (OMA.S_oeis_a257470.a n) m ≤ max (OMA.S_oeis_a257470.a n) m) →\n        OMA.S_oeis_a257470.a (n + 1) = m0",
+      "deps": [
+        "OMA.A257470Proof.a_succ",
+        "OMA.A257470Proof.sInf_eq_of"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.a_lead",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a257470.a (3 * k + 2) = OMA.A257470Proof.ell k",
+      "deps": [
+        "OMA.A257470Proof.Inv",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.inv_all",
+        "OMA.A257470Proof.inv_step"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.a_one",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a257470.a 1 = 1",
+      "deps": [
+        "OMA.A257470Proof.a_greedy",
+        "OMA.A257470Proof.a_zero"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.a_prev",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 0 < k → OMA.S_oeis_a257470.a (3 * k - 1) = OMA.A257470Proof.ell (k - 1)",
+      "deps": [
+        "OMA.A257470Proof.a_lead",
+        "OMA.A257470Proof.ell"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.a_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  OMA.S_oeis_a257470.a (n + 1) =\n    sInf\n      {m | (∀ i ≤ n, OMA.S_oeis_a257470.a i ≠ m) ∧ 2 * min (OMA.S_oeis_a257470.a n) m ≤ max (OMA.S_oeis_a257470.a n) m}",
+      "deps": []
+    },
+    {
+      "id": "OMA.A257470Proof.a_zero",
+      "kind": "theorem",
+      "statement": "OMA.S_oeis_a257470.a 0 = 0",
+      "deps": []
+    },
+    {
+      "id": "OMA.A257470Proof.count_L_mul8",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 1 ≤ m → Nat.count OMA.A257470Proof.L (8 * m) = 4 * m + Nat.count OMA.A257470Proof.L m",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_mul8",
+        "OMA.A257470Proof.L_odd",
+        "OMA.A257470Proof.L_of_mul8",
+        "OMA.A257470Proof.L_two",
+        "OMA.A257470Proof.L_two_le",
+        "OMA.A257470Proof.instDecL",
+        "OMA.A257470Proof.not_L_of_even"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.count_ell",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), Nat.count OMA.A257470Proof.L (OMA.A257470Proof.ell k) = k",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_two_le",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases",
+        "OMA.A257470Proof.ell_mem",
+        "OMA.A257470Proof.ell_zero",
+        "OMA.A257470Proof.instDecL"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.cov_of_lt",
+      "kind": "theorem",
+      "statement": "∀ {k m : ℕ}, m < OMA.A257470Proof.ell k → OMA.A257470Proof.Cov k m",
+      "deps": [
+        "OMA.A257470Proof.Cov",
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_cover",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_below"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.instDecL"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_P",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.A257470Proof.ell (OMA.A257470Proof.P r) = 8 * OMA.A257470Proof.ell r",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_mul8",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.count_L_mul8",
+        "OMA.A257470Proof.count_ell",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_mem",
+        "OMA.A257470Proof.ell_surj",
+        "OMA.A257470Proof.ell_two_le",
+        "OMA.A257470Proof.instDecL"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_below",
+      "kind": "theorem",
+      "statement": "∀ {m k : ℕ}, OMA.A257470Proof.L m → m < OMA.A257470Proof.ell k → ∃ j < k, OMA.A257470Proof.ell j = m",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_lt_iff",
+        "OMA.A257470Proof.ell_surj"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_bracket",
+      "kind": "theorem",
+      "statement": "∀ (m : ℕ), 2 ≤ m → ∃ k, OMA.A257470Proof.ell k ≤ m ∧ m < OMA.A257470Proof.ell (k + 1)",
+      "deps": [
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_lt_succ",
+        "OMA.A257470Proof.ell_zero"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_cases",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA.A257470Proof.ell (k + 1) = OMA.A257470Proof.ell k + 1 ∧ OMA.A257470Proof.L (OMA.A257470Proof.ell k + 1) ∨\n    OMA.A257470Proof.ell (k + 1) = OMA.A257470Proof.ell k + 2 ∧ ¬OMA.A257470Proof.L (OMA.A257470Proof.ell k + 1)",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_succ",
+        "OMA.A257470Proof.instDecL"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_even_iff",
+      "kind": "theorem",
+      "statement": "∀ (i : ℕ), OMA.A257470Proof.ell i % 2 = 0 ↔ i = 0 ∨ ∃ r, i = OMA.A257470Proof.P r",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_even",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_P",
+        "OMA.A257470Proof.ell_inj",
+        "OMA.A257470Proof.ell_mem",
+        "OMA.A257470Proof.ell_surj",
+        "OMA.A257470Proof.ell_zero"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_inj",
+      "kind": "theorem",
+      "statement": "∀ {i j : ℕ}, OMA.A257470Proof.ell i = OMA.A257470Proof.ell j → i = j",
+      "deps": [
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_strictMono"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_lt_iff",
+      "kind": "theorem",
+      "statement": "∀ {i j : ℕ}, OMA.A257470Proof.ell i < OMA.A257470Proof.ell j ↔ i < j",
+      "deps": [
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_strictMono"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_lt_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A257470Proof.ell k < OMA.A257470Proof.ell (k + 1)",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_mem",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A257470Proof.L (OMA.A257470Proof.ell k)",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_odd",
+        "OMA.A257470Proof.L_two",
+        "OMA.A257470Proof.L_two_le",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_one",
+      "kind": "theorem",
+      "statement": "OMA.A257470Proof.ell 1 = 3",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_odd",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases",
+        "OMA.A257470Proof.ell_zero"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_strictMono",
+      "kind": "theorem",
+      "statement": "StrictMono OMA.A257470Proof.ell",
+      "deps": [
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_lt_succ"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_succ",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA.A257470Proof.ell (k + 1) =\n    if OMA.A257470Proof.L (OMA.A257470Proof.ell k + 1) then OMA.A257470Proof.ell k + 1 else OMA.A257470Proof.ell k + 2",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.instDecL"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_succ_le",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A257470Proof.ell (k + 1) ≤ OMA.A257470Proof.ell k + 2",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_surj",
+      "kind": "theorem",
+      "statement": "∀ {m : ℕ}, OMA.A257470Proof.L m → ∃ k, OMA.A257470Proof.ell k = m",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_two_le",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_bracket",
+        "OMA.A257470Proof.ell_cases"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_two_le",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), 2 ≤ OMA.A257470Proof.ell k",
+      "deps": [
+        "OMA.A257470Proof.L_two_le",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_mem"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.ell_zero",
+      "kind": "theorem",
+      "statement": "OMA.A257470Proof.ell 0 = 2",
+      "deps": [
+        "OMA.A257470Proof.ell"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.fS",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A257470Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.fS_even",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.A257470Proof.fS (2 * r + 2) = OMA.A257470Proof.P r + 1",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.fS"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.fS_lt_succ",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.A257470Proof.fS n < OMA.A257470Proof.fS (n + 1)",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_succ_ge",
+        "OMA.A257470Proof.P_zero",
+        "OMA.A257470Proof.fS",
+        "OMA.A257470Proof.fS_even",
+        "OMA.A257470Proof.fS_odd"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.fS_odd",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ), OMA.A257470Proof.fS (2 * r + 1) = OMA.A257470Proof.P r",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.fS"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.fS_strictMono",
+      "kind": "theorem",
+      "statement": "StrictMono OMA.A257470Proof.fS",
+      "deps": [
+        "OMA.A257470Proof.fS",
+        "OMA.A257470Proof.fS_lt_succ"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.gR",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "OMA.A257470Proof.P"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.gR_strictMono",
+      "kind": "theorem",
+      "statement": "StrictMono OMA.A257470Proof.gR",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_succ_ge",
+        "OMA.A257470Proof.P_zero",
+        "OMA.A257470Proof.gR"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.inPairs_of",
+      "kind": "theorem",
+      "statement": "∀ (f : ℕ → ℕ) (v lo : ℕ) (Q : ℕ → ℕ),\n  (∀ (r : ℕ), Q r + 3 ≤ Q (r + 1)) →\n    lo + 1 ≤ Q 0 → (∀ (k : ℕ), lo ≤ k → (f k = v ↔ ∃ r, k = Q r ∨ k = Q r + 1)) → OMA.S_oeis_a257470.InPairs f v lo",
+      "deps": []
+    },
+    {
+      "id": "OMA.A257470Proof.instDecL",
+      "kind": "def",
+      "statement": "DecidablePred OMA.A257470Proof.L",
+      "deps": [
+        "OMA.A257470Proof.L"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.inv_all",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.A257470Proof.Inv k",
+      "deps": [
+        "OMA.A257470Proof.Inv",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.inv_step",
+        "OMA.A257470Proof.inv_zero"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.inv_step",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ),\n  OMA.A257470Proof.Inv k →\n    OMA.S_oeis_a257470.a (3 * k + 2) = OMA.A257470Proof.ell k ∧\n      OMA.S_oeis_a257470.a (3 * k + 3) = 2 * OMA.A257470Proof.ell k ∧\n        OMA.S_oeis_a257470.a (3 * k + 4) = 4 * OMA.A257470Proof.ell k ∧ OMA.A257470Proof.Inv (k + 1)",
+      "deps": [
+        "OMA.A257470Proof.Cov",
+        "OMA.A257470Proof.Inv",
+        "OMA.A257470Proof.a_greedy",
+        "OMA.A257470Proof.cov_of_lt",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_succ_le",
+        "OMA.A257470Proof.ell_two_le",
+        "OMA.A257470Proof.not_cov"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.inv_zero",
+      "kind": "theorem",
+      "statement": "OMA.A257470Proof.Inv 0",
+      "deps": [
+        "OMA.A257470Proof.Cov",
+        "OMA.A257470Proof.Inv",
+        "OMA.A257470Proof.a_one",
+        "OMA.A257470Proof.a_zero",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_zero"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.main_proof",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ),\n    0 < k →\n      OMA.S_oeis_a257470.a (3 * k + 2) = OMA.S_oeis_a257470.a (3 * k - 1) + 2 ∨\n        OMA.S_oeis_a257470.a (3 * k + 2) = OMA.S_oeis_a257470.a (3 * k - 1) + 1) ∧\n  (OMA.S_oeis_a257470.S.Infinite ∧ ∀ (k : ℕ), 0 < k → OMA.S_oeis_a257470.D (2 * k) = 1) ∧\n    ((∀ (k : ℕ), 0 < k → OMA.S_oeis_a257470.E k = 4 ∨ OMA.S_oeis_a257470.E k = 8) ∧\n        OMA.S_oeis_a257470.E 1 = 4 ∧ OMA.S_oeis_a257470.E 2 ≠ 4 ∧ OMA.S_oeis_a257470.InPairs OMA.S_oeis_a257470.E 4 2) ∧\n      {k | OMA.S_oeis_a257470.RunStart k}.Infinite ∧\n        OMA.S_oeis_a257470.R 1 = 6 ∧\n          OMA.S_oeis_a257470.R 2 = 3 ∧\n            (∀ (j : ℕ), 3 ≤ j → OMA.S_oeis_a257470.R j = 3 ∨ OMA.S_oeis_a257470.R j = 7) ∧\n              OMA.S_oeis_a257470.InPairs OMA.S_oeis_a257470.R 3 3 ∧\n                ∀ (j : ℕ), ∃ j', j < j' ∧ OMA.S_oeis_a257470.R j' = 3",
+      "deps": [
+        "OMA.A257470Proof.D_even",
+        "OMA.A257470Proof.E_cases",
+        "OMA.A257470Proof.E_eq4_iff",
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_ge",
+        "OMA.A257470Proof.P_mem_S",
+        "OMA.A257470Proof.P_succ_ge",
+        "OMA.A257470Proof.P_succ_mem_S",
+        "OMA.A257470Proof.P_zero",
+        "OMA.A257470Proof.R_one",
+        "OMA.A257470Proof.R_val",
+        "OMA.A257470Proof.S_infinite",
+        "OMA.A257470Proof.a_lead",
+        "OMA.A257470Proof.a_prev",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases",
+        "OMA.A257470Proof.gR",
+        "OMA.A257470Proof.gR_strictMono",
+        "OMA.A257470Proof.inPairs_of",
+        "OMA.A257470Proof.mem_S_iff'",
+        "OMA.A257470Proof.not_mem_S_lt",
+        "OMA.A257470Proof.one_mem_S",
+        "OMA.A257470Proof.runStart_iff_gR"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.mem_S_iff",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k ∈ OMA.S_oeis_a257470.S ↔ 0 < k ∧ OMA.A257470Proof.ell k = OMA.A257470Proof.ell (k - 1) + 1",
+      "deps": [
+        "OMA.A257470Proof.a_lead",
+        "OMA.A257470Proof.a_prev",
+        "OMA.A257470Proof.ell"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.mem_S_iff'",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), k ∈ OMA.S_oeis_a257470.S ↔ k = 1 ∨ ∃ r, k = OMA.A257470Proof.P r ∨ k = OMA.A257470Proof.P r + 1",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_ge",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_P",
+        "OMA.A257470Proof.ell_even_iff",
+        "OMA.A257470Proof.ell_one",
+        "OMA.A257470Proof.ell_zero",
+        "OMA.A257470Proof.mem_S_iff",
+        "OMA.A257470Proof.step_one_iff"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.mem_S_iff_fS",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), x ∈ OMA.S_oeis_a257470.S ↔ ∃ n, OMA.A257470Proof.fS n = x",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.fS",
+        "OMA.A257470Proof.fS_even",
+        "OMA.A257470Proof.fS_odd",
+        "OMA.A257470Proof.mem_S_iff'"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.not_L_of_even",
+      "kind": "theorem",
+      "statement": "∀ {n : ℕ}, n % 2 = 0 → n ≠ 2 → n % 8 ≠ 0 → ¬OMA.A257470Proof.L n",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_even"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.not_cov",
+      "kind": "theorem",
+      "statement": "∀ (k m : ℕ),\n  m = OMA.A257470Proof.ell k ∨ m = 2 * OMA.A257470Proof.ell k ∨ m = 4 * OMA.A257470Proof.ell k →\n    ¬OMA.A257470Proof.Cov k m",
+      "deps": [
+        "OMA.A257470Proof.Cov",
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_ne_dbl",
+        "OMA.A257470Proof.L_ne_quad",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_lt_iff",
+        "OMA.A257470Proof.ell_mem",
+        "OMA.A257470Proof.ell_two_le"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.not_mem_S_between",
+      "kind": "theorem",
+      "statement": "∀ (r x : ℕ), OMA.A257470Proof.P r + 1 < x → x < OMA.A257470Proof.P (r + 1) → x ∉ OMA.S_oeis_a257470.S",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_ge",
+        "OMA.A257470Proof.P_mono",
+        "OMA.A257470Proof.mem_S_iff'"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.not_mem_S_lt",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), x ≠ 1 → x < 8 → x ∉ OMA.S_oeis_a257470.S",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_ge",
+        "OMA.A257470Proof.mem_S_iff'"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.nth_eq_of_strictMono",
+      "kind": "theorem",
+      "statement": "∀ {p : ℕ → Prop} {f : ℕ → ℕ}, StrictMono f → (∀ (x : ℕ), p x ↔ ∃ n, f n = x) → ∀ (n : ℕ), Nat.nth p n = f n",
+      "deps": []
+    },
+    {
+      "id": "OMA.A257470Proof.nth_runStart",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Nat.nth OMA.S_oeis_a257470.RunStart n = OMA.A257470Proof.gR n",
+      "deps": [
+        "OMA.A257470Proof.gR",
+        "OMA.A257470Proof.gR_strictMono",
+        "OMA.A257470Proof.nth_eq_of_strictMono",
+        "OMA.A257470Proof.runStart_iff_gR"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.one_mem_S",
+      "kind": "theorem",
+      "statement": "1 ∈ OMA.S_oeis_a257470.S",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.mem_S_iff'"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.runStart_iff",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ), OMA.S_oeis_a257470.RunStart k ↔ k = 2 ∨ ∃ r, k = OMA.A257470Proof.P r + 2",
+      "deps": [
+        "OMA.A257470Proof.E_eq8_iff",
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.P_succ_ge",
+        "OMA.A257470Proof.P_succ_mem_S",
+        "OMA.A257470Proof.mem_S_iff'",
+        "OMA.A257470Proof.not_mem_S_between",
+        "OMA.A257470Proof.not_mem_S_lt",
+        "OMA.A257470Proof.one_mem_S"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.runStart_iff_gR",
+      "kind": "theorem",
+      "statement": "∀ (x : ℕ), OMA.S_oeis_a257470.RunStart x ↔ ∃ n, OMA.A257470Proof.gR n = x",
+      "deps": [
+        "OMA.A257470Proof.P",
+        "OMA.A257470Proof.gR",
+        "OMA.A257470Proof.runStart_iff"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.sInf_eq_of",
+      "kind": "theorem",
+      "statement": "∀ {T : Set ℕ} {t0 : ℕ}, t0 ∈ T → (∀ t < t0, t ∉ T) → sInf T = t0",
+      "deps": []
+    },
+    {
+      "id": "OMA.A257470Proof.s_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), OMA.S_oeis_a257470.s n = OMA.A257470Proof.fS n",
+      "deps": [
+        "OMA.A257470Proof.fS",
+        "OMA.A257470Proof.fS_strictMono",
+        "OMA.A257470Proof.mem_S_iff_fS",
+        "OMA.A257470Proof.nth_eq_of_strictMono"
+      ]
+    },
+    {
+      "id": "OMA.A257470Proof.step_one_iff",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ),\n  OMA.A257470Proof.ell (t + 1) = OMA.A257470Proof.ell t + 1 ↔\n    OMA.A257470Proof.ell t % 2 = 0 ∨ OMA.A257470Proof.ell (t + 1) % 2 = 0",
+      "deps": [
+        "OMA.A257470Proof.L",
+        "OMA.A257470Proof.L_odd",
+        "OMA.A257470Proof.ell",
+        "OMA.A257470Proof.ell_cases",
+        "OMA.A257470Proof.ell_two_le"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (k : ℕ),\n    0 < k →\n      OMA.S_oeis_a257470.a (3 * k + 2) = OMA.S_oeis_a257470.a (3 * k - 1) + 2 ∨\n        OMA.S_oeis_a257470.a (3 * k + 2) = OMA.S_oeis_a257470.a (3 * k - 1) + 1) ∧\n  (OMA.S_oeis_a257470.S.Infinite ∧ ∀ (k : ℕ), 0 < k → OMA.S_oeis_a257470.D (2 * k) = 1) ∧\n    ((∀ (k : ℕ), 0 < k → OMA.S_oeis_a257470.E k = 4 ∨ OMA.S_oeis_a257470.E k = 8) ∧\n        OMA.S_oeis_a257470.E 1 = 4 ∧ OMA.S_oeis_a257470.E 2 ≠ 4 ∧ OMA.S_oeis_a257470.InPairs OMA.S_oeis_a257470.E 4 2) ∧\n      {k | OMA.S_oeis_a257470.RunStart k}.Infinite ∧\n        OMA.S_oeis_a257470.R 1 = 6 ∧\n          OMA.S_oeis_a257470.R 2 = 3 ∧\n            (∀ (j : ℕ), 3 ≤ j → OMA.S_oeis_a257470.R j = 3 ∨ OMA.S_oeis_a257470.R j = 7) ∧\n              OMA.S_oeis_a257470.InPairs OMA.S_oeis_a257470.R 3 3 ∧\n                ∀ (j : ℕ), ∃ j', j < j' ∧ OMA.S_oeis_a257470.R j' = 3",
+      "deps": [
+        "OMA.A257470Proof.main_proof"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddSemigroup.toAdd",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Classical.byContradiction",
+    "Classical.decPred",
+    "CommSemiring.toSemiring",
+    "Decidable.byContradiction",
+    "Decidable.decide",
+    "DecidablePred",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "False.elim",
+    "GE.ge",
+    "GT.gt",
+    "HAdd.hAdd",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSub.hSub",
+    "Iff",
+    "Iff.intro",
+    "Iff.mp",
+    "Iff.mpr",
+    "InfSet.sInf",
+    "Int",
+    "Int.add_one_le_of_lt",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instMax",
+    "Int.instMin",
+    "Int.instMod",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.max_def",
+    "Int.min_def",
+    "Int.mul_ediv_self_le",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "LE.le",
+    "LT.lt",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_max",
+    "Lean.Omega.Int.ofNat_min",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.coordinate_eval_9",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearOrder.toPartialOrder",
+    "List.cons",
+    "List.decidableBAll",
+    "List.nil",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natMod",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Min.min",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.toZero",
+    "NPow.toPow",
+    "Nat",
+    "Nat.add_sub_cancel",
+    "Nat.add_zero",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.count",
+    "Nat.count_succ_eq_count_iff",
+    "Nat.count_succ_eq_succ_count_iff",
+    "Nat.count_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instCharZero",
+    "Nat.instCommSemiring",
+    "Nat.instDiv",
+    "Nat.instInfSet",
+    "Nat.instLinearOrder",
+    "Nat.instMax",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMulOneClass",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_ge",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.mul_le_mul",
+    "Nat.nth",
+    "Nat.nth_mem_of_infinite",
+    "Nat.nth_strictMono",
+    "Nat.one_le_pow",
+    "Nat.range_nth_of_infinite",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.sInf_le",
+    "Nat.sInf_mem",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "Not",
+    "OMA.S_oeis_a257470.D",
+    "OMA.S_oeis_a257470.E",
+    "OMA.S_oeis_a257470.InPairs",
+    "OMA.S_oeis_a257470.MaxBlock",
+    "OMA.S_oeis_a257470.R",
+    "OMA.S_oeis_a257470.RunStart",
+    "OMA.S_oeis_a257470.S",
+    "OMA.S_oeis_a257470.a",
+    "OMA.S_oeis_a257470.a.eq_def",
+    "OMA.S_oeis_a257470.a.match_1",
+    "OMA.S_oeis_a257470.s",
+    "OfNat.ofNat",
+    "One.toOfNat1",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "PartialOrder.toPreorder",
+    "Preorder.toLT",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "Set",
+    "Set.Infinite",
+    "Set.infinite_of_injective_forall_mem",
+    "Set.instMembership",
+    "Set.ofPred",
+    "Set.range",
+    "StarOrderedRing.toIsOrderedRing",
+    "StrictMono",
+    "StrictMono.injective",
+    "StrictMono.lt_iff_lt",
+    "True",
+    "Unit",
+    "Unit.unit",
+    "Zero.toOfNat0",
+    "absurd",
+    "congrArg",
+    "dite",
+    "eq_self",
+    "id",
+    "if_neg",
+    "if_pos",
+    "instAddNat",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSub",
+    "instInfiniteNat",
+    "instLENat",
+    "instLTNat",
+    "instMinNat",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instNatCastInt",
+    "instOfNat",
+    "instOfNatNat",
+    "instPowNat",
+    "instSubNat",
+    "ite",
+    "le_of_eq",
+    "le_of_le_of_eq",
+    "le_rfl",
+    "le_trans",
+    "lt_trichotomy",
+    "mul_one",
+    "ne_eq",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "strictMono_nat_of_lt_succ"
+  ]
+}
