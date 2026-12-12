@@ -1,0 +1,2591 @@
+{
+  "proofId": "oeis-a272762",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ), a n = sampled 886 n) ∧\n  (∀ (n : ℕ),\n      4 < n →\n        OMA.S_oeis_a272762.a n =\n          12 * OMA.S_oeis_a272762.a (n - 1) - 55 * OMA.S_oeis_a272762.a (n - 2) + 120 * OMA.S_oeis_a272762.a (n - 3) -\n              124 * OMA.S_oeis_a272762.a (n - 4) +\n            48 * OMA.S_oeis_a272762.a (n - 5)) ∧\n    mk a * ((X - 1) * (2 * X - 1) ^ 2 * (3 * X - 1) * (4 * X - 1)) = -56 * X ^ 4 + 40 * X ^ 3 - 20 * X ^ 2 + 7 * X - 1 ∧\n      ∀ (n : ℕ), a n = 5 - 2 ^ (1 + n) + 2 ^ (1 + 2 * n) - 4 * 3 ^ n + 2 ^ (2 + n) * ↑n",
+      "deps": [
+        "Scale822.closed",
+        "Scale822.count",
+        "Scale822.initial",
+        "Scale822.recurrence",
+        "Scale822.sampled_eq"
+      ]
+    },
+    {
+      "id": "Scale822.Index",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Scale822.Local",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "Scale822.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale822.Local.c",
+      "kind": "def",
+      "statement": "Local → ℕ",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.down",
+      "kind": "def",
+      "statement": "Local → ℕ",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.left",
+      "kind": "def",
+      "statement": "Local → ℕ",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool → Bool → Bool → Local",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.next",
+      "kind": "def",
+      "statement": "Local → ℕ",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.right",
+      "kind": "def",
+      "statement": "Local → ℕ",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.up",
+      "kind": "def",
+      "statement": "Local → ℕ",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.zt",
+      "kind": "def",
+      "statement": "Local → Bool",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.zx",
+      "kind": "def",
+      "statement": "Local → Bool",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.Local.zy",
+      "kind": "def",
+      "statement": "Local → Bool",
+      "deps": [
+        "Scale822.Local"
+      ]
+    },
+    {
+      "id": "Scale822.a_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), a (n + 5) = 12 * a (n + 4) - 55 * a (n + 3) + 120 * a (n + 2) - 124 * a (n + 1) + 48 * a n",
+      "deps": [
+        "Scale822.count",
+        "Scale822.count_rec",
+        "Scale822.sampled_eq"
+      ]
+    },
+    {
+      "id": "Scale822.address",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "Scale822.go"
+      ]
+    },
+    {
+      "id": "Scale822.address_digit",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ) (bt bx by' : Bool),\n  address (w + 1) (digit t bt) (digit x bx) (digit y by') = go (address w t x y) bt bx by'",
+      "deps": [
+        "Scale822.address",
+        "Scale822.digit",
+        "Scale822.digit_half",
+        "Scale822.digit_parity",
+        "Scale822.go"
+      ]
+    },
+    {
+      "id": "Scale822.address_stable",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → address (w + 1) t x y = address w t x y",
+      "deps": [
+        "Scale822.address",
+        "Scale822.go"
+      ]
+    },
+    {
+      "id": "Scale822.address_wider",
+      "kind": "theorem",
+      "statement": "∀ (w u t x y : ℕ), w ≤ u → t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → address u t x y = address w t x y",
+      "deps": [
+        "Scale822.address",
+        "Scale822.address_stable"
+      ]
+    },
+    {
+      "id": "Scale822.allBlocks",
+      "kind": "theorem",
+      "statement": "∀ b < 96, checkedBlock b",
+      "deps": [
+        "Scale822.block0",
+        "Scale822.block1",
+        "Scale822.block10",
+        "Scale822.block11",
+        "Scale822.block12",
+        "Scale822.block13",
+        "Scale822.block14",
+        "Scale822.block15",
+        "Scale822.block16",
+        "Scale822.block17",
+        "Scale822.block18",
+        "Scale822.block19",
+        "Scale822.block2",
+        "Scale822.block20",
+        "Scale822.block21",
+        "Scale822.block22",
+        "Scale822.block23",
+        "Scale822.block24",
+        "Scale822.block25",
+        "Scale822.block26",
+        "Scale822.block27",
+        "Scale822.block28",
+        "Scale822.block29",
+        "Scale822.block3",
+        "Scale822.block30",
+        "Scale822.block31",
+        "Scale822.block32",
+        "Scale822.block33",
+        "Scale822.block34",
+        "Scale822.block35",
+        "Scale822.block36",
+        "Scale822.block37",
+        "Scale822.block38",
+        "Scale822.block39",
+        "Scale822.block4",
+        "Scale822.block40",
+        "Scale822.block41",
+        "Scale822.block42",
+        "Scale822.block43",
+        "Scale822.block44",
+        "Scale822.block45",
+        "Scale822.block46",
+        "Scale822.block47",
+        "Scale822.block48",
+        "Scale822.block49",
+        "Scale822.block5",
+        "Scale822.block50",
+        "Scale822.block51",
+        "Scale822.block52",
+        "Scale822.block53",
+        "Scale822.block54",
+        "Scale822.block55",
+        "Scale822.block56",
+        "Scale822.block57",
+        "Scale822.block58",
+        "Scale822.block59",
+        "Scale822.block6",
+        "Scale822.block60",
+        "Scale822.block61",
+        "Scale822.block62",
+        "Scale822.block63",
+        "Scale822.block64",
+        "Scale822.block65",
+        "Scale822.block66",
+        "Scale822.block67",
+        "Scale822.block68",
+        "Scale822.block69",
+        "Scale822.block7",
+        "Scale822.block70",
+        "Scale822.block71",
+        "Scale822.block72",
+        "Scale822.block73",
+        "Scale822.block74",
+        "Scale822.block75",
+        "Scale822.block76",
+        "Scale822.block77",
+        "Scale822.block78",
+        "Scale822.block79",
+        "Scale822.block8",
+        "Scale822.block80",
+        "Scale822.block81",
+        "Scale822.block82",
+        "Scale822.block83",
+        "Scale822.block84",
+        "Scale822.block85",
+        "Scale822.block86",
+        "Scale822.block87",
+        "Scale822.block88",
+        "Scale822.block89",
+        "Scale822.block9",
+        "Scale822.block90",
+        "Scale822.block91",
+        "Scale822.block92",
+        "Scale822.block93",
+        "Scale822.block94",
+        "Scale822.block95",
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.at_origin",
+      "kind": "theorem",
+      "statement": "position 0 0 0 0 = window 0",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.Local",
+        "Scale822.instDecidableEqLocal",
+        "Scale822.position",
+        "Scale822.window"
+      ]
+    },
+    {
+      "id": "Scale822.at_width",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → value t x y = lit (address w t x y)",
+      "deps": [
+        "Scale822.address",
+        "Scale822.address_wider",
+        "Scale822.lit",
+        "Scale822.value"
+      ]
+    },
+    {
+      "id": "Scale822.background",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale822.block0",
+      "kind": "theorem",
+      "statement": "checkedBlock 0",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block1",
+      "kind": "theorem",
+      "statement": "checkedBlock 1",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block10",
+      "kind": "theorem",
+      "statement": "checkedBlock 10",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block11",
+      "kind": "theorem",
+      "statement": "checkedBlock 11",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block12",
+      "kind": "theorem",
+      "statement": "checkedBlock 12",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block13",
+      "kind": "theorem",
+      "statement": "checkedBlock 13",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block14",
+      "kind": "theorem",
+      "statement": "checkedBlock 14",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block15",
+      "kind": "theorem",
+      "statement": "checkedBlock 15",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block16",
+      "kind": "theorem",
+      "statement": "checkedBlock 16",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block17",
+      "kind": "theorem",
+      "statement": "checkedBlock 17",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block18",
+      "kind": "theorem",
+      "statement": "checkedBlock 18",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block19",
+      "kind": "theorem",
+      "statement": "checkedBlock 19",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block2",
+      "kind": "theorem",
+      "statement": "checkedBlock 2",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block20",
+      "kind": "theorem",
+      "statement": "checkedBlock 20",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block21",
+      "kind": "theorem",
+      "statement": "checkedBlock 21",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block22",
+      "kind": "theorem",
+      "statement": "checkedBlock 22",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block23",
+      "kind": "theorem",
+      "statement": "checkedBlock 23",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block24",
+      "kind": "theorem",
+      "statement": "checkedBlock 24",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block25",
+      "kind": "theorem",
+      "statement": "checkedBlock 25",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block26",
+      "kind": "theorem",
+      "statement": "checkedBlock 26",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block27",
+      "kind": "theorem",
+      "statement": "checkedBlock 27",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block28",
+      "kind": "theorem",
+      "statement": "checkedBlock 28",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block29",
+      "kind": "theorem",
+      "statement": "checkedBlock 29",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block3",
+      "kind": "theorem",
+      "statement": "checkedBlock 3",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block30",
+      "kind": "theorem",
+      "statement": "checkedBlock 30",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block31",
+      "kind": "theorem",
+      "statement": "checkedBlock 31",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block32",
+      "kind": "theorem",
+      "statement": "checkedBlock 32",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block33",
+      "kind": "theorem",
+      "statement": "checkedBlock 33",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block34",
+      "kind": "theorem",
+      "statement": "checkedBlock 34",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block35",
+      "kind": "theorem",
+      "statement": "checkedBlock 35",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block36",
+      "kind": "theorem",
+      "statement": "checkedBlock 36",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block37",
+      "kind": "theorem",
+      "statement": "checkedBlock 37",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block38",
+      "kind": "theorem",
+      "statement": "checkedBlock 38",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block39",
+      "kind": "theorem",
+      "statement": "checkedBlock 39",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block4",
+      "kind": "theorem",
+      "statement": "checkedBlock 4",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block40",
+      "kind": "theorem",
+      "statement": "checkedBlock 40",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block41",
+      "kind": "theorem",
+      "statement": "checkedBlock 41",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block42",
+      "kind": "theorem",
+      "statement": "checkedBlock 42",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block43",
+      "kind": "theorem",
+      "statement": "checkedBlock 43",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block44",
+      "kind": "theorem",
+      "statement": "checkedBlock 44",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block45",
+      "kind": "theorem",
+      "statement": "checkedBlock 45",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block46",
+      "kind": "theorem",
+      "statement": "checkedBlock 46",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block47",
+      "kind": "theorem",
+      "statement": "checkedBlock 47",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block48",
+      "kind": "theorem",
+      "statement": "checkedBlock 48",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block49",
+      "kind": "theorem",
+      "statement": "checkedBlock 49",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block5",
+      "kind": "theorem",
+      "statement": "checkedBlock 5",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block50",
+      "kind": "theorem",
+      "statement": "checkedBlock 50",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block51",
+      "kind": "theorem",
+      "statement": "checkedBlock 51",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block52",
+      "kind": "theorem",
+      "statement": "checkedBlock 52",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block53",
+      "kind": "theorem",
+      "statement": "checkedBlock 53",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block54",
+      "kind": "theorem",
+      "statement": "checkedBlock 54",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block55",
+      "kind": "theorem",
+      "statement": "checkedBlock 55",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block56",
+      "kind": "theorem",
+      "statement": "checkedBlock 56",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block57",
+      "kind": "theorem",
+      "statement": "checkedBlock 57",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block58",
+      "kind": "theorem",
+      "statement": "checkedBlock 58",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block59",
+      "kind": "theorem",
+      "statement": "checkedBlock 59",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block6",
+      "kind": "theorem",
+      "statement": "checkedBlock 6",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block60",
+      "kind": "theorem",
+      "statement": "checkedBlock 60",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block61",
+      "kind": "theorem",
+      "statement": "checkedBlock 61",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block62",
+      "kind": "theorem",
+      "statement": "checkedBlock 62",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block63",
+      "kind": "theorem",
+      "statement": "checkedBlock 63",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block64",
+      "kind": "theorem",
+      "statement": "checkedBlock 64",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block65",
+      "kind": "theorem",
+      "statement": "checkedBlock 65",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block66",
+      "kind": "theorem",
+      "statement": "checkedBlock 66",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block67",
+      "kind": "theorem",
+      "statement": "checkedBlock 67",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block68",
+      "kind": "theorem",
+      "statement": "checkedBlock 68",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block69",
+      "kind": "theorem",
+      "statement": "checkedBlock 69",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block7",
+      "kind": "theorem",
+      "statement": "checkedBlock 7",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block70",
+      "kind": "theorem",
+      "statement": "checkedBlock 70",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block71",
+      "kind": "theorem",
+      "statement": "checkedBlock 71",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block72",
+      "kind": "theorem",
+      "statement": "checkedBlock 72",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block73",
+      "kind": "theorem",
+      "statement": "checkedBlock 73",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block74",
+      "kind": "theorem",
+      "statement": "checkedBlock 74",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block75",
+      "kind": "theorem",
+      "statement": "checkedBlock 75",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block76",
+      "kind": "theorem",
+      "statement": "checkedBlock 76",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block77",
+      "kind": "theorem",
+      "statement": "checkedBlock 77",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block78",
+      "kind": "theorem",
+      "statement": "checkedBlock 78",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block79",
+      "kind": "theorem",
+      "statement": "checkedBlock 79",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block8",
+      "kind": "theorem",
+      "statement": "checkedBlock 8",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block80",
+      "kind": "theorem",
+      "statement": "checkedBlock 80",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block81",
+      "kind": "theorem",
+      "statement": "checkedBlock 81",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block82",
+      "kind": "theorem",
+      "statement": "checkedBlock 82",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block83",
+      "kind": "theorem",
+      "statement": "checkedBlock 83",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block84",
+      "kind": "theorem",
+      "statement": "checkedBlock 84",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block85",
+      "kind": "theorem",
+      "statement": "checkedBlock 85",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block86",
+      "kind": "theorem",
+      "statement": "checkedBlock 86",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block87",
+      "kind": "theorem",
+      "statement": "checkedBlock 87",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block88",
+      "kind": "theorem",
+      "statement": "checkedBlock 88",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block89",
+      "kind": "theorem",
+      "statement": "checkedBlock 89",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block9",
+      "kind": "theorem",
+      "statement": "checkedBlock 9",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block90",
+      "kind": "theorem",
+      "statement": "checkedBlock 90",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block91",
+      "kind": "theorem",
+      "statement": "checkedBlock 91",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block92",
+      "kind": "theorem",
+      "statement": "checkedBlock 92",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block93",
+      "kind": "theorem",
+      "statement": "checkedBlock 93",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block94",
+      "kind": "theorem",
+      "statement": "checkedBlock 94",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.block95",
+      "kind": "theorem",
+      "statement": "checkedBlock 95",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.instDecidableCheckedBlock"
+      ]
+    },
+    {
+      "id": "Scale822.cell_grid",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℤ → ℤ → Bool) (bg : Bool) (x y : ℤ),\n  (∀ (u v : ℤ), u < -↑t ∨ ↑t < u ∨ v < -↑t ∨ ↑t < v → f u v = bg) →\n    cell { exterior := bg, rows := grid t f } x y = f (x - ↑t) (y - ↑t)",
+      "deps": [
+        "Scale822.grid"
+      ]
+    },
+    {
+      "id": "Scale822.certificate",
+      "kind": "theorem",
+      "statement": "∀ (i : Index), good i",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.allBlocks",
+        "Scale822.good"
+      ]
+    },
+    {
+      "id": "Scale822.checkedBlock",
+      "kind": "def",
+      "statement": "ℕ → Prop",
+      "deps": [
+        "Scale822.good"
+      ]
+    },
+    {
+      "id": "Scale822.closed",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), a n = closedValue n",
+      "deps": [
+        "Scale822.a_rec",
+        "Scale822.closedValue",
+        "Scale822.initial",
+        "Scale822.value_rec"
+      ]
+    },
+    {
+      "id": "Scale822.closedValue",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.code",
+      "kind": "def",
+      "statement": "Bool → Bool → Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.coeffCert",
+      "kind": "theorem",
+      "statement": "∀ (q : Fin 494), correct q",
+      "deps": [
+        "Scale822.correct",
+        "Scale822.instDecidableCorrect"
+      ]
+    },
+    {
+      "id": "Scale822.coeffTable",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.correct",
+      "kind": "def",
+      "statement": "Fin 494 → Prop",
+      "deps": [
+        "Scale822.guess",
+        "Scale822.mix",
+        "Scale822.weight"
+      ]
+    },
+    {
+      "id": "Scale822.count",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → ℤ",
+      "deps": [
+        "Scale822.total",
+        "Scale822.weight"
+      ]
+    },
+    {
+      "id": "Scale822.count_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool),\n  count n u v = ∑ j ∈ Finset.range (span v n), ∑ i ∈ Finset.range (span u n), ↑(value (2 ^ n - 1) i j).toNat",
+      "deps": [
+        "Scale822.address",
+        "Scale822.at_width",
+        "Scale822.count",
+        "Scale822.lit",
+        "Scale822.span",
+        "Scale822.total",
+        "Scale822.value",
+        "Scale822.weight"
+      ]
+    },
+    {
+      "id": "Scale822.count_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool),\n  count (n + 5) u v =\n    12 * count (n + 4) u v - 55 * count (n + 3) u v + 120 * count (n + 2) u v - 124 * count (n + 1) u v +\n      48 * count (n + 0) u v",
+      "deps": [
+        "Scale822.address",
+        "Scale822.count",
+        "Scale822.five_digits",
+        "Scale822.iterate",
+        "Scale822.shift_total",
+        "Scale822.small_address",
+        "Scale822.span"
+      ]
+    },
+    {
+      "id": "Scale822.covered",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → ∃ i, position w t x y = window i",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.Local",
+        "Scale822.at_origin",
+        "Scale822.certificate",
+        "Scale822.decomposes",
+        "Scale822.descend",
+        "Scale822.digit",
+        "Scale822.link",
+        "Scale822.position",
+        "Scale822.position_digit",
+        "Scale822.valid",
+        "Scale822.window"
+      ]
+    },
+    {
+      "id": "Scale822.decomposes",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), digit (n / 2) (n % 2 == 1) = n",
+      "deps": [
+        "Scale822.digit"
+      ]
+    },
+    {
+      "id": "Scale822.descend",
+      "kind": "def",
+      "statement": "Local → Bool → Bool → Bool → Local",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.Local.c",
+        "Scale822.Local.down",
+        "Scale822.Local.left",
+        "Scale822.Local.mk",
+        "Scale822.Local.next",
+        "Scale822.Local.right",
+        "Scale822.Local.up",
+        "Scale822.Local.zt",
+        "Scale822.Local.zx",
+        "Scale822.Local.zy",
+        "Scale822.go"
+      ]
+    },
+    {
+      "id": "Scale822.digit",
+      "kind": "def",
+      "statement": "ℕ → Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.digit_half",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), digit n b / 2 = n",
+      "deps": [
+        "Scale822.digit"
+      ]
+    },
+    {
+      "id": "Scale822.digit_next",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), digit n b + 1 = digit (if b = true then n + 1 else n) !b",
+      "deps": [
+        "Scale822.digit"
+      ]
+    },
+    {
+      "id": "Scale822.digit_parity",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), (digit n b % 2 == 1) = b",
+      "deps": [
+        "Scale822.digit"
+      ]
+    },
+    {
+      "id": "Scale822.digit_prev",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), prev (digit n b) = digit (if (b || n == 0) = true then n else prev n) !b",
+      "deps": [
+        "Scale822.digit",
+        "Scale822.prev"
+      ]
+    },
+    {
+      "id": "Scale822.digit_zero",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), (digit n b == 0) = (n == 0 && !b)",
+      "deps": [
+        "Scale822.digit"
+      ]
+    },
+    {
+      "id": "Scale822.five_digits",
+      "kind": "theorem",
+      "statement": "∀ (u v : Bool) (q : Fin 494),\n  iterate 5 u v ↑q =\n    12 * iterate 4 u v ↑q - 55 * iterate 3 u v ↑q + 120 * iterate 2 u v ↑q - 124 * iterate 1 u v ↑q +\n      48 * iterate 0 u v ↑q",
+      "deps": [
+        "Scale822.coeffCert",
+        "Scale822.guess",
+        "Scale822.iter_eq",
+        "Scale822.iterate",
+        "Scale822.mix",
+        "Scale822.weight"
+      ]
+    },
+    {
+      "id": "Scale822.fold_sum",
+      "kind": "theorem",
+      "statement": "∀ (α : Type) (size : ℕ) (f : ℕ → α) (act : ℤ → α → ℤ) (g : ℕ → ℤ),\n  (∀ (z : ℤ) (i : ℕ), act z (f i) = z + g i) →\n    ∀ (z : ℤ), Array.foldl act z (Array.map f (Array.range size)) = z + ∑ i ∈ Finset.range size, g i",
+      "deps": []
+    },
+    {
+      "id": "Scale822.go",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → Bool → ℕ",
+      "deps": [
+        "Scale822.code",
+        "Scale822.transitions"
+      ]
+    },
+    {
+      "id": "Scale822.good",
+      "kind": "def",
+      "statement": "Index → Prop",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.Local",
+        "Scale822.descend",
+        "Scale822.link",
+        "Scale822.valid",
+        "Scale822.window"
+      ]
+    },
+    {
+      "id": "Scale822.grid",
+      "kind": "def",
+      "statement": "ℕ → (ℤ → ℤ → Bool) → Array (Array Bool)",
+      "deps": []
+    },
+    {
+      "id": "Scale822.guess",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → ℕ → ℤ",
+      "deps": [
+        "Scale822.coeffTable"
+      ]
+    },
+    {
+      "id": "Scale822.initial",
+      "kind": "theorem",
+      "statement": "∀ n < 5, a n = [1, 5, 25, 105, 417][n]?.getD 0",
+      "deps": [
+        "Scale822.count",
+        "Scale822.sampled_eq"
+      ]
+    },
+    {
+      "id": "Scale822.instDecidableCheckedBlock",
+      "kind": "def",
+      "statement": "(b : ℕ) → Decidable (checkedBlock b)",
+      "deps": [
+        "Scale822.checkedBlock",
+        "Scale822.good",
+        "Scale822.instDecidableGood"
+      ]
+    },
+    {
+      "id": "Scale822.instDecidableCorrect",
+      "kind": "def",
+      "statement": "(q : Fin 494) → Decidable (correct q)",
+      "deps": [
+        "Scale822.correct",
+        "Scale822.guess",
+        "Scale822.mix",
+        "Scale822.weight"
+      ]
+    },
+    {
+      "id": "Scale822.instDecidableEqLocal",
+      "kind": "def",
+      "statement": "DecidableEq Local",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.instDecidableEqLocal.decEq"
+      ]
+    },
+    {
+      "id": "Scale822.instDecidableEqLocal.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : Local) → Decidable (x = x_1)",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale822.instDecidableGood",
+      "kind": "def",
+      "statement": "(i : Index) → Decidable (good i)",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.Local",
+        "Scale822.descend",
+        "Scale822.good",
+        "Scale822.instDecidableEqLocal",
+        "Scale822.instDecidableValid",
+        "Scale822.link",
+        "Scale822.valid",
+        "Scale822.window"
+      ]
+    },
+    {
+      "id": "Scale822.instDecidableValid",
+      "kind": "def",
+      "statement": "(s : Local) → Decidable (valid s)",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.Local.c",
+        "Scale822.Local.down",
+        "Scale822.Local.left",
+        "Scale822.Local.next",
+        "Scale822.Local.right",
+        "Scale822.Local.up",
+        "Scale822.Local.zt",
+        "Scale822.Local.zx",
+        "Scale822.Local.zy",
+        "Scale822.lit",
+        "Scale822.localRule",
+        "Scale822.valid"
+      ]
+    },
+    {
+      "id": "Scale822.instInhabitedLocal",
+      "kind": "def",
+      "statement": "Inhabited Local",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.instInhabitedLocal.default"
+      ]
+    },
+    {
+      "id": "Scale822.instInhabitedLocal.default",
+      "kind": "def",
+      "statement": "Local",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale822.iter_eq",
+      "kind": "theorem",
+      "statement": "∀ k ≤ 5, ∀ (u v : Bool) (q : Fin 494), iterate k u v ↑q = guess k u v ↑q",
+      "deps": [
+        "Scale822.coeffCert",
+        "Scale822.go",
+        "Scale822.guess",
+        "Scale822.iterate",
+        "Scale822.mix",
+        "Scale822.pick",
+        "Scale822.small_go",
+        "Scale822.weight"
+      ]
+    },
+    {
+      "id": "Scale822.iterate",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → ℕ → ℤ",
+      "deps": [
+        "Scale822.mix",
+        "Scale822.weight"
+      ]
+    },
+    {
+      "id": "Scale822.link",
+      "kind": "def",
+      "statement": "Index → Bool → Bool → Bool → Index",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.code",
+        "Scale822.links"
+      ]
+    },
+    {
+      "id": "Scale822.links",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.lit",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale822.localRule",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → Bool → Bool → Bool → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale822.mix",
+      "kind": "def",
+      "statement": "Bool → Bool → (ℕ → ℤ) → ℕ → ℤ",
+      "deps": [
+        "Scale822.go",
+        "Scale822.pick"
+      ]
+    },
+    {
+      "id": "Scale822.natural_law",
+      "kind": "theorem",
+      "statement": "∀ (r t x y : ℕ),\n  r = 822 ∨ r = 886 →\n    (t = 0 → value t x y = decide (x = 0 ∧ y = 0)) ∧\n      value (t + 1) x y =\n        localRule r (value t x y) (value t (prev x) y) (value t (x + 1) y) (value t x (prev y)) (value t x (y + 1))",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.Local",
+        "Scale822.address",
+        "Scale822.at_width",
+        "Scale822.certificate",
+        "Scale822.covered",
+        "Scale822.descend",
+        "Scale822.link",
+        "Scale822.lit",
+        "Scale822.localRule",
+        "Scale822.position",
+        "Scale822.prev",
+        "Scale822.valid",
+        "Scale822.value",
+        "Scale822.window"
+      ]
+    },
+    {
+      "id": "Scale822.neighbors",
+      "kind": "theorem",
+      "statement": "∀ (x : ℤ),\n  (x - 1).natAbs = prev x.natAbs ∧ (x + 1).natAbs = x.natAbs + 1 ∨\n    (x + 1).natAbs = prev x.natAbs ∧ (x - 1).natAbs = x.natAbs + 1",
+      "deps": [
+        "Scale822.prev"
+      ]
+    },
+    {
+      "id": "Scale822.outside",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ), r = 822 ∨ r = 886 → ∀ (x y : ℤ), x < -↑t ∨ ↑t < x ∨ y < -↑t ∨ ↑t < y → plane t x y = background r t",
+      "deps": [
+        "Scale822.background",
+        "Scale822.localRule",
+        "Scale822.plane",
+        "Scale822.plane_step",
+        "Scale822.plane_zero"
+      ]
+    },
+    {
+      "id": "Scale822.paired",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (f : ℕ → ℤ), ∑ i ∈ Finset.range (2 * k), f i = ∑ i ∈ Finset.range k, (f (2 * i) + f (2 * i + 1))",
+      "deps": []
+    },
+    {
+      "id": "Scale822.pick",
+      "kind": "def",
+      "statement": "Bool → (Bool → ℤ) → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.plane",
+      "kind": "def",
+      "statement": "ℕ → ℤ → ℤ → Bool",
+      "deps": [
+        "Scale822.value"
+      ]
+    },
+    {
+      "id": "Scale822.plane_step",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ) (x y : ℤ),\n  r = 822 ∨ r = 886 →\n    plane (t + 1) x y =\n      localRule r (plane t x y) (plane t (x - 1) y) (plane t (x + 1) y) (plane t x (y - 1)) (plane t x (y + 1))",
+      "deps": [
+        "Scale822.localRule",
+        "Scale822.natural_law",
+        "Scale822.neighbors",
+        "Scale822.plane",
+        "Scale822.prev",
+        "Scale822.value"
+      ]
+    },
+    {
+      "id": "Scale822.plane_zero",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), plane 0 x y = decide (x = 0 ∧ y = 0)",
+      "deps": [
+        "Scale822.localRule",
+        "Scale822.natural_law",
+        "Scale822.plane",
+        "Scale822.prev",
+        "Scale822.value"
+      ]
+    },
+    {
+      "id": "Scale822.position",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Local",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.Local.mk",
+        "Scale822.address",
+        "Scale822.prev"
+      ]
+    },
+    {
+      "id": "Scale822.position_digit",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ) (bt bx by' : Bool),\n  position (w + 1) (digit t bt) (digit x bx) (digit y by') = descend (position w t x y) bt bx by'",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.Local.mk",
+        "Scale822.Local.zx",
+        "Scale822.Local.zy",
+        "Scale822.address",
+        "Scale822.address_digit",
+        "Scale822.descend",
+        "Scale822.digit",
+        "Scale822.digit_next",
+        "Scale822.digit_prev",
+        "Scale822.digit_zero",
+        "Scale822.go",
+        "Scale822.position",
+        "Scale822.prev"
+      ]
+    },
+    {
+      "id": "Scale822.prev",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), 4 < n → a n = 12 * a (n - 1) - 55 * a (n - 2) + 120 * a (n - 3) - 124 * a (n - 4) + 48 * a (n - 5)",
+      "deps": [
+        "Scale822.a_rec"
+      ]
+    },
+    {
+      "id": "Scale822.reflect_square",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℕ → ℕ → ℤ),\n  ∑ j ∈ Finset.range (2 * t + 1), ∑ i ∈ Finset.range (2 * t + 1), f (↑i - ↑t).natAbs (↑j - ↑t).natAbs =\n    4 * ∑ j ∈ Finset.range (t + 1), ∑ i ∈ Finset.range (t + 1), f i j - 2 * ∑ j ∈ Finset.range (t + 1), f 0 j -\n        2 * ∑ i ∈ Finset.range (t + 1), f i 0 +\n      f 0 0",
+      "deps": [
+        "Scale822.reflect_sum"
+      ]
+    },
+    {
+      "id": "Scale822.reflect_sum",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℕ → ℤ), ∑ i ∈ Finset.range (2 * t + 1), f (↑i - ↑t).natAbs = 2 * ∑ i ∈ Finset.range (t + 1), f i - f 0",
+      "deps": []
+    },
+    {
+      "id": "Scale822.sampled_eq",
+      "kind": "theorem",
+      "statement": "∀ (n r : ℕ),\n  r = 822 ∨ r = 886 →\n    sampled r n = 4 * count n true true - 2 * count n false true - 2 * count n true false + count n false false",
+      "deps": [
+        "Scale822.background",
+        "Scale822.count",
+        "Scale822.count_eq",
+        "Scale822.grid",
+        "Scale822.plane",
+        "Scale822.reflect_square",
+        "Scale822.span",
+        "Scale822.stages",
+        "Scale822.sum_grid",
+        "Scale822.value"
+      ]
+    },
+    {
+      "id": "Scale822.shift_total",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (u v : Bool), count (n + k) u v = total n u v (iterate k u v)",
+      "deps": [
+        "Scale822.count",
+        "Scale822.iterate",
+        "Scale822.mix",
+        "Scale822.total",
+        "Scale822.total_step"
+      ]
+    },
+    {
+      "id": "Scale822.small_address",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), address w t x y < 494",
+      "deps": [
+        "Scale822.address",
+        "Scale822.small_go"
+      ]
+    },
+    {
+      "id": "Scale822.small_go",
+      "kind": "theorem",
+      "statement": "∀ (q : Fin 494) (t x y : Bool), go (↑q) t x y < 494",
+      "deps": [
+        "Scale822.go"
+      ]
+    },
+    {
+      "id": "Scale822.span",
+      "kind": "def",
+      "statement": "Bool → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.span_split",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool) (n : ℕ) (f : ℕ → ℤ),\n  ∑ i ∈ Finset.range (span b (n + 1)), f i = ∑ i ∈ Finset.range (span b n), pick b fun bit => f (digit i bit)",
+      "deps": [
+        "Scale822.digit",
+        "Scale822.paired",
+        "Scale822.pick",
+        "Scale822.span"
+      ]
+    },
+    {
+      "id": "Scale822.stages",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ), r = 822 ∨ r = 886 → stage r t = { exterior := background r t, rows := grid t (plane t) }",
+      "deps": [
+        "Scale822.background",
+        "Scale822.cell_grid",
+        "Scale822.grid",
+        "Scale822.localRule",
+        "Scale822.outside",
+        "Scale822.plane",
+        "Scale822.plane_step"
+      ]
+    },
+    {
+      "id": "Scale822.sum_grid",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℤ → ℤ → Bool),\n  Array.foldl (fun z row => Array.foldl (fun s b => s + ↑b.toNat) z row) 0 (grid t f) =\n    ∑ j ∈ Finset.range (2 * t + 1), ∑ i ∈ Finset.range (2 * t + 1), ↑(f (↑i - ↑t) (↑j - ↑t)).toNat",
+      "deps": [
+        "Scale822.fold_sum",
+        "Scale822.grid"
+      ]
+    },
+    {
+      "id": "Scale822.total",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → (ℕ → ℤ) → ℤ",
+      "deps": [
+        "Scale822.address",
+        "Scale822.span"
+      ]
+    },
+    {
+      "id": "Scale822.total_step",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool) (f : ℕ → ℤ), total (n + 1) u v f = total n u v (mix u v f)",
+      "deps": [
+        "Scale822.address",
+        "Scale822.address_digit",
+        "Scale822.digit",
+        "Scale822.go",
+        "Scale822.mix",
+        "Scale822.pick",
+        "Scale822.span",
+        "Scale822.span_split",
+        "Scale822.total"
+      ]
+    },
+    {
+      "id": "Scale822.transitions",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale822.valid",
+      "kind": "def",
+      "statement": "Local → Prop",
+      "deps": [
+        "Scale822.Local",
+        "Scale822.Local.c",
+        "Scale822.Local.down",
+        "Scale822.Local.left",
+        "Scale822.Local.next",
+        "Scale822.Local.right",
+        "Scale822.Local.up",
+        "Scale822.Local.zt",
+        "Scale822.Local.zx",
+        "Scale822.Local.zy",
+        "Scale822.lit",
+        "Scale822.localRule"
+      ]
+    },
+    {
+      "id": "Scale822.value",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "Scale822.address",
+        "Scale822.lit"
+      ]
+    },
+    {
+      "id": "Scale822.value_rec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  closedValue (n + 5) =\n    12 * closedValue (n + 4) - 55 * closedValue (n + 3) + 120 * closedValue (n + 2) - 124 * closedValue (n + 1) +\n      48 * closedValue n",
+      "deps": [
+        "Scale822.closedValue"
+      ]
+    },
+    {
+      "id": "Scale822.weight",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "Scale822.lit"
+      ]
+    },
+    {
+      "id": "Scale822.window",
+      "kind": "def",
+      "statement": "Index → Local",
+      "deps": [
+        "Scale822.Index",
+        "Scale822.Local",
+        "Scale822.Local.mk",
+        "Scale822.windows"
+      ]
+    },
+    {
+      "id": "Scale822.windows",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Array",
+    "Array.foldl",
+    "Array.foldl_toList",
+    "Array.getElem?_map",
+    "Array.getElem?_range",
+    "Array.getElem_map",
+    "Array.getElem_map._proof_1",
+    "Array.getElem_range",
+    "Array.instDecidableEq",
+    "Array.instGetElem?NatLtSize",
+    "Array.instGetElemNatLtSize",
+    "Array.instLawfulGetElemNatLtSize",
+    "Array.map",
+    "Array.range",
+    "Array.size",
+    "Array.size_map",
+    "Array.size_range",
+    "Array.toList",
+    "Array.toList_map",
+    "Array.toList_range",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_false_imp._simp_1",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.decide_and",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.instDecidableForallOfDecidablePred",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.toNat",
+    "Bool.true",
+    "Bool.true_or",
+    "Classical.propDecidable",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EquivBEq.toReflBEq",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Fin",
+    "Fin.casesOn",
+    "Fin.instOfNat",
+    "Fin.mk",
+    "Fin.mk.congr_simp",
+    "Fin.val",
+    "Finset",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_range_add",
+    "Finset.sum_range_one",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "HAdd",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.mpr",
+    "Inhabited",
+    "Inhabited.default",
+    "Inhabited.mk",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_neg",
+    "Int.cast_ofNat",
+    "Int.cast_one",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instAddSemigroup",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_eq_zero._simp_1",
+    "Int.natAbs_of_nonneg",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.ofNat",
+    "Int.ofNat_natAbs_of_nonpos",
+    "Int.ofNat_toNat",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Int.toNat_of_nonneg",
+    "InvolutiveNeg.toNeg",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_7",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toIsBotZeroClass",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.cons",
+    "List.decidableBAll",
+    "List.foldl",
+    "List.foldl_append",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.length",
+    "List.map",
+    "List.map_append",
+    "List.map_cons",
+    "List.map_nil",
+    "List.nil",
+    "List.range",
+    "List.range_succ",
+    "List.size_toArray",
+    "List.toArray",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natCast",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isintCast",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.atom_pf'",
+    "Mathlib.Tactic.Ring.Common.coeff_one",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_bit0",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_nat",
+    "Mathlib.Tactic.Ring.Common.pow_one",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Mathlib.Tactic.RingNF.add_assoc_rev",
+    "Mathlib.Tactic.RingNF.add_neg",
+    "Mathlib.Tactic.RingNF.int_rawCast_neg",
+    "Mathlib.Tactic.RingNF.mul_neg",
+    "Mathlib.Tactic.RingNF.nat_rawCast_1",
+    "Max.max",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommGroup",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.Simproc.beqFalseOfEqFalse",
+    "Nat.add_assoc",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_one",
+    "Nat.cast_succ",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAssociativeHMul",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHAdd",
+    "Nat.instCommutativeHMul",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulDivCancelClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instNontrivial",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_add_one._simp_1",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_two_pow_self",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.mul_add",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_comm",
+    "Nat.mul_mod_right",
+    "Nat.ofNat_pos._simp_1",
+    "Nat.one_lt_ofNat._simp_1",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.pred_eq_succ_iff._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.testBit",
+    "Nat.zero",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a272762.Stage",
+    "OMA.S_oeis_a272762.Stage.exterior",
+    "OMA.S_oeis_a272762.Stage.mk",
+    "OMA.S_oeis_a272762.Stage.rows",
+    "OMA.S_oeis_a272762.a",
+    "OMA.S_oeis_a272762.cell",
+    "OMA.S_oeis_a272762.sampled",
+    "OMA.S_oeis_a272762.stage",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.map",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "PLift",
+    "PLift.up",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.LawfulIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "ZSMul.toSMul",
+    "Zero.toOfNat0",
+    "add_assoc",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_eq_beq._simp_1",
+    "beq_iff_eq._simp_1",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "forall_prop_decidable",
+    "funext",
+    "getElem?_neg",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "implies_congr",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instInhabitedBool",
+    "instInhabitedNat",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_of_lt_of_le",
+    "lt_trichotomy",
+    "map_add",
+    "map_zsmul",
+    "mul_div_cancel_left₀",
+    "mul_eq_zero._simp_1",
+    "mul_one",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "not_false_eq_true",
+    "not_lt_zero._simp_1",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "or_self",
+    "pow_add",
+    "pow_one",
+    "pow_pos",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "tsub_self",
+    "zero_add",
+    "zsmul_eq_mul"
+  ]
+}
