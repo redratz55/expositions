@@ -1,0 +1,3857 @@
+{
+  "proofId": "oeis-a269811",
+  "extractorVersion": "0.1.0",
+  "root": "OMA.solution",
+  "nodes": [
+    {
+      "id": "Barker33.expected",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ → ℤ),\n  F 0 = 1 ∧\n      F 1 = 4 ∧\n        F 2 = 32 ∧\n          F 3 = 164 ∧\n            F 4 = 732 ∧ F 5 = 3084 ∧ F 6 = 12692 ∧ F 7 = 51604 ∧ F 8 = 208492 ∧ F 9 = 839324 ∧ F 10 = 3371652 →\n    (∀ (n : ℕ),\n        F (n + 11) =\n          7 * F (n + 10) + -8 * F (n + 9) + -28 * F (n + 8) + 49 * F (n + 7) + -7 * F (n + 6) + 8 * F (n + 5) +\n              28 * F (n + 4) +\n            -48 * F (n + 3)) →\n      ∀ (n : ℕ), 2 ≤ n → 36 * F n = Barker33.prediction n",
+      "deps": [
+        "Barker33.prediction"
+      ]
+    },
+    {
+      "id": "Barker33.forms",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ → ℤ),\n  (∀ (n : ℕ), 2 ≤ n → 36 * F n = Barker33.prediction n) →\n    (∀ (n : ℕ), 1 < n → ↑(F n) = -2 + (-1) ^ n / 3 - 5 * 2 ^ (1 + n) / 3 - 5 * 3 ^ (-2 + ↑n) + 13 * 4 ^ (-1 + ↑n)) ∧\n      (∀ (n : ℕ), 1 < n → n % 2 = 0 → F n = (117 * 2 ^ (2 * n) - 15 * 2 ^ (n + 3) - 20 * 3 ^ n - 60) / 36) ∧\n        ∀ (n : ℕ), 1 < n → n % 2 = 1 → F n = (117 * 2 ^ (2 * n) - 15 * 2 ^ (n + 3) - 20 * 3 ^ n - 84) / 36",
+      "deps": [
+        "Barker33.prediction"
+      ]
+    },
+    {
+      "id": "Barker33.prediction",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Barker33.series",
+      "kind": "theorem",
+      "statement": "∀ (F : ℕ → ℤ),\n  F 0 = 1 ∧\n      F 1 = 4 ∧\n        F 2 = 32 ∧\n          F 3 = 164 ∧\n            F 4 = 732 ∧ F 5 = 3084 ∧ F 6 = 12692 ∧ F 7 = 51604 ∧ F 8 = 208492 ∧ F 9 = 839324 ∧ F 10 = 3371652 →\n    (∀ (n : ℕ), 2 ≤ n → 36 * F n = Barker33.prediction n) →\n      mk F * ((1 - X) * (1 + X) * (1 - 2 * X) * (1 - 3 * X) * (1 - 4 * X)) =\n        1 - 5 * X + 21 * X ^ 2 - 39 * X ^ 3 - 30 * X ^ 4 + 36 * X ^ 5 + 40 * X ^ 6",
+      "deps": [
+        "Barker33.prediction"
+      ]
+    },
+    {
+      "id": "OMA.solution",
+      "kind": "theorem",
+      "statement": "(∀ (n : ℕ),\n    1 < n →\n      ↑(OMA.S_oeis_a269811.a n) = -2 + (-1) ^ n / 3 - 5 * 2 ^ (1 + n) / 3 - 5 * 3 ^ (-2 + ↑n) + 13 * 4 ^ (-1 + ↑n)) ∧\n  (∀ (n : ℕ),\n      1 < n → n % 2 = 0 → ↑(OMA.S_oeis_a269811.a n) = (117 * 2 ^ (2 * n) - 15 * 2 ^ (n + 3) - 20 * 3 ^ n - 60) / 36) ∧\n    (∀ (n : ℕ),\n        1 < n → n % 2 = 1 → ↑(OMA.S_oeis_a269811.a n) = (117 * 2 ^ (2 * n) - 15 * 2 ^ (n + 3) - 20 * 3 ^ n - 84) / 36) ∧\n      (mk fun n => ↑(a n)) * ((1 - X) * (1 + X) * (1 - 2 * X) * (1 - 3 * X) * (1 - 4 * X)) =\n        1 - 5 * X + 21 * X ^ 2 - 39 * X ^ 3 - 30 * X ^ 4 + 36 * X ^ 5 + 40 * X ^ 6",
+      "deps": [
+        "Barker33.expected",
+        "Barker33.forms",
+        "Barker33.prediction",
+        "Barker33.series",
+        "Scale33.Node",
+        "Scale33.S",
+        "Scale33.base",
+        "Scale33.layer",
+        "Scale33.recurrence"
+      ]
+    },
+    {
+      "id": "Scale33.Good",
+      "kind": "def",
+      "statement": "Scale33.Index → Prop",
+      "deps": [
+        "Scale33.Index",
+        "Scale33.Local",
+        "Scale33.descend",
+        "Scale33.link",
+        "Scale33.valid",
+        "Scale33.window"
+      ]
+    },
+    {
+      "id": "Scale33.InRange",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.Index"
+      ]
+    },
+    {
+      "id": "Scale33.Index",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Scale33.Local",
+      "kind": "other",
+      "statement": "Type",
+      "deps": [
+        "Scale33.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale33.Local.c",
+      "kind": "def",
+      "statement": "Scale33.Local → ℕ",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.down",
+      "kind": "def",
+      "statement": "Scale33.Local → ℕ",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.left",
+      "kind": "def",
+      "statement": "Scale33.Local → ℕ",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.mk",
+      "kind": "other",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool → Bool → Bool → Scale33.Local",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.next",
+      "kind": "def",
+      "statement": "Scale33.Local → ℕ",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.right",
+      "kind": "def",
+      "statement": "Scale33.Local → ℕ",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.up",
+      "kind": "def",
+      "statement": "Scale33.Local → ℕ",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.zt",
+      "kind": "def",
+      "statement": "Scale33.Local → Bool",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.zx",
+      "kind": "def",
+      "statement": "Scale33.Local → Bool",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Local.zy",
+      "kind": "def",
+      "statement": "Scale33.Local → Bool",
+      "deps": [
+        "Scale33.Local"
+      ]
+    },
+    {
+      "id": "Scale33.Node",
+      "kind": "def",
+      "statement": "Type",
+      "deps": []
+    },
+    {
+      "id": "Scale33.S",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.V",
+      "kind": "def",
+      "statement": "ℕ → Scale33.Node → ℤ",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.iterate",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.Vrec",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (i : Scale33.Node),\n  Scale33.V (n + 11) i =\n    7 * Scale33.V (n + 10) i - 8 * Scale33.V (n + 9) i - 28 * Scale33.V (n + 8) i + 49 * Scale33.V (n + 7) i -\n            7 * Scale33.V (n + 6) i +\n          8 * Scale33.V (n + 5) i +\n        28 * Scale33.V (n + 4) i -\n      48 * Scale33.V (n + 3) i",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.Vstep",
+        "Scale33.child",
+        "Scale33.initial",
+        "Scale33.layer",
+        "Scale33.layerRec",
+        "Scale33.next",
+        "Scale33.pick",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.Vstep",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (i : Scale33.Node), Scale33.V (n + 1) i = Scale33.next i (Scale33.V n)",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.child",
+        "Scale33.edge_ok",
+        "Scale33.go",
+        "Scale33.iterate",
+        "Scale33.mix",
+        "Scale33.next",
+        "Scale33.pick",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.address",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → ℕ",
+      "deps": [
+        "Scale33.go"
+      ]
+    },
+    {
+      "id": "Scale33.address_digit",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ) (bt bx by' : Bool),\n  Scale33.address (w + 1) (Scale33.digit t bt) (Scale33.digit x bx) (Scale33.digit y by') =\n    Scale33.go (Scale33.address w t x y) bt bx by'",
+      "deps": [
+        "Scale33.address",
+        "Scale33.digit",
+        "Scale33.digit_half",
+        "Scale33.digit_parity",
+        "Scale33.go"
+      ]
+    },
+    {
+      "id": "Scale33.address_stable",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → Scale33.address (w + 1) t x y = Scale33.address w t x y",
+      "deps": [
+        "Scale33.address",
+        "Scale33.go"
+      ]
+    },
+    {
+      "id": "Scale33.address_wider",
+      "kind": "theorem",
+      "statement": "∀ (w u t x y : ℕ), w ≤ u → t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → Scale33.address u t x y = Scale33.address w t x y",
+      "deps": [
+        "Scale33.address",
+        "Scale33.address_stable"
+      ]
+    },
+    {
+      "id": "Scale33.allNumeric",
+      "kind": "theorem",
+      "statement": "Scale33.intervalOK 0 321",
+      "deps": [
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.numericBlock0",
+        "Scale33.numericBlock144",
+        "Scale33.numericBlock192",
+        "Scale33.numericBlock240",
+        "Scale33.numericBlock288",
+        "Scale33.numericBlock48",
+        "Scale33.numericBlock96"
+      ]
+    },
+    {
+      "id": "Scale33.allSpatial",
+      "kind": "theorem",
+      "statement": "Scale33.InRange 0 5613",
+      "deps": [
+        "Scale33.InRange",
+        "Scale33.joinRange",
+        "Scale33.spatialBlock0",
+        "Scale33.spatialBlock1152",
+        "Scale33.spatialBlock1536",
+        "Scale33.spatialBlock1920",
+        "Scale33.spatialBlock2304",
+        "Scale33.spatialBlock2688",
+        "Scale33.spatialBlock3072",
+        "Scale33.spatialBlock3456",
+        "Scale33.spatialBlock384",
+        "Scale33.spatialBlock3840",
+        "Scale33.spatialBlock4224",
+        "Scale33.spatialBlock4608",
+        "Scale33.spatialBlock4992",
+        "Scale33.spatialBlock5376",
+        "Scale33.spatialBlock768"
+      ]
+    },
+    {
+      "id": "Scale33.applyRule_eq_localRule",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ) (c n s w e : Bool), applyRule r c n s w e = Scale33.localRule r c w e n s",
+      "deps": [
+        "Scale33.localRule"
+      ]
+    },
+    {
+      "id": "Scale33.at_origin",
+      "kind": "theorem",
+      "statement": "Scale33.position 0 0 0 0 = Scale33.window 0",
+      "deps": [
+        "Scale33.Index",
+        "Scale33.Local",
+        "Scale33.instDecidableEqLocal",
+        "Scale33.position",
+        "Scale33.window"
+      ]
+    },
+    {
+      "id": "Scale33.at_width",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → Scale33.value t x y = Scale33.lit (Scale33.address w t x y)",
+      "deps": [
+        "Scale33.address",
+        "Scale33.address_wider",
+        "Scale33.lit",
+        "Scale33.value"
+      ]
+    },
+    {
+      "id": "Scale33.background",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale33.base",
+      "kind": "theorem",
+      "statement": "∀ (n : Fin 11),\n  Scale33.S ↑n = 4 * Scale33.layer (↑n) 3 - 2 * Scale33.layer (↑n) 2 - 2 * Scale33.layer (↑n) 1 + Scale33.layer (↑n) 0",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.S",
+        "Scale33.V",
+        "Scale33.initial",
+        "Scale33.layer",
+        "Scale33.sampled"
+      ]
+    },
+    {
+      "id": "Scale33.certificate",
+      "kind": "theorem",
+      "statement": "∀ (i : Scale33.Index),\n  Scale33.valid (Scale33.window i) ∧\n    ∀ (t x y : Bool), Scale33.window (Scale33.link i t x y) = Scale33.descend (Scale33.window i) t x y",
+      "deps": [
+        "Scale33.Index",
+        "Scale33.Local",
+        "Scale33.allSpatial",
+        "Scale33.descend",
+        "Scale33.link",
+        "Scale33.valid",
+        "Scale33.window"
+      ]
+    },
+    {
+      "id": "Scale33.checkInterval",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), (∀ (i : Fin (b - a)), Scale33.checkNode (Scale33.nodeOf (a + ↑i))) → Scale33.intervalOK a b",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.checkNode",
+        "Scale33.intervalOK",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.checkNode",
+      "kind": "def",
+      "statement": "Scale33.Node → Prop",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.child",
+        "Scale33.go",
+        "Scale33.layer",
+        "Scale33.next",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.child",
+      "kind": "def",
+      "statement": "Scale33.Node → Bool → Bool → Scale33.Node",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.edge"
+      ]
+    },
+    {
+      "id": "Scale33.code",
+      "kind": "def",
+      "statement": "Bool → Bool → Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.coord",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.coordTable"
+      ]
+    },
+    {
+      "id": "Scale33.coordTable",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.coordTableL0B0",
+        "Scale33.coordTableL0B1",
+        "Scale33.coordTableL0B2"
+      ]
+    },
+    {
+      "id": "Scale33.coordTableL0B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.coordTableL0B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.coordTableL0B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.count",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → ℤ",
+      "deps": [
+        "Scale33.total",
+        "Scale33.weight"
+      ]
+    },
+    {
+      "id": "Scale33.count_eq",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool),\n  Scale33.count n u v =\n    ∑ j ∈ Finset.range (Scale33.span v n), ∑ i ∈ Finset.range (Scale33.span u n), ↑(Scale33.value (2 ^ n - 1) i j).toNat",
+      "deps": [
+        "Scale33.address",
+        "Scale33.at_width",
+        "Scale33.count",
+        "Scale33.lit",
+        "Scale33.span",
+        "Scale33.total",
+        "Scale33.value",
+        "Scale33.weight"
+      ]
+    },
+    {
+      "id": "Scale33.count_map_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (g : ℕ → Bool), ↑(List.count true (List.map g (List.range n))) = ∑ i ∈ Finset.range n, ↑(g i).toNat",
+      "deps": []
+    },
+    {
+      "id": "Scale33.count_root",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (u v : Bool), Scale33.count k u v = Scale33.iterate k u v 0",
+      "deps": [
+        "Scale33.address",
+        "Scale33.count",
+        "Scale33.iterate",
+        "Scale33.shift_total",
+        "Scale33.span",
+        "Scale33.total"
+      ]
+    },
+    {
+      "id": "Scale33.covered",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ), t < 2 ^ w → x < 2 ^ w → y < 2 ^ w → ∃ i, Scale33.position w t x y = Scale33.window i",
+      "deps": [
+        "Scale33.Index",
+        "Scale33.Local",
+        "Scale33.at_origin",
+        "Scale33.certificate",
+        "Scale33.decomposes",
+        "Scale33.descend",
+        "Scale33.digit",
+        "Scale33.link",
+        "Scale33.position",
+        "Scale33.position_digit",
+        "Scale33.valid",
+        "Scale33.window"
+      ]
+    },
+    {
+      "id": "Scale33.decomposes",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), Scale33.digit (n / 2) (n % 2 == 1) = n",
+      "deps": [
+        "Scale33.digit"
+      ]
+    },
+    {
+      "id": "Scale33.descend",
+      "kind": "def",
+      "statement": "Scale33.Local → Bool → Bool → Bool → Scale33.Local",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.Local.c",
+        "Scale33.Local.down",
+        "Scale33.Local.left",
+        "Scale33.Local.mk",
+        "Scale33.Local.next",
+        "Scale33.Local.right",
+        "Scale33.Local.up",
+        "Scale33.Local.zt",
+        "Scale33.Local.zx",
+        "Scale33.Local.zy",
+        "Scale33.go"
+      ]
+    },
+    {
+      "id": "Scale33.digit",
+      "kind": "def",
+      "statement": "ℕ → Bool → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.digit_half",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), Scale33.digit n b / 2 = n",
+      "deps": [
+        "Scale33.digit"
+      ]
+    },
+    {
+      "id": "Scale33.digit_next",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), Scale33.digit n b + 1 = Scale33.digit (if b = true then n + 1 else n) !b",
+      "deps": [
+        "Scale33.digit"
+      ]
+    },
+    {
+      "id": "Scale33.digit_parity",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), (Scale33.digit n b % 2 == 1) = b",
+      "deps": [
+        "Scale33.digit"
+      ]
+    },
+    {
+      "id": "Scale33.digit_prev",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool),\n  Scale33.prev (Scale33.digit n b) = Scale33.digit (if (b || n == 0) = true then n else Scale33.prev n) !b",
+      "deps": [
+        "Scale33.digit",
+        "Scale33.prev"
+      ]
+    },
+    {
+      "id": "Scale33.digit_zero",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (b : Bool), (Scale33.digit n b == 0) = (n == 0 && !b)",
+      "deps": [
+        "Scale33.digit"
+      ]
+    },
+    {
+      "id": "Scale33.edge",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.edgeTable"
+      ]
+    },
+    {
+      "id": "Scale33.edgeTable",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.edgeTableL0B0",
+        "Scale33.edgeTableL0B1",
+        "Scale33.edgeTableL0B2"
+      ]
+    },
+    {
+      "id": "Scale33.edgeTableL0B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.edgeTableL0B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.edgeTableL0B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.edge_ok",
+      "kind": "theorem",
+      "statement": "∀ (i : Scale33.Node) (x y : Bool),\n  (x = true → Scale33.u i = true) →\n    (y = true → Scale33.v i = true) →\n      Scale33.u (Scale33.child i x y) = Scale33.u i ∧\n        Scale33.v (Scale33.child i x y) = Scale33.v i ∧\n          Scale33.q (Scale33.child i x y) = Scale33.go (Scale33.q i) true x y",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.child",
+        "Scale33.go",
+        "Scale33.layer",
+        "Scale33.next",
+        "Scale33.nodeChecked",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.flatMap_pure_map",
+      "kind": "theorem",
+      "statement": "∀ {α β γ : Type} (xs : List α) (c : α → β) (f : β → γ),\n  List.map f (List.flatMap (fun a => [c a]) xs) = List.map (fun a => f (c a)) xs",
+      "deps": []
+    },
+    {
+      "id": "Scale33.getCell_gridRows",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (bg : Bool) (f : ℤ → ℤ → Bool),\n  (∀ (u v : ℤ), u < -↑t ∨ ↑t < u ∨ v < -↑t ∨ ↑t < v → f u v = bg) →\n    ∀ (x y : ℤ), getCell t (bg, Scale33.gridRows t f) x y = f x y",
+      "deps": [
+        "Scale33.getD_map_range",
+        "Scale33.gridRows"
+      ]
+    },
+    {
+      "id": "Scale33.getD_map_range",
+      "kind": "theorem",
+      "statement": "∀ {α : Type} (n : ℕ) (f : ℕ → α) (i : ℕ) (d : α), i < n → (List.map f (List.range n)).getD i d = f i",
+      "deps": []
+    },
+    {
+      "id": "Scale33.go",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → Bool → ℕ",
+      "deps": [
+        "Scale33.code",
+        "Scale33.transitions"
+      ]
+    },
+    {
+      "id": "Scale33.gridRows",
+      "kind": "def",
+      "statement": "ℕ → (ℤ → ℤ → Bool) → List (List Bool)",
+      "deps": []
+    },
+    {
+      "id": "Scale33.initial",
+      "kind": "theorem",
+      "statement": "∀ k ≤ 11, ∀ (i : Scale33.Node), Scale33.V k i = Scale33.layer k i",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.Vstep",
+        "Scale33.layer",
+        "Scale33.layer0",
+        "Scale33.layerStep",
+        "Scale33.next"
+      ]
+    },
+    {
+      "id": "Scale33.instDecidableCheckNode",
+      "kind": "def",
+      "statement": "(i : Scale33.Node) → Decidable (Scale33.checkNode i)",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.checkNode",
+        "Scale33.child",
+        "Scale33.go",
+        "Scale33.layer",
+        "Scale33.next",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.instDecidableEqLocal",
+      "kind": "def",
+      "statement": "DecidableEq Scale33.Local",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.instDecidableEqLocal.decEq"
+      ]
+    },
+    {
+      "id": "Scale33.instDecidableEqLocal.decEq",
+      "kind": "def",
+      "statement": "(x x_1 : Scale33.Local) → Decidable (x = x_1)",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale33.instDecidableGood",
+      "kind": "def",
+      "statement": "(i : Scale33.Index) → Decidable (Scale33.Good i)",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.Index",
+        "Scale33.Local",
+        "Scale33.descend",
+        "Scale33.instDecidableEqLocal",
+        "Scale33.instDecidableValid",
+        "Scale33.link",
+        "Scale33.valid",
+        "Scale33.window"
+      ]
+    },
+    {
+      "id": "Scale33.instDecidableValid",
+      "kind": "def",
+      "statement": "(s : Scale33.Local) → Decidable (Scale33.valid s)",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.Local.c",
+        "Scale33.Local.down",
+        "Scale33.Local.left",
+        "Scale33.Local.next",
+        "Scale33.Local.right",
+        "Scale33.Local.up",
+        "Scale33.Local.zt",
+        "Scale33.Local.zx",
+        "Scale33.Local.zy",
+        "Scale33.lit",
+        "Scale33.localRule",
+        "Scale33.valid"
+      ]
+    },
+    {
+      "id": "Scale33.instInhabitedLocal",
+      "kind": "def",
+      "statement": "Inhabited Scale33.Local",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.instInhabitedLocal.default"
+      ]
+    },
+    {
+      "id": "Scale33.instInhabitedLocal.default",
+      "kind": "def",
+      "statement": "Scale33.Local",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.Local.mk"
+      ]
+    },
+    {
+      "id": "Scale33.intervalOK",
+      "kind": "def",
+      "statement": "ℕ → ℕ → Prop",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.checkNode"
+      ]
+    },
+    {
+      "id": "Scale33.iterate",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → ℕ → ℤ",
+      "deps": [
+        "Scale33.mix",
+        "Scale33.weight"
+      ]
+    },
+    {
+      "id": "Scale33.ix",
+      "kind": "def",
+      "statement": "ℕ → Scale33.Index",
+      "deps": [
+        "Scale33.Index"
+      ]
+    },
+    {
+      "id": "Scale33.joinInterval",
+      "kind": "theorem",
+      "statement": "∀ (a b c : ℕ), Scale33.intervalOK a b → Scale33.intervalOK b c → Scale33.intervalOK a c",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.checkNode",
+        "Scale33.intervalOK"
+      ]
+    },
+    {
+      "id": "Scale33.joinRange",
+      "kind": "theorem",
+      "statement": "∀ (a b c : ℕ), Scale33.InRange a b → Scale33.InRange b c → Scale33.InRange a c",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.Index"
+      ]
+    },
+    {
+      "id": "Scale33.layer",
+      "kind": "def",
+      "statement": "ℕ → Scale33.Node → ℤ",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.sample"
+      ]
+    },
+    {
+      "id": "Scale33.layer0",
+      "kind": "theorem",
+      "statement": "∀ (i : Scale33.Node), Scale33.layer 0 i = Scale33.V 0 i",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.child",
+        "Scale33.go",
+        "Scale33.layer",
+        "Scale33.next",
+        "Scale33.nodeChecked",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.layerRec",
+      "kind": "theorem",
+      "statement": "∀ (i : Scale33.Node),\n  Scale33.layer 11 i =\n    7 * Scale33.layer 10 i - 8 * Scale33.layer 9 i - 28 * Scale33.layer 8 i + 49 * Scale33.layer 7 i -\n            7 * Scale33.layer 6 i +\n          8 * Scale33.layer 5 i +\n        28 * Scale33.layer 4 i -\n      48 * Scale33.layer 3 i",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.child",
+        "Scale33.go",
+        "Scale33.layer",
+        "Scale33.next",
+        "Scale33.nodeChecked",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.layerStep",
+      "kind": "theorem",
+      "statement": "∀ (k : Fin 11) (i : Scale33.Node), Scale33.layer (↑k + 1) i = Scale33.next i (Scale33.layer ↑k)",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.child",
+        "Scale33.go",
+        "Scale33.layer",
+        "Scale33.next",
+        "Scale33.nodeChecked",
+        "Scale33.q",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.link",
+      "kind": "def",
+      "statement": "Scale33.Index → Bool → Bool → Bool → Scale33.Index",
+      "deps": [
+        "Scale33.Index",
+        "Scale33.code",
+        "Scale33.links"
+      ]
+    },
+    {
+      "id": "Scale33.links",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL2B0",
+        "Scale33.linksL2B1"
+      ]
+    },
+    {
+      "id": "Scale33.linksL0B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B10",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B11",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B12",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B13",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B14",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B15",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B16",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B17",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B18",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B19",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B20",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B21",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B22",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B23",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B24",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B25",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B26",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B27",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B28",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B29",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B3",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B30",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B31",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B32",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B33",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B34",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B35",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B36",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B37",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B38",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B39",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B4",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B40",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B41",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B42",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B43",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B44",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B45",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B46",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B47",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B48",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B49",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B5",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B50",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B51",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B52",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B53",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B54",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B55",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B56",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B57",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B58",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B59",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B6",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B60",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B61",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B62",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B63",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B64",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B65",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B66",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B67",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B68",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B69",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B7",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B70",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B71",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B72",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B73",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B74",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B75",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B76",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B77",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B78",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B79",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B8",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B80",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B81",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B82",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B83",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B84",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B85",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B86",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B87",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL0B9",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.linksL1B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B0",
+        "Scale33.linksL0B1",
+        "Scale33.linksL0B2",
+        "Scale33.linksL0B3",
+        "Scale33.linksL0B4",
+        "Scale33.linksL0B5",
+        "Scale33.linksL0B6",
+        "Scale33.linksL0B7"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B10",
+        "Scale33.linksL0B11",
+        "Scale33.linksL0B12",
+        "Scale33.linksL0B13",
+        "Scale33.linksL0B14",
+        "Scale33.linksL0B15",
+        "Scale33.linksL0B8",
+        "Scale33.linksL0B9"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B10",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B80",
+        "Scale33.linksL0B81",
+        "Scale33.linksL0B82",
+        "Scale33.linksL0B83",
+        "Scale33.linksL0B84",
+        "Scale33.linksL0B85",
+        "Scale33.linksL0B86",
+        "Scale33.linksL0B87"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B16",
+        "Scale33.linksL0B17",
+        "Scale33.linksL0B18",
+        "Scale33.linksL0B19",
+        "Scale33.linksL0B20",
+        "Scale33.linksL0B21",
+        "Scale33.linksL0B22",
+        "Scale33.linksL0B23"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B3",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B24",
+        "Scale33.linksL0B25",
+        "Scale33.linksL0B26",
+        "Scale33.linksL0B27",
+        "Scale33.linksL0B28",
+        "Scale33.linksL0B29",
+        "Scale33.linksL0B30",
+        "Scale33.linksL0B31"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B4",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B32",
+        "Scale33.linksL0B33",
+        "Scale33.linksL0B34",
+        "Scale33.linksL0B35",
+        "Scale33.linksL0B36",
+        "Scale33.linksL0B37",
+        "Scale33.linksL0B38",
+        "Scale33.linksL0B39"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B5",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B40",
+        "Scale33.linksL0B41",
+        "Scale33.linksL0B42",
+        "Scale33.linksL0B43",
+        "Scale33.linksL0B44",
+        "Scale33.linksL0B45",
+        "Scale33.linksL0B46",
+        "Scale33.linksL0B47"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B6",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B48",
+        "Scale33.linksL0B49",
+        "Scale33.linksL0B50",
+        "Scale33.linksL0B51",
+        "Scale33.linksL0B52",
+        "Scale33.linksL0B53",
+        "Scale33.linksL0B54",
+        "Scale33.linksL0B55"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B7",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B56",
+        "Scale33.linksL0B57",
+        "Scale33.linksL0B58",
+        "Scale33.linksL0B59",
+        "Scale33.linksL0B60",
+        "Scale33.linksL0B61",
+        "Scale33.linksL0B62",
+        "Scale33.linksL0B63"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B8",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B64",
+        "Scale33.linksL0B65",
+        "Scale33.linksL0B66",
+        "Scale33.linksL0B67",
+        "Scale33.linksL0B68",
+        "Scale33.linksL0B69",
+        "Scale33.linksL0B70",
+        "Scale33.linksL0B71"
+      ]
+    },
+    {
+      "id": "Scale33.linksL1B9",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL0B72",
+        "Scale33.linksL0B73",
+        "Scale33.linksL0B74",
+        "Scale33.linksL0B75",
+        "Scale33.linksL0B76",
+        "Scale33.linksL0B77",
+        "Scale33.linksL0B78",
+        "Scale33.linksL0B79"
+      ]
+    },
+    {
+      "id": "Scale33.linksL2B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL1B0",
+        "Scale33.linksL1B1",
+        "Scale33.linksL1B2",
+        "Scale33.linksL1B3",
+        "Scale33.linksL1B4",
+        "Scale33.linksL1B5",
+        "Scale33.linksL1B6",
+        "Scale33.linksL1B7"
+      ]
+    },
+    {
+      "id": "Scale33.linksL2B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.linksL1B10",
+        "Scale33.linksL1B8",
+        "Scale33.linksL1B9"
+      ]
+    },
+    {
+      "id": "Scale33.lit",
+      "kind": "def",
+      "statement": "ℕ → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale33.localRule",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → Bool → Bool → Bool → Bool",
+      "deps": []
+    },
+    {
+      "id": "Scale33.mix",
+      "kind": "def",
+      "statement": "Bool → Bool → (ℕ → ℤ) → ℕ → ℤ",
+      "deps": [
+        "Scale33.go",
+        "Scale33.pick"
+      ]
+    },
+    {
+      "id": "Scale33.natural_law",
+      "kind": "theorem",
+      "statement": "∀ (r t x y : ℕ),\n  r = 33 →\n    (t = 0 → Scale33.value t x y = decide (x = 0 ∧ y = 0)) ∧\n      Scale33.value (t + 1) x y =\n        Scale33.localRule r (Scale33.value t x y) (Scale33.value t (Scale33.prev x) y) (Scale33.value t (x + 1) y)\n          (Scale33.value t x (Scale33.prev y)) (Scale33.value t x (y + 1))",
+      "deps": [
+        "Scale33.Index",
+        "Scale33.Local",
+        "Scale33.address",
+        "Scale33.at_width",
+        "Scale33.certificate",
+        "Scale33.covered",
+        "Scale33.descend",
+        "Scale33.link",
+        "Scale33.lit",
+        "Scale33.localRule",
+        "Scale33.position",
+        "Scale33.prev",
+        "Scale33.valid",
+        "Scale33.value",
+        "Scale33.window"
+      ]
+    },
+    {
+      "id": "Scale33.neighborRule",
+      "kind": "theorem",
+      "statement": "∀ (r : ℕ) (f : ℕ → ℕ → Bool) (x y : ℤ),\n  Scale33.localRule r (f x.natAbs y.natAbs) (f (Scale33.prev x.natAbs) y.natAbs) (f (x.natAbs + 1) y.natAbs)\n      (f x.natAbs (Scale33.prev y.natAbs)) (f x.natAbs (y.natAbs + 1)) =\n    Scale33.localRule r (f x.natAbs y.natAbs) (f (x - 1).natAbs y.natAbs) (f (x + 1).natAbs y.natAbs)\n      (f x.natAbs (y - 1).natAbs) (f x.natAbs (y + 1).natAbs)",
+      "deps": [
+        "Scale33.localRule",
+        "Scale33.neighbors",
+        "Scale33.prev"
+      ]
+    },
+    {
+      "id": "Scale33.neighbors",
+      "kind": "theorem",
+      "statement": "∀ (x : ℤ),\n  (x - 1).natAbs = Scale33.prev x.natAbs ∧ (x + 1).natAbs = x.natAbs + 1 ∨\n    (x + 1).natAbs = Scale33.prev x.natAbs ∧ (x - 1).natAbs = x.natAbs + 1",
+      "deps": [
+        "Scale33.prev"
+      ]
+    },
+    {
+      "id": "Scale33.next",
+      "kind": "def",
+      "statement": "Scale33.Node → (Scale33.Node → ℤ) → ℤ",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.child",
+        "Scale33.pick",
+        "Scale33.u",
+        "Scale33.v"
+      ]
+    },
+    {
+      "id": "Scale33.nodeChecked",
+      "kind": "theorem",
+      "statement": "∀ (i : Scale33.Node), Scale33.checkNode i",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.allNumeric",
+        "Scale33.checkNode"
+      ]
+    },
+    {
+      "id": "Scale33.nodeOf",
+      "kind": "def",
+      "statement": "ℕ → Scale33.Node",
+      "deps": [
+        "Scale33.Node"
+      ]
+    },
+    {
+      "id": "Scale33.numericBlock0",
+      "kind": "def",
+      "statement": "Scale33.intervalOK 0 48",
+      "deps": [
+        "Scale33.checkInterval",
+        "Scale33.checkNode",
+        "Scale33.instDecidableCheckNode",
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.numericBlock144",
+      "kind": "def",
+      "statement": "Scale33.intervalOK 144 192",
+      "deps": [
+        "Scale33.checkInterval",
+        "Scale33.checkNode",
+        "Scale33.instDecidableCheckNode",
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.numericBlock192",
+      "kind": "def",
+      "statement": "Scale33.intervalOK 192 240",
+      "deps": [
+        "Scale33.checkInterval",
+        "Scale33.checkNode",
+        "Scale33.instDecidableCheckNode",
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.numericBlock240",
+      "kind": "def",
+      "statement": "Scale33.intervalOK 240 288",
+      "deps": [
+        "Scale33.checkInterval",
+        "Scale33.checkNode",
+        "Scale33.instDecidableCheckNode",
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.numericBlock288",
+      "kind": "def",
+      "statement": "Scale33.intervalOK 288 321",
+      "deps": [
+        "Scale33.checkInterval",
+        "Scale33.checkNode",
+        "Scale33.instDecidableCheckNode",
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.numericBlock48",
+      "kind": "def",
+      "statement": "Scale33.intervalOK 48 96",
+      "deps": [
+        "Scale33.checkInterval",
+        "Scale33.checkNode",
+        "Scale33.instDecidableCheckNode",
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.numericBlock96",
+      "kind": "def",
+      "statement": "Scale33.intervalOK 96 144",
+      "deps": [
+        "Scale33.checkInterval",
+        "Scale33.checkNode",
+        "Scale33.instDecidableCheckNode",
+        "Scale33.intervalOK",
+        "Scale33.joinInterval",
+        "Scale33.nodeOf"
+      ]
+    },
+    {
+      "id": "Scale33.outside",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ), r = 33 → ∀ (x y : ℤ), x < -↑t ∨ ↑t < x ∨ y < -↑t ∨ ↑t < y → Scale33.plane t x y = Scale33.background r t",
+      "deps": [
+        "Scale33.applyRule_eq_localRule",
+        "Scale33.background",
+        "Scale33.localRule",
+        "Scale33.plane",
+        "Scale33.plane_step",
+        "Scale33.plane_zero"
+      ]
+    },
+    {
+      "id": "Scale33.paired",
+      "kind": "theorem",
+      "statement": "∀ (k : ℕ) (f : ℕ → ℤ), ∑ i ∈ Finset.range (2 * k), f i = ∑ i ∈ Finset.range k, (f (2 * i) + f (2 * i + 1))",
+      "deps": []
+    },
+    {
+      "id": "Scale33.pick",
+      "kind": "def",
+      "statement": "Bool → (Bool → ℤ) → ℤ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.plane",
+      "kind": "def",
+      "statement": "ℕ → ℤ → ℤ → Bool",
+      "deps": [
+        "Scale33.value"
+      ]
+    },
+    {
+      "id": "Scale33.plane_step",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ) (x y : ℤ),\n  r = 33 →\n    Scale33.plane (t + 1) x y =\n      Scale33.localRule r (Scale33.plane t x y) (Scale33.plane t (x - 1) y) (Scale33.plane t (x + 1) y)\n        (Scale33.plane t x (y - 1)) (Scale33.plane t x (y + 1))",
+      "deps": [
+        "Scale33.localRule",
+        "Scale33.natural_law",
+        "Scale33.neighborRule",
+        "Scale33.plane",
+        "Scale33.prev",
+        "Scale33.value"
+      ]
+    },
+    {
+      "id": "Scale33.plane_zero",
+      "kind": "theorem",
+      "statement": "∀ (x y : ℤ), Scale33.plane 0 x y = decide (x = 0 ∧ y = 0)",
+      "deps": [
+        "Scale33.localRule",
+        "Scale33.natural_law",
+        "Scale33.plane",
+        "Scale33.prev",
+        "Scale33.value"
+      ]
+    },
+    {
+      "id": "Scale33.position",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → ℕ → Scale33.Local",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.Local.mk",
+        "Scale33.address",
+        "Scale33.prev"
+      ]
+    },
+    {
+      "id": "Scale33.position_digit",
+      "kind": "theorem",
+      "statement": "∀ (w t x y : ℕ) (bt bx by' : Bool),\n  Scale33.position (w + 1) (Scale33.digit t bt) (Scale33.digit x bx) (Scale33.digit y by') =\n    Scale33.descend (Scale33.position w t x y) bt bx by'",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.Local.mk",
+        "Scale33.Local.zx",
+        "Scale33.Local.zy",
+        "Scale33.address",
+        "Scale33.address_digit",
+        "Scale33.descend",
+        "Scale33.digit",
+        "Scale33.digit_next",
+        "Scale33.digit_prev",
+        "Scale33.digit_zero",
+        "Scale33.go",
+        "Scale33.position",
+        "Scale33.prev"
+      ]
+    },
+    {
+      "id": "Scale33.prev",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.q",
+      "kind": "def",
+      "statement": "Scale33.Node → ℕ",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.coord"
+      ]
+    },
+    {
+      "id": "Scale33.recurrence",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ),\n  Scale33.S (n + 11) =\n    7 * Scale33.S (n + 10) - 8 * Scale33.S (n + 9) - 28 * Scale33.S (n + 8) + 49 * Scale33.S (n + 7) -\n            7 * Scale33.S (n + 6) +\n          8 * Scale33.S (n + 5) +\n        28 * Scale33.S (n + 4) -\n      48 * Scale33.S (n + 3)",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.S",
+        "Scale33.V",
+        "Scale33.Vrec",
+        "Scale33.sampled"
+      ]
+    },
+    {
+      "id": "Scale33.reflect_square",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℕ → ℕ → ℤ),\n  ∑ j ∈ Finset.range (2 * t + 1), ∑ i ∈ Finset.range (2 * t + 1), f (↑i - ↑t).natAbs (↑j - ↑t).natAbs =\n    4 * ∑ j ∈ Finset.range (t + 1), ∑ i ∈ Finset.range (t + 1), f i j - 2 * ∑ j ∈ Finset.range (t + 1), f 0 j -\n        2 * ∑ i ∈ Finset.range (t + 1), f i 0 +\n      f 0 0",
+      "deps": [
+        "Scale33.reflect_sum"
+      ]
+    },
+    {
+      "id": "Scale33.reflect_sum",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℕ → ℤ), ∑ i ∈ Finset.range (2 * t + 1), f (↑i - ↑t).natAbs = 2 * ∑ i ∈ Finset.range (t + 1), f i - f 0",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sample",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.sampleTable"
+      ]
+    },
+    {
+      "id": "Scale33.sampleTable",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.sampleTableL1B0",
+        "Scale33.sampleTableL1B1",
+        "Scale33.sampleTableL1B2",
+        "Scale33.sampleTableL1B3"
+      ]
+    },
+    {
+      "id": "Scale33.sampleTableL0B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B10",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B11",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B12",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B13",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B14",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B15",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B16",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B17",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B18",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B19",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B20",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B21",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B22",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B23",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B24",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B25",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B26",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B27",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B28",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B29",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B3",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B30",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B4",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B5",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B6",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B7",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B8",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL0B9",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.sampleTableL1B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.sampleTableL0B0",
+        "Scale33.sampleTableL0B1",
+        "Scale33.sampleTableL0B2",
+        "Scale33.sampleTableL0B3",
+        "Scale33.sampleTableL0B4",
+        "Scale33.sampleTableL0B5",
+        "Scale33.sampleTableL0B6",
+        "Scale33.sampleTableL0B7"
+      ]
+    },
+    {
+      "id": "Scale33.sampleTableL1B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.sampleTableL0B10",
+        "Scale33.sampleTableL0B11",
+        "Scale33.sampleTableL0B12",
+        "Scale33.sampleTableL0B13",
+        "Scale33.sampleTableL0B14",
+        "Scale33.sampleTableL0B15",
+        "Scale33.sampleTableL0B8",
+        "Scale33.sampleTableL0B9"
+      ]
+    },
+    {
+      "id": "Scale33.sampleTableL1B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.sampleTableL0B16",
+        "Scale33.sampleTableL0B17",
+        "Scale33.sampleTableL0B18",
+        "Scale33.sampleTableL0B19",
+        "Scale33.sampleTableL0B20",
+        "Scale33.sampleTableL0B21",
+        "Scale33.sampleTableL0B22",
+        "Scale33.sampleTableL0B23"
+      ]
+    },
+    {
+      "id": "Scale33.sampleTableL1B3",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.sampleTableL0B24",
+        "Scale33.sampleTableL0B25",
+        "Scale33.sampleTableL0B26",
+        "Scale33.sampleTableL0B27",
+        "Scale33.sampleTableL0B28",
+        "Scale33.sampleTableL0B29",
+        "Scale33.sampleTableL0B30"
+      ]
+    },
+    {
+      "id": "Scale33.sampled",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ), ↑(a n) = 4 * Scale33.V n 3 - 2 * Scale33.V n 2 - 2 * Scale33.V n 1 + Scale33.V n 0",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.V",
+        "Scale33.count",
+        "Scale33.count_root",
+        "Scale33.iterate",
+        "Scale33.sampled_eq"
+      ]
+    },
+    {
+      "id": "Scale33.sampled_eq",
+      "kind": "theorem",
+      "statement": "∀ (n r : ℕ),\n  r = 33 →\n    ↑(countOn r (2 ^ n - 1)) =\n      4 * Scale33.count n true true - 2 * Scale33.count n false true - 2 * Scale33.count n true false +\n        Scale33.count n false false",
+      "deps": [
+        "Scale33.background",
+        "Scale33.count",
+        "Scale33.count_eq",
+        "Scale33.gridRows",
+        "Scale33.plane",
+        "Scale33.reflect_square",
+        "Scale33.span",
+        "Scale33.stages",
+        "Scale33.sum_gridRows",
+        "Scale33.value"
+      ]
+    },
+    {
+      "id": "Scale33.shift_total",
+      "kind": "theorem",
+      "statement": "∀ (n k : ℕ) (u v : Bool), Scale33.count (n + k) u v = Scale33.total n u v (Scale33.iterate k u v)",
+      "deps": [
+        "Scale33.count",
+        "Scale33.iterate",
+        "Scale33.mix",
+        "Scale33.total",
+        "Scale33.total_step"
+      ]
+    },
+    {
+      "id": "Scale33.smallRange",
+      "kind": "theorem",
+      "statement": "∀ (a b : ℕ), (∀ (j : Fin (b - a)), Scale33.Good (Scale33.ix (a + ↑j))) → Scale33.InRange a b",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.Index",
+        "Scale33.ix"
+      ]
+    },
+    {
+      "id": "Scale33.span",
+      "kind": "def",
+      "statement": "Bool → ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.span_split",
+      "kind": "theorem",
+      "statement": "∀ (b : Bool) (n : ℕ) (f : ℕ → ℤ),\n  ∑ i ∈ Finset.range (Scale33.span b (n + 1)), f i =\n    ∑ i ∈ Finset.range (Scale33.span b n), Scale33.pick b fun bit => f (Scale33.digit i bit)",
+      "deps": [
+        "Scale33.digit",
+        "Scale33.paired",
+        "Scale33.pick",
+        "Scale33.span"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock0",
+      "kind": "def",
+      "statement": "Scale33.InRange 0 384",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock1152",
+      "kind": "def",
+      "statement": "Scale33.InRange 1152 1536",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock1536",
+      "kind": "def",
+      "statement": "Scale33.InRange 1536 1920",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock1920",
+      "kind": "def",
+      "statement": "Scale33.InRange 1920 2304",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock2304",
+      "kind": "def",
+      "statement": "Scale33.InRange 2304 2688",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock2688",
+      "kind": "def",
+      "statement": "Scale33.InRange 2688 3072",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock3072",
+      "kind": "def",
+      "statement": "Scale33.InRange 3072 3456",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock3456",
+      "kind": "def",
+      "statement": "Scale33.InRange 3456 3840",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock384",
+      "kind": "def",
+      "statement": "Scale33.InRange 384 768",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock3840",
+      "kind": "def",
+      "statement": "Scale33.InRange 3840 4224",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock4224",
+      "kind": "def",
+      "statement": "Scale33.InRange 4224 4608",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock4608",
+      "kind": "def",
+      "statement": "Scale33.InRange 4608 4992",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock4992",
+      "kind": "def",
+      "statement": "Scale33.InRange 4992 5376",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock5376",
+      "kind": "def",
+      "statement": "Scale33.InRange 5376 5613",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.spatialBlock768",
+      "kind": "def",
+      "statement": "Scale33.InRange 768 1152",
+      "deps": [
+        "Scale33.Good",
+        "Scale33.InRange",
+        "Scale33.instDecidableGood",
+        "Scale33.ix",
+        "Scale33.joinRange",
+        "Scale33.smallRange"
+      ]
+    },
+    {
+      "id": "Scale33.stages",
+      "kind": "theorem",
+      "statement": "∀ (r t : ℕ), r = 33 → stageCfg r t = (Scale33.background r t, Scale33.gridRows t (Scale33.plane t))",
+      "deps": [
+        "Scale33.applyRule_eq_localRule",
+        "Scale33.background",
+        "Scale33.flatMap_pure_map",
+        "Scale33.getCell_gridRows",
+        "Scale33.gridRows",
+        "Scale33.localRule",
+        "Scale33.outside",
+        "Scale33.plane",
+        "Scale33.plane_step",
+        "Scale33.plane_zero"
+      ]
+    },
+    {
+      "id": "Scale33.sum_gridRows",
+      "kind": "theorem",
+      "statement": "∀ (t : ℕ) (f : ℤ → ℤ → Bool),\n  ↑(List.map (fun row => List.count true row) (Scale33.gridRows t f)).sum =\n    ∑ j ∈ Finset.range (2 * t + 1), ∑ i ∈ Finset.range (2 * t + 1), ↑(f (↑i - ↑t) (↑j - ↑t)).toNat",
+      "deps": [
+        "Scale33.count_map_range",
+        "Scale33.gridRows",
+        "Scale33.sum_map_range"
+      ]
+    },
+    {
+      "id": "Scale33.sum_map_range",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (g : ℕ → ℕ), ↑(List.map g (List.range n)).sum = ∑ i ∈ Finset.range n, ↑(g i)",
+      "deps": []
+    },
+    {
+      "id": "Scale33.total",
+      "kind": "def",
+      "statement": "ℕ → Bool → Bool → (ℕ → ℤ) → ℤ",
+      "deps": [
+        "Scale33.address",
+        "Scale33.span"
+      ]
+    },
+    {
+      "id": "Scale33.total_step",
+      "kind": "theorem",
+      "statement": "∀ (n : ℕ) (u v : Bool) (f : ℕ → ℤ), Scale33.total (n + 1) u v f = Scale33.total n u v (Scale33.mix u v f)",
+      "deps": [
+        "Scale33.address",
+        "Scale33.address_digit",
+        "Scale33.digit",
+        "Scale33.go",
+        "Scale33.mix",
+        "Scale33.pick",
+        "Scale33.span",
+        "Scale33.span_split",
+        "Scale33.total"
+      ]
+    },
+    {
+      "id": "Scale33.transitions",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.transitionsL1B0",
+        "Scale33.transitionsL1B1"
+      ]
+    },
+    {
+      "id": "Scale33.transitionsL0B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B10",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B11",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B12",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B13",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B14",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B3",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B4",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B5",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B6",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B7",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B8",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL0B9",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.transitionsL1B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.transitionsL0B0",
+        "Scale33.transitionsL0B1",
+        "Scale33.transitionsL0B2",
+        "Scale33.transitionsL0B3",
+        "Scale33.transitionsL0B4",
+        "Scale33.transitionsL0B5",
+        "Scale33.transitionsL0B6",
+        "Scale33.transitionsL0B7"
+      ]
+    },
+    {
+      "id": "Scale33.transitionsL1B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.transitionsL0B10",
+        "Scale33.transitionsL0B11",
+        "Scale33.transitionsL0B12",
+        "Scale33.transitionsL0B13",
+        "Scale33.transitionsL0B14",
+        "Scale33.transitionsL0B8",
+        "Scale33.transitionsL0B9"
+      ]
+    },
+    {
+      "id": "Scale33.u",
+      "kind": "def",
+      "statement": "Scale33.Node → Bool",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.coord"
+      ]
+    },
+    {
+      "id": "Scale33.v",
+      "kind": "def",
+      "statement": "Scale33.Node → Bool",
+      "deps": [
+        "Scale33.Node",
+        "Scale33.coord"
+      ]
+    },
+    {
+      "id": "Scale33.valid",
+      "kind": "def",
+      "statement": "Scale33.Local → Prop",
+      "deps": [
+        "Scale33.Local",
+        "Scale33.Local.c",
+        "Scale33.Local.down",
+        "Scale33.Local.left",
+        "Scale33.Local.next",
+        "Scale33.Local.right",
+        "Scale33.Local.up",
+        "Scale33.Local.zt",
+        "Scale33.Local.zx",
+        "Scale33.Local.zy",
+        "Scale33.lit",
+        "Scale33.localRule"
+      ]
+    },
+    {
+      "id": "Scale33.value",
+      "kind": "def",
+      "statement": "ℕ → ℕ → ℕ → Bool",
+      "deps": [
+        "Scale33.address",
+        "Scale33.lit"
+      ]
+    },
+    {
+      "id": "Scale33.weight",
+      "kind": "def",
+      "statement": "ℕ → ℤ",
+      "deps": [
+        "Scale33.lit"
+      ]
+    },
+    {
+      "id": "Scale33.window",
+      "kind": "def",
+      "statement": "Scale33.Index → Scale33.Local",
+      "deps": [
+        "Scale33.Index",
+        "Scale33.Local",
+        "Scale33.Local.mk",
+        "Scale33.windows"
+      ]
+    },
+    {
+      "id": "Scale33.windows",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.windowsL1B0",
+        "Scale33.windowsL1B1",
+        "Scale33.windowsL1B2",
+        "Scale33.windowsL1B3",
+        "Scale33.windowsL1B4",
+        "Scale33.windowsL1B5"
+      ]
+    },
+    {
+      "id": "Scale33.windowsL0B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B10",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B11",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B12",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B13",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B14",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B15",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B16",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B17",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B18",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B19",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B20",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B21",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B22",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B23",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B24",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B25",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B26",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B27",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B28",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B29",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B3",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B30",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B31",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B32",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B33",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B34",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B35",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B36",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B37",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B38",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B39",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B4",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B40",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B41",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B42",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B43",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B5",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B6",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B7",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B8",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL0B9",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": []
+    },
+    {
+      "id": "Scale33.windowsL1B0",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.windowsL0B0",
+        "Scale33.windowsL0B1",
+        "Scale33.windowsL0B2",
+        "Scale33.windowsL0B3",
+        "Scale33.windowsL0B4",
+        "Scale33.windowsL0B5",
+        "Scale33.windowsL0B6",
+        "Scale33.windowsL0B7"
+      ]
+    },
+    {
+      "id": "Scale33.windowsL1B1",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.windowsL0B10",
+        "Scale33.windowsL0B11",
+        "Scale33.windowsL0B12",
+        "Scale33.windowsL0B13",
+        "Scale33.windowsL0B14",
+        "Scale33.windowsL0B15",
+        "Scale33.windowsL0B8",
+        "Scale33.windowsL0B9"
+      ]
+    },
+    {
+      "id": "Scale33.windowsL1B2",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.windowsL0B16",
+        "Scale33.windowsL0B17",
+        "Scale33.windowsL0B18",
+        "Scale33.windowsL0B19",
+        "Scale33.windowsL0B20",
+        "Scale33.windowsL0B21",
+        "Scale33.windowsL0B22",
+        "Scale33.windowsL0B23"
+      ]
+    },
+    {
+      "id": "Scale33.windowsL1B3",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.windowsL0B24",
+        "Scale33.windowsL0B25",
+        "Scale33.windowsL0B26",
+        "Scale33.windowsL0B27",
+        "Scale33.windowsL0B28",
+        "Scale33.windowsL0B29",
+        "Scale33.windowsL0B30",
+        "Scale33.windowsL0B31"
+      ]
+    },
+    {
+      "id": "Scale33.windowsL1B4",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.windowsL0B32",
+        "Scale33.windowsL0B33",
+        "Scale33.windowsL0B34",
+        "Scale33.windowsL0B35",
+        "Scale33.windowsL0B36",
+        "Scale33.windowsL0B37",
+        "Scale33.windowsL0B38",
+        "Scale33.windowsL0B39"
+      ]
+    },
+    {
+      "id": "Scale33.windowsL1B5",
+      "kind": "def",
+      "statement": "ℕ → ℕ",
+      "deps": [
+        "Scale33.windowsL0B40",
+        "Scale33.windowsL0B41",
+        "Scale33.windowsL0B42",
+        "Scale33.windowsL0B43"
+      ]
+    }
+  ],
+  "premises": [
+    "AddCancelCommMonoid.toAddLeftCancelMonoid",
+    "AddCancelMonoid.toAddRightCancelMonoid",
+    "AddCommGroup.toDivisionAddCommMonoid",
+    "AddCommGroupWithOne.toAddGroupWithOne",
+    "AddCommMagma.toAdd",
+    "AddCommMonoid.toAddMonoid",
+    "AddCommMonoidWithOne.toAddMonoidWithOne",
+    "AddCommSemigroup.toAddCommMagma",
+    "AddGroup.toAddCancelMonoid",
+    "AddGroup.toSubNegMonoid",
+    "AddGroup.toSubtractionMonoid",
+    "AddGroupWithOne.toAddGroup",
+    "AddGroupWithOne.toAddMonoidWithOne",
+    "AddGroupWithOne.toIntCast",
+    "AddLeftCancelMonoid.toAddLeftCancelSemigroup",
+    "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+    "AddMonoid.toAddSemigroup",
+    "AddMonoid.toAddZeroClass",
+    "AddMonoidWithOne",
+    "AddMonoidWithOne.toAddMonoid",
+    "AddMonoidWithOne.toNatCast",
+    "AddMonoidWithOne.toOne",
+    "AddRightCancelMonoid.toAddRightCancelSemigroup",
+    "AddRightCancelSemigroup.toIsRightCancelAdd",
+    "AddSemigroup.toAdd",
+    "AddZero.toAdd",
+    "AddZero.toZero",
+    "AddZeroClass.toAddZero",
+    "And",
+    "And.casesOn",
+    "And.intro",
+    "And.left",
+    "And.right",
+    "Applicative.toPure",
+    "BEq.beq",
+    "BEq.rfl",
+    "Bind.bind",
+    "Bool",
+    "Bool.and",
+    "Bool.and_eq_false_imp._simp_1",
+    "Bool.and_false",
+    "Bool.and_self",
+    "Bool.and_true",
+    "Bool.casesOn",
+    "Bool.decide_and",
+    "Bool.false",
+    "Bool.false_eq_true",
+    "Bool.false_or",
+    "Bool.instDecidableForallOfDecidablePred",
+    "Bool.not",
+    "Bool.not_false",
+    "Bool.not_true",
+    "Bool.or",
+    "Bool.or_false",
+    "Bool.or_self",
+    "Bool.or_true",
+    "Bool.toNat",
+    "Bool.true",
+    "Bool.true_and",
+    "Bool.true_or",
+    "CharP.cast_eq_zero",
+    "CharP.ofCharZero",
+    "Classical.propDecidable",
+    "CommMonoidWithZero.toMonoidWithZero",
+    "CommRing.toNonAssocCommRing",
+    "CommRing.toNonUnitalCommRing",
+    "CommRing.toRing",
+    "CommSemiring.toSemiring",
+    "ConditionallyCompleteLattice.toConditionallyCompletePartialOrder",
+    "ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice",
+    "ConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderSup",
+    "ConditionallyCompletePartialOrderSup.toPartialOrder",
+    "DFunLike.coe",
+    "Decidable",
+    "Decidable.byContradiction",
+    "Decidable.casesOn",
+    "Decidable.decide",
+    "Decidable.decide.congr_simp",
+    "Decidable.isFalse",
+    "Decidable.isTrue",
+    "DecidableEq",
+    "Distrib.toAdd",
+    "Distrib.toMul",
+    "DistribLattice.toLattice",
+    "DistribMulActionSemiHomClass.toAddMonoidHomClass",
+    "DivInvMonoid.toDiv",
+    "DivInvMonoid.toMonoid",
+    "DivInvMonoid.toZPow",
+    "DivInvOneMonoid.toInvOneClass",
+    "DivisionMonoid.toDivInvOneMonoid",
+    "DivisionRing.toDivInvMonoid",
+    "DivisionRing.toRing",
+    "DivisionSemiring.toGroupWithZero",
+    "DivisionSemiring.toSemiring",
+    "EmptyCollection.emptyCollection",
+    "Eq",
+    "Eq.mp",
+    "Eq.mpr",
+    "Eq.ndrec",
+    "Eq.rec",
+    "Eq.refl",
+    "Eq.symm",
+    "Eq.trans",
+    "EquivBEq.toReflBEq",
+    "Exists",
+    "Exists.casesOn",
+    "Exists.intro",
+    "False",
+    "Field.toCommRing",
+    "Field.toDivisionRing",
+    "Field.toSemifield",
+    "Fin",
+    "Fin.ext",
+    "Fin.instOfNat",
+    "Fin.isLt",
+    "Fin.mk",
+    "Fin.val",
+    "Finset",
+    "Finset.instEmptyCollection",
+    "Finset.instSetLike",
+    "Finset.instSingleton",
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.range",
+    "Finset.sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_congr",
+    "Finset.sum_range_add",
+    "Finset.sum_range_one",
+    "Finset.sum_range_reflect",
+    "Finset.sum_range_succ",
+    "Finset.sum_range_succ'",
+    "Finset.sum_singleton",
+    "Finset.sum_sub_distrib",
+    "GT.gt",
+    "GetElem.getElem",
+    "GetElem?.getElem?",
+    "GetElem?.toGetElem",
+    "GroupWithZero.toDivisionMonoid",
+    "HAdd.hAdd",
+    "HAppend.hAppend",
+    "HDiv.hDiv",
+    "HMod.hMod",
+    "HMul.hMul",
+    "HPow.hPow",
+    "HSMul.hSMul",
+    "HShiftRight.hShiftRight",
+    "HSub.hSub",
+    "HasDistribNeg.toInvolutiveNeg",
+    "Iff",
+    "Iff.mpr",
+    "Inhabited",
+    "Inhabited.default",
+    "Inhabited.mk",
+    "Int",
+    "Int.add_one_le_iff",
+    "Int.add_one_le_of_lt",
+    "Int.cast",
+    "Int.cast_add._simp_1",
+    "Int.cast_inj._simp_1",
+    "Int.cast_mul",
+    "Int.cast_mul._simp_1",
+    "Int.cast_negSucc._simp_1",
+    "Int.cast_ofNat",
+    "Int.cast_pow",
+    "Int.cast_pow._simp_1",
+    "Int.cast_sub._simp_1",
+    "Int.cast_subNatNat._simp_1",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.emod_def",
+    "Int.instAdd",
+    "Int.instAddCommGroup",
+    "Int.instAddCommMonoid",
+    "Int.instAddGroup",
+    "Int.instAddMonoid",
+    "Int.instCharZero",
+    "Int.instCommRing",
+    "Int.instCommSemiring",
+    "Int.instConditionallyCompleteLinearOrder",
+    "Int.instDecidableEq",
+    "Int.instDiv",
+    "Int.instIsOrderedAddMonoid",
+    "Int.instIsStrictOrderedRing",
+    "Int.instLEInt",
+    "Int.instLTInt",
+    "Int.instLinearOrder",
+    "Int.instMax",
+    "Int.instMod",
+    "Int.instMonoid",
+    "Int.instMul",
+    "Int.instNatPow",
+    "Int.instNegInt",
+    "Int.instRing",
+    "Int.instSemiring",
+    "Int.instStarOrderedRing",
+    "Int.instStarRing",
+    "Int.instSub",
+    "Int.lt_mul_ediv_self_add",
+    "Int.lt_or_gt_of_ne",
+    "Int.max_def",
+    "Int.mul_ediv_self_le",
+    "Int.natAbs",
+    "Int.natAbs_eq_zero._simp_1",
+    "Int.natAbs_of_nonneg",
+    "Int.natCast_add",
+    "Int.natCast_ediv",
+    "Int.natCast_emod",
+    "Int.natCast_eq_zero._simp_1",
+    "Int.natCast_mul",
+    "Int.natCast_nonneg",
+    "Int.negOfNat",
+    "Int.negSucc",
+    "Int.ofNat",
+    "Int.ofNat_natAbs_of_nonpos",
+    "Int.pow_succ",
+    "Int.rawCast",
+    "Int.subNatNat",
+    "Int.sub_eq_zero_of_eq",
+    "Int.sub_nonneg_of_le",
+    "Int.toNat",
+    "Int.toNat_eq_max",
+    "Inv.inv",
+    "InvOneClass.toInv",
+    "InvolutiveNeg.toNeg",
+    "IsEmpty.forall_iff._simp_1",
+    "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+    "IsOrderedAddMonoid.toAddLeftMono",
+    "IsStrictOrderedRing.noZeroDivisors",
+    "LE.le",
+    "LT.lt",
+    "Lattice.toSemilatticeInf",
+    "Lean.Data.AC.Context.eq_of_norm",
+    "Lean.Data.AC.Context.mk",
+    "Lean.Data.AC.Expr.op",
+    "Lean.Data.AC.Expr.var",
+    "Lean.Data.AC.Variable",
+    "Lean.Data.AC.Variable.mk",
+    "Lean.Omega.Coeffs.get",
+    "Lean.Omega.Coeffs.isZero",
+    "Lean.Omega.Coeffs.length",
+    "Lean.Omega.Coeffs.ofList",
+    "Lean.Omega.Constraint.addEquality_sat",
+    "Lean.Omega.Constraint.addInequality_sat",
+    "Lean.Omega.Constraint.combine_sat'",
+    "Lean.Omega.Constraint.isImpossible",
+    "Lean.Omega.Constraint.mk",
+    "Lean.Omega.Constraint.not_sat'_of_isImpossible",
+    "Lean.Omega.Decidable.or_not_not_of_not_and",
+    "Lean.Omega.Int.add_congr",
+    "Lean.Omega.Int.le_of_not_lt",
+    "Lean.Omega.Int.lt_of_not_le",
+    "Lean.Omega.Int.mul_congr",
+    "Lean.Omega.Int.neg_congr",
+    "Lean.Omega.Int.ofNat_congr",
+    "Lean.Omega.Int.ofNat_le_of_le",
+    "Lean.Omega.Int.ofNat_lt_of_lt",
+    "Lean.Omega.Int.ofNat_mul_nonneg",
+    "Lean.Omega.Int.ofNat_natAbs",
+    "Lean.Omega.Int.ofNat_pow",
+    "Lean.Omega.Int.ofNat_sub_dichotomy",
+    "Lean.Omega.Int.ofNat_sub_sub",
+    "Lean.Omega.Int.sub_congr",
+    "Lean.Omega.LinearCombo",
+    "Lean.Omega.LinearCombo.add_eval",
+    "Lean.Omega.LinearCombo.coordinate",
+    "Lean.Omega.LinearCombo.coordinate_eval",
+    "Lean.Omega.LinearCombo.coordinate_eval_0",
+    "Lean.Omega.LinearCombo.coordinate_eval_1",
+    "Lean.Omega.LinearCombo.coordinate_eval_2",
+    "Lean.Omega.LinearCombo.coordinate_eval_3",
+    "Lean.Omega.LinearCombo.coordinate_eval_4",
+    "Lean.Omega.LinearCombo.coordinate_eval_5",
+    "Lean.Omega.LinearCombo.coordinate_eval_6",
+    "Lean.Omega.LinearCombo.coordinate_eval_8",
+    "Lean.Omega.LinearCombo.eval",
+    "Lean.Omega.LinearCombo.instAdd",
+    "Lean.Omega.LinearCombo.instNeg",
+    "Lean.Omega.LinearCombo.instSub",
+    "Lean.Omega.LinearCombo.mk",
+    "Lean.Omega.LinearCombo.mul",
+    "Lean.Omega.LinearCombo.mul_eval",
+    "Lean.Omega.LinearCombo.neg_eval",
+    "Lean.Omega.LinearCombo.sub_eval",
+    "Lean.Omega.and_not_not_of_not_or",
+    "Lean.Omega.bmod_div_term",
+    "Lean.Omega.bmod_sat",
+    "Lean.Omega.combo_sat'",
+    "Lean.Omega.ite_disjunction",
+    "Lean.Omega.tidy_sat",
+    "LinearMap",
+    "LinearMap.instFunLike",
+    "LinearMap.semilinearMapClass",
+    "LinearOrder.toPartialOrder",
+    "LinearOrderedCommMonoidWithZero.toPosMulStrictMono",
+    "List",
+    "List.Nodup",
+    "List.cons",
+    "List.count",
+    "List.count_append",
+    "List.count_cons_of_ne",
+    "List.count_eq_one_of_mem",
+    "List.decidableBAll",
+    "List.flatMap",
+    "List.flatMap_cons",
+    "List.getD",
+    "List.getElem_map",
+    "List.getElem_range",
+    "List.instAppend",
+    "List.instGetElem?NatLtLength",
+    "List.instGetElemNatLtLength",
+    "List.instLawfulGetElemNatLtLength",
+    "List.instMembership",
+    "List.instMonad",
+    "List.length",
+    "List.length_map",
+    "List.length_range",
+    "List.map",
+    "List.map_append",
+    "List.map_congr_left",
+    "List.map_cons",
+    "List.map_map",
+    "List.map_nil",
+    "List.mem_cons._simp_1",
+    "List.nil",
+    "List.nodup_cons._simp_1",
+    "List.nodup_nil._simp_1",
+    "List.not_mem_nil._simp_1",
+    "List.range",
+    "List.range_succ",
+    "List.rec",
+    "List.sum",
+    "List.sum_append",
+    "Mathlib.Meta.NormNum.IsInt.neg_to_eq",
+    "Mathlib.Meta.NormNum.IsInt.of_raw",
+    "Mathlib.Meta.NormNum.IsInt.to_isNat",
+    "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNNRat.to_isNat",
+    "Mathlib.Meta.NormNum.IsNat.mk",
+    "Mathlib.Meta.NormNum.IsNat.of_raw",
+    "Mathlib.Meta.NormNum.IsNat.raw_refl",
+    "Mathlib.Meta.NormNum.IsNat.to_eq",
+    "Mathlib.Meta.NormNum.IsNat.to_isInt",
+    "Mathlib.Meta.NormNum.IsNat.to_isNNRat",
+    "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit0",
+    "Mathlib.Meta.NormNum.IsNatPowT.bit1",
+    "Mathlib.Meta.NormNum.IsNatPowT.run",
+    "Mathlib.Meta.NormNum.IsNatPowT.trans",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne",
+    "Mathlib.Meta.NormNum.instAddMonoidWithOne'",
+    "Mathlib.Meta.NormNum.instAtLeastTwo",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit0",
+    "Mathlib.Meta.NormNum.intPow_negOfNat_bit1",
+    "Mathlib.Meta.NormNum.isInt_add",
+    "Mathlib.Meta.NormNum.isInt_mul",
+    "Mathlib.Meta.NormNum.isInt_neg",
+    "Mathlib.Meta.NormNum.isInt_pow",
+    "Mathlib.Meta.NormNum.isInt_sub",
+    "Mathlib.Meta.NormNum.isNNRat_div",
+    "Mathlib.Meta.NormNum.isNNRat_inv_pos",
+    "Mathlib.Meta.NormNum.isNNRat_mul",
+    "Mathlib.Meta.NormNum.isNat_add",
+    "Mathlib.Meta.NormNum.isNat_eq_false",
+    "Mathlib.Meta.NormNum.isNat_eq_true",
+    "Mathlib.Meta.NormNum.isNat_intCast",
+    "Mathlib.Meta.NormNum.isNat_le_false",
+    "Mathlib.Meta.NormNum.isNat_le_true",
+    "Mathlib.Meta.NormNum.isNat_lt_true",
+    "Mathlib.Meta.NormNum.isNat_mul",
+    "Mathlib.Meta.NormNum.isNat_natSub",
+    "Mathlib.Meta.NormNum.isNat_ofNat",
+    "Mathlib.Meta.NormNum.isNat_pow",
+    "Mathlib.Meta.NormNum.isintCast",
+    "Mathlib.Meta.NormNum.natPow_one",
+    "Mathlib.Meta.NormNum.natPow_zero",
+    "Mathlib.Meta.NormNum.one_natPow",
+    "Mathlib.Tactic.CancelDenoms.add_subst",
+    "Mathlib.Tactic.CancelDenoms.derive_trans",
+    "Mathlib.Tactic.CancelDenoms.div_subst",
+    "Mathlib.Tactic.CancelDenoms.mul_subst",
+    "Mathlib.Tactic.CancelDenoms.neg_subst",
+    "Mathlib.Tactic.CancelDenoms.sub_subst",
+    "Mathlib.Tactic.IntervalCases.of_le_left",
+    "Mathlib.Tactic.IntervalCases.of_lt_right",
+    "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+    "Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt",
+    "Mathlib.Tactic.Linarith.lt_irrefl",
+    "Mathlib.Tactic.Linarith.lt_of_eq_of_lt",
+    "Mathlib.Tactic.Linarith.lt_of_lt_of_eq",
+    "Mathlib.Tactic.Linarith.mul_eq",
+    "Mathlib.Tactic.Linarith.mul_neg",
+    "Mathlib.Tactic.Linarith.mul_nonpos",
+    "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+    "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+    "Mathlib.Tactic.Linarith.zero_lt_one",
+    "Mathlib.Tactic.LinearCombination.eq_of_eq",
+    "Mathlib.Tactic.LinearCombination.eq_rearrange",
+    "Mathlib.Tactic.Ring.Common.add_congr",
+    "Mathlib.Tactic.Ring.Common.add_mul",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf",
+    "Mathlib.Tactic.Ring.Common.add_overlap_pf_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_gt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_lt",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_add_zero",
+    "Mathlib.Tactic.Ring.Common.add_pf_zero_add",
+    "Mathlib.Tactic.Ring.Common.atom_pf",
+    "Mathlib.Tactic.Ring.Common.mul_add",
+    "Mathlib.Tactic.Ring.Common.mul_congr",
+    "Mathlib.Tactic.Ring.Common.mul_pf_left",
+    "Mathlib.Tactic.Ring.Common.mul_pf_right",
+    "Mathlib.Tactic.Ring.Common.mul_pow_mul",
+    "Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap",
+    "Mathlib.Tactic.Ring.Common.mul_zero",
+    "Mathlib.Tactic.Ring.Common.neg_add",
+    "Mathlib.Tactic.Ring.Common.neg_congr",
+    "Mathlib.Tactic.Ring.Common.neg_mul",
+    "Mathlib.Tactic.Ring.Common.neg_zero",
+    "Mathlib.Tactic.Ring.Common.one_pow",
+    "Mathlib.Tactic.Ring.Common.pow_add",
+    "Mathlib.Tactic.Ring.Common.pow_congr",
+    "Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat",
+    "Mathlib.Tactic.Ring.Common.pow_prod_atom",
+    "Mathlib.Tactic.Ring.Common.pow_zero",
+    "Mathlib.Tactic.Ring.Common.single_pow",
+    "Mathlib.Tactic.Ring.Common.sub_congr",
+    "Mathlib.Tactic.Ring.Common.sub_pf",
+    "Mathlib.Tactic.Ring.Common.zero_mul",
+    "Mathlib.Tactic.Ring.cast_neg",
+    "Mathlib.Tactic.Ring.cast_pos",
+    "Mathlib.Tactic.Ring.cast_zero",
+    "Mathlib.Tactic.Ring.of_eq",
+    "Max.max",
+    "Membership.mem",
+    "Module.toDistribMulAction",
+    "Monad.toApplicative",
+    "Monad.toBind",
+    "Monoid.toMulOneClass",
+    "Monoid.toNPow",
+    "MonoidWithZero.toMulZeroOneClass",
+    "Mul",
+    "MulOne.toMul",
+    "MulOne.toOne",
+    "MulOneClass.toMulOne",
+    "MulZeroClass.mul_zero",
+    "MulZeroClass.toMul",
+    "MulZeroClass.toZero",
+    "MulZeroOneClass.toMulOneClass",
+    "MulZeroOneClass.toMulZeroClass",
+    "MvPowerSeries.instAddCommMonoid",
+    "MvPowerSeries.instAddGroup",
+    "MvPowerSeries.instAddMonoidWithOne",
+    "MvPowerSeries.instCommRing",
+    "MvPowerSeries.instCommSemiring",
+    "MvPowerSeries.instModule",
+    "MvPowerSeries.instMul",
+    "MvPowerSeries.instOne",
+    "MvPowerSeries.instRing",
+    "MvPowerSeries.instSemiring",
+    "NPow.toPow",
+    "Nat",
+    "Nat.Simproc.add_eq_gt",
+    "Nat.Simproc.beqFalseOfEqFalse",
+    "Nat.add_eq_zero_iff._simp_1",
+    "Nat.add_left_cancel_iff._simp_1",
+    "Nat.below",
+    "Nat.brecOn",
+    "Nat.casesAuxOn",
+    "Nat.casesOn",
+    "Nat.cast",
+    "Nat.cast_add",
+    "Nat.cast_mul",
+    "Nat.cast_mul._simp_1",
+    "Nat.cast_one",
+    "Nat.cast_pow",
+    "Nat.cast_pow._simp_1",
+    "Nat.cast_succ",
+    "Nat.cast_zero",
+    "Nat.decLe",
+    "Nat.decLt",
+    "Nat.decidableForallFin",
+    "Nat.ge_of_not_lt",
+    "Nat.instAddCancelCommMonoid",
+    "Nat.instAddCommMonoid",
+    "Nat.instAddCommSemigroup",
+    "Nat.instAddMonoid",
+    "Nat.instAddMonoidWithOne",
+    "Nat.instAssociativeHAdd",
+    "Nat.instAssociativeHMul",
+    "Nat.instAtLeastTwoHAddOfNat",
+    "Nat.instCanonicallyOrderedAdd",
+    "Nat.instCharZero",
+    "Nat.instCommMonoidWithZero",
+    "Nat.instCommSemiring",
+    "Nat.instCommutativeHAdd",
+    "Nat.instCommutativeHMul",
+    "Nat.instDiv",
+    "Nat.instIsOrderedAddMonoid",
+    "Nat.instIsStrictOrderedRing",
+    "Nat.instLawfulBEq",
+    "Nat.instLawfulIdentityHAddOfNat",
+    "Nat.instLinearOrder",
+    "Nat.instLinearOrderedCommMonoidWithZero",
+    "Nat.instMod",
+    "Nat.instMonoid",
+    "Nat.instMonoidWithZero",
+    "Nat.instMulDivCancelClass",
+    "Nat.instMulZeroClass",
+    "Nat.instNeZeroSucc",
+    "Nat.instNonUnitalSemiring",
+    "Nat.instOne",
+    "Nat.instOrderedSub",
+    "Nat.instPartialOrder",
+    "Nat.instPreorder",
+    "Nat.instSemiring",
+    "Nat.instShiftRight",
+    "Nat.instStarOrderedRing",
+    "Nat.instStarRing",
+    "Nat.instTransOrd",
+    "Nat.instZeroLEOneClass",
+    "Nat.le_induction",
+    "Nat.le_of_not_lt",
+    "Nat.lt_of_not_le",
+    "Nat.lt_or_gt_of_ne",
+    "Nat.lt_two_pow_self",
+    "Nat.mod_eq_of_lt",
+    "Nat.mod_lt",
+    "Nat.mod_succ",
+    "Nat.mul",
+    "Nat.mul_add_mod_self_left",
+    "Nat.mul_comm",
+    "Nat.mul_mod_right",
+    "Nat.one_le_two_pow",
+    "Nat.pow",
+    "Nat.pow_le_pow_right",
+    "Nat.pred_eq_succ_iff._simp_1",
+    "Nat.rawCast",
+    "Nat.recAux",
+    "Nat.strong_induction_on",
+    "Nat.succ",
+    "Nat.succ_add",
+    "Nat.testBit",
+    "Nat.zero_add",
+    "Nat.zero_le",
+    "Ne",
+    "Neg.neg",
+    "NegZeroClass.toNeg",
+    "NegZeroClass.toZero",
+    "NonAssocCommRing.toNonAssocRing",
+    "NonAssocRing.toAddCommGroupWithOne",
+    "NonAssocRing.toNonUnitalNonAssocRing",
+    "NonAssocSemiring.toAddCommMonoidWithOne",
+    "NonAssocSemiring.toNonUnitalNonAssocSemiring",
+    "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+    "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+    "NonUnitalNonAssocRing.toHasDistribNeg",
+    "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+    "NonUnitalNonAssocSemiring.toAddCommMonoid",
+    "NonUnitalNonAssocSemiring.toDistrib",
+    "Not",
+    "Not.intro",
+    "OMA.S_oeis_a269811.a",
+    "OMA.S_oeis_a269811.applyRule",
+    "OMA.S_oeis_a269811.countOn",
+    "OMA.S_oeis_a269811.getCell",
+    "OMA.S_oeis_a269811.stageCfg",
+    "OMA.S_oeis_a269811.stepCfg",
+    "OfNat.ofNat",
+    "OfNat.ofNat_ne_zero._simp_1",
+    "One.toOfNat1",
+    "Option",
+    "Option.getD",
+    "Option.none",
+    "Option.some",
+    "Or",
+    "Or.casesOn",
+    "Or.elim",
+    "Or.inl",
+    "Or.inr",
+    "Ord.compare",
+    "PLift",
+    "PLift.up",
+    "PartialOrder.toPreorder",
+    "PowerSeries",
+    "PowerSeries.X",
+    "PowerSeries.coeff",
+    "PowerSeries.coeff_X_pow",
+    "PowerSeries.coeff_mk",
+    "PowerSeries.coeff_mul_X_pow'",
+    "PowerSeries.ext",
+    "PowerSeries.mk",
+    "Preorder.toLE",
+    "Preorder.toLT",
+    "Prod",
+    "Prod.ext",
+    "Prod.fst",
+    "Prod.mk",
+    "Prod.snd",
+    "Pure.pure",
+    "Rat",
+    "Rat.addCommGroup",
+    "Rat.addGroup",
+    "Rat.addMonoid",
+    "Rat.commRing",
+    "Rat.commSemiring",
+    "Rat.instAdd",
+    "Rat.instCharZero",
+    "Rat.instDiv",
+    "Rat.instDivisionRing",
+    "Rat.instField",
+    "Rat.instIntCast",
+    "Rat.instIsStrictOrderedRing",
+    "Rat.instMul",
+    "Rat.instNatCast",
+    "Rat.instNeg",
+    "Rat.instOfNat",
+    "Rat.instPartialOrder",
+    "Rat.instPowInt",
+    "Rat.instPowNat",
+    "Rat.instPreorder",
+    "Rat.instStarOrderedRing",
+    "Rat.instStarRing",
+    "Rat.instSub",
+    "Rat.linearOrder",
+    "Rat.monoid",
+    "Rat.semiring",
+    "Ring",
+    "Ring.toAddCommGroup",
+    "Ring.toAddGroupWithOne",
+    "Ring.toSemiring",
+    "RingHom",
+    "RingHom.id",
+    "RingHom.instFunLike",
+    "Semifield.toDivisionSemiring",
+    "SemilatticeInf.toPartialOrder",
+    "SemilinearMapClass.distribMulActionSemiHomClass",
+    "SemilinearMapClass.toAddHomClass",
+    "Semiring",
+    "Semiring.toAddCommMonoid",
+    "Semiring.toModule",
+    "Semiring.toMonoid",
+    "Semiring.toNonAssocSemiring",
+    "SetLike.instMembership",
+    "Singleton.singleton",
+    "StarOrderedRing.toExistsAddOfLE",
+    "StarOrderedRing.toIsOrderedRing",
+    "Std.Commutative",
+    "Std.IdempotentOp",
+    "Std.LawfulBCmp.toLawfulBEqCmp",
+    "Std.LawfulBEqOrd.equivBEq",
+    "Std.LawfulIdentity",
+    "Std.LawfulIdentity.toLawfulLeftIdentity",
+    "Std.le_refl._simp_1",
+    "SubNegMonoid.toSub",
+    "SubNegMonoid.toZSMul",
+    "SubNegZeroMonoid.toNegZeroClass",
+    "SubtractionCommMonoid.toAddCommMonoid",
+    "SubtractionCommMonoid.toSubtractionMonoid",
+    "SubtractionMonoid.toSubNegMonoid",
+    "SubtractionMonoid.toSubNegZeroMonoid",
+    "True",
+    "True.intro",
+    "Unit",
+    "Unit.unit",
+    "ZPow.toPow",
+    "ZSMul.toSMul",
+    "Zero.toOfNat0",
+    "add_tsub_cancel_right",
+    "add_zero",
+    "and_false",
+    "and_self",
+    "and_true",
+    "beq_eq_beq._simp_1",
+    "beq_iff_eq._simp_1",
+    "cast",
+    "congr",
+    "congrArg",
+    "congrFun'",
+    "contravariant_lt_of_covariant_le",
+    "decide_eq_false_iff_not._simp_1",
+    "decide_eq_true_eq",
+    "decide_false",
+    "decide_true",
+    "dite",
+    "eq_false",
+    "eq_self",
+    "eq_true",
+    "false_or",
+    "forall_prop_decidable",
+    "funext",
+    "getElem?_pos",
+    "id",
+    "if_neg",
+    "if_pos",
+    "iff_self",
+    "imp_self._simp_1",
+    "implies_congr",
+    "implies_true",
+    "inferInstance",
+    "instAddNat",
+    "instBEqOfDecidableEq",
+    "instDecidableAnd",
+    "instDecidableEqBool",
+    "instDecidableEqNat",
+    "instDecidableFalse",
+    "instDecidableNot",
+    "instDecidableOr",
+    "instDecidableTrue",
+    "instDistribLatticeOfLinearOrder",
+    "instDistribOfSemiring",
+    "instHAdd",
+    "instHAppendOfAppend",
+    "instHDiv",
+    "instHMod",
+    "instHMul",
+    "instHPow",
+    "instHSMul",
+    "instHShiftRightOfShiftRight",
+    "instHSub",
+    "instInhabitedBool",
+    "instInhabitedNat",
+    "instIsEmptyFalse",
+    "instLENat",
+    "instLTNat",
+    "instLawfulBCmpCompare_mathlib",
+    "instLawfulBEqBool",
+    "instMulNat",
+    "instMulZeroClassOfSemiring",
+    "instMulZeroOneClassOfSemiring",
+    "instNatCastInt",
+    "instNatPowNat",
+    "instNeZeroNatHAdd_1",
+    "instOfNat",
+    "instOfNatAtLeastTwo",
+    "instOfNatNat",
+    "instOrdNat",
+    "instPowNat",
+    "instReflLe",
+    "instSubNat",
+    "ite",
+    "ite_cond_eq_false",
+    "ite_cond_eq_true",
+    "ite_congr",
+    "le_antisymm",
+    "le_of_le_of_eq",
+    "lt_of_lt_of_le",
+    "lt_trichotomy",
+    "map_add",
+    "map_zsmul",
+    "mul_div_cancel_left₀",
+    "mul_eq_zero._simp_1",
+    "mul_neg",
+    "neg_eq_zero",
+    "neg_mul",
+    "neg_neg_of_pos",
+    "not_false_eq_true",
+    "of_decide_eq_true",
+    "of_eq_true",
+    "one_mul",
+    "one_ne_zero._simp_1",
+    "one_pow",
+    "or_false",
+    "or_self",
+    "pow_add",
+    "pow_mul",
+    "pow_pos",
+    "pow_succ",
+    "pow_zero",
+    "propext",
+    "rfl",
+    "sub_eq_zero_of_eq",
+    "sub_zero",
+    "tsub_self",
+    "zero_add",
+    "zpow_natCast",
+    "zsmul_eq_mul"
+  ]
+}
